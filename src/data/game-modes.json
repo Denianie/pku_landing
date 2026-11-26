@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "featured": ["balanced", "chaos", "meta"],
+  "categories": ["core", "roles", "competitive", "themed", "challenge", "custom"],
+  "modes": [
+    { "id": "balanced", "icon": "scale", "category": "core", "requirements": [] },
+    { "id": "chaos", "icon": "shuffle", "category": "core", "requirements": [] },
+    { "id": "meta", "icon": "trending-up", "category": "competitive", "requirements": ["rankedStats"] },
+    { "id": "anti-meta", "icon": "trending-down", "category": "competitive", "requirements": ["rankedStats"] },
+    { "id": "tournament-picks", "icon": "trophy", "category": "competitive", "requirements": ["tournamentStats", "releaseDates"] },
+    { "id": "forgotten-legends", "icon": "ghost", "category": "competitive", "requirements": ["tournamentStats", "releaseDates"] },
+    { "id": "meta-vs-anti", "icon": "git-compare", "category": "competitive", "requirements": ["rankedStats"] },
+    { "id": "only-defender", "icon": "shield", "category": "roles", "requirements": [] },
+    { "id": "only-supporter", "icon": "heart-handshake", "category": "roles", "requirements": [] },
+    { "id": "only-attacker", "icon": "crosshair", "category": "roles", "requirements": [] },
+    { "id": "only-all-rounder", "icon": "swords", "category": "roles", "requirements": [] },
+    { "id": "only-speedster", "icon": "zap", "category": "roles", "requirements": [] },
+    { "id": "offensive-force", "icon": "flame", "category": "roles", "requirements": [] },
+    { "id": "fortress", "icon": "castle", "category": "roles", "requirements": [] },
+    { "id": "extreme-speed", "icon": "wind", "category": "themed", "requirements": ["officialStats"] },
+    { "id": "mirror", "icon": "copy", "category": "themed", "requirements": [] },
+    { "id": "protect-carry", "icon": "crown", "category": "themed", "requirements": [] },
+    { "id": "daily", "icon": "calendar-days", "category": "challenge", "requirements": [] },
+    { "id": "draft-challenge", "icon": "scroll-text", "category": "challenge", "requirements": [] },
+    { "id": "custom", "icon": "sliders-horizontal", "category": "custom", "requirements": [] }
+  ]
+}

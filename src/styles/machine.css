@@ -1,0 +1,806 @@
+/* ───────────────────────── Machine cabinet ───────────────────────── */
+
+.machine {
+  position: relative;
+  padding: 14px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(180deg, rgb(19 27 44 / 0.92), rgb(14 20 34 / 0.92));
+  border: 1px solid var(--color-line);
+  box-shadow:
+    0 40px 90px -40px rgb(0 0 0 / 0.9),
+    inset 0 1px 0 rgb(255 255 255 / 0.04);
+  isolation: isolate;
+}
+.machine::before {
+  /* top edge highlight */
+  content: '';
+  position: absolute;
+  inset: 0 18% auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(196 181 253 / 0.5), transparent);
+}
+.machine[data-energized='true']::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    0 0 0 1px rgb(139 92 246 / 0.35),
+    0 0 60px -20px rgb(139 92 246 / 0.55);
+  animation: energize 300ms var(--ease-out) both;
+}
+@keyframes energize {
+  from {
+    opacity: 0;
+  }
+}
+
+.team-panel {
+  position: relative;
+  padding: 10px 10px 12px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, var(--team-bg), rgb(11 15 25 / 0.6));
+  border: 1px solid color-mix(in srgb, var(--team-line) 55%, transparent);
+}
+.team-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 28px;
+  padding: 0 4px 8px;
+}
+.team-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--team-hi);
+  min-width: 0;
+}
+.team-name > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.team-dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: var(--team);
+  box-shadow: 0 0 12px var(--team-glow);
+}
+.team-count {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink-2);
+}
+.team-count[data-full='true'] {
+  color: var(--team-hi);
+}
+
+.reel-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  justify-items: center;
+}
+
+/* Card width is bounded by the column AND by viewport height, so on desktop the whole machine
+   and its CTA fit one viewport together (a docked CTA covers the first-load fold). */
+.slot {
+  width: 100%;
+  max-width: calc(clamp(108px, (100svh - 390px) / 2, 252px) * 0.75);
+  min-width: 0;
+}
+
+/* ───────────────────────── Reel ───────────────────────── */
+
+.reel {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: center;
+  color: inherit;
+  border-radius: var(--radius-lg);
+}
+.reel-window {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgb(255 255 255 / 0.05), transparent 60%), var(--team-card);
+  border: 1px solid var(--team-line);
+  container-type: size;
+  transform: translateZ(0);
+  transition:
+    transform var(--dur-hover) var(--ease-out),
+    border-color var(--dur-hover) var(--ease-out),
+    box-shadow var(--dur-standard) var(--ease-out),
+    opacity var(--dur-standard) var(--ease-out);
+}
+.reel-strip {
+  position: absolute;
+  inset: 0;
+}
+.reel-cell {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.reel-cell[hidden] {
+  display: none;
+}
+
+/* depth: inner vignette + top/bottom masks (stronger while spinning) */
+.reel-window::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgb(5 8 14 / 0.45),
+    transparent 20%,
+    transparent 80%,
+    rgb(5 8 14 / 0.5)
+  );
+  box-shadow: inset 0 0 24px rgb(0 0 0 / 0.35);
+  transition: opacity var(--dur-standard) var(--ease-out);
+  opacity: 0.6;
+}
+.reel[data-state='spinning'] .reel-window::after {
+  opacity: 1;
+  background: linear-gradient(
+    180deg,
+    rgb(5 8 14 / 0.85),
+    transparent 28%,
+    transparent 72%,
+    rgb(5 8 14 / 0.85)
+  );
+}
+.reel[data-state='spinning'] .reel-window {
+  border-color: var(--team);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--team) 40%, transparent),
+    0 0 26px -8px var(--team-glow);
+}
+
+/* center pay-line light */
+.reel-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-standard) var(--ease-out);
+  background: linear-gradient(
+    180deg,
+    transparent 38%,
+    color-mix(in srgb, var(--team) 14%, transparent) 50%,
+    transparent 62%
+  );
+}
+.reel[data-state='spinning'] .reel-light {
+  opacity: 1;
+}
+
+/* single soft flash at reveal (not a strobe: one 420 ms fade, low peak) */
+.reel-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    60% 50% at 50% 45%,
+    color-mix(in srgb, var(--team-hi) 55%, transparent),
+    transparent 70%
+  );
+}
+.reel[data-state='revealed'][data-fresh='true'] .reel-flash {
+  animation: flash 420ms var(--ease-out) both;
+}
+.reel[data-state='revealed'][data-fresh='true'] .reel-window {
+  animation: settle 360ms var(--ease-spring) both;
+}
+@keyframes flash {
+  0% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+/* transform-only: CSS filters here would compile a GPU shader on first use, mid-reveal */
+@keyframes settle {
+  0% {
+    transform: scale(1.035);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* fade style (reduced motion): no travel, just opacity */
+.reel[data-style='fade'][data-state='spinning'] .reel-window {
+  opacity: 0.55;
+}
+
+.reel[data-state='idle'] .reel-window {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--team-line) 70%, transparent);
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 640px) {
+  .reel .reel-quick {
+    display: flex;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .reel[data-interactive='true']:hover .reel-window {
+    transform: translateY(-3px) scale(1.02);
+    border-color: var(--team-hi);
+    box-shadow: 0 14px 30px -14px var(--team-glow);
+  }
+  .reel[data-interactive='true']:hover .reel-quick,
+  .reel[data-interactive='true']:focus-within .reel-quick {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+}
+[data-motion='reduce'] .reel .reel-window {
+  transition-property: border-color, box-shadow, opacity;
+}
+[data-motion='reduce'] .reel[data-interactive='true']:hover .reel-window {
+  transform: none;
+}
+[data-motion='reduce'] .reel[data-fresh='true'] .reel-window,
+[data-motion='reduce'] .reel[data-fresh='true'] .reel-flash {
+  animation: none;
+}
+
+/* Quick actions exist only for fine pointers on wide layouts; touch users get the action sheet. */
+.reel-quick {
+  position: absolute;
+  inset: auto 6px 6px;
+  display: none;
+  justify-content: center;
+  gap: 6px;
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition:
+    opacity var(--dur-hover) var(--ease-out),
+    transform var(--dur-hover) var(--ease-out);
+}
+.reel-quick button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  color: var(--color-ink);
+  background: rgb(11 15 25 / 0.82);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  backdrop-filter: blur(6px);
+  transition:
+    background-color var(--dur-hover) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
+}
+.reel-quick button:hover {
+  background: var(--team-card);
+  border-color: var(--team-hi);
+}
+.reel-quick button:active {
+  transform: scale(0.92);
+}
+
+.lock-badge,
+.carry-badge {
+  position: absolute;
+  top: 6px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  height: 22px;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+}
+.lock-badge {
+  right: 6px;
+  width: 22px;
+  color: #0b0f19;
+  background: var(--team-hi);
+  box-shadow: 0 0 12px var(--team-glow);
+}
+.carry-badge {
+  left: 6px;
+  padding: 0 6px;
+  color: var(--team-hi);
+  background: rgb(11 15 25 / 0.8);
+  border: 1px solid var(--team-line);
+}
+
+.reel-caption {
+  display: grid;
+  gap: 2px;
+  min-height: 46px;
+  padding-top: 8px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity var(--dur-standard) var(--ease-out),
+    transform var(--dur-standard) var(--ease-out);
+}
+.reel[data-state='revealed'] .reel-caption {
+  opacity: 1;
+  transform: none;
+}
+.reel[data-state='idle'] .reel-caption {
+  opacity: 1;
+  transform: none;
+}
+.reel-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.15;
+  color: var(--color-ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+.reel[data-state='idle'] .reel-name {
+  color: var(--color-ink-3);
+  font-weight: 500;
+}
+.reel-role {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--role-color, var(--color-ink-2));
+}
+.reel-role svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+
+/* ───────────────────────── Artwork + emblem ───────────────────────── */
+
+.art {
+  position: absolute;
+  inset: 0;
+}
+/* Floor shadow + spotlight in the team colour under the Pokémon, painted below the image.
+   (A CSS drop-shadow filter here cost a GPU shader compile + per-card filter pass at reveal.) */
+.art:has(> .emblem[data-mode='art']) {
+  background:
+    radial-gradient(30% 5% at 50% 93%, rgb(0 0 0 / 0.5), transparent 80%),
+    radial-gradient(
+      58% 22% at 50% 88%,
+      color-mix(in srgb, var(--team-hi) 22%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      80% 60% at 50% 55%,
+      color-mix(in srgb, var(--team) 16%, transparent),
+      transparent 75%
+    );
+}
+.art-img {
+  position: absolute;
+  left: 6%;
+  top: 14%;
+  width: 88%;
+  height: 80%;
+  object-fit: contain;
+  object-position: center bottom;
+  /* trimmed sources (scripts/optimize-assets.ts) keep visual sizes comparable */
+  transform: scale(var(--art-scale, 1));
+  transform-origin: center bottom;
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .reel[data-interactive='true']:hover .art-img {
+    transform: scale(1.04);
+  }
+}
+.emblem[data-mode='art'] {
+  background: none;
+}
+.emblem[data-mode='art']::before,
+.emblem[data-mode='art'] .emblem-mono,
+.emblem[data-mode='art'] .emblem-qual {
+  display: none;
+}
+.emblem[data-mode='art'] .emblem-dex {
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.8);
+}
+.emblem {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(62% 48% at 50% 46%, hsl(var(--hue, 260) 72% 60% / 0.3), transparent 72%),
+    repeating-linear-gradient(135deg, rgb(255 255 255 / 0.025) 0 2px, transparent 2px 9px);
+}
+.emblem::before {
+  content: '';
+  position: absolute;
+  width: 74cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid hsl(var(--hue, 260) 70% 70% / 0.35);
+  box-shadow: inset 0 0 24px hsl(var(--hue, 260) 70% 60% / 0.18);
+}
+.emblem-mono {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 40cqw;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #f8fafc;
+  text-shadow: 0 4px 18px hsl(var(--hue, 260) 80% 40% / 0.6);
+}
+.emblem-dex {
+  position: absolute;
+  top: 7cqh;
+  left: 9cqw;
+  font-size: max(8px, 9cqw);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: rgb(248 250 252 / 0.55);
+}
+.emblem-role {
+  position: absolute;
+  top: 6cqh;
+  right: 8cqw;
+  width: 16cqw;
+  height: 16cqw;
+  min-width: 11px;
+  min-height: 11px;
+  color: var(--role-color);
+}
+.emblem-qual {
+  position: absolute;
+  bottom: 10cqh;
+  font-size: max(7px, 8cqw);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: rgb(248 250 252 / 0.6);
+}
+/* While a reel moves, each cell is re-rastered on every content swap: drop the expensive layers
+   (blurred text shadow, hatch pattern, ring glow). They return for the settled, revealed card. */
+.reel[data-state='spinning'] .emblem:not([data-mode='art']) {
+  background: radial-gradient(
+    62% 48% at 50% 46%,
+    hsl(var(--hue, 260) 72% 60% / 0.3),
+    transparent 72%
+  );
+}
+.reel[data-state='spinning'] .emblem::before {
+  box-shadow: none;
+}
+.reel[data-state='spinning'] .emblem-mono {
+  text-shadow: none;
+}
+
+.emblem[data-mode='empty'] {
+  background: radial-gradient(
+    60% 46% at 50% 46%,
+    color-mix(in srgb, var(--team) 14%, transparent),
+    transparent 72%
+  );
+}
+.emblem[data-mode='empty']::before {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--team-line) 80%, transparent);
+  box-shadow: none;
+}
+.emblem[data-mode='empty'] .emblem-mono {
+  color: color-mix(in srgb, var(--team-hi) 45%, transparent);
+  text-shadow: none;
+  font-weight: 500;
+}
+
+/* ───────────────────────── VS divider ───────────────────────── */
+
+.versus {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 10px 4px;
+}
+.versus-side {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.versus-side::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  min-width: 0;
+  background: linear-gradient(90deg, rgb(139 92 246 / 0.6), rgb(38 50 71 / 0.4));
+}
+.versus-side.right {
+  flex-direction: row-reverse;
+}
+.versus-side.right::after {
+  background: linear-gradient(270deg, rgb(245 158 11 / 0.6), rgb(38 50 71 / 0.4));
+}
+.vs-badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 46px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  color: var(--color-ink);
+  background: linear-gradient(135deg, #2a2047, #1c2639 50%, #3a2a17);
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+.vs-badge::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  clip-path: inherit;
+  background: #121a2a;
+}
+.versus[data-active='true'] .vs-badge {
+  animation: vsPulse 560ms var(--ease-spring) both;
+}
+@keyframes vsPulse {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.12);
+    filter: brightness(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+[data-motion='reduce'] .versus[data-active='true'] .vs-badge {
+  animation: none;
+}
+
+/* ───────────────────────── CTA ───────────────────────── */
+
+.cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 60px;
+  min-width: min(100%, 320px);
+  padding: 0 32px;
+  border-radius: 16px;
+  border: 1px solid rgb(196 181 253 / 0.35);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #8b5cf6 0%, #7c3aed 55%, #6d28d9 100%);
+  box-shadow: var(--shadow-cta);
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    box-shadow var(--dur-hover) var(--ease-out),
+    filter var(--dur-hover) var(--ease-out),
+    background var(--dur-hover) var(--ease-out);
+}
+.cta:hover:not(:disabled) {
+  background: linear-gradient(180deg, #7c3aed 0%, #6d28d9 100%);
+  box-shadow:
+    0 14px 40px -10px rgb(124 58 237 / 0.9),
+    inset 0 1px 0 rgb(255 255 255 / 0.2);
+}
+.cta:active:not(:disabled) {
+  transform: scale(0.97);
+  transition-duration: 80ms;
+}
+.cta:focus-visible {
+  outline: 3px solid #c4b5fd;
+  outline-offset: 4px;
+}
+.cta[data-busy='true'] {
+  cursor: progress;
+  filter: saturate(0.85);
+}
+.cta:disabled:not([data-busy='true']) {
+  filter: grayscale(0.6);
+  opacity: 0.55;
+}
+.cta-icon {
+  width: 22px;
+  height: 22px;
+  transition: transform var(--dur-standard) var(--ease-out);
+}
+.cta:hover:not(:disabled) .cta-icon {
+  transform: rotate(-12deg);
+}
+.cta[data-busy='true'] .cta-icon {
+  animation: spinIcon 900ms linear infinite;
+}
+@keyframes spinIcon {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* one energy pulse ring on activation */
+.cta[data-pulse='true']::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 18px;
+  pointer-events: none;
+  animation: ctaPulse 420ms var(--ease-out) both;
+}
+@keyframes ctaPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(196 181 253 / 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgb(196 181 253 / 0);
+  }
+}
+[data-motion='reduce'] .cta[data-busy='true'] .cta-icon,
+[data-motion='reduce'] .cta[data-pulse='true']::after {
+  animation: none;
+}
+
+/* ───────────────────────── Responsive ───────────────────────── */
+
+@media (min-width: 640px) {
+  .machine {
+    padding: 18px;
+  }
+  .team-panel {
+    padding: 12px 14px 14px;
+  }
+  .reel-row {
+    gap: 12px;
+  }
+  .team-name {
+    font-size: 14px;
+  }
+}
+@media (min-width: 960px) {
+  .reel-row {
+    gap: 16px;
+  }
+  .reel-name {
+    font-size: 15px;
+  }
+  .reel-role {
+    font-size: 11px;
+  }
+}
+@media (max-width: 479px) {
+  .machine {
+    padding: 8px;
+    border-radius: 16px;
+  }
+  .team-panel {
+    padding: 8px 6px 8px;
+    border-radius: 12px;
+  }
+  .reel-row {
+    gap: 5px;
+  }
+  .reel-window {
+    border-radius: 10px;
+  }
+  .reel-caption {
+    min-height: 40px;
+    padding-top: 6px;
+  }
+  .reel-name {
+    font-size: 11px;
+    line-height: 1.15;
+  }
+  .reel-role {
+    font-size: 8.5px;
+    letter-spacing: 0.04em;
+  }
+  .reel-role span {
+    display: none;
+  }
+  .reel-role svg {
+    width: 13px;
+    height: 13px;
+  }
+  .lock-badge {
+    width: 18px;
+    height: 18px;
+    top: 4px;
+    right: 4px;
+  }
+  .carry-badge {
+    top: 4px;
+    left: 4px;
+    height: 18px;
+    font-size: 8px;
+    padding: 0 4px;
+  }
+  .versus {
+    padding: 6px 2px;
+    gap: 6px;
+  }
+  .vs-badge {
+    width: 44px;
+    height: 38px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 359px) {
+  .reel-name {
+    font-size: 10px;
+    letter-spacing: -0.01em;
+  }
+}
+
+.cta-dock {
+  min-height: 54px;
+  font-size: 15px;
+  box-shadow:
+    0 12px 40px -8px rgb(0 0 0 / 0.8),
+    var(--shadow-cta);
+  animation: dockIn 260ms var(--ease-out) both;
+}
+@keyframes dockIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+[data-motion='reduce'] .cta-dock {
+  animation: none;
+}
+
+/* streamer: bigger cards, no chrome */
+[data-streamer='true'] .slot {
+  max-width: calc(clamp(120px, (100svh - 300px) / 2, 330px) * 0.75);
+}
+[data-streamer='true'] .reel-name {
+  font-size: 17px;
+}

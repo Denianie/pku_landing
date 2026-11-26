@@ -1,0 +1,42 @@
+{
+  "activePeriod": "2026-10",
+  "tournamentPeriod": "2026-10",
+  "referencePeriod": "2026-10",
+  "autoAdvance": true,
+  "periods": [
+    {
+      "period": "2026-10",
+      "label": {
+        "es": "octubre 2026 · parche Vortex of Astral Thunder",
+        "en": "October 2026 · Vortex of Astral Thunder patch"
+      },
+      "note": {
+        "es": "Clasificatorias: UNITE API del 2 al 9 nov 2026 (mismo parche que estuvo activo del 13 al 31 oct; no existe una captura exacta de octubre). Torneos: World Championships 2026 (28–30 ago), el evento internacional más reciente con datos completos.",
+        "en": "Ranked: UNITE API, Nov 2–9 2026 (same patch that was live Oct 13–31; no exact October capture exists). Tournaments: 2026 World Championships (Aug 28–30), the latest international event with complete data."
+      }
+    },
+    {
+      "period": "2026-h2",
+      "label": {
+        "es": "2.º semestre 2026 (parcial)",
+        "en": "H2 2026 (partial)"
+      },
+      "note": {
+        "es": "Asian Games 2026: solo 4 partidas registradas.",
+        "en": "2026 Asian Games: only 4 recorded games."
+      }
+    },
+    {
+      "period": "2026-h1",
+      "label": {
+        "es": "1.er semestre 2026",
+        "en": "H1 2026"
+      },
+      "note": {
+        "es": "Eventos regionales/internacionales de enero a junio 2026 (archivo histórico, no se usa por defecto).",
+        "en": "Regional/international events from January to June 2026 (historical archive, not used by default)."
+      }
+    }
+  ],
+  "endOfService": "2027-03-23"
+}

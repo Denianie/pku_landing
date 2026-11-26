@@ -1,0 +1,43 @@
+/*
+ * UNITE Spin design tokens (documented in DESIGN_SYSTEM.md).
+ * Raw values live in @theme (index.css) for Tailwind utilities; these semantic tokens are used
+ * by hand-written component CSS.
+ */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --dur-press: 100ms;
+  --dur-hover: 180ms;
+  --dur-standard: 250ms;
+  --dur-panel: 300ms;
+
+  --shadow-card: 0 10px 30px -12px rgb(0 0 0 / 0.65);
+  --shadow-cta: 0 10px 34px -10px rgb(124 58 237 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.18);
+
+  --container: 960px;
+  --gutter: 16px;
+}
+
+[data-team='purple'] {
+  --team: #8b5cf6;
+  --team-hi: #c4b5fd;
+  --team-bg: #151124;
+  --team-card: #26203b;
+  --team-line: #60439c;
+  --team-glow: rgb(139 92 246 / 0.55);
+}
+[data-team='orange'] {
+  --team: #f59e0b;
+  --team-hi: #fcd34d;
+  --team-bg: #201910;
+  --team-card: #352819;
+  --team-line: #8a5b23;
+  --team-glow: rgb(245 158 11 / 0.5);
+}

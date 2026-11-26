@@ -1,0 +1,3277 @@
+{
+  "version": "2026.11.26",
+  "updatedAt": "2026-11-26",
+  "gameVersion": "Echoes of Aeos (2026-11-12)",
+  "statScale": {
+    "min": 0,
+    "max": 5
+  },
+  "pokemon": [
+    {
+      "id": "absol",
+      "slug": "absol",
+      "name": "Absol",
+      "localizedNames": {
+        "en": "Absol",
+        "es": "Absol",
+        "ja": "アブソル"
+      },
+      "role": "Speedster",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Expert",
+      "stats": {
+        "offense": 3.5,
+        "endurance": 2,
+        "mobility": 4,
+        "scoring": 2.5,
+        "support": 0.5
+      },
+      "recommendedPositions": [
+        "Jungle"
+      ],
+      "dexNumber": 359,
+      "releaseDate": "2021-07-21",
+      "image": "absol.webp",
+      "thumbnail": "absol-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Absol_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "alolan-ninetales",
+      "slug": "alolan-ninetales",
+      "name": "Alolan Ninetales",
+      "localizedNames": {
+        "en": "Alolan Ninetales",
+        "es": "Ninetales de Alola",
+        "ja": "アローラキュウコン"
+      },
+      "role": "Attacker",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4,
+        "endurance": 1.5,
+        "mobility": 1.5,
+        "scoring": 2.5,
+        "support": 3
+      },
+      "recommendedPositions": [
+        "Top",
+        "Bottom"
+      ],
+      "dexNumber": 38,
+      "releaseDate": "2021-07-21",
+      "image": "alolan-ninetales.webp",
+      "thumbnail": "alolan-ninetales-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Ninetales_de_Alola_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "charizard",
+      "slug": "charizard",
+      "name": "Charizard",
+      "localizedNames": {
+        "en": "Charizard",
+        "es": "Charizard",
+        "ja": "リザードン"
+      },
+      "role": "All-Rounder",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Novice",
+      "stats": {
+        "offense": 3.5,
+        "endurance": 3,
+        "mobility": 2.5,
+        "scoring": 3,
+        "support": 0.5
+      },
+      "recommendedPositions": [
+        "Bottom"
+      ],
+      "dexNumber": 6,
+      "releaseDate": "2021-07-21",
+      "image": "charizard.webp",
+      "thumbnail": "charizard-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Charizard_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "cinderace",
+      "slug": "cinderace",
+      "name": "Cinderace",
+      "localizedNames": {
+        "en": "Cinderace",
+        "es": "Cinderace",
+        "ja": "エースバーン"
+      },
+      "role": "Attacker",
+      "attackType": "Physical",
+      "attackRange": "Ranged",
+      "difficulty": "Novice",
+      "stats": {
+        "offense": 4,
+        "endurance": 1.5,
+        "mobility": 3,
+        "scoring": 2.5,
+        "support": 0.5
+      },
+      "recommendedPositions": [
+        "Jungle"
+      ],
+      "dexNumber": 815,
+      "releaseDate": "2021-07-21",
+      "image": "cinderace.webp",
+      "thumbnail": "cinderace-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Cinderace_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "cramorant",
+      "slug": "cramorant",
+      "name": "Cramorant",
+      "localizedNames": {
+        "en": "Cramorant",
+        "es": "Cramorant",
+        "ja": "ウッウ"
+      },
+      "role": "Attacker",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Expert",
+      "stats": {
+        "offense": 4,
+        "endurance": 3,
+        "mobility": 3,
+        "scoring": 1.5,
+        "support": 1
+      },
+      "recommendedPositions": [
+        "Top"
+      ],
+      "dexNumber": 845,
+      "releaseDate": "2021-07-21",
+      "image": "cramorant.webp",
+      "thumbnail": "cramorant-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Cramorant_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "crustle",
+      "slug": "crustle",
+      "name": "Crustle",
+      "localizedNames": {
+        "en": "Crustle",
+        "es": "Crustle",
+        "ja": "イワパレス"
+      },
+      "role": "Defender",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Novice",
+      "stats": {
+        "offense": 1.5,
+        "endurance": 4,
+        "mobility": 1.5,
+        "scoring": 2,
+        "support": 3
+      },
+      "recommendedPositions": [
+        "Top"
+      ],
+      "dexNumber": 558,
+      "releaseDate": "2021-07-21",
+      "image": "crustle.webp",
+      "thumbnail": "crustle-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Crustle_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "eldegoss",
+      "slug": "eldegoss",
+      "name": "Eldegoss",
+      "localizedNames": {
+        "en": "Eldegoss",
+        "es": "Eldegoss",
+        "ja": "ワタシラガ"
+      },
+      "role": "Supporter",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Novice",
+      "stats": {
+        "offense": 1.5,
+        "endurance": 2,
+        "mobility": 2.5,
+        "scoring": 2.5,
+        "support": 4
+      },
+      "recommendedPositions": [
+        "Bottom"
+      ],
+      "dexNumber": 830,
+      "releaseDate": "2021-07-21",
+      "image": "eldegoss.webp",
+      "thumbnail": "eldegoss-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Eldegoss_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "garchomp",
+      "slug": "garchomp",
+      "name": "Garchomp",
+      "localizedNames": {
+        "en": "Garchomp",
+        "es": "Garchomp",
+        "ja": "ガブリアス"
+      },
+      "role": "All-Rounder",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 3.5,
+        "endurance": 3.5,
+        "mobility": 2.5,
+        "scoring": 2.5,
+        "support": 0.5
+      },
+      "recommendedPositions": [
+        "Jungle"
+      ],
+      "dexNumber": 445,
+      "releaseDate": "2021-07-21",
+      "image": "garchomp.webp",
+      "thumbnail": "garchomp-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Garchomp_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "gengar",
+      "slug": "gengar",
+      "name": "Gengar",
+      "localizedNames": {
+        "en": "Gengar",
+        "es": "Gengar",
+        "ja": "ゲンガー"
+      },
+      "role": "Speedster",
+      "attackType": "Special",
+      "attackRange": "Melee",
+      "difficulty": "Expert",
+      "stats": {
+        "offense": 3.5,
+        "endurance": 2,
+        "mobility": 4,
+        "scoring": 3,
+        "support": 0.5
+      },
+      "recommendedPositions": [
+        "Jungle"
+      ],
+      "dexNumber": 94,
+      "releaseDate": "2021-07-21",
+      "image": "gengar.webp",
+      "thumbnail": "gengar-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Gengar_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "greninja",
+      "slug": "greninja",
+      "name": "Greninja",
+      "localizedNames": {
+        "en": "Greninja",
+        "es": "Greninja",
+        "ja": "ゲッコウガ"
+      },
+      "role": "Attacker",
+      "attackType": "Physical",
+      "attackRange": "Ranged",
+      "difficulty": "Expert",
+      "stats": {
+        "offense": 4,
+        "endurance": 2,
+        "mobility": 3,
+        "scoring": 3,
+        "support": 0.5
+      },
+      "recommendedPositions": [
+        "Jungle"
+      ],
+      "dexNumber": 658,
+      "releaseDate": "2021-07-21",
+      "image": "greninja.webp",
+      "thumbnail": "greninja-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Greninja_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "lucario",
+      "slug": "lucario",
+      "name": "Lucario",
+      "localizedNames": {
+        "en": "Lucario",
+        "es": "Lucario",
+        "ja": "ルカリオ"
+      },
+      "role": "All-Rounder",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Expert",
+      "stats": {
+        "offense": 3,
+        "endurance": 2.5,
+        "mobility": 3.5,
+        "scoring": 3,
+        "support": 0.5
+      },
+      "recommendedPositions": [
+        "Top",
+        "Bottom"
+      ],
+      "dexNumber": 448,
+      "releaseDate": "2021-07-21",
+      "image": "lucario.webp",
+      "thumbnail": "lucario-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Lucario_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "machamp",
+      "slug": "machamp",
+      "name": "Machamp",
+      "localizedNames": {
+        "en": "Machamp",
+        "es": "Machamp",
+        "ja": "カイリキー"
+      },
+      "role": "All-Rounder",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4,
+        "endurance": 2.5,
+        "mobility": 2.5,
+        "scoring": 2.5,
+        "support": 1
+      },
+      "recommendedPositions": [
+        "Bottom"
+      ],
+      "dexNumber": 68,
+      "releaseDate": "2021-07-21",
+      "image": "machamp.webp",
+      "thumbnail": "machamp-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Machamp_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "mr-mime",
+      "slug": "mr-mime",
+      "name": "Mr. Mime",
+      "localizedNames": {
+        "en": "Mr. Mime",
+        "es": "Mr. Mime",
+        "ja": "バリヤード"
+      },
+      "role": "Supporter",
+      "attackType": "Special",
+      "attackRange": "Melee",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 1.5,
+        "endurance": 4,
+        "mobility": 1,
+        "scoring": 1.5,
+        "support": 4
+      },
+      "recommendedPositions": [
+        "Top",
+        "Bottom"
+      ],
+      "dexNumber": 122,
+      "releaseDate": "2021-07-21",
+      "image": "mr-mime.webp",
+      "thumbnail": "mr-mime-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Mr._Mime_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "pikachu",
+      "slug": "pikachu",
+      "name": "Pikachu",
+      "localizedNames": {
+        "en": "Pikachu",
+        "es": "Pikachu",
+        "ja": "ピカチュウ"
+      },
+      "role": "Attacker",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Novice",
+      "stats": {
+        "offense": 4.5,
+        "endurance": 1.5,
+        "mobility": 2.5,
+        "scoring": 2,
+        "support": 1.5
+      },
+      "recommendedPositions": [
+        "Top"
+      ],
+      "dexNumber": 25,
+      "releaseDate": "2021-07-21",
+      "image": "pikachu.webp",
+      "thumbnail": "pikachu-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Pikachu_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "slowbro",
+      "slug": "slowbro",
+      "name": "Slowbro",
+      "localizedNames": {
+        "en": "Slowbro",
+        "es": "Slowbro",
+        "ja": "ヤドラン"
+      },
+      "role": "Defender",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 1.5,
+        "endurance": 4,
+        "mobility": 1.5,
+        "scoring": 1.5,
+        "support": 4
+      },
+      "recommendedPositions": [
+        "Bottom"
+      ],
+      "dexNumber": 80,
+      "releaseDate": "2021-07-21",
+      "image": "slowbro.webp",
+      "thumbnail": "slowbro-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Slowbro_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "snorlax",
+      "slug": "snorlax",
+      "name": "Snorlax",
+      "localizedNames": {
+        "en": "Snorlax",
+        "es": "Snorlax",
+        "ja": "カビゴン"
+      },
+      "role": "Defender",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Novice",
+      "stats": {
+        "offense": 1.5,
+        "endurance": 5,
+        "mobility": 2,
+        "scoring": 1.5,
+        "support": 2.5
+      },
+      "recommendedPositions": [
+        "Top"
+      ],
+      "dexNumber": 143,
+      "releaseDate": "2021-07-21",
+      "image": "snorlax.webp",
+      "thumbnail": "snorlax-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Snorlax_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "talonflame",
+      "slug": "talonflame",
+      "name": "Talonflame",
+      "localizedNames": {
+        "en": "Talonflame",
+        "es": "Talonflame",
+        "ja": "ファイアロー"
+      },
+      "role": "Speedster",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Novice",
+      "stats": {
+        "offense": 2.5,
+        "endurance": 1.5,
+        "mobility": 5,
+        "scoring": 3.5,
+        "support": 0.5
+      },
+      "recommendedPositions": [
+        "Jungle"
+      ],
+      "dexNumber": 663,
+      "releaseDate": "2021-07-21",
+      "image": "talonflame.webp",
+      "thumbnail": "talonflame-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Talonflame_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "venusaur",
+      "slug": "venusaur",
+      "name": "Venusaur",
+      "localizedNames": {
+        "en": "Venusaur",
+        "es": "Venusaur",
+        "ja": "フシギバナ"
+      },
+      "role": "Attacker",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4.5,
+        "endurance": 2,
+        "mobility": 2,
+        "scoring": 2.5,
+        "support": 1
+      },
+      "recommendedPositions": [
+        "Top"
+      ],
+      "dexNumber": 3,
+      "releaseDate": "2021-07-21",
+      "image": "venusaur.webp",
+      "thumbnail": "venusaur-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Venusaur_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "wigglytuff",
+      "slug": "wigglytuff",
+      "name": "Wigglytuff",
+      "localizedNames": {
+        "en": "Wigglytuff",
+        "es": "Wigglytuff",
+        "ja": "プクリン"
+      },
+      "role": "Supporter",
+      "attackType": "Special",
+      "attackRange": "Melee",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 1,
+        "endurance": 2.5,
+        "mobility": 2.5,
+        "scoring": 2,
+        "support": 4.5
+      },
+      "recommendedPositions": [
+        "Bottom"
+      ],
+      "dexNumber": 40,
+      "releaseDate": "2021-07-21",
+      "image": "wigglytuff.webp",
+      "thumbnail": "wigglytuff-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Wigglytuff_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "zeraora",
+      "slug": "zeraora",
+      "name": "Zeraora",
+      "localizedNames": {
+        "en": "Zeraora",
+        "es": "Zeraora",
+        "ja": "ゼラオラ"
+      },
+      "role": "Speedster",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Expert",
+      "stats": {
+        "offense": 3.5,
+        "endurance": 1.5,
+        "mobility": 4,
+        "scoring": 3,
+        "support": 0.5
+      },
+      "recommendedPositions": [
+        "Jungle"
+      ],
+      "dexNumber": 807,
+      "releaseDate": "2021-07-21",
+      "image": "zeraora.webp",
+      "thumbnail": "zeraora-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Zeraora_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "gardevoir",
+      "slug": "gardevoir",
+      "name": "Gardevoir",
+      "localizedNames": {
+        "en": "Gardevoir",
+        "es": "Gardevoir",
+        "ja": "サーナイト"
+      },
+      "role": "Attacker",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4.5,
+        "endurance": 1.5,
+        "mobility": 1.5,
+        "scoring": 3,
+        "support": 1.5
+      },
+      "recommendedPositions": [
+        "Top"
+      ],
+      "dexNumber": 282,
+      "releaseDate": "2021-07-28",
+      "image": "gardevoir.webp",
+      "thumbnail": "gardevoir-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Gardevoir_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "blissey",
+      "slug": "blissey",
+      "name": "Blissey",
+      "localizedNames": {
+        "en": "Blissey",
+        "es": "Blissey",
+        "ja": "ハピナス"
+      },
+      "role": "Supporter",
+      "attackType": "Special",
+      "attackRange": "Melee",
+      "difficulty": "Novice",
+      "stats": {
+        "offense": 1,
+        "endurance": 3.5,
+        "mobility": 1.5,
+        "scoring": 1.5,
+        "support": 4.5
+      },
+      "recommendedPositions": [
+        "Bottom"
+      ],
+      "dexNumber": 242,
+      "releaseDate": "2021-08-18",
+      "image": "blissey.webp",
+      "thumbnail": "blissey-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Blissey_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "blastoise",
+      "slug": "blastoise",
+      "name": "Blastoise",
+      "localizedNames": {
+        "en": "Blastoise",
+        "es": "Blastoise",
+        "ja": "カメックス"
+      },
+      "role": "Defender",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 2,
+        "endurance": 3.5,
+        "mobility": 2,
+        "scoring": 2,
+        "support": 3
+      },
+      "recommendedPositions": [
+        "Top",
+        "Bottom"
+      ],
+      "dexNumber": 9,
+      "releaseDate": "2021-09-01",
+      "image": "blastoise.webp",
+      "thumbnail": "blastoise-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Blastoise_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "mamoswine",
+      "slug": "mamoswine",
+      "name": "Mamoswine",
+      "localizedNames": {
+        "en": "Mamoswine",
+        "es": "Mamoswine",
+        "ja": "マンムー"
+      },
+      "role": "Defender",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 2.5,
+        "endurance": 4,
+        "mobility": 2,
+        "scoring": 1.5,
+        "support": 2.5
+      },
+      "recommendedPositions": [
+        "Top",
+        "Bottom"
+      ],
+      "dexNumber": 473,
+      "releaseDate": "2021-09-29",
+      "image": "mamoswine.webp",
+      "thumbnail": "mamoswine-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Mamoswine_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "sylveon",
+      "slug": "sylveon",
+      "name": "Sylveon",
+      "localizedNames": {
+        "en": "Sylveon",
+        "es": "Sylveon",
+        "ja": "ニンフィア"
+      },
+      "role": "Attacker",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 3.5,
+        "endurance": 1.5,
+        "mobility": 1.5,
+        "scoring": 3.5,
+        "support": 3.5
+      },
+      "recommendedPositions": [
+        "Top",
+        "Bottom"
+      ],
+      "dexNumber": 700,
+      "releaseDate": "2021-10-06",
+      "image": "sylveon.webp",
+      "thumbnail": "sylveon-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Sylveon_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "greedent",
+      "slug": "greedent",
+      "name": "Greedent",
+      "localizedNames": {
+        "en": "Greedent",
+        "es": "Greedent",
+        "ja": "ヨクバリス"
+      },
+      "role": "Defender",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Expert",
+      "stats": {
+        "offense": 1.5,
+        "endurance": 5,
+        "mobility": 2,
+        "scoring": 1,
+        "support": 3.5
+      },
+      "recommendedPositions": [
+        "Top",
+        "Bottom"
+      ],
+      "dexNumber": 820,
+      "releaseDate": "2021-10-20",
+      "image": "greedent.webp",
+      "thumbnail": "greedent-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Greedent_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "decidueye",
+      "slug": "decidueye",
+      "name": "Decidueye",
+      "localizedNames": {
+        "en": "Decidueye",
+        "es": "Decidueye",
+        "ja": "ジュナイパー"
+      },
+      "role": "Attacker",
+      "attackType": "Physical",
+      "attackRange": "Ranged",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 3.5,
+        "endurance": 1.5,
+        "mobility": 1.5,
+        "scoring": 3.5,
+        "support": 3.5
+      },
+      "recommendedPositions": [
+        "Jungle"
+      ],
+      "dexNumber": 724,
+      "releaseDate": "2021-11-19",
+      "image": "decidueye.webp",
+      "thumbnail": "decidueye-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Decidueye_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "tsareena",
+      "slug": "tsareena",
+      "name": "Tsareena",
+      "localizedNames": {
+        "en": "Tsareena",
+        "es": "Tsareena",
+        "ja": "アマージョ"
+      },
+      "role": "All-Rounder",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Expert",
+      "stats": {
+        "offense": 3.5,
+        "endurance": 3,
+        "mobility": 3,
+        "scoring": 1.5,
+        "support": 0.5
+      },
+      "recommendedPositions": [
+        "Jungle"
+      ],
+      "dexNumber": 763,
+      "releaseDate": "2021-12-09",
+      "image": "tsareena.webp",
+      "thumbnail": "tsareena-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Tsareena_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "dragonite",
+      "slug": "dragonite",
+      "name": "Dragonite",
+      "localizedNames": {
+        "en": "Dragonite",
+        "es": "Dragonite",
+        "ja": "カイリュー"
+      },
+      "role": "All-Rounder",
+      "attackType": "Physical",
+      "attackRange": "Ranged",
+      "difficulty": "Novice",
+      "stats": {
+        "offense": 4,
+        "endurance": 2.5,
+        "mobility": 2.5,
+        "scoring": 3,
+        "support": 0.5
+      },
+      "recommendedPositions": [
+        "Bottom"
+      ],
+      "dexNumber": 149,
+      "releaseDate": "2021-12-20",
+      "image": "dragonite.webp",
+      "thumbnail": "dragonite-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Dragonite_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "trevenant",
+      "slug": "trevenant",
+      "name": "Trevenant",
+      "localizedNames": {
+        "en": "Trevenant",
+        "es": "Trevenant",
+        "ja": "オーロット"
+      },
+      "role": "Defender",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 2,
+        "endurance": 4,
+        "mobility": 2,
+        "scoring": 2.5,
+        "support": 2.5
+      },
+      "recommendedPositions": [
+        "Top",
+        "Bottom"
+      ],
+      "dexNumber": 709,
+      "releaseDate": "2022-01-20",
+      "image": "trevenant.webp",
+      "thumbnail": "trevenant-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Trevenant_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "aegislash",
+      "slug": "aegislash",
+      "name": "Aegislash",
+      "localizedNames": {
+        "en": "Aegislash",
+        "es": "Aegislash",
+        "ja": "ギルガルド"
+      },
+      "role": "All-Rounder",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Expert",
+      "stats": {
+        "offense": 3.5,
+        "endurance": 2,
+        "mobility": 4,
+        "scoring": 2.5,
+        "support": 0.5
+      },
+      "recommendedPositions": [
+        "Jungle"
+      ],
+      "dexNumber": 681,
+      "releaseDate": "2022-02-11",
+      "image": "aegislash.webp",
+      "thumbnail": "aegislash-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Aegislash_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "hoopa",
+      "slug": "hoopa",
+      "name": "Hoopa",
+      "localizedNames": {
+        "en": "Hoopa",
+        "es": "Hoopa",
+        "ja": "フーパ"
+      },
+      "role": "Supporter",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Expert",
+      "stats": {
+        "offense": 3,
+        "endurance": 2,
+        "mobility": 3,
+        "scoring": 2,
+        "support": 3.5
+      },
+      "recommendedPositions": [
+        "Bottom"
+      ],
+      "dexNumber": 720,
+      "releaseDate": "2022-02-24",
+      "image": "hoopa.webp",
+      "thumbnail": "hoopa-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Hoopa_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "duraludon",
+      "slug": "duraludon",
+      "name": "Duraludon",
+      "localizedNames": {
+        "en": "Duraludon",
+        "es": "Duraludon",
+        "ja": "ジュラルドン"
+      },
+      "role": "Attacker",
+      "attackType": "Physical",
+      "attackRange": "Ranged",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4.5,
+        "endurance": 2,
+        "mobility": 2.5,
+        "scoring": 2.5,
+        "support": 1.5
+      },
+      "recommendedPositions": [
+        "Bottom"
+      ],
+      "dexNumber": 884,
+      "releaseDate": "2022-03-15",
+      "image": "duraludon.webp",
+      "thumbnail": "duraludon-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Duraludon_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "azumarill",
+      "slug": "azumarill",
+      "name": "Azumarill",
+      "localizedNames": {
+        "en": "Azumarill",
+        "es": "Azumarill",
+        "ja": "マリルリ"
+      },
+      "role": "All-Rounder",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Novice",
+      "stats": {
+        "offense": 3,
+        "endurance": 3,
+        "mobility": 2.5,
+        "scoring": 2.5,
+        "support": 0.5
+      },
+      "recommendedPositions": [
+        "Jungle"
+      ],
+      "dexNumber": 184,
+      "releaseDate": "2022-04-08",
+      "image": "azumarill.webp",
+      "thumbnail": "azumarill-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Azumarill_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "espeon",
+      "slug": "espeon",
+      "name": "Espeon",
+      "localizedNames": {
+        "en": "Espeon",
+        "es": "Espeon",
+        "ja": "エーフィ"
+      },
+      "role": "Attacker",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4,
+        "endurance": 2,
+        "mobility": 1.5,
+        "scoring": 2,
+        "support": 3
+      },
+      "recommendedPositions": [
+        "Bottom"
+      ],
+      "dexNumber": 196,
+      "releaseDate": "2022-05-16",
+      "image": "espeon.webp",
+      "thumbnail": "espeon-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Espeon_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "delphox",
+      "slug": "delphox",
+      "name": "Delphox",
+      "localizedNames": {
+        "en": "Delphox",
+        "es": "Delphox",
+        "ja": "マフォクシー"
+      },
+      "role": "Attacker",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4,
+        "endurance": 1.5,
+        "mobility": 3,
+        "scoring": 2.5,
+        "support": 0.5
+      },
+      "recommendedPositions": [
+        "Top"
+      ],
+      "dexNumber": 655,
+      "releaseDate": "2022-06-09",
+      "image": "delphox.webp",
+      "thumbnail": "delphox-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Delphox_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "glaceon",
+      "slug": "glaceon",
+      "name": "Glaceon",
+      "localizedNames": {
+        "en": "Glaceon",
+        "es": "Glaceon",
+        "ja": "グレイシア"
+      },
+      "role": "Attacker",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4,
+        "endurance": 2,
+        "mobility": 3,
+        "scoring": 1,
+        "support": 0.5
+      },
+      "recommendedPositions": [
+        "Bottom"
+      ],
+      "dexNumber": 471,
+      "releaseDate": "2022-07-21",
+      "image": "glaceon.webp",
+      "thumbnail": "glaceon-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Glaceon_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "buzzwole",
+      "slug": "buzzwole",
+      "name": "Buzzwole",
+      "localizedNames": {
+        "en": "Buzzwole",
+        "es": "Buzzwole",
+        "ja": "マッシブーン"
+      },
+      "role": "All-Rounder",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4,
+        "endurance": 3,
+        "mobility": 2.5,
+        "scoring": 2,
+        "support": 2
+      },
+      "recommendedPositions": [
+        "Top",
+        "Bottom"
+      ],
+      "dexNumber": 794,
+      "releaseDate": "2022-08-04",
+      "image": "buzzwole.webp",
+      "thumbnail": "buzzwole-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Buzzwole_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "tyranitar",
+      "slug": "tyranitar",
+      "name": "Tyranitar",
+      "localizedNames": {
+        "en": "Tyranitar",
+        "es": "Tyranitar",
+        "ja": "バンギラス"
+      },
+      "role": "All-Rounder",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4,
+        "endurance": 4,
+        "mobility": 2,
+        "scoring": 1.5,
+        "support": 1
+      },
+      "recommendedPositions": [
+        "Jungle"
+      ],
+      "dexNumber": 248,
+      "releaseDate": "2022-08-16",
+      "image": "tyranitar.webp",
+      "thumbnail": "tyranitar-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Tyranitar_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "mew",
+      "slug": "mew",
+      "name": "Mew",
+      "localizedNames": {
+        "en": "Mew",
+        "es": "Mew",
+        "ja": "ミュウ"
+      },
+      "role": "Attacker",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Novice",
+      "stats": {
+        "offense": 4,
+        "endurance": 2,
+        "mobility": 3,
+        "scoring": 2,
+        "support": 3
+      },
+      "recommendedPositions": [
+        "Top",
+        "Bottom"
+      ],
+      "dexNumber": 151,
+      "releaseDate": "2022-09-02",
+      "image": "mew.webp",
+      "thumbnail": "mew-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Mew_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "dodrio",
+      "slug": "dodrio",
+      "name": "Dodrio",
+      "localizedNames": {
+        "en": "Dodrio",
+        "es": "Dodrio",
+        "ja": "ドードリオ"
+      },
+      "role": "Speedster",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Expert",
+      "stats": {
+        "offense": 3,
+        "endurance": 2,
+        "mobility": 4,
+        "scoring": 4,
+        "support": 0.5
+      },
+      "recommendedPositions": [
+        "Jungle"
+      ],
+      "dexNumber": 85,
+      "releaseDate": "2022-09-15",
+      "image": "dodrio.webp",
+      "thumbnail": "dodrio-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Dodrio_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "scizor",
+      "slug": "scizor",
+      "name": "Scizor",
+      "localizedNames": {
+        "en": "Scizor",
+        "es": "Scizor",
+        "ja": "ハッサム"
+      },
+      "role": "All-Rounder",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4.5,
+        "endurance": 2.5,
+        "mobility": 4,
+        "scoring": 2,
+        "support": 1
+      },
+      "recommendedPositions": [
+        "Jungle"
+      ],
+      "dexNumber": 212,
+      "releaseDate": "2022-09-29",
+      "image": "scizor.webp",
+      "thumbnail": "scizor-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Scizor_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "clefable",
+      "slug": "clefable",
+      "name": "Clefable",
+      "localizedNames": {
+        "en": "Clefable",
+        "es": "Clefable",
+        "ja": "ピクシー"
+      },
+      "role": "Supporter",
+      "attackType": "Special",
+      "attackRange": "Melee",
+      "difficulty": "Novice",
+      "stats": {
+        "offense": 2,
+        "endurance": 3,
+        "mobility": 1.5,
+        "scoring": 1.5,
+        "support": 4.5
+      },
+      "recommendedPositions": [
+        "Bottom"
+      ],
+      "dexNumber": 36,
+      "releaseDate": "2022-10-13",
+      "image": "clefable.webp",
+      "thumbnail": "clefable-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Clefable_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "zoroark",
+      "slug": "zoroark",
+      "name": "Zoroark",
+      "localizedNames": {
+        "en": "Zoroark",
+        "es": "Zoroark",
+        "ja": "ゾロアーク"
+      },
+      "role": "Speedster",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Expert",
+      "stats": {
+        "offense": 3.5,
+        "endurance": 1.5,
+        "mobility": 4,
+        "scoring": 2,
+        "support": 0.5
+      },
+      "recommendedPositions": [
+        "Jungle"
+      ],
+      "dexNumber": 571,
+      "releaseDate": "2022-10-27",
+      "image": "zoroark.webp",
+      "thumbnail": "zoroark-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Zoroark_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "sableye",
+      "slug": "sableye",
+      "name": "Sableye",
+      "localizedNames": {
+        "en": "Sableye",
+        "es": "Sableye",
+        "ja": "ヤミラミ"
+      },
+      "role": "Supporter",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 1,
+        "endurance": 2.5,
+        "mobility": 2.5,
+        "scoring": 3.5,
+        "support": 3.5
+      },
+      "recommendedPositions": [
+        "Bottom"
+      ],
+      "dexNumber": 302,
+      "releaseDate": "2022-11-16",
+      "image": "sableye.webp",
+      "thumbnail": "sableye-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Sableye_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "urshifu",
+      "slug": "urshifu",
+      "name": "Urshifu",
+      "localizedNames": {
+        "en": "Urshifu",
+        "es": "Urshifu",
+        "ja": "ウーラオス"
+      },
+      "role": "All-Rounder",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4.5,
+        "endurance": 3,
+        "mobility": 2.5,
+        "scoring": 2.5,
+        "support": 1
+      },
+      "recommendedPositions": [
+        "Jungle"
+      ],
+      "dexNumber": 892,
+      "releaseDate": "2022-12-01",
+      "image": "urshifu.webp",
+      "thumbnail": "urshifu-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Urshifu_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "dragapult",
+      "slug": "dragapult",
+      "name": "Dragapult",
+      "localizedNames": {
+        "en": "Dragapult",
+        "es": "Dragapult",
+        "ja": "ドラパルト"
+      },
+      "role": "Attacker",
+      "attackType": "Physical",
+      "attackRange": "Ranged",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4,
+        "endurance": 1.5,
+        "mobility": 4,
+        "scoring": 2.5,
+        "support": 0.5
+      },
+      "recommendedPositions": [
+        "Jungle"
+      ],
+      "dexNumber": 887,
+      "releaseDate": "2022-12-29",
+      "image": "dragapult.webp",
+      "thumbnail": "dragapult-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Dragapult_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "comfey",
+      "slug": "comfey",
+      "name": "Comfey",
+      "localizedNames": {
+        "en": "Comfey",
+        "es": "Comfey",
+        "ja": "キュワワー"
+      },
+      "role": "Supporter",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Novice",
+      "stats": {
+        "offense": 2,
+        "endurance": 2.5,
+        "mobility": 3.5,
+        "scoring": 2.5,
+        "support": 5
+      },
+      "recommendedPositions": [
+        "Bottom"
+      ],
+      "dexNumber": 764,
+      "releaseDate": "2023-02-02",
+      "image": "comfey.webp",
+      "thumbnail": "comfey-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Comfey_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "zacian",
+      "slug": "zacian",
+      "name": "Zacian",
+      "localizedNames": {
+        "en": "Zacian",
+        "es": "Zacian",
+        "ja": "ザシアン"
+      },
+      "role": "All-Rounder",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 5,
+        "endurance": 4,
+        "mobility": 3,
+        "scoring": 1,
+        "support": 2
+      },
+      "recommendedPositions": [
+        "Jungle"
+      ],
+      "dexNumber": 888,
+      "releaseDate": "2023-02-27",
+      "image": "zacian.webp",
+      "thumbnail": "zacian-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Zacian_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "goodra",
+      "slug": "goodra",
+      "name": "Goodra",
+      "localizedNames": {
+        "en": "Goodra",
+        "es": "Goodra",
+        "ja": "ヌメルゴン"
+      },
+      "role": "Defender",
+      "attackType": "Special",
+      "attackRange": "Melee",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 2.5,
+        "endurance": 4,
+        "mobility": 2.5,
+        "scoring": 2.5,
+        "support": 2
+      },
+      "recommendedPositions": [
+        "Top",
+        "Bottom"
+      ],
+      "dexNumber": 706,
+      "releaseDate": "2023-03-16",
+      "image": "goodra.webp",
+      "thumbnail": "goodra-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Goodra_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "lapras",
+      "slug": "lapras",
+      "name": "Lapras",
+      "localizedNames": {
+        "en": "Lapras",
+        "es": "Lapras",
+        "ja": "ラプラス"
+      },
+      "role": "Defender",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 3,
+        "endurance": 3.5,
+        "mobility": 2,
+        "scoring": 2,
+        "support": 3
+      },
+      "recommendedPositions": [
+        "Top",
+        "Bottom"
+      ],
+      "dexNumber": 131,
+      "releaseDate": "2023-04-13",
+      "image": "lapras.webp",
+      "thumbnail": "lapras-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Lapras_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "chandelure",
+      "slug": "chandelure",
+      "name": "Chandelure",
+      "localizedNames": {
+        "en": "Chandelure",
+        "es": "Chandelure",
+        "ja": "シャンデラ"
+      },
+      "role": "Attacker",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Novice",
+      "stats": {
+        "offense": 5,
+        "endurance": 1,
+        "mobility": 1,
+        "scoring": 2,
+        "support": 3
+      },
+      "recommendedPositions": [
+        "Bottom"
+      ],
+      "dexNumber": 609,
+      "releaseDate": "2023-04-27",
+      "image": "chandelure.webp",
+      "thumbnail": "chandelure-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Chandelure_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "umbreon",
+      "slug": "umbreon",
+      "name": "Umbreon",
+      "localizedNames": {
+        "en": "Umbreon",
+        "es": "Umbreon",
+        "ja": "ブラッキー"
+      },
+      "role": "Defender",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Novice",
+      "stats": {
+        "offense": 1.5,
+        "endurance": 4,
+        "mobility": 1.5,
+        "scoring": 1.5,
+        "support": 4
+      },
+      "recommendedPositions": [
+        "Bottom"
+      ],
+      "dexNumber": 197,
+      "releaseDate": "2023-05-25",
+      "image": "umbreon.webp",
+      "thumbnail": "umbreon-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Umbreon_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "leafeon",
+      "slug": "leafeon",
+      "name": "Leafeon",
+      "localizedNames": {
+        "en": "Leafeon",
+        "es": "Leafeon",
+        "ja": "リーフィア"
+      },
+      "role": "Speedster",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 3.5,
+        "endurance": 1.5,
+        "mobility": 2.5,
+        "scoring": 2.5,
+        "support": 2.5
+      },
+      "recommendedPositions": [
+        "Jungle"
+      ],
+      "dexNumber": 470,
+      "releaseDate": "2023-06-08",
+      "image": "leafeon.webp",
+      "thumbnail": "leafeon-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Leafeon_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "inteleon",
+      "slug": "inteleon",
+      "name": "Inteleon",
+      "localizedNames": {
+        "en": "Inteleon",
+        "es": "Inteleon",
+        "ja": "インテレオン"
+      },
+      "role": "Attacker",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4.5,
+        "endurance": 1.5,
+        "mobility": 3.5,
+        "scoring": 1.5,
+        "support": 0.5
+      },
+      "recommendedPositions": [
+        "Jungle"
+      ],
+      "dexNumber": 818,
+      "releaseDate": "2023-07-04",
+      "image": "inteleon.webp",
+      "thumbnail": "inteleon-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Inteleon_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "mewtwo-x",
+      "slug": "mewtwo-x",
+      "name": "Mewtwo X",
+      "localizedNames": {
+        "en": "Mewtwo X",
+        "ja": "ミュウツーX"
+      },
+      "role": "All-Rounder",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Novice",
+      "stats": {
+        "offense": 4,
+        "endurance": 4,
+        "mobility": 3,
+        "scoring": 2,
+        "support": 2
+      },
+      "recommendedPositions": [
+        "Jungle"
+      ],
+      "dexNumber": 150,
+      "releaseDate": "2023-07-21",
+      "image": "mewtwo-x.webp",
+      "thumbnail": "mewtwo-x-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_mewtwo_x.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "mewtwo-y",
+      "slug": "mewtwo-y",
+      "name": "Mewtwo Y",
+      "localizedNames": {
+        "en": "Mewtwo Y",
+        "ja": "ミュウツーY"
+      },
+      "role": "Attacker",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Novice",
+      "stats": {
+        "offense": 5,
+        "endurance": 3,
+        "mobility": 3.5,
+        "scoring": 2,
+        "support": 2
+      },
+      "recommendedPositions": [
+        "Jungle"
+      ],
+      "dexNumber": 150,
+      "releaseDate": "2023-08-17",
+      "image": "mewtwo-y.webp",
+      "thumbnail": "mewtwo-y-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_mewtwo_y.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "blaziken",
+      "slug": "blaziken",
+      "name": "Blaziken",
+      "localizedNames": {
+        "en": "Blaziken",
+        "es": "Blaziken",
+        "ja": "バシャーモ"
+      },
+      "role": "All-Rounder",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Expert",
+      "stats": {
+        "offense": 4,
+        "endurance": 2.5,
+        "mobility": 4,
+        "scoring": 1,
+        "support": 0.5
+      },
+      "recommendedPositions": [
+        "Jungle"
+      ],
+      "dexNumber": 257,
+      "releaseDate": "2023-09-14",
+      "image": "blaziken.webp",
+      "thumbnail": "blaziken-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Blaziken_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "mimikyu",
+      "slug": "mimikyu",
+      "name": "Mimikyu",
+      "localizedNames": {
+        "en": "Mimikyu",
+        "es": "Mimikyu",
+        "ja": "ミミッキュ"
+      },
+      "role": "All-Rounder",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4,
+        "endurance": 2.5,
+        "mobility": 3.5,
+        "scoring": 1,
+        "support": 1
+      },
+      "recommendedPositions": [
+        "Top"
+      ],
+      "dexNumber": 778,
+      "releaseDate": "2023-10-19",
+      "image": "mimikyu.webp",
+      "thumbnail": "mimikyu-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Mimikyu_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "meowscarada",
+      "slug": "meowscarada",
+      "name": "Meowscarada",
+      "localizedNames": {
+        "en": "Meowscarada",
+        "es": "Meowscarada",
+        "ja": "マスカーニャ"
+      },
+      "role": "Speedster",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4.5,
+        "endurance": 1,
+        "mobility": 3,
+        "scoring": 2.5,
+        "support": 0.5
+      },
+      "recommendedPositions": [
+        "Jungle"
+      ],
+      "dexNumber": 908,
+      "releaseDate": "2023-12-07",
+      "image": "meowscarada.webp",
+      "thumbnail": "meowscarada-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Meowscarada_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "metagross",
+      "slug": "metagross",
+      "name": "Metagross",
+      "localizedNames": {
+        "en": "Metagross",
+        "es": "Metagross",
+        "ja": "メタグロス"
+      },
+      "role": "All-Rounder",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 3.5,
+        "endurance": 4,
+        "mobility": 2.5,
+        "scoring": 1,
+        "support": 1
+      },
+      "recommendedPositions": [
+        "Top"
+      ],
+      "dexNumber": 376,
+      "releaseDate": "2023-12-26",
+      "image": "metagross.webp",
+      "thumbnail": "metagross-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Metagross_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "gyarados",
+      "slug": "gyarados",
+      "name": "Gyarados",
+      "localizedNames": {
+        "en": "Gyarados",
+        "es": "Gyarados",
+        "ja": "ギャラドス"
+      },
+      "role": "All-Rounder",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4,
+        "endurance": 3,
+        "mobility": 2.5,
+        "scoring": 2,
+        "support": 1
+      },
+      "recommendedPositions": [
+        "Top",
+        "Bottom"
+      ],
+      "dexNumber": 130,
+      "releaseDate": "2024-01-25",
+      "image": "gyarados.webp",
+      "thumbnail": "gyarados-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Gyarados_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "miraidon",
+      "slug": "miraidon",
+      "name": "Miraidon",
+      "localizedNames": {
+        "en": "Miraidon",
+        "es": "Miraidon",
+        "ja": "ミライドン"
+      },
+      "role": "Attacker",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Expert",
+      "stats": {
+        "offense": 4,
+        "endurance": 1.5,
+        "mobility": 4,
+        "scoring": 2,
+        "support": 2
+      },
+      "recommendedPositions": [
+        "Top",
+        "Bottom"
+      ],
+      "dexNumber": 1008,
+      "releaseDate": "2024-02-27",
+      "image": "miraidon.webp",
+      "thumbnail": "miraidon-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Miraidon_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "falinks",
+      "slug": "falinks",
+      "name": "Falinks",
+      "localizedNames": {
+        "en": "Falinks",
+        "es": "Falinks",
+        "ja": "タイレーツ"
+      },
+      "role": "All-Rounder",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Expert",
+      "stats": {
+        "offense": 3.5,
+        "endurance": 4.5,
+        "mobility": 2.5,
+        "scoring": 2,
+        "support": 1
+      },
+      "recommendedPositions": [
+        "Top",
+        "Bottom"
+      ],
+      "dexNumber": 870,
+      "releaseDate": "2024-04-25",
+      "image": "falinks.webp",
+      "thumbnail": "falinks-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Falinks_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "ceruledge",
+      "slug": "ceruledge",
+      "name": "Ceruledge",
+      "localizedNames": {
+        "en": "Ceruledge",
+        "es": "Ceruledge",
+        "ja": "ソウブレイズ"
+      },
+      "role": "All-Rounder",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4,
+        "endurance": 2.5,
+        "mobility": 2.5,
+        "scoring": 2.5,
+        "support": 0.5
+      },
+      "recommendedPositions": [
+        "Jungle",
+        "Bottom"
+      ],
+      "dexNumber": 937,
+      "releaseDate": "2024-06-13",
+      "image": "ceruledge.webp",
+      "thumbnail": "ceruledge-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Ceruledge_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "ho-oh",
+      "slug": "ho-oh",
+      "name": "Ho-Oh",
+      "localizedNames": {
+        "en": "Ho-Oh",
+        "es": "Ho-oh",
+        "ja": "ホウオウ"
+      },
+      "role": "Defender",
+      "attackType": "Physical",
+      "attackRange": "Ranged",
+      "difficulty": "Novice",
+      "stats": {
+        "offense": 3,
+        "endurance": 4,
+        "mobility": 2,
+        "scoring": 1,
+        "support": 3
+      },
+      "recommendedPositions": [
+        "Bottom"
+      ],
+      "dexNumber": 250,
+      "releaseDate": "2024-07-19",
+      "image": "ho-oh.webp",
+      "thumbnail": "ho-oh-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Ho-Oh_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "armarouge",
+      "slug": "armarouge",
+      "name": "Armarouge",
+      "localizedNames": {
+        "en": "Armarouge",
+        "es": "Armarouge",
+        "ja": "グレンアルマ"
+      },
+      "role": "Attacker",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4,
+        "endurance": 2,
+        "mobility": 2.5,
+        "scoring": 2,
+        "support": 0.5
+      },
+      "recommendedPositions": [
+        "Bottom"
+      ],
+      "dexNumber": 936,
+      "releaseDate": "2024-09-12",
+      "image": "armarouge.webp",
+      "thumbnail": "armarouge-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Armarouge_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "darkrai",
+      "slug": "darkrai",
+      "name": "Darkrai",
+      "localizedNames": {
+        "en": "Darkrai",
+        "es": "Darkrai",
+        "ja": "ダークライ"
+      },
+      "role": "Speedster",
+      "attackType": "Special",
+      "attackRange": "Melee",
+      "difficulty": "Expert",
+      "stats": {
+        "offense": 4.5,
+        "endurance": 1.5,
+        "mobility": 3,
+        "scoring": 2,
+        "support": 2
+      },
+      "recommendedPositions": [
+        "Jungle"
+      ],
+      "dexNumber": 491,
+      "releaseDate": "2024-10-17",
+      "image": "darkrai.webp",
+      "thumbnail": "darkrai-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Darkrai_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "psyduck",
+      "slug": "psyduck",
+      "name": "Psyduck",
+      "localizedNames": {
+        "en": "Psyduck",
+        "es": "Psyduck",
+        "ja": "コダック"
+      },
+      "role": "Supporter",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Novice",
+      "stats": {
+        "offense": 4,
+        "endurance": 1,
+        "mobility": 2,
+        "scoring": 1,
+        "support": 3
+      },
+      "recommendedPositions": [
+        "Bottom"
+      ],
+      "dexNumber": 54,
+      "releaseDate": "2024-11-14",
+      "image": "psyduck.webp",
+      "thumbnail": "psyduck-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Psyduck_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "tinkaton",
+      "slug": "tinkaton",
+      "name": "Tinkaton",
+      "localizedNames": {
+        "en": "Tinkaton",
+        "es": "Tinkaton",
+        "ja": "デカヌチャン"
+      },
+      "role": "All-Rounder",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Novice",
+      "stats": {
+        "offense": 4,
+        "endurance": 3.5,
+        "mobility": 2.5,
+        "scoring": 2,
+        "support": 1
+      },
+      "recommendedPositions": [
+        "Top"
+      ],
+      "dexNumber": 959,
+      "releaseDate": "2024-12-12",
+      "image": "tinkaton.webp",
+      "thumbnail": "tinkaton-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Tinkaton_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "galarian-rapidash",
+      "slug": "galarian-rapidash",
+      "name": "Galarian Rapidash",
+      "localizedNames": {
+        "en": "Galarian Rapidash",
+        "es": "Rapidash de Galar",
+        "ja": "ガラルギャロップ"
+      },
+      "role": "Speedster",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4,
+        "endurance": 4,
+        "mobility": 4,
+        "scoring": 2,
+        "support": 1
+      },
+      "recommendedPositions": [
+        "Jungle"
+      ],
+      "dexNumber": 78,
+      "releaseDate": "2025-01-23",
+      "image": "galarian-rapidash.webp",
+      "thumbnail": "galarian-rapidash-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Rapidash_de_Galar_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "suicune",
+      "slug": "suicune",
+      "name": "Suicune",
+      "localizedNames": {
+        "en": "Suicune",
+        "es": "Suicune",
+        "ja": "スイクン"
+      },
+      "role": "All-Rounder",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 5,
+        "endurance": 2.5,
+        "mobility": 2.5,
+        "scoring": 2,
+        "support": 2
+      },
+      "recommendedPositions": [
+        "Bottom"
+      ],
+      "dexNumber": 245,
+      "releaseDate": "2025-03-01",
+      "image": "suicune.webp",
+      "thumbnail": "suicune-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Suicune_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "alolan-raichu",
+      "slug": "alolan-raichu",
+      "name": "Alolan Raichu",
+      "localizedNames": {
+        "en": "Alolan Raichu",
+        "es": "Raichu de Alola",
+        "ja": "アローラライチュウ"
+      },
+      "role": "Attacker",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4,
+        "endurance": 1.5,
+        "mobility": 3.5,
+        "scoring": 3,
+        "support": 1
+      },
+      "recommendedPositions": [
+        "Top"
+      ],
+      "dexNumber": 26,
+      "releaseDate": "2025-04-17",
+      "image": "alolan-raichu.webp",
+      "thumbnail": "alolan-raichu-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Raichu_de_Alola_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "alcremie",
+      "slug": "alcremie",
+      "name": "Alcremie",
+      "localizedNames": {
+        "en": "Alcremie",
+        "es": "Alcremie",
+        "ja": "マホイップ"
+      },
+      "role": "Supporter",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Novice",
+      "stats": {
+        "offense": 1.5,
+        "endurance": 2,
+        "mobility": 2.5,
+        "scoring": 2.5,
+        "support": 4
+      },
+      "recommendedPositions": [
+        "Top",
+        "Bottom"
+      ],
+      "dexNumber": 869,
+      "releaseDate": "2025-06-12",
+      "image": "alcremie.webp",
+      "thumbnail": "alcremie-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Alcremie_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "latios",
+      "slug": "latios",
+      "name": "Latios",
+      "localizedNames": {
+        "en": "Latios",
+        "es": "Latios",
+        "ja": "ラティオス"
+      },
+      "role": "Attacker",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4,
+        "endurance": 1.5,
+        "mobility": 4,
+        "scoring": 2.5,
+        "support": 0.5
+      },
+      "recommendedPositions": [
+        "Top"
+      ],
+      "dexNumber": 381,
+      "releaseDate": "2025-07-18",
+      "image": "latios.webp",
+      "thumbnail": "latios-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Latios_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "latias",
+      "slug": "latias",
+      "name": "Latias",
+      "localizedNames": {
+        "en": "Latias",
+        "es": "Latias",
+        "ja": "ラティアス"
+      },
+      "role": "Supporter",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Novice",
+      "stats": {
+        "offense": 3.5,
+        "endurance": 2.5,
+        "mobility": 4,
+        "scoring": 2.5,
+        "support": 3
+      },
+      "recommendedPositions": [
+        "Top"
+      ],
+      "dexNumber": 380,
+      "releaseDate": "2025-08-08",
+      "image": "latias.webp",
+      "thumbnail": "latias-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Latias_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "pawmot",
+      "slug": "pawmot",
+      "name": "Pawmot",
+      "localizedNames": {
+        "en": "Pawmot",
+        "es": "Pawmot",
+        "ja": "パーモット"
+      },
+      "role": "All-Rounder",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 3.5,
+        "endurance": 2,
+        "mobility": 3,
+        "scoring": 2,
+        "support": 2
+      },
+      "recommendedPositions": [
+        "Jungle",
+        "Bottom"
+      ],
+      "dexNumber": 923,
+      "releaseDate": "2025-09-04",
+      "image": "pawmot.webp",
+      "thumbnail": "pawmot-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Pawmot_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "empoleon",
+      "slug": "empoleon",
+      "name": "Empoleon",
+      "localizedNames": {
+        "en": "Empoleon",
+        "es": "Empoleon",
+        "ja": "エンペルト"
+      },
+      "role": "All-Rounder",
+      "attackType": "Special",
+      "attackRange": "Melee",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 3.5,
+        "endurance": 3.5,
+        "mobility": 2.5,
+        "scoring": 2.5,
+        "support": 1.5
+      },
+      "recommendedPositions": [
+        "Bottom"
+      ],
+      "dexNumber": 395,
+      "releaseDate": "2025-09-19",
+      "image": "empoleon.webp",
+      "thumbnail": "empoleon-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Empoleon_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "mega-lucario",
+      "slug": "mega-lucario",
+      "name": "Mega Lucario",
+      "localizedNames": {
+        "en": "Mega Lucario",
+        "es": "Mega-Lucario",
+        "ja": "メガルカリオ"
+      },
+      "role": "All-Rounder",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Expert",
+      "stats": {
+        "offense": 4.5,
+        "endurance": 2,
+        "mobility": 3.5,
+        "scoring": 3,
+        "support": 0.5
+      },
+      "recommendedPositions": [
+        "Top",
+        "Bottom"
+      ],
+      "dexNumber": 448,
+      "releaseDate": "2025-09-28",
+      "image": "mega-lucario.webp",
+      "thumbnail": "mega-lucario-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Mega-Lucario_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "mega-charizard-x",
+      "slug": "mega-charizard-x",
+      "name": "Mega Charizard X",
+      "localizedNames": {
+        "en": "Mega Charizard X",
+        "es": "Mega-Charizard X",
+        "ja": "メガリザードンX"
+      },
+      "role": "All-Rounder",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Novice",
+      "stats": {
+        "offense": 4,
+        "endurance": 3.5,
+        "mobility": 2.5,
+        "scoring": 3,
+        "support": 0.5
+      },
+      "recommendedPositions": [
+        "Bottom"
+      ],
+      "dexNumber": 6,
+      "releaseDate": "2025-10-24",
+      "image": "mega-charizard-x.webp",
+      "thumbnail": "mega-charizard-x-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Mega-Charizard_X_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "dhelmise",
+      "slug": "dhelmise",
+      "name": "Dhelmise",
+      "localizedNames": {
+        "en": "Dhelmise",
+        "es": "Dhelmise",
+        "ja": "ダダリン"
+      },
+      "role": "All-Rounder",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4.5,
+        "endurance": 1.5,
+        "mobility": 1,
+        "scoring": 1,
+        "support": 1
+      },
+      "recommendedPositions": [
+        "Bottom"
+      ],
+      "dexNumber": 781,
+      "releaseDate": "2025-11-14",
+      "image": "dhelmise.webp",
+      "thumbnail": "dhelmise-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Dhelmise_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "vaporeon",
+      "slug": "vaporeon",
+      "name": "Vaporeon",
+      "localizedNames": {
+        "en": "Vaporeon",
+        "es": "Vaporeon",
+        "ja": "シャワーズ"
+      },
+      "role": "Defender",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 2,
+        "endurance": 4,
+        "mobility": 3,
+        "scoring": 2,
+        "support": 4
+      },
+      "recommendedPositions": [
+        "Top"
+      ],
+      "dexNumber": 134,
+      "releaseDate": "2025-11-20",
+      "image": "vaporeon.webp",
+      "thumbnail": "vaporeon-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Vaporeon_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "mega-gyarados",
+      "slug": "mega-gyarados",
+      "name": "Mega Gyarados",
+      "localizedNames": {
+        "en": "Mega Gyarados",
+        "ja": "メガギャラドス"
+      },
+      "role": "All-Rounder",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4.5,
+        "endurance": 3.5,
+        "mobility": 2.5,
+        "scoring": 2,
+        "support": 1.5
+      },
+      "recommendedPositions": [
+        "Top"
+      ],
+      "dexNumber": 130,
+      "releaseDate": "2025-12-05",
+      "image": "mega-gyarados.webp",
+      "thumbnail": "mega-gyarados-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Mega-Gyarados_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "mega-charizard-y",
+      "slug": "mega-charizard-y",
+      "name": "Mega Charizard Y",
+      "localizedNames": {
+        "en": "Mega Charizard Y",
+        "ja": "メガリザードンY"
+      },
+      "role": "All-Rounder",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Novice",
+      "stats": {
+        "offense": 4,
+        "endurance": 3,
+        "mobility": 4,
+        "scoring": 3,
+        "support": 0.5
+      },
+      "recommendedPositions": [
+        "Top",
+        "Bottom"
+      ],
+      "dexNumber": 6,
+      "releaseDate": "2025-12-19",
+      "image": "mega-charizard-y.webp",
+      "thumbnail": "mega-charizard-y-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Mega-Charizard_Y_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "meowth",
+      "slug": "meowth",
+      "name": "Meowth",
+      "localizedNames": {
+        "en": "Meowth",
+        "ja": "ニャース"
+      },
+      "role": "Speedster",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 2,
+        "endurance": 2,
+        "mobility": 4,
+        "scoring": 3,
+        "support": 2
+      },
+      "recommendedPositions": [
+        "Jungle"
+      ],
+      "dexNumber": 52,
+      "releaseDate": "2026-01-09",
+      "image": "meowth.webp",
+      "thumbnail": "meowth-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Meowth_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "sirfetchd",
+      "slug": "sirfetchd",
+      "name": "Sirfetch'd",
+      "localizedNames": {
+        "en": "Sirfetch'd",
+        "ja": "ネギガナイト"
+      },
+      "role": "All-Rounder",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Expert",
+      "stats": {
+        "offense": 4,
+        "endurance": 3,
+        "mobility": 3,
+        "scoring": 2,
+        "support": 1
+      },
+      "recommendedPositions": [
+        "Bottom"
+      ],
+      "dexNumber": 865,
+      "releaseDate": "2026-01-30",
+      "image": "sirfetchd.webp",
+      "thumbnail": "sirfetchd-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Sirfetch%E2%80%99d_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "zapdos",
+      "slug": "zapdos",
+      "name": "Zapdos",
+      "localizedNames": {
+        "en": "Zapdos",
+        "ja": "サンダー"
+      },
+      "role": "Attacker",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Novice",
+      "stats": {
+        "offense": 5,
+        "endurance": 2,
+        "mobility": 1,
+        "scoring": 2,
+        "support": 2
+      },
+      "recommendedPositions": [
+        "Top",
+        "Bottom"
+      ],
+      "dexNumber": 145,
+      "releaseDate": "2026-02-27",
+      "image": "zapdos.webp",
+      "thumbnail": "zapdos-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Zapdos_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "moltres",
+      "slug": "moltres",
+      "name": "Moltres",
+      "localizedNames": {
+        "en": "Moltres",
+        "ja": "ファイヤー"
+      },
+      "role": "All-Rounder",
+      "attackType": "Special",
+      "attackRange": "Melee",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4,
+        "endurance": 3,
+        "mobility": 2,
+        "scoring": 2,
+        "support": 2
+      },
+      "recommendedPositions": [
+        "Jungle"
+      ],
+      "dexNumber": 146,
+      "releaseDate": "2026-03-13",
+      "image": "moltres.webp",
+      "thumbnail": "moltres-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Moltres_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "articuno",
+      "slug": "articuno",
+      "name": "Articuno",
+      "localizedNames": {
+        "en": "Articuno",
+        "ja": "フリーザー"
+      },
+      "role": "Defender",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Novice",
+      "stats": {
+        "offense": 2,
+        "endurance": 4,
+        "mobility": 1,
+        "scoring": 2,
+        "support": 4
+      },
+      "recommendedPositions": [
+        "Top"
+      ],
+      "dexNumber": 144,
+      "releaseDate": "2026-04-10",
+      "image": "articuno.webp",
+      "thumbnail": "articuno-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Articuno_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "typhlosion",
+      "slug": "typhlosion",
+      "name": "Typhlosion",
+      "localizedNames": {
+        "en": "Typhlosion",
+        "ja": "バクフーン"
+      },
+      "role": "Attacker",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4,
+        "endurance": 2,
+        "mobility": 3,
+        "scoring": 2,
+        "support": 1
+      },
+      "recommendedPositions": [
+        "Top",
+        "Bottom"
+      ],
+      "dexNumber": 157,
+      "releaseDate": "2026-04-24",
+      "image": "typhlosion.webp",
+      "thumbnail": "typhlosion-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Typhlosion_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "feraligatr",
+      "slug": "feraligatr",
+      "name": "Feraligatr",
+      "localizedNames": {
+        "en": "Feraligatr",
+        "ja": "オーダイル"
+      },
+      "role": "All-Rounder",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4,
+        "endurance": 3,
+        "mobility": 2.5,
+        "scoring": 2,
+        "support": 1
+      },
+      "recommendedPositions": [
+        "Bottom"
+      ],
+      "dexNumber": 160,
+      "releaseDate": "2026-05-08",
+      "image": "feraligatr.webp",
+      "thumbnail": "feraligatr-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Feraligatr_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "meganium",
+      "slug": "meganium",
+      "name": "Meganium",
+      "localizedNames": {
+        "en": "Meganium",
+        "ja": "メガニウム"
+      },
+      "role": "Supporter",
+      "attackType": "Special",
+      "attackRange": "Melee",
+      "difficulty": "Novice",
+      "stats": {
+        "offense": 2,
+        "endurance": 3,
+        "mobility": 2,
+        "scoring": 2,
+        "support": 4
+      },
+      "recommendedPositions": [
+        "Top"
+      ],
+      "dexNumber": 154,
+      "releaseDate": "2026-05-22",
+      "image": "meganium.webp",
+      "thumbnail": "meganium-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Meganium_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "skeledirge",
+      "slug": "skeledirge",
+      "name": "Skeledirge",
+      "localizedNames": {
+        "en": "Skeledirge",
+        "ja": "ラウドボーン"
+      },
+      "role": "Attacker",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4,
+        "endurance": 1,
+        "mobility": 3,
+        "scoring": 2,
+        "support": 1
+      },
+      "recommendedPositions": [
+        "Top",
+        "Bottom"
+      ],
+      "dexNumber": 911,
+      "releaseDate": "2026-06-04",
+      "image": "skeledirge.webp",
+      "thumbnail": "skeledirge-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Skeledirge_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "quaquaval",
+      "slug": "quaquaval",
+      "name": "Quaquaval",
+      "localizedNames": {
+        "en": "Quaquaval",
+        "ja": "ウェーニバル"
+      },
+      "role": "All-Rounder",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4,
+        "endurance": 3,
+        "mobility": 3,
+        "scoring": 1,
+        "support": 1
+      },
+      "recommendedPositions": [
+        "Bottom"
+      ],
+      "dexNumber": 914,
+      "releaseDate": "2026-06-19",
+      "image": "quaquaval.webp",
+      "thumbnail": "quaquaval-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Quaquaval_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "yveltal",
+      "slug": "yveltal",
+      "name": "Yveltal",
+      "localizedNames": {
+        "en": "Yveltal",
+        "ja": "イベルタル"
+      },
+      "role": "Attacker",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Novice",
+      "stats": {
+        "offense": 4,
+        "endurance": 3,
+        "mobility": 1,
+        "scoring": 2,
+        "support": 3
+      },
+      "recommendedPositions": [
+        "Top"
+      ],
+      "dexNumber": 717,
+      "releaseDate": "2026-07-03",
+      "image": "yveltal.webp",
+      "thumbnail": "yveltal-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Yveltal_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "palkia",
+      "slug": "palkia",
+      "name": "Palkia",
+      "localizedNames": {
+        "en": "Palkia",
+        "ja": "パルキア"
+      },
+      "role": "All-Rounder",
+      "attackType": "Special",
+      "attackRange": "Melee",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4,
+        "endurance": 3,
+        "mobility": 3,
+        "scoring": 2,
+        "support": 1
+      },
+      "recommendedPositions": [
+        "Bottom"
+      ],
+      "dexNumber": 484,
+      "releaseDate": "2026-07-17",
+      "image": "palkia.webp",
+      "thumbnail": "palkia-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Palkia_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "reshiram",
+      "slug": "reshiram",
+      "name": "Reshiram",
+      "localizedNames": {
+        "en": "Reshiram",
+        "ja": "レシラム"
+      },
+      "role": "Attacker",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4,
+        "endurance": 1,
+        "mobility": 4,
+        "scoring": 2,
+        "support": 1
+      },
+      "recommendedPositions": [
+        "Jungle"
+      ],
+      "dexNumber": 643,
+      "releaseDate": "2026-08-07",
+      "image": "reshiram.webp",
+      "thumbnail": "reshiram-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Reshiram_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "solgaleo",
+      "slug": "solgaleo",
+      "name": "Solgaleo",
+      "localizedNames": {
+        "en": "Solgaleo",
+        "ja": "ソルガレオ"
+      },
+      "role": "All-Rounder",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 5,
+        "endurance": 3,
+        "mobility": 2,
+        "scoring": 2,
+        "support": 1
+      },
+      "recommendedPositions": [
+        "Jungle",
+        "Bottom"
+      ],
+      "dexNumber": 791,
+      "releaseDate": "2026-08-21",
+      "image": "solgaleo.webp",
+      "thumbnail": "solgaleo-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Solgaleo_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "morpeko",
+      "slug": "morpeko",
+      "name": "Morpeko",
+      "localizedNames": {
+        "en": "Morpeko",
+        "ja": "モルペコ"
+      },
+      "role": "Speedster",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4,
+        "endurance": 3,
+        "mobility": 3,
+        "scoring": 2,
+        "support": 1
+      },
+      "recommendedPositions": [
+        "Jungle"
+      ],
+      "dexNumber": 877,
+      "releaseDate": "2026-09-04",
+      "image": "morpeko.webp",
+      "thumbnail": "morpeko-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.wikidex.net/wiki/Archivo:Artwork_Morpeko_saciada_UNITE.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "toxtricity",
+      "slug": "toxtricity",
+      "name": "Toxtricity",
+      "localizedNames": {
+        "en": "Toxtricity",
+        "ja": "ストリンダー"
+      },
+      "role": "Attacker",
+      "attackType": "Special",
+      "attackRange": "Ranged",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 5,
+        "endurance": 2,
+        "mobility": 2,
+        "scoring": 1,
+        "support": 1
+      },
+      "recommendedPositions": [
+        "Top"
+      ],
+      "dexNumber": 849,
+      "releaseDate": "2026-09-24",
+      "image": "toxtricity.webp",
+      "thumbnail": "toxtricity-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_toxtricity.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "flareon",
+      "slug": "flareon",
+      "name": "Flareon",
+      "localizedNames": {
+        "en": "Flareon",
+        "ja": "ブースター"
+      },
+      "role": "All-Rounder",
+      "attackType": "Physical",
+      "attackRange": "Melee",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4,
+        "endurance": 3,
+        "mobility": 3,
+        "scoring": 2,
+        "support": 1
+      },
+      "recommendedPositions": [
+        "Bottom"
+      ],
+      "dexNumber": 136,
+      "releaseDate": "2026-10-13",
+      "image": "flareon.webp",
+      "thumbnail": "flareon-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_flareon.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    },
+    {
+      "id": "jolteon",
+      "slug": "jolteon",
+      "name": "Jolteon",
+      "localizedNames": {
+        "en": "Jolteon",
+        "ja": "サンダース"
+      },
+      "role": "Speedster",
+      "attackType": "Special",
+      "attackRange": "Melee",
+      "difficulty": "Intermediate",
+      "stats": {
+        "offense": 4,
+        "endurance": 2,
+        "mobility": 4,
+        "scoring": 2,
+        "support": 1
+      },
+      "recommendedPositions": [
+        "Jungle"
+      ],
+      "dexNumber": 135,
+      "releaseDate": "2026-10-13",
+      "image": "jolteon.webp",
+      "thumbnail": "jolteon-thumb.webp",
+      "tags": [],
+      "enabled": true,
+      "assetSource": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_jolteon.png",
+      "assetLicense": "© Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license; non-commercial fan use at the project owner’s discretion."
+    }
+  ]
+}

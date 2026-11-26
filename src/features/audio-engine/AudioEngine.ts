@@ -1,0 +1,269 @@
+import type { Timeline, TimelineEvent } from '@/features/animation-engine/timeline';
+import type { TeamId } from '@/types/domain';
+import { voices, type VoiceContext, type UiSound } from './voices';
+
+export interface ScheduledSound {
+  type: TimelineEvent['type'];
+  reel?: number;
+  /** performance.now() at which the matching visual event is due. */
+  visualPerf: number;
+  /** AudioContext time the sound was scheduled at. */
+  contextTime: number;
+  /** Estimated performance.now() at which the sound reaches the speakers. */
+  expectedOutputPerf: number;
+}
+
+interface AudioCtor {
+  new (options?: AudioContextOptions): AudioContext;
+}
+
+/**
+ * Original, fully synthesised sound design (Web Audio API — no samples, no licensed audio).
+ * Every spin sound is scheduled in advance on the AudioContext clock from the same timeline the
+ * AnimationEngine renders, using getOutputTimestamp() to map performance.now() ↔ audio time.
+ */
+export class AudioEngine {
+  private ctx: AudioContext | null = null;
+  private master: GainNode | null = null;
+  private limiter: DynamicsCompressorNode | null = null;
+  private spinBus: GainNode | null = null;
+  private spinSources: AudioScheduledSourceNode[] = [];
+  private noise: AudioBuffer | null = null;
+  private volume = 0.7;
+  private muted = false;
+  private lastUi = new Map<string, number>();
+  private schedule: ScheduledSound[] = [];
+  /** Presentation delay of a frame drawn in rAF (≈ one 60 Hz frame). */
+  visualLatencyMs = 16;
+
+  get ready(): boolean {
+    return !!this.ctx && this.ctx.state === 'running';
+  }
+
+  get isMuted(): boolean {
+    return this.muted;
+  }
+
+  /** Must be called from a user gesture (autoplay policy). Safe to call repeatedly. */
+  async unlock(): Promise<boolean> {
+    if (typeof window === 'undefined') return false;
+    if (!this.ctx) {
+      const Ctor: AudioCtor | undefined =
+        (window as unknown as { AudioContext?: AudioCtor }).AudioContext ??
+        (window as unknown as { webkitAudioContext?: AudioCtor }).webkitAudioContext;
+      if (!Ctor) return false;
+      try {
+        this.ctx = new Ctor({ latencyHint: 'interactive' });
+      } catch {
+        return false;
+      }
+      this.limiter = this.ctx.createDynamicsCompressor();
+      this.limiter.threshold.value = -16;
+      this.limiter.knee.value = 10;
+      this.limiter.ratio.value = 8;
+      this.limiter.attack.value = 0.002;
+      this.limiter.release.value = 0.12;
+      this.master = this.ctx.createGain();
+      this.master.gain.value = this.targetGain();
+      this.master.connect(this.limiter).connect(this.ctx.destination);
+      this.noise = makeNoise(this.ctx);
+    }
+    if (this.ctx.state === 'suspended') {
+      try {
+        await this.ctx.resume();
+      } catch {
+        return false;
+      }
+    }
+    return this.ctx.state === 'running';
+  }
+
+  private targetGain() {
+    return this.muted ? 0 : this.volume * 0.62;
+  }
+
+  setVolume(volume: number): void {
+    this.volume = Math.min(1, Math.max(0, volume));
+    this.rampMaster();
+  }
+
+  setMuted(muted: boolean): void {
+    this.muted = muted;
+    this.rampMaster();
+    if (muted) this.cancelSpin(30);
+  }
+
+  private rampMaster() {
+    if (!this.ctx || !this.master) return;
+    const t = this.ctx.currentTime;
+    this.master.gain.cancelScheduledValues(t);
+    this.master.gain.setTargetAtTime(this.targetGain(), t, 0.03);
+  }
+
+  /** Map a performance.now() timestamp to the AudioContext clock (output-latency aware). */
+  perfToContext(perf: number): number {
+    const ctx = this.ctx!;
+    const ts = typeof ctx.getOutputTimestamp === 'function' ? ctx.getOutputTimestamp() : null;
+    if (ts && ts.performanceTime && ts.contextTime !== undefined && ts.performanceTime > 0) {
+      return ts.contextTime + (perf - ts.performanceTime) / 1000;
+    }
+    const latency =
+      (ctx as AudioContext & { outputLatency?: number }).outputLatency ?? ctx.baseLatency ?? 0;
+    return ctx.currentTime + (perf - performance.now()) / 1000 - latency;
+  }
+
+  contextToPerf(contextTime: number): number {
+    const ctx = this.ctx!;
+    const ts = typeof ctx.getOutputTimestamp === 'function' ? ctx.getOutputTimestamp() : null;
+    if (ts && ts.performanceTime && ts.contextTime !== undefined && ts.performanceTime > 0) {
+      return ts.performanceTime + (contextTime - ts.contextTime) * 1000;
+    }
+    const latency =
+      (ctx as AudioContext & { outputLatency?: number }).outputLatency ?? ctx.baseLatency ?? 0;
+    return performance.now() + (contextTime - ctx.currentTime + latency) * 1000;
+  }
+
+  /** Schedules every sound of a spin in advance. Returns the schedule (for sync measurement). */
+  scheduleTimeline(timeline: Timeline, t0Perf: number): ScheduledSound[] {
+    this.cancelSpin(0);
+    this.schedule = [];
+    if (!this.ctx || !this.master || this.muted || this.ctx.state !== 'running')
+      return this.schedule;
+    const bus = this.ctx.createGain();
+    bus.connect(this.master);
+    this.spinBus = bus;
+    const vc = this.voiceContext(bus, this.spinSources);
+    const minStart = this.ctx.currentTime + 0.005;
+    let startedReelSound = false;
+
+    for (const ev of timeline.events) {
+      const visualPerf = t0Perf + ev.at * 1000;
+      const when = Math.max(minStart, this.perfToContext(visualPerf + this.visualLatencyMs));
+      let scheduled = true;
+      switch (ev.type) {
+        case 'spin:start':
+          if (timeline.style === 'none') scheduled = false;
+          else voices.activation(vc, when, timeline.speed === 'fast' ? 0.6 : 1);
+          break;
+        case 'reel:accelerate':
+          if (startedReelSound) scheduled = false;
+          else {
+            voices.reelStart(vc, when);
+            startedReelSound = true;
+          }
+          break;
+        case 'reel:tick':
+          voices.tick(vc, when, ev.intensity ?? 1);
+          break;
+        case 'reel:stop':
+          voices.stop(vc, when, ev.order ?? 0, timeline.reels.length);
+          break;
+        case 'pokemon:reveal':
+          if (timeline.style === 'none') scheduled = false;
+          else
+            voices.reveal(vc, when, ev.order ?? 0, ev.team as TeamId, timeline.reels.length || 10);
+          break;
+        case 'team:complete':
+          if (
+            timeline.style === 'none' ||
+            (timeline.reels.length > 0 && timeline.reels.length < 10)
+          )
+            scheduled = false;
+          else voices.teamComplete(vc, when, ev.team as TeamId);
+          break;
+        case 'spin:complete':
+          if (timeline.reels.length > 0 && timeline.reels.length < 10) voices.uiConfirm(vc, when);
+          else voices.finale(vc, when, timeline.style === 'none' ? 0.55 : 1);
+          break;
+        default:
+          scheduled = false;
+      }
+      if (scheduled) {
+        this.schedule.push({
+          type: ev.type,
+          reel: ev.reel,
+          visualPerf,
+          contextTime: when,
+          expectedOutputPerf: this.contextToPerf(when),
+        });
+      }
+    }
+    return this.schedule;
+  }
+
+  lastSchedule(): readonly ScheduledSound[] {
+    return this.schedule;
+  }
+
+  /** Skip: fade the pending spin sounds out and land with a short finale. */
+  skipSpin(): void {
+    this.cancelSpin(40);
+    if (!this.ctx || !this.master || this.muted || this.ctx.state !== 'running') return;
+    const vc = this.voiceContext(this.master, []);
+    voices.finale(vc, this.ctx.currentTime + 0.02, 0.6);
+  }
+
+  /** Fade and stop every scheduled spin sound. */
+  cancelSpin(fadeMs = 40): void {
+    const ctx = this.ctx;
+    const bus = this.spinBus;
+    const sources = this.spinSources;
+    this.spinBus = null;
+    this.spinSources = [];
+    if (!ctx || !bus) return;
+    const t = ctx.currentTime;
+    bus.gain.cancelScheduledValues(t);
+    bus.gain.setValueAtTime(bus.gain.value, t);
+    bus.gain.linearRampToValueAtTime(0, t + fadeMs / 1000);
+    const stopAt = t + fadeMs / 1000 + 0.01;
+    for (const s of sources) {
+      try {
+        s.stop(stopAt);
+      } catch {
+        /* already stopped */
+      }
+    }
+    setTimeout(() => bus.disconnect(), fadeMs + 60);
+  }
+
+  /** Immediate interface sounds, rate-limited so rapid input never stacks into noise. */
+  play(sound: UiSound): void {
+    if (!this.ctx || !this.master || this.muted || this.ctx.state !== 'running') return;
+    const now = performance.now();
+    const minGap = sound === 'hover' ? 70 : 45;
+    if (now - (this.lastUi.get(sound) ?? 0) < minGap) return;
+    this.lastUi.set(sound, now);
+    const vc = this.voiceContext(this.master, []);
+    voices.ui(vc, this.ctx.currentTime + 0.005, sound);
+  }
+
+  private voiceContext(dest: AudioNode, track: AudioScheduledSourceNode[]): VoiceContext {
+    return { ctx: this.ctx!, dest, noise: this.noise!, track: (n) => track.push(n) };
+  }
+
+  async dispose(): Promise<void> {
+    this.cancelSpin(0);
+    if (this.ctx) {
+      try {
+        await this.ctx.close();
+      } catch {
+        /* ignore */
+      }
+    }
+    this.ctx = null;
+    this.master = null;
+    this.limiter = null;
+  }
+}
+
+function makeNoise(ctx: AudioContext): AudioBuffer {
+  const length = Math.floor(ctx.sampleRate * 1);
+  const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  let seed = 22222;
+  for (let i = 0; i < length; i++) {
+    seed = (seed * 16807) % 2147483647;
+    data[i] = (seed / 2147483647) * 2 - 1;
+  }
+  return buffer;
+}

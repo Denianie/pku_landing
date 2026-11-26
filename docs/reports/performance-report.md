@@ -1,0 +1,105 @@
+# Informe de rendimiento
+
+Medido el 26 nov 2026 sobre el build de producción (`npm run build` + `vite preview`), portátil
+Windows 10 con Intel UHD Graphics 620, Chrome 158 headless (`channel: chrome`).
+Lighthouse 13.6.0, `benchmarkIndex` 887; móvil = simulación (RTT 150 ms, 1,6 Mbps, CPU ×4).
+Datos brutos: `docs/reports/lighthouse/runs.csv` e informes HTML/JSON en la misma carpeta.
+
+## Peso
+
+| Recurso inicial                                                |   Bruto |                              gzip |
+| -------------------------------------------------------------- | ------: | --------------------------------: |
+| `index.html` (prerenderizado)                                  | 26,0 KB |                            5,3 KB |
+| JS principal                                                   |  487 KB | **130 KB** (objetivo < 200 KB ✅) |
+| CSS                                                            |   60 KB |                           12,4 KB |
+| Fuentes latinas precargadas (Inter + Space Grotesk, variables) |       — |                             71 KB |
+| **Transferencia inicial total (Lighthouse)**                   |         |  **228 KiB** (objetivo < 1 MB ✅) |
+| Diálogos (diferidos, se cargan tras la primera interacción)    |  136 KB |                             45 KB |
+
+## Lighthouse
+
+| Perfil              | Ejecuciones | Rendimiento                          | Accesibilidad | Buenas prácticas | SEO | LCP         | TBT        | CLS     |
+| ------------------- | ----------: | ------------------------------------ | ------------- | ---------------- | --- | ----------- | ---------- | ------- |
+| Escritorio (es)     |           3 | **100 / 100 / 100**                  | 100           | 100              | 100 | 0,22 s      | 39–47 ms   | 0,004   |
+| Móvil, navegador es |           5 | 100, 99, 85, 88, 86 (mediana **88**) | 100           | 100              | 100 | 0,76–0,83 s | 34–577 ms  | 0       |
+| Móvil, navegador en |           5 | 84, 89, 85, 89, 88 (mediana **88**)  | 100           | 100              | 100 | 0,82 s      | 440–619 ms | 0–0,034 |
+
+Objetivos: LCP ≤ 2,5 s ✅, CLS ≤ 0,1 ✅, Accesibilidad > 95 ✅, SEO > 90 ✅, Rendimiento > 90 ✅ en
+escritorio, **⚠️ no garantizado en móvil simulado** (mediana 88; la varianza viene del TBT, sensible a
+la carga de esta máquina). INP no es medible en laboratorio sin interacción real; la acción
+principal responde en el mismo frame (estado _busy_ + pulso) y el trabajo pesado ocurre antes de `t0`.
+
+### Qué se optimizó (con medición antes → después, móvil)
+
+| Cambio                                                                                | Efecto                      |
+| ------------------------------------------------------------------------------------- | --------------------------- |
+| Prerender + `hydrateRoot` (antes: `createRoot` reemplazaba el DOM)                    | LCP 3,1 s → 0,8 s           |
+| Diálogos y Motion fuera del bundle inicial (carga tras la 1.ª interacción)            | JS 152 → 130 KB gz          |
+| Formateo de fechas sin `Intl` en el primer render (cargaba datos ICU)                 | −130 ms de CPU (×4)         |
+| Validación Zod del catálogo solo en build/tests; archivos históricos fuera del bundle | −170 ms de CPU (×4)         |
+| Selector de idioma primitivo (sin re-render global al hidratar)                       | menos trabajo tras la carga |
+| Sin precalentamiento en dispositivos táctiles                                         | −570 ms de CPU (×4)         |
+| Rendimiento móvil (mediana)                                                           | 66 → 88                     |
+
+## Animación (Chrome, GPU real Intel UHD 620, 1440×900)
+
+|                                |  Frames |   Δt mediano |       Δt p95 |      Δt máx. | Frames > 25 ms |
+| ------------------------------ | ------: | -----------: | -----------: | -----------: | -------------: |
+| 1.er giro tras 2,5 s de reposo |     273 |      16,7 ms |      17,2 ms |      29,3 ms |              2 |
+| Giros 2–5                      | 273–274 | 16,6–16,7 ms | 17,2–17,3 ms | 19,2–21,8 ms |              0 |
+
+**Hallazgo**: sin precalentamiento, el primer giro tenía 5–7 tirones de 100–330 ms. Una traza de
+Chrome los situó en el proceso de GPU (`FinishPaintRenderPass` 144 ms, primer rasterizado 65 ms):
+compilación de shaders del desenfoque, recorte redondeado y sombras en su primer uso. Ahora se
+reproduce la animación en un clon al 1 % de opacidad durante el reposo (solo escritorio) y el
+asentamiento usa solo `transform`. Si el usuario pulsa durante los primeros ~2 s tras cargar, aún
+puede haber 1–2 tirones (~100 ms) en la fase de activación (antes de que los carretes se muevan).
+
+Por frame solo se escribe `transform` en 3 celdas por carrete y, ocasionalmente, un nivel de
+desenfoque cuantizado; React no se actualiza por frame (≤ 15 actualizaciones de estado por giro).
+
+## Artwork (desde el 26 nov 2026)
+
+Animación con arte real — tras la optimización del 26 nov 2026:
+
+- Variante de giro de ≤ 200 px (8 KB de media) mientras el carrete se mueve; en pantallas 1× es
+  también la imagen de la tarjeta (cubre su tamaño real), en ≥ 1,25× se pasa a la de 384 px justo
+  al detenerse el carrete («recuperación de nitidez»).
+- Al detenerse cada carrete se ocultan sus dos celdas fuera de la ventana (menos capas compuestas).
+- Sombra del suelo pintada en el fondo de la tarjeta en lugar de `filter: drop-shadow`.
+- Corregido un halo de color que se pintaba encima del arte durante el giro.
+- El precalentamiento en reposo incluye una imagen local bajo el desenfoque (sin descargar arte).
+
+| 3 ejecuciones × 5 giros       |           Δt p95 | frames > 25 ms por giro |                                                   Δt máx. |
+| ----------------------------- | ---------------: | ----------------------: | --------------------------------------------------------: |
+| Giros 2–5, antes de optimizar |     17,8–20,2 ms |                     1–6 |                                                  26–45 ms |
+| **Giros 2–5, ahora**          | **17,3–18,8 ms** |                 **0–2** | 18–88 ms (1 parón de 959 ms del sistema en una ejecución) |
+| 1.er giro, antes              |          18,8 ms |                       6 |                               44,7 ms (una sola medición) |
+| 1.er giro, ahora              |     18,4–27,6 ms |                    7–13 |                                                 80–126 ms |
+
+El primer giro **no mejoró**: sus tirones se concentran en el revelado (3,3–4,0 s, con los
+carretes ya parados). Una traza los sitúa en rasterizado de GPU (`RasterDecoder…Flush` 102 ms);
+experimentos aislados (sin asentamiento, sin destello, sin rótulos, sin degradados) no los
+eliminaron, así que la causa exacta sigue abierta. Sincronía A/V: mediana 8,7–9,4 ms, 99,2–99,6 %
+≤ 50 ms en las ejecuciones limpias.
+
+- Carga inicial: **0 imágenes de Pokémon** (los carretes en reposo muestran «?»); Lighthouse tras
+  integrar el arte: escritorio 100, móvil 83 (una ejecución, dentro de la varianza medida arriba),
+  transferencia inicial 231 KiB.
+- Miniaturas WebP de 384 px: 21 KB de media (35 KB máx.), 2,2 MB las 102.
+- Por tirada: 10 resultados + 24 de relleno (subconjunto fijo de 12 por equipo y modo) en variante
+  de giro ≈ 0,27 MB la primera vez (+ 10 miniaturas de 384 px en pantallas 2×), luego desde caché
+  (HTTP 7 días + service worker). Tras la primera interacción se
+  precarga en segundo plano el relleno del modo actual (no si `Save-Data`).
+- Espera máxima por imágenes antes de girar: 250 ms (600 ms en instantánea). Lo que no llega a tiempo
+  se pinta con el emblema y cambia al arte en cuanto se decodifica: nunca hay celdas vacías.
+
+## Generación
+
+2,0–12,6 ms por generación según modo (Node, ver `statistical-report.md`); catálogos > 100 Pokémon
+probados (150: < 25 ms).
+
+## Pendiente
+
+Medición en dispositivos reales de gama media (Android/iOS), INP de campo (requiere RUM) y
+prerender por idioma para evitar el re-render de visitantes no hispanohablantes.

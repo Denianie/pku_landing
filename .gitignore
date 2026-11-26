@@ -1,0 +1,14 @@
+node_modules
+dist
+.ssr
+*.local
+.env
+.env.*
+!.env.example
+playwright-report
+test-results
+coverage
+.DS_Store
+assets-src/**/*
+!assets-src/README.md
+logs

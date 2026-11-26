@@ -1,0 +1,190 @@
+import { expect, test } from '@playwright/test';
+import { collectConsoleErrors, cta, setSettings, spinAndWait } from './helpers';
+
+test.describe('Core flow', () => {
+  test('prerendered landing is meaningful before JS, and the tool is visible in the first viewport', async ({
+    page,
+  }) => {
+    await page.route('**/*.js', (route) => route.abort());
+    await page.goto('/');
+    await expect(page.locator('h1')).toContainText('El azar decide.');
+    await expect(page.locator('#machine')).toBeVisible();
+  });
+
+  test('first spin: 10 Pokémon, two teams of 5, no console errors', async ({ page }) => {
+    const errors = collectConsoleErrors(page);
+    await setSettings(page, { speed: 'fast' });
+    await page.goto('/');
+    await expect(cta(page)).toHaveText(/generar equipos/i);
+    // The CTA is reachable without scrolling: either in flow or docked at the bottom of the viewport.
+    await expect
+      .poll(() =>
+        page.locator('#cta-main, .cta-dock').evaluateAll(
+          (els) =>
+            els.filter((e) => {
+              const r = e.getBoundingClientRect();
+              return r.top >= 0 && r.bottom <= window.innerHeight;
+            }).length,
+        ),
+      )
+      .toBeGreaterThan(0);
+    await spinAndWait(page);
+    await expect(page.locator('#machine .reel[data-state="revealed"]')).toHaveCount(10);
+    const names = await page.locator('#machine .reel-name').allTextContents();
+    expect(new Set(names).size).toBe(10);
+    await expect(page.locator('#machine .team-count[data-full="true"]')).toHaveCount(2);
+    await expect(cta(page)).toHaveText(/generar de nuevo/i);
+    expect(errors).toEqual([]);
+  });
+
+  test('prevents concurrent spins and allows skipping (same result)', async ({ page }) => {
+    await setSettings(page, { speed: 'cinematic', motion: 'full' });
+    await page.goto('/');
+    await cta(page).click();
+    await expect(cta(page)).toHaveAttribute('data-busy', 'true');
+    await cta(page).click({ force: true }); // ignored while busy
+    await page.getByRole('button', { name: /omitir animación/i }).click();
+    await expect(cta(page)).toHaveAttribute('data-busy', 'false', { timeout: 3000 });
+    await expect(page.locator('#machine .reel[data-state="revealed"]')).toHaveCount(10);
+    const history = await page.evaluate(() =>
+      JSON.parse(localStorage.getItem('unitespin:v1:history') ?? '[]'),
+    );
+    expect(history).toHaveLength(1); // one spin, not two
+  });
+
+  test('keyboard: Space generates, Escape skips', async ({ page }) => {
+    await setSettings(page, { speed: 'cinematic', motion: 'full' });
+    await page.goto('/');
+    await page.locator('body').click({ position: { x: 5, y: 5 } });
+    await page.keyboard.press('Space');
+    await expect(cta(page)).toHaveAttribute('data-busy', 'true');
+    await page.keyboard.press('Escape');
+    await expect(cta(page)).toHaveAttribute('data-busy', 'false', { timeout: 3000 });
+  });
+
+  test('mode change, lock, reroll and swap', async ({ page }) => {
+    await setSettings(page, { speed: 'instant' });
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Caos total' }).click();
+    await expect(page.getByRole('button', { name: 'Caos total' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await spinAndWait(page);
+    const first = await page.locator('#machine .reel-name').first().textContent();
+    // Lock purple slot 1 through the card action sheet.
+    await page.locator('#machine .reel button[aria-haspopup="dialog"]').first().click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Bloquear' }).click();
+    await expect(page.locator('#machine .lock-badge')).toHaveCount(1);
+    await spinAndWait(page);
+    await expect(page.locator('#machine .reel-name').first()).toHaveText(first!);
+    // Reroll orange slot 2 — only that slot changes.
+    const before = await page.locator('#machine .reel-name').allTextContents();
+    await page.locator('#machine .reel button[aria-haspopup="dialog"]').nth(6).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Cambiar este Pokémon' }).click();
+    await expect(cta(page)).toHaveAttribute('data-busy', 'false');
+    await expect
+      .poll(async () => (await page.locator('#machine .reel-name').allTextContents())[6])
+      .not.toBe(before[6]);
+    const after = await page.locator('#machine .reel-name').allTextContents();
+    expect(after.filter((n, i) => n !== before[i])).toHaveLength(1);
+    // Swap column 3.
+    await page.locator('#machine .reel button[aria-haspopup="dialog"]').nth(2).click();
+    await page
+      .getByRole('dialog')
+      .getByRole('button', { name: 'Intercambiar con el otro equipo' })
+      .click();
+    const swapped = await page.locator('#machine .reel-name').allTextContents();
+    expect(swapped[2]).toBe(after[7]);
+    expect(swapped[7]).toBe(after[2]);
+  });
+
+  test('share modal: link reproduces the exact lineup', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await setSettings(page, { speed: 'instant' });
+    await page.goto('/');
+    await spinAndWait(page);
+    const names = await page.locator('#machine .reel-name').allTextContents();
+    await page.getByRole('button', { name: 'Compartir' }).click();
+    const link = await page.getByRole('dialog').locator('input[readonly]').inputValue();
+    expect(link).toMatch(/\?m=balanced&p=/);
+    await expect(
+      page.getByRole('dialog').getByRole('img', { name: /vista previa/i }),
+    ).toBeVisible();
+    const fresh = await context.newPage();
+    await fresh.goto(link);
+    await expect(fresh.locator('#machine .reel[data-state="revealed"]')).toHaveCount(10);
+    expect(await fresh.locator('#machine .reel-name').allTextContents()).toEqual(names);
+  });
+
+  test('history and favorites persist across reloads', async ({ page }) => {
+    await setSettings(page, { speed: 'instant' });
+    await page.goto('/');
+    await spinAndWait(page);
+    await page.getByRole('button', { name: 'Favoritos' }).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Guardar en favoritos' }).click();
+    await page.keyboard.press('Escape');
+    await page.reload();
+    await page.getByRole('button', { name: 'Historial' }).click();
+    await expect(page.getByRole('dialog').locator('li')).toHaveCount(1);
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'Favoritos' }).click();
+    await expect(page.getByRole('dialog').locator('li')).toHaveCount(1);
+  });
+
+  test('corrupted local storage does not break the app', async ({ page }) => {
+    const errors = collectConsoleErrors(page);
+    await page.addInitScript(() => {
+      localStorage.setItem('unitespin:v1:settings', '{broken');
+      localStorage.setItem('unitespin:v1:history', '[{"nope":1}]');
+    });
+    await page.goto('/');
+    await expect(cta(page)).toBeEnabled();
+    await expect(page.getByRole('status').filter({ hasText: /dañados/ })).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  test('language switch keeps the lineup', async ({ page }) => {
+    await setSettings(page, { speed: 'instant' });
+    await page.goto('/');
+    await spinAndWait(page);
+    const ids = () =>
+      page
+        .locator('#machine .reel')
+        .evaluateAll((els) => els.map((e) => e.getAttribute('data-pokemon')));
+    const before = await ids();
+    expect(before.every(Boolean)).toBe(true);
+    await page.getByRole('button', { name: /idioma/i }).click();
+    await expect(page.locator('h1')).toContainText('Let chance decide.');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(cta(page)).toHaveText(/generate again/i);
+    expect(await ids()).toEqual(before);
+  });
+
+  test('reduced motion: fade reveal, no reel travel', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await cta(page).click();
+    await expect(page.locator('#machine .reel[data-state="spinning"]').first()).toBeVisible();
+    const transforms = await page
+      .locator('#machine .reel-cell')
+      .evaluateAll((els) => els.map((e) => (e as HTMLElement).style.transform));
+    expect(
+      transforms.every(
+        (t) => t === '' || t === 'translate3d(0,0,0)' || t === 'translate3d(0px, 0px, 0px)',
+      ),
+    ).toBe(true);
+    await expect(cta(page)).toHaveAttribute('data-busy', 'false', { timeout: 4000 });
+  });
+
+  test('no horizontal scroll from 320 to 1920 px', async ({ page }) => {
+    for (const width of [320, 375, 390, 430, 768, 960, 1024, 1280, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/');
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow, `width ${width}`).toBeLessThanOrEqual(0);
+    }
+  });
+});

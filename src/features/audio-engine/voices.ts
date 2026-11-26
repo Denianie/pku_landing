@@ -1,0 +1,263 @@
+import type { TeamId } from '@/types/domain';
+
+/**
+ * Synthesised voice recipes. All original: oscillators, filtered noise and envelopes.
+ * Tonal material uses D major pentatonic so overlapping stops/reveals never clash.
+ * Deliberately avoids coin/jackpot/casino idioms.
+ */
+export interface VoiceContext {
+  ctx: AudioContext;
+  dest: AudioNode;
+  noise: AudioBuffer;
+  track: (node: AudioScheduledSourceNode) => void;
+}
+
+export type UiSound = 'select' | 'hover' | 'lock' | 'unlock' | 'share' | 'error' | 'open';
+
+const PENTA = [293.66, 329.63, 369.99, 440.0, 493.88]; // D4 E4 F#4 A4 B4
+
+function note(step: number, octave = 0): number {
+  const len = PENTA.length;
+  const o = Math.floor(step / len);
+  return PENTA[((step % len) + len) % len]! * 2 ** (o + octave);
+}
+
+function gainEnv(
+  vc: VoiceContext,
+  when: number,
+  attack: number,
+  peak: number,
+  decay: number,
+  dest = vc.dest,
+): GainNode {
+  const g = vc.ctx.createGain();
+  g.gain.setValueAtTime(0.0001, when);
+  g.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), when + attack);
+  g.gain.exponentialRampToValueAtTime(0.0001, when + attack + decay);
+  g.connect(dest);
+  return g;
+}
+
+function tone(
+  vc: VoiceContext,
+  when: number,
+  freq: number,
+  opts: {
+    type?: OscillatorType;
+    attack?: number;
+    peak?: number;
+    decay?: number;
+    glideTo?: number;
+    glide?: number;
+    detune?: number;
+  },
+) {
+  const {
+    type = 'sine',
+    attack = 0.004,
+    peak = 0.2,
+    decay = 0.2,
+    glideTo,
+    glide = 0.08,
+    detune = 0,
+  } = opts;
+  const osc = vc.ctx.createOscillator();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, when);
+  osc.detune.value = detune;
+  if (glideTo) osc.frequency.exponentialRampToValueAtTime(glideTo, when + glide);
+  const g = gainEnv(vc, when, attack, peak, decay);
+  osc.connect(g);
+  osc.start(when);
+  osc.stop(when + attack + decay + 0.05);
+  vc.track(osc);
+}
+
+function noiseBurst(
+  vc: VoiceContext,
+  when: number,
+  opts: {
+    filter: BiquadFilterType;
+    freq: number;
+    freqTo?: number;
+    q?: number;
+    attack?: number;
+    peak: number;
+    decay: number;
+  },
+) {
+  const src = vc.ctx.createBufferSource();
+  src.buffer = vc.noise;
+  const f = vc.ctx.createBiquadFilter();
+  f.type = opts.filter;
+  f.frequency.setValueAtTime(opts.freq, when);
+  if (opts.freqTo)
+    f.frequency.exponentialRampToValueAtTime(
+      opts.freqTo,
+      when + (opts.attack ?? 0.005) + opts.decay,
+    );
+  f.Q.value = opts.q ?? 1;
+  const g = gainEnv(vc, when, opts.attack ?? 0.003, opts.peak, opts.decay);
+  src.connect(f).connect(g);
+  const offset = (when * 7.31) % 0.8; // vary the noise segment
+  src.start(when, offset, (opts.attack ?? 0.003) + opts.decay + 0.05);
+  vc.track(src);
+}
+
+export const voices = {
+  /** 0.0–0.3 s: rising energy charge. */
+  activation(vc: VoiceContext, when: number, scale = 1) {
+    const dur = 0.3 * scale;
+    const osc = vc.ctx.createOscillator();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(110, when);
+    osc.frequency.exponentialRampToValueAtTime(440, when + dur);
+    const lp = vc.ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.Q.value = 6;
+    lp.frequency.setValueAtTime(300, when);
+    lp.frequency.exponentialRampToValueAtTime(3200, when + dur);
+    const g = vc.ctx.createGain();
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.exponentialRampToValueAtTime(0.09, when + dur * 0.7);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + dur + 0.12);
+    osc.connect(lp).connect(g).connect(vc.dest);
+    osc.start(when);
+    osc.stop(when + dur + 0.15);
+    vc.track(osc);
+    tone(vc, when, 73.42, { peak: 0.22, attack: 0.01, decay: 0.28, glideTo: 55, glide: 0.25 }); // D2 sub
+  },
+
+  /** Futuristic mechanical spin-up. */
+  reelStart(vc: VoiceContext, when: number) {
+    noiseBurst(vc, when, {
+      filter: 'bandpass',
+      freq: 700,
+      freqTo: 2600,
+      q: 2.5,
+      attack: 0.02,
+      peak: 0.12,
+      decay: 0.22,
+    });
+    tone(vc, when, 146.83, {
+      type: 'triangle',
+      peak: 0.12,
+      decay: 0.12,
+      glideTo: 293.66,
+      glide: 0.1,
+    });
+  },
+
+  /** Rhythmic pulse; pitch and level follow reel speed (falls during deceleration). */
+  tick(vc: VoiceContext, when: number, intensity: number) {
+    const i = Math.max(0.15, Math.min(1, intensity));
+    tone(vc, when, 900 + 900 * i, {
+      type: 'triangle',
+      attack: 0.001,
+      peak: 0.035 + 0.04 * i,
+      decay: 0.028,
+    });
+  },
+
+  /** Short digital impact when a reel locks in. Pitch rises through the stop cascade. */
+  stop(vc: VoiceContext, when: number, order: number, total: number) {
+    const gain = total > 1 ? 0.75 : 1;
+    tone(vc, when, 180, {
+      peak: 0.24 * gain,
+      attack: 0.002,
+      decay: 0.09,
+      glideTo: 70,
+      glide: 0.08,
+    });
+    noiseBurst(vc, when, { filter: 'highpass', freq: 2800, peak: 0.06 * gain, decay: 0.03 });
+    tone(vc, when + 0.004, note(order), { type: 'triangle', peak: 0.07 * gain, decay: 0.12 });
+  },
+
+  /** Brief confirmation as a Pokémon's name and role appear. */
+  reveal(vc: VoiceContext, when: number, order: number, team: TeamId, total: number) {
+    const idx = total > 1 ? order % 5 : 2;
+    const step = (team === 'purple' ? 5 : 6) + idx;
+    const f = note(step);
+    tone(vc, when, f, { peak: 0.085, attack: 0.005, decay: 0.2 });
+    tone(vc, when, f * 1.5, { peak: 0.03, attack: 0.008, decay: 0.16 });
+    tone(vc, when + 0.01, f * 4, { peak: 0.012, attack: 0.003, decay: 0.08 });
+  },
+
+  /** Original technological chord when a team's five reveals finish. */
+  teamComplete(vc: VoiceContext, when: number, team: TeamId) {
+    const chord =
+      team === 'purple' ? [146.83, 220.0, 293.66, 369.99] : [196.0, 246.94, 293.66, 440.0];
+    chord.forEach((f, i) =>
+      tone(vc, when + i * 0.012, f, { type: 'triangle', peak: 0.05, attack: 0.02, decay: 0.5 }),
+    );
+  },
+
+  /** Final stinger: quick arpeggio into a bright resolved chord with a soft noise swell. */
+  finale(vc: VoiceContext, when: number, scale = 1) {
+    const arp = [293.66, 369.99, 440.0, 587.33];
+    arp.forEach((f, i) =>
+      tone(vc, when + i * 0.045 * scale, f, { type: 'triangle', peak: 0.08 * scale, decay: 0.25 }),
+    );
+    const pad = [293.66, 369.99, 440.0, 554.37];
+    const t = when + 0.18 * scale;
+    pad.forEach((f) =>
+      tone(vc, t, f, { peak: 0.05 * scale, attack: 0.03, decay: 0.8 * scale, detune: 4 }),
+    );
+    noiseBurst(vc, when, {
+      filter: 'bandpass',
+      freq: 1800,
+      freqTo: 6000,
+      q: 0.8,
+      attack: 0.12,
+      peak: 0.03 * scale,
+      decay: 0.35,
+    });
+  },
+
+  uiConfirm(vc: VoiceContext, when: number) {
+    tone(vc, when, 587.33, { type: 'triangle', peak: 0.07, decay: 0.12 });
+    tone(vc, when + 0.06, 880, { type: 'triangle', peak: 0.06, decay: 0.16 });
+  },
+
+  ui(vc: VoiceContext, when: number, sound: UiSound) {
+    switch (sound) {
+      case 'select':
+        tone(vc, when, 659.25, { type: 'triangle', peak: 0.06, decay: 0.06 });
+        tone(vc, when + 0.05, 880, { type: 'triangle', peak: 0.055, decay: 0.1 });
+        break;
+      case 'hover':
+        tone(vc, when, 1760, { type: 'sine', peak: 0.012, attack: 0.002, decay: 0.03 });
+        break;
+      case 'lock':
+        noiseBurst(vc, when, { filter: 'bandpass', freq: 1600, q: 4, peak: 0.07, decay: 0.03 });
+        tone(vc, when, 1174.66, { type: 'square', peak: 0.025, decay: 0.04 });
+        tone(vc, when + 0.055, 783.99, { type: 'square', peak: 0.025, decay: 0.06 });
+        tone(vc, when + 0.055, 110, { peak: 0.12, decay: 0.08, glideTo: 70 });
+        break;
+      case 'unlock':
+        tone(vc, when, 783.99, { type: 'square', peak: 0.02, decay: 0.04 });
+        tone(vc, when + 0.05, 1174.66, { type: 'square', peak: 0.02, decay: 0.06 });
+        noiseBurst(vc, when + 0.05, { filter: 'highpass', freq: 3000, peak: 0.03, decay: 0.03 });
+        break;
+      case 'share':
+        tone(vc, when, 587.33, { peak: 0.06, decay: 0.15 });
+        tone(vc, when + 0.07, 880, { peak: 0.05, decay: 0.2 });
+        break;
+      case 'open':
+        noiseBurst(vc, when, {
+          filter: 'bandpass',
+          freq: 900,
+          freqTo: 2200,
+          q: 1.2,
+          attack: 0.02,
+          peak: 0.025,
+          decay: 0.12,
+        });
+        break;
+      case 'error':
+        tone(vc, when, 220, { type: 'triangle', peak: 0.07, decay: 0.12 });
+        tone(vc, when + 0.09, 207.65, { type: 'triangle', peak: 0.06, decay: 0.16 });
+        break;
+    }
+  },
+};

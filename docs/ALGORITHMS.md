@@ -1,0 +1,172 @@
+# Algorithms
+
+## 1. Random source
+
+`SeededRandom` (`team-generator/SeededRandomGenerator.ts`): cyrb128 hash of the seed string →
+sfc32 (32-bit, platform-independent), 12 warm-up draws. Integers by rejection sampling (no modulo
+bias); Fisher–Yates shuffle; weighted sampling without replacement by Efraimidis–Spirakis A-Res
+(`key = ln(u)/w`). Generation seed = `"<mode>:<seed>"`; reroll/swap derive independent streams
+(`…:reroll:<team>:<slot>:<n>`). Seeds are 8 chars from an unambiguous alphabet (crypto source).
+
+## 2. Mode strategies (`team-generator/modes.ts`)
+
+Each mode returns a **plan**: per-team pool, 5 slot specs (official `roles`, a `functional` role,
+or wildcard), optional weight function, objective (`balance` | `random`), candidate count / top-K,
+a composition rule (`enforce` | `prefer` | none, see §4), flags (mirror, force duplicates, ignore
+user filters) and context (e.g. drawn Draft rule, carry slot).
+
+| Mode                          | Pool                                                                                                                               | Slots                                                      | Objective                      |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------ |
+| Equilibrado                   | all                                                                                                                                | **functional**: jungle, tank, support, carry/mage, bruiser | balance 32 / top 4 · enforce   |
+| Caos total                    | all                                                                                                                                | any                                                        | random                         |
+| Solo <rol>                    | that role                                                                                                                          | any                                                        | random                         |
+| Fuerza ofensiva / Fortaleza   | 2 roles                                                                                                                            | alternating pairs + flex                                   | balance                        |
+| Velocidad extrema             | official Mobility ≥ 70th percentile                                                                                                | any                                                        | balance                        |
+| Meta / Tournament Picks       | top-20 presence                                                                                                                    | any, weight √presence + 0.5                                | balance                        |
+| Anti-Meta / Forgotten Legends | bottom-20 presence (eligible only)                                                                                                 | any                                                        | balance                        |
+| Meta vs Anti-Meta             | purple = meta pool, orange = anti pool                                                                                             | any                                                        | balance (asymmetric by design) |
+| Mirror                        | all                                                                                                                                | functional template; orange = purple                       | random · enforce               |
+| Protege al Carry              | non-Speedster                                                                                                                      | Attacker (carry), Supporter, Defender, Sup/Def, AR/Def/Sup | balance                        |
+| Desafío diario                | all (ignores bans/locks)                                                                                                           | balanced or a Draft rule drawn from the date               | balance                        |
+| Draft Challenge               | per rule (Melee vs Ranged, Physical vs Special, no Supporters, 2 Speedsters, 3 Attackers, Experts, Novices, all Ranged, forgotten) | per rule                                                   | balance                        |
+| Personalizado                 | allowed roles                                                                                                                      | quotas + wildcards; required picks placed alternately      | off / 32·top4 / 64·top2        |
+
+Availability: data requirements (≥ 30 ranked rows, ≥ 40 tournament games, ≥ 90 % coverage of
+stats/attributes/release dates) and pool feasibility (≥ 10 distinct, or ≥ 5 per team with
+cross-team duplicates).
+
+Composition rule per mode: **enforce** — Equilibrado, Mirror, the daily challenge's balanced rule,
+Custom «estricto»; **prefer** — Meta, Anti-Meta, Tournament Picks, Forgotten Legends, Meta vs
+Anti-Meta, Custom «normal»; **none** (themed on purpose) — Caos, Solo <rol>, Fuerza ofensiva,
+Fortaleza, Velocidad extrema (its pool is mostly junglers), Protege al Carry, Draft Challenge rules.
+Without the competitive model (unit-test fixtures) Equilibrado falls back to the official
+one-of-each-role template.
+
+## 3. Candidate construction (`TeamGenerator.buildCandidate`)
+
+1. Place locks (and Custom's required picks) at their slots; assign each locked member the most
+   specific matching slot spec.
+2. Repeatedly fill the open slot with the **fewest legal options** (minimum-remaining-values),
+   ties by slot order — scarce roles are never starved by earlier picks.
+3. Options = team pool ∩ spec (official roles, or Pokémon that **play** the functional role: primary
+   role or membership ≥ 0.4) − own team − (other team unless duplicates allowed). The admitted
+   pool per (pool, spec) is memoised. If empty, relax the spec (warning `role-template-relaxed`);
+   if still empty → `insufficient-pool` with suggestions.
+4. With a composition rule, a **jungle guard** filters the options while filling: a team that
+   already has a farm-hungry jungler (jungle membership ≥ 0.5) gets no second one, and a team's last
+   open slot goes to someone who can jungle (≥ 0.25) if nobody can yet. It never empties the
+   options.
+5. Weighted or uniform pick.
+   For `balance` objectives, N candidates are scored by the balancer, sorted (stable), and one of the
+   top-K is chosen at random: quality without always returning the same teams. Attempt counts are
+   fixed per mode (seed-determinism); a 250 ms guard stops pathological cases with a warning.
+   With a composition rule, only **acceptable** candidates are ranked (no critical issue; in
+   `enforce` also a fit ≥ the 10th percentile of real pro teams). The search continues past N
+   (up to 6×N for enforce, 3×N for prefer) only while fewer than top-K acceptable candidates
+   exist; if none is found the best candidate is kept with warning `composition-relaxed`.
+
+Reroll keeps the slot's role in templated modes — in functional templates, the functional role
+the member plays **in its team** — and, with a composition rule, prefers replacements that leave
+the team acceptable. It redraws from the same pool (mirror rerolls both teams). Swap exchanges a
+column only if each Pokémon is legal in the destination team's pool.
+
+## 4. Functional roles, composition and balanceScore
+
+### 4.1 Why official roles are not enough
+
+Official labels describe kits, not jobs. Urshifu is an _All-Rounder_ and Talonflame a
+_Speedster_, so the old one-of-each-role template happily put both in one team — but both are
+farm-hungry junglers that need the jungle to hit their level-5 spike before the first lane
+objectives (Altaria/Swablu at 8:50 on Theia Sky Ruins). One of them is starved and the team
+snowballs behind. The same happens with every **pseudo-role**: Defenders that play support
+(Vaporeon), Supporters that are the team's frontline (Mr. Mime, Wigglytuff), Attackers and
+All-Rounders that jungle (Greninja, Glaceon, Scizor, Pawmot, Mimikyu, Ceruledge…). The full list,
+with every Pokémon's numbers, is generated in `docs/reports/competitive-model-report.md` and
+`docs/research/pokemon-playstyle.md`.
+
+### 4.2 Learning functional roles from every pro game (`scripts/build-competitive-model.ts`)
+
+- **Data**: every Liquipedia game with 5+5 picks since launch — 2,975 games from 86 tournaments,
+  2022-01-23 → 2026-09-27 (Liquipedia has no 2021 picks). Each game weighs `0.5^(age/365 days)`.
+- **Roles**: jungle (J), tank (T), support (S), carry/mage (C), bruiser (B). Each Pokémon has a
+  membership vector θ (sums to 1).
+- **Model**: a pro team is a mixture over role compositions π (counts per role, e.g. 1-1-1-1-1);
+  P(team) = Σ_compositions π(c) · Σ_assignments consistent with c · Π θ_member(role). EM learns θ
+  and π jointly (60 iterations). Learned π: **1-1-1-1-1 in 91.0 %** of pro teams, 1-1-1-0-2 in
+  7.8 %, the rest < 1 %.
+- **Prior** (8 pseudo-team-games, keeps Pokémon with few pro games sensible): official role (0.4),
+  unite-db build labels (0.4: Tank / Support·Protector·Utility·Disrupter / Damage, split by range),
+  official stat chart (0.2) for the lane roles; jungle share from Game8 lane stars (J² / ΣL²), and,
+  only while pro evidence is thin (fading to 0 at 20 team-games), the guides' recommended lane.
+- **Validation** (train ≤ 2025, test = the 600 games of 2026): mean log-likelihood per team
+  **−2.340** with learned roles vs −2.655 kit prior only vs −2.668 official roles. Pros avoid
+  combining two Pokémon of the same learned role (same-team lift **0.39**) more than two of the
+  same official role (0.47). Feeding guide lanes into the prior of well-documented Pokémon made the
+  test fit worse (−2.375), which is why guides only count for new releases.
+
+### 4.3 Team composition (`team-balancer/CompositionModel.ts`)
+
+For a 5-Pokémon lineup the model returns:
+
+- **fit** = P(team) / max π (0..1) and **coherence** = percentile of that fit among the 5,950 real
+  pro team-games (stored as 41 quantiles) — "more coherent than X % of pro teams";
+- the most likely **assignment** (which functional role each member plays _in this team_: a
+  jungle/bruiser flex next to a real jungler plays bruiser);
+- **issues**: `jungle-conflict` (≥ 2 members with jungle membership ≥ 0.5, critical), `no-jungler`
+  (best jungle membership < 0.25, critical), `duplicate-role` (expected count ≥ 1.75 of a lane role),
+  `missing-role` (no tank or no support, expected count < 0.3).
+
+### 4.4 balanceScore (`team-balancer/TeamBalancer.ts`)
+
+Similarity heuristic in 0–100, **not a win probability**.
+
+| Component   | Weight | Similarity (0–1)                                                             | Data                              |
+| ----------- | -----: | ---------------------------------------------------------------------------- | --------------------------------- |
+| Composition |   0.25 | 1 − \|coherence A − coherence B\|                                            | pro compositions (model)          |
+| Roles       |   0.15 | 1 − L1(expected functional-role counts)/10 (official labels without a model) | functional roles (model)          |
+| Strength    |   0.20 | 1 − min(1, \|mean power A − B\| / 0.30); ranked WR (4 pp) without a model    | ranked WR + pro WR + pro presence |
+| Tempo       |   0.10 | 1 − min(1, \|mean early power A − B\| / 0.25)                                | guides + unite-db unlock levels   |
+| Offense     |   0.08 | 1 − min(1, \|Σa − Σb\| / 7.5) on the official Offense rating                 | official chart                    |
+| Defense     |   0.08 | same on Endurance                                                            | official chart                    |
+| Utility     |   0.07 | same on Support                                                              | official chart                    |
+| Mobility    |   0.07 | same on Mobility                                                             | official chart                    |
+
+- **Power** (per Pokémon, 0..1): mean of three percentiles — current ranked win rate (UNITE API),
+  pro win rate (half-life 180 days, shrunk to 50 % with 20 pseudo-games, ≥ 3 games) and pro
+  presence (picks + bans over games played ≥ 30 days after release, ≥ 30 such games). A missing
+  metric counts as the median (0.5).
+- **Early power** (per member): guides' early game (strong 0.85 · average 0.6 · weak 0.35), else the
+  first move-upgrade level (≤ 3: 0.75, 4: 0.65, 5: 0.55, 6: 0.45, ≥ 7: 0.4). A member with jungle
+  membership ≥ 0.5 that this lineup does **not** assign to the jungle is farm-starved: × 0.55
+  (high farm dependency, the default), 0.7 (medium) or 0.8 (low). These mappings are heuristics.
+- **Critical cap**: if exactly one team has a critical issue (two junglers, or none), the score is
+  capped at **45** (asymmetric challenge) and the UI says why. Symmetric issues are not capped (the
+  matchup is still even).
+
+Team axis sums use per-member means × 5, and a component counts only if ≥ 4 members per team have
+data. Missing components are **dropped and weights renormalised** (missing data never penalises).
+Labels: ≥ 85 muy equilibrado · ≥ 70 equilibrado · ≥ 50 moderado · < 50 desafío asimétrico. The UI
+shows the label, per-criterion levels and a «Cómo juega cada equipo» section (role each member
+plays, coherence percentile, issues). Results per mode: `docs/reports/statistical-report.md`.
+
+## 5. Spin choreography (`animation-engine/timeline.ts`)
+
+Cinematic (4.5 s): reels start 0.14–0.26 s (activation 0–0.3 s); accelerate 0.5 s (ease-in quad);
+cruise ~15 cells/s; stops at 2.08 + 0.27·column (+0.11 for orange) → 2.08–3.27 s, never two within
+60 ms; deceleration 0.95 s with easeOutBack (c1 = 0.8 → ≤ 0.15-cell mechanical overshoot); reveals
+3.32–3.97 s (purple row sweep, then orange); team chords; `spin:complete` at 4.02 s; controls at
+4.5 s. Fast: 1.8 s. Instant: 0 s. Reduced motion: fades 0.45–1.4 s, no travel. Reroll: one reel,
+fast profile (~1 s).
+Per reel, `distance` (integer cells) is solved from the profile so the reel lands exactly on its
+target cell: `V = D / (accel/3 + cruise + decel/(c1+3))`; velocity is continuous at every joint
+(unit-tested). Ticks = integer-cell crossings of the longest-running reel, ≥ 55 ms apart, so the
+pulse slows naturally while decelerating.
+
+## 6. Audio scheduling (`audio-engine/AudioEngine.ts`)
+
+After a gesture unlocks the AudioContext, `t0` is fixed and the whole timeline is scheduled at once:
+`when = perfToContext(t0 + at + visualLatency)`, where `perfToContext` uses
+`getOutputTimestamp()` (output-latency aware) and `visualLatency` ≈ one frame. Master chain:
+gain → DynamicsCompressor (limiter). Each spin has its own bus so skip/cancel/mute fade it in
+40 ms and stop every pending source. Tonal material is D-major pentatonic so overlapping stops and
+reveals never clash. Measured offset: `docs/reports/av-sync-report.md`.

@@ -1,0 +1,3212 @@
+{
+  "accessedAt": "2026-11-26",
+  "referencePeriod": "2026-10 (October 2026). IMPORTANT: none of the datasets below covers exactly October 2026; see each dataset's period fields and competitive-notes.md.",
+  "ranked": {
+    "source": "UNITE API (uniteapi.dev) - \"Pokemon Meta Statistics\" page (unofficial, fan-run aggregator)",
+    "url": "https://uniteapi.dev/en/meta",
+    "periodCovered": "2026-11-02 to 2026-11-09 (weekly snapshot, as displayed on 2026-11-26). NOT October 2026: no October snapshot could be obtained.",
+    "rankTier": "Not stated on the page (unknown). The site does not say which ranks/modes are included.",
+    "sampleSize": 83055,
+    "gameVersion": "Vortex of Astral Thunder (live 2026-10-13 07:00 UTC until Echoes of Aeos on 2026-11-12 04:00 UTC); inferred from the snapshot dates. Official version number not published.",
+    "methodology": "Page header: \"Data from Nov 2, 2026 to Nov 9, 2026 (83,055 games analyzed)\". Site text describes a \"weekly meta analysis\" whose values \"refresh every week when the next snapshot is generated\". Rates are percentages. Pick rates sum to 999.7%, consistent with pickRate = % of analyzed games in which the Pokemon was picked by either team (10 picks per game). Win rate = % of those games won. Ban rates sum to 272.2% (about 2.7 bans per analyzed game), so ban-rate denominator / mix of draft and non-draft games is undocumented. Values captured by rendering the public page in a browser (table loads client-side) and reading the table; 102 rows, all roles.",
+    "limitations": "Not the October 2026 reference period (snapshot is Nov 2-9, 2026, the only one shown; the site offers no period selector). Wayback Machine has no captures of uniteapi.dev/meta between 2026-09 and 2026-11 (CDX query returned nothing; latest captures 2026-04-15) and the Archive was partially offline on 2026-11-26. As of 2026-11-26 the snapshot had not been refreshed for ~17 days. Rank tier, regions, and queue types included are not documented. Third-party data derived from match histories, not official. The page also shows week-over-week deltas, not captured here. Jolteon and Flareon were released 2026-10-13, so they were new during this window.",
+    "rows": [
+      {
+        "name": "Toxtricity",
+        "pickRate": 36.4,
+        "winRate": 53.7,
+        "banRate": 51.5
+      },
+      {
+        "name": "Mega Mewtwo X",
+        "pickRate": 13.4,
+        "winRate": 53.7,
+        "banRate": 1.2
+      },
+      {
+        "name": "Galarian Rapidash",
+        "pickRate": 3.7,
+        "winRate": 53.6,
+        "banRate": 0.3
+      },
+      {
+        "name": "Falinks",
+        "pickRate": 1.4,
+        "winRate": 53.0,
+        "banRate": 0.1
+      },
+      {
+        "name": "Duraludon",
+        "pickRate": 3.2,
+        "winRate": 52.8,
+        "banRate": 0.2
+      },
+      {
+        "name": "Palkia",
+        "pickRate": 7.5,
+        "winRate": 52.7,
+        "banRate": 0.5
+      },
+      {
+        "name": "Tyranitar",
+        "pickRate": 2.5,
+        "winRate": 52.1,
+        "banRate": 0.1
+      },
+      {
+        "name": "Tsareena",
+        "pickRate": 7.0,
+        "winRate": 52.0,
+        "banRate": 0.3
+      },
+      {
+        "name": "Darkrai",
+        "pickRate": 5.9,
+        "winRate": 51.9,
+        "banRate": 5.1
+      },
+      {
+        "name": "Gengar",
+        "pickRate": 9.2,
+        "winRate": 51.8,
+        "banRate": 1.7
+      },
+      {
+        "name": "Empoleon",
+        "pickRate": 3.8,
+        "winRate": 51.8,
+        "banRate": 0.2
+      },
+      {
+        "name": "Sirfetch'd",
+        "pickRate": 8.3,
+        "winRate": 51.7,
+        "banRate": 0.7
+      },
+      {
+        "name": "Tinkaton",
+        "pickRate": 3.4,
+        "winRate": 51.7,
+        "banRate": 0.1
+      },
+      {
+        "name": "Dragonite",
+        "pickRate": 4.7,
+        "winRate": 51.6,
+        "banRate": 0.2
+      },
+      {
+        "name": "Slowbro",
+        "pickRate": 21.3,
+        "winRate": 51.6,
+        "banRate": 4.8
+      },
+      {
+        "name": "Mega Charizard Y",
+        "pickRate": 3.7,
+        "winRate": 51.5,
+        "banRate": 1.2
+      },
+      {
+        "name": "Dhelmise",
+        "pickRate": 3.0,
+        "winRate": 51.4,
+        "banRate": 0.1
+      },
+      {
+        "name": "Dragapult",
+        "pickRate": 13.9,
+        "winRate": 51.4,
+        "banRate": 2.0
+      },
+      {
+        "name": "Garchomp",
+        "pickRate": 5.7,
+        "winRate": 51.4,
+        "banRate": 0.1
+      },
+      {
+        "name": "Miraidon",
+        "pickRate": 8.9,
+        "winRate": 51.4,
+        "banRate": 2.5
+      },
+      {
+        "name": "Gyarados",
+        "pickRate": 2.6,
+        "winRate": 51.1,
+        "banRate": 0.1
+      },
+      {
+        "name": "Greninja",
+        "pickRate": 25.0,
+        "winRate": 51.1,
+        "banRate": 1.6
+      },
+      {
+        "name": "Latias",
+        "pickRate": 6.5,
+        "winRate": 51.1,
+        "banRate": 0.1
+      },
+      {
+        "name": "Greedent",
+        "pickRate": 2.7,
+        "winRate": 51.0,
+        "banRate": 0.1
+      },
+      {
+        "name": "Ho-Oh",
+        "pickRate": 4.6,
+        "winRate": 51.0,
+        "banRate": 0.3
+      },
+      {
+        "name": "Blaziken",
+        "pickRate": 9.2,
+        "winRate": 51.0,
+        "banRate": 0.3
+      },
+      {
+        "name": "Wigglytuff",
+        "pickRate": 6.6,
+        "winRate": 50.9,
+        "banRate": 1.3
+      },
+      {
+        "name": "Jolteon",
+        "pickRate": 26.8,
+        "winRate": 50.9,
+        "banRate": 46.4
+      },
+      {
+        "name": "Feraligatr",
+        "pickRate": 3.3,
+        "winRate": 50.9,
+        "banRate": 0.7
+      },
+      {
+        "name": "Crustle",
+        "pickRate": 10.9,
+        "winRate": 50.8,
+        "banRate": 0.4
+      },
+      {
+        "name": "Mega Gyarados",
+        "pickRate": 1.7,
+        "winRate": 50.8,
+        "banRate": 0.3
+      },
+      {
+        "name": "Urshifu",
+        "pickRate": 9.8,
+        "winRate": 50.7,
+        "banRate": 5.1
+      },
+      {
+        "name": "Solgaleo",
+        "pickRate": 5.1,
+        "winRate": 50.7,
+        "banRate": 2.7
+      },
+      {
+        "name": "Reshiram",
+        "pickRate": 2.6,
+        "winRate": 50.6,
+        "banRate": 0.3
+      },
+      {
+        "name": "Zacian",
+        "pickRate": 7.8,
+        "winRate": 50.6,
+        "banRate": 4.3
+      },
+      {
+        "name": "Scizor",
+        "pickRate": 14.0,
+        "winRate": 50.5,
+        "banRate": 1.2
+      },
+      {
+        "name": "Mega Charizard X",
+        "pickRate": 12.4,
+        "winRate": 50.5,
+        "banRate": 13.0
+      },
+      {
+        "name": "Cramorant",
+        "pickRate": 5.2,
+        "winRate": 50.5,
+        "banRate": 0.2
+      },
+      {
+        "name": "Ceruledge",
+        "pickRate": 13.1,
+        "winRate": 50.4,
+        "banRate": 0.4
+      },
+      {
+        "name": "Trevenant",
+        "pickRate": 11.1,
+        "winRate": 50.3,
+        "banRate": 0.5
+      },
+      {
+        "name": "Mimikyu",
+        "pickRate": 10.8,
+        "winRate": 50.3,
+        "banRate": 1.4
+      },
+      {
+        "name": "Absol",
+        "pickRate": 12.2,
+        "winRate": 50.3,
+        "banRate": 0.7
+      },
+      {
+        "name": "Charizard",
+        "pickRate": 4.4,
+        "winRate": 50.2,
+        "banRate": 0.4
+      },
+      {
+        "name": "Delphox",
+        "pickRate": 8.8,
+        "winRate": 50.2,
+        "banRate": 0.2
+      },
+      {
+        "name": "Psyduck",
+        "pickRate": 10.2,
+        "winRate": 50.2,
+        "banRate": 3.3
+      },
+      {
+        "name": "Metagross",
+        "pickRate": 4.5,
+        "winRate": 50.2,
+        "banRate": 0.1
+      },
+      {
+        "name": "Blastoise",
+        "pickRate": 22.9,
+        "winRate": 50.2,
+        "banRate": 8.3
+      },
+      {
+        "name": "Meganium",
+        "pickRate": 3.0,
+        "winRate": 50.1,
+        "banRate": 0.2
+      },
+      {
+        "name": "Snorlax",
+        "pickRate": 20.5,
+        "winRate": 50.1,
+        "banRate": 1.9
+      },
+      {
+        "name": "Dodrio",
+        "pickRate": 5.2,
+        "winRate": 50.1,
+        "banRate": 0.5
+      },
+      {
+        "name": "Machamp",
+        "pickRate": 9.7,
+        "winRate": 50.1,
+        "banRate": 0.8
+      },
+      {
+        "name": "Mega Mewtwo Y",
+        "pickRate": 8.2,
+        "winRate": 50.1,
+        "banRate": 0.7
+      },
+      {
+        "name": "Zoroark",
+        "pickRate": 19.5,
+        "winRate": 50.0,
+        "banRate": 8.7
+      },
+      {
+        "name": "Lapras",
+        "pickRate": 13.3,
+        "winRate": 50.0,
+        "banRate": 0.4
+      },
+      {
+        "name": "Eldegoss",
+        "pickRate": 9.6,
+        "winRate": 50.0,
+        "banRate": 0.1
+      },
+      {
+        "name": "Armarouge",
+        "pickRate": 2.8,
+        "winRate": 50.0,
+        "banRate": 0.1
+      },
+      {
+        "name": "Meowscarada",
+        "pickRate": 5.1,
+        "winRate": 50.0,
+        "banRate": 0.2
+      },
+      {
+        "name": "Quaquaval",
+        "pickRate": 4.0,
+        "winRate": 50.0,
+        "banRate": 0.1
+      },
+      {
+        "name": "Zapdos",
+        "pickRate": 7.7,
+        "winRate": 50.0,
+        "banRate": 1.1
+      },
+      {
+        "name": "Decidueye",
+        "pickRate": 32.2,
+        "winRate": 49.9,
+        "banRate": 4.3
+      },
+      {
+        "name": "Hoopa",
+        "pickRate": 5.4,
+        "winRate": 49.9,
+        "banRate": 0.2
+      },
+      {
+        "name": "Pawmot",
+        "pickRate": 3.5,
+        "winRate": 49.9,
+        "banRate": 0.2
+      },
+      {
+        "name": "Mr. Mime",
+        "pickRate": 6.4,
+        "winRate": 49.9,
+        "banRate": 0.5
+      },
+      {
+        "name": "Latios",
+        "pickRate": 14.1,
+        "winRate": 49.9,
+        "banRate": 2.9
+      },
+      {
+        "name": "Mega Lucario",
+        "pickRate": 7.2,
+        "winRate": 49.9,
+        "banRate": 0.3
+      },
+      {
+        "name": "Mew",
+        "pickRate": 9.9,
+        "winRate": 49.8,
+        "banRate": 1.1
+      },
+      {
+        "name": "Chandelure",
+        "pickRate": 3.3,
+        "winRate": 49.7,
+        "banRate": 0.1
+      },
+      {
+        "name": "Gardevoir",
+        "pickRate": 12.5,
+        "winRate": 49.7,
+        "banRate": 0.4
+      },
+      {
+        "name": "Suicune",
+        "pickRate": 12.7,
+        "winRate": 49.6,
+        "banRate": 2.9
+      },
+      {
+        "name": "Aegislash",
+        "pickRate": 6.5,
+        "winRate": 49.4,
+        "banRate": 0.2
+      },
+      {
+        "name": "Blissey",
+        "pickRate": 12.6,
+        "winRate": 49.3,
+        "banRate": 3.1
+      },
+      {
+        "name": "Pikachu",
+        "pickRate": 25.5,
+        "winRate": 49.3,
+        "banRate": 5.1
+      },
+      {
+        "name": "Meowth",
+        "pickRate": 5.9,
+        "winRate": 49.3,
+        "banRate": 2.7
+      },
+      {
+        "name": "Azumarill",
+        "pickRate": 9.4,
+        "winRate": 49.2,
+        "banRate": 0.4
+      },
+      {
+        "name": "Alolan Ninetales",
+        "pickRate": 10.8,
+        "winRate": 49.1,
+        "banRate": 0.5
+      },
+      {
+        "name": "Cinderace",
+        "pickRate": 21.6,
+        "winRate": 49.1,
+        "banRate": 1.8
+      },
+      {
+        "name": "Typhlosion",
+        "pickRate": 4.8,
+        "winRate": 49.1,
+        "banRate": 0.4
+      },
+      {
+        "name": "Clefable",
+        "pickRate": 9.8,
+        "winRate": 49.1,
+        "banRate": 6.9
+      },
+      {
+        "name": "Articuno",
+        "pickRate": 6.0,
+        "winRate": 49.0,
+        "banRate": 0.6
+      },
+      {
+        "name": "Sylveon",
+        "pickRate": 12.6,
+        "winRate": 49.0,
+        "banRate": 0.3
+      },
+      {
+        "name": "Skeledirge",
+        "pickRate": 6.5,
+        "winRate": 49.0,
+        "banRate": 0.4
+      },
+      {
+        "name": "Talonflame",
+        "pickRate": 14.0,
+        "winRate": 49.0,
+        "banRate": 1.6
+      },
+      {
+        "name": "Inteleon",
+        "pickRate": 14.9,
+        "winRate": 48.9,
+        "banRate": 4.8
+      },
+      {
+        "name": "Vaporeon",
+        "pickRate": 9.5,
+        "winRate": 48.8,
+        "banRate": 0.5
+      },
+      {
+        "name": "Zeraora",
+        "pickRate": 12.2,
+        "winRate": 48.8,
+        "banRate": 1.5
+      },
+      {
+        "name": "Espeon",
+        "pickRate": 26.5,
+        "winRate": 48.7,
+        "banRate": 0.9
+      },
+      {
+        "name": "Alolan Raichu",
+        "pickRate": 7.5,
+        "winRate": 48.6,
+        "banRate": 0.8
+      },
+      {
+        "name": "Buzzwole",
+        "pickRate": 14.7,
+        "winRate": 48.5,
+        "banRate": 1.0
+      },
+      {
+        "name": "Venusaur",
+        "pickRate": 18.5,
+        "winRate": 48.5,
+        "banRate": 1.2
+      },
+      {
+        "name": "Glaceon",
+        "pickRate": 12.6,
+        "winRate": 48.5,
+        "banRate": 0.6
+      },
+      {
+        "name": "Mamoswine",
+        "pickRate": 15.0,
+        "winRate": 48.4,
+        "banRate": 0.5
+      },
+      {
+        "name": "Yveltal",
+        "pickRate": 3.9,
+        "winRate": 48.1,
+        "banRate": 0.5
+      },
+      {
+        "name": "Umbreon",
+        "pickRate": 14.8,
+        "winRate": 48.1,
+        "banRate": 2.0
+      },
+      {
+        "name": "Goodra",
+        "pickRate": 5.0,
+        "winRate": 48.0,
+        "banRate": 0.1
+      },
+      {
+        "name": "Comfey",
+        "pickRate": 11.4,
+        "winRate": 47.6,
+        "banRate": 6.9
+      },
+      {
+        "name": "Flareon",
+        "pickRate": 17.6,
+        "winRate": 47.3,
+        "banRate": 26.3
+      },
+      {
+        "name": "Lucario",
+        "pickRate": 9.3,
+        "winRate": 47.0,
+        "banRate": 0.2
+      },
+      {
+        "name": "Alcremie",
+        "pickRate": 3.6,
+        "winRate": 46.8,
+        "banRate": 0.2
+      },
+      {
+        "name": "Sableye",
+        "pickRate": 7.5,
+        "winRate": 46.5,
+        "banRate": 3.0
+      },
+      {
+        "name": "Moltres",
+        "pickRate": 1.5,
+        "winRate": 46.4,
+        "banRate": 0.2
+      },
+      {
+        "name": "Leafeon",
+        "pickRate": 8.4,
+        "winRate": 46.3,
+        "banRate": 0.4
+      },
+      {
+        "name": "Morpeko",
+        "pickRate": 1.8,
+        "winRate": 43.0,
+        "banRate": 2.3
+      }
+    ]
+  },
+  "tournaments": [
+    {
+      "name": "Pokemon UNITE World Championship 2026",
+      "url": "https://liquipedia.net/pokemon/Pokemon_UNITE_World_Championship/2026/Statistics",
+      "tier": "Liquipedia Tier 1 (Premier; official Play! Pokemon World Championships)",
+      "region": "International (San Francisco, USA; Moscone Center / Chase Center)",
+      "startDate": "2026-08-28",
+      "endDate": "2026-08-30",
+      "gamesPlayed": 84,
+      "rows": [
+        {
+          "name": "Blastoise",
+          "picks": 48,
+          "bans": 16,
+          "wins": 18,
+          "losses": 30
+        },
+        {
+          "name": "Mew",
+          "picks": 44,
+          "bans": 27,
+          "wins": 22,
+          "losses": 22
+        },
+        {
+          "name": "Psyduck",
+          "picks": 44,
+          "bans": 16,
+          "wins": 22,
+          "losses": 22
+        },
+        {
+          "name": "Snorlax",
+          "picks": 42,
+          "bans": 22,
+          "wins": 19,
+          "losses": 23
+        },
+        {
+          "name": "Zacian",
+          "picks": 38,
+          "bans": 34,
+          "wins": 19,
+          "losses": 19
+        },
+        {
+          "name": "Sirfetch'd",
+          "picks": 36,
+          "bans": 13,
+          "wins": 23,
+          "losses": 13
+        },
+        {
+          "name": "Espeon",
+          "picks": 32,
+          "bans": 15,
+          "wins": 13,
+          "losses": 19
+        },
+        {
+          "name": "Eldegoss",
+          "picks": 31,
+          "bans": 6,
+          "wins": 17,
+          "losses": 14
+        },
+        {
+          "name": "Urshifu",
+          "picks": 29,
+          "bans": 11,
+          "wins": 17,
+          "losses": 12
+        },
+        {
+          "name": "Quaquaval",
+          "picks": 22,
+          "bans": 1,
+          "wins": 9,
+          "losses": 13
+        },
+        {
+          "name": "Yveltal",
+          "picks": 20,
+          "bans": 11,
+          "wins": 13,
+          "losses": 7
+        },
+        {
+          "name": "Alolan Raichu",
+          "picks": 20,
+          "bans": 3,
+          "wins": 12,
+          "losses": 8
+        },
+        {
+          "name": "Clefable",
+          "picks": 20,
+          "bans": 4,
+          "wins": 10,
+          "losses": 10
+        },
+        {
+          "name": "Blaziken",
+          "picks": 19,
+          "bans": 4,
+          "wins": 9,
+          "losses": 10
+        },
+        {
+          "name": "Miraidon",
+          "picks": 19,
+          "bans": 0,
+          "wins": 8,
+          "losses": 11
+        },
+        {
+          "name": "Crustle",
+          "picks": 18,
+          "bans": 2,
+          "wins": 12,
+          "losses": 6
+        },
+        {
+          "name": "Hoopa",
+          "picks": 18,
+          "bans": 7,
+          "wins": 6,
+          "losses": 12
+        },
+        {
+          "name": "Feraligatr",
+          "picks": 17,
+          "bans": 52,
+          "wins": 8,
+          "losses": 9
+        },
+        {
+          "name": "Umbreon",
+          "picks": 16,
+          "bans": 15,
+          "wins": 12,
+          "losses": 4
+        },
+        {
+          "name": "Mimikyu",
+          "picks": 13,
+          "bans": 8,
+          "wins": 11,
+          "losses": 2
+        },
+        {
+          "name": "Blissey",
+          "picks": 12,
+          "bans": 51,
+          "wins": 8,
+          "losses": 4
+        },
+        {
+          "name": "Mega Lucario",
+          "picks": 12,
+          "bans": 7,
+          "wins": 7,
+          "losses": 5
+        },
+        {
+          "name": "Typhlosion",
+          "picks": 12,
+          "bans": 1,
+          "wins": 7,
+          "losses": 5
+        },
+        {
+          "name": "Mamoswine",
+          "picks": 12,
+          "bans": 1,
+          "wins": 6,
+          "losses": 6
+        },
+        {
+          "name": "Machamp",
+          "picks": 12,
+          "bans": 20,
+          "wins": 4,
+          "losses": 8
+        },
+        {
+          "name": "Mewtwo Y",
+          "picks": 11,
+          "bans": 0,
+          "wins": 8,
+          "losses": 3
+        },
+        {
+          "name": "Buzzwole",
+          "picks": 11,
+          "bans": 4,
+          "wins": 6,
+          "losses": 5
+        },
+        {
+          "name": "Galarian Rapidash",
+          "picks": 11,
+          "bans": 14,
+          "wins": 6,
+          "losses": 5
+        },
+        {
+          "name": "Tsareena",
+          "picks": 11,
+          "bans": 19,
+          "wins": 6,
+          "losses": 5
+        },
+        {
+          "name": "Mega Charizard X",
+          "picks": 11,
+          "bans": 8,
+          "wins": 3,
+          "losses": 8
+        },
+        {
+          "name": "Scizor",
+          "picks": 11,
+          "bans": 13,
+          "wins": 3,
+          "losses": 8
+        },
+        {
+          "name": "Metagross",
+          "picks": 10,
+          "bans": 0,
+          "wins": 5,
+          "losses": 5
+        },
+        {
+          "name": "Lucario",
+          "picks": 10,
+          "bans": 0,
+          "wins": 3,
+          "losses": 7
+        },
+        {
+          "name": "Zoroark",
+          "picks": 9,
+          "bans": 7,
+          "wins": 5,
+          "losses": 4
+        },
+        {
+          "name": "Palkia",
+          "picks": 9,
+          "bans": 2,
+          "wins": 3,
+          "losses": 6
+        },
+        {
+          "name": "Meganium",
+          "picks": 8,
+          "bans": 0,
+          "wins": 3,
+          "losses": 5
+        },
+        {
+          "name": "Leafeon",
+          "picks": 8,
+          "bans": 3,
+          "wins": 1,
+          "losses": 7
+        },
+        {
+          "name": "Trevenant",
+          "picks": 7,
+          "bans": 0,
+          "wins": 5,
+          "losses": 2
+        },
+        {
+          "name": "Latias",
+          "picks": 6,
+          "bans": 0,
+          "wins": 5,
+          "losses": 1
+        },
+        {
+          "name": "Latios",
+          "picks": 6,
+          "bans": 1,
+          "wins": 4,
+          "losses": 2
+        },
+        {
+          "name": "Mr. Mime",
+          "picks": 6,
+          "bans": 0,
+          "wins": 4,
+          "losses": 2
+        },
+        {
+          "name": "Suicune",
+          "picks": 6,
+          "bans": 0,
+          "wins": 4,
+          "losses": 2
+        },
+        {
+          "name": "Dhelmise",
+          "picks": 6,
+          "bans": 0,
+          "wins": 3,
+          "losses": 3
+        },
+        {
+          "name": "Comfey",
+          "picks": 6,
+          "bans": 42,
+          "wins": 2,
+          "losses": 4
+        },
+        {
+          "name": "Talonflame",
+          "picks": 6,
+          "bans": 0,
+          "wins": 1,
+          "losses": 5
+        },
+        {
+          "name": "Cinderace",
+          "picks": 5,
+          "bans": 2,
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "name": "Skeledirge",
+          "picks": 5,
+          "bans": 4,
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "name": "Zapdos",
+          "picks": 5,
+          "bans": 0,
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "name": "Garchomp",
+          "picks": 4,
+          "bans": 10,
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "name": "Aegislash",
+          "picks": 4,
+          "bans": 0,
+          "wins": 2,
+          "losses": 2
+        },
+        {
+          "name": "Dodrio",
+          "picks": 4,
+          "bans": 3,
+          "wins": 2,
+          "losses": 2
+        },
+        {
+          "name": "Glaceon",
+          "picks": 4,
+          "bans": 12,
+          "wins": 2,
+          "losses": 2
+        },
+        {
+          "name": "Lapras",
+          "picks": 4,
+          "bans": 0,
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "name": "Mewtwo X",
+          "picks": 3,
+          "bans": 0,
+          "wins": 2,
+          "losses": 1
+        },
+        {
+          "name": "Vapereon",
+          "picks": 3,
+          "bans": 0,
+          "wins": 2,
+          "losses": 1
+        },
+        {
+          "name": "Mega Charizard Y",
+          "picks": 3,
+          "bans": 0,
+          "wins": 1,
+          "losses": 2
+        },
+        {
+          "name": "Darkrai",
+          "picks": 2,
+          "bans": 4,
+          "wins": 1,
+          "losses": 1
+        },
+        {
+          "name": "Decidueye",
+          "picks": 2,
+          "bans": 0,
+          "wins": 1,
+          "losses": 1
+        },
+        {
+          "name": "Greninja",
+          "picks": 2,
+          "bans": 0,
+          "wins": 1,
+          "losses": 1
+        },
+        {
+          "name": "Pikachu",
+          "picks": 2,
+          "bans": 0,
+          "wins": 1,
+          "losses": 1
+        },
+        {
+          "name": "Gyarados",
+          "picks": 2,
+          "bans": 0,
+          "wins": 0,
+          "losses": 2
+        },
+        {
+          "name": "Zeraora",
+          "picks": 2,
+          "bans": 0,
+          "wins": 0,
+          "losses": 2
+        },
+        {
+          "name": "Ceruledge",
+          "picks": 1,
+          "bans": 0,
+          "wins": 1,
+          "losses": 0
+        },
+        {
+          "name": "Articuno",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Azumarill",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Cramorant",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Dragonite",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Gengar",
+          "picks": 1,
+          "bans": 3,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Meowth",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Tyranitar",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Venusaur",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        }
+      ],
+      "meta": {
+        "inReferencePeriod": false,
+        "periodNote": "Late August 2026, about one month before the October 2026 reference period; the most recent international event with full pick/ban data on Liquipedia.",
+        "stagesIncluded": "Group Stage + Playoffs (as configured on the Liquipedia Statistics page)",
+        "gameVersionAtEvent": "Aeos Summer Rush (live from 2026-08-06; inferred from patch dates, tournament build not confirmed)",
+        "result": "Winner ZETA DIVISION, runner-up KOMAI (Liquipedia infobox/search summaries; Video Game Chronicle)",
+        "dataCompleteness": "Complete: 84 games, 840 picks recorded (10 per game).",
+        "statsSource": "Liquipedia Pokemon wiki HeroStats tables (match2/LPDB data), retrieved 2026-11-26 through the public MediaWiki API (liquipedia.net/pokemon/api.php, action=parse) because the HTML site served a human-verification page to automated clients.",
+        "rowsOmit": "Liquipedia lists only Pokemon picked or banned at least once; see derived.rosterPokemonWithZeroPicksAndBans.",
+        "derived": {
+          "sumPicks": 840,
+          "sumBans": 498,
+          "picksPerGame": 10.0,
+          "bansPerGame": 5.93,
+          "liquipediaNameAliases": {
+            "Mewtwo X": "Mega Mewtwo X",
+            "Mewtwo Y": "Mega Mewtwo Y",
+            "Vapereon": "Vaporeon"
+          },
+          "rosterPokemonWithZeroPicksAndBans": [
+            "Toxtricity",
+            "Falinks",
+            "Duraludon",
+            "Empoleon",
+            "Tinkaton",
+            "Slowbro",
+            "Dragapult",
+            "Greedent",
+            "Ho-Oh",
+            "Wigglytuff",
+            "Jolteon",
+            "Mega Gyarados",
+            "Solgaleo",
+            "Reshiram",
+            "Absol",
+            "Charizard",
+            "Delphox",
+            "Armarouge",
+            "Meowscarada",
+            "Pawmot",
+            "Chandelure",
+            "Gardevoir",
+            "Alolan Ninetales",
+            "Sylveon",
+            "Inteleon",
+            "Goodra",
+            "Flareon",
+            "Alcremie",
+            "Sableye",
+            "Moltres",
+            "Morpeko"
+          ],
+          "rosterPokemonWithZeroPicksAndBansNote": "Computed by comparing this table against the 102-Pokemon list on uniteapi.dev/meta (Nov 2026 roster). Liquipedia omits Pokemon that were never picked or banned, so these had 0 picks and 0 bans in the recorded games. Some may not have been released yet at event time (verified: Jolteon and Flareon were added 2026-10-13 per the official Vortex of Astral Thunder patch notes; Morpeko was announced as coming soon in the 2026-09-03 Drive to Victory patch notes). Other release dates were not verified."
+        }
+      }
+    },
+    {
+      "name": "2026 Asian Games - Pokemon UNITE (esports medal event)",
+      "url": "https://liquipedia.net/pokemon/Asian_Games/2026",
+      "tier": "Liquipedia Tier 2",
+      "region": "Asia (international, national teams; Aichi Sky Expo, Nagoya, Japan)",
+      "startDate": "2026-09-25",
+      "endDate": "2026-09-27",
+      "gamesPlayed": 4,
+      "rows": [
+        {
+          "name": "Aegislash",
+          "picks": 1,
+          "bans": 0,
+          "wins": 1,
+          "losses": 0
+        },
+        {
+          "name": "Alolan Raichu",
+          "picks": 1,
+          "bans": 0,
+          "wins": 1,
+          "losses": 0
+        },
+        {
+          "name": "Blastoise",
+          "picks": 1,
+          "bans": 1,
+          "wins": 1,
+          "losses": 0
+        },
+        {
+          "name": "Blaziken",
+          "picks": 1,
+          "bans": 0,
+          "wins": 1,
+          "losses": 0
+        },
+        {
+          "name": "Blissey",
+          "picks": 1,
+          "bans": 0,
+          "wins": 1,
+          "losses": 0
+        },
+        {
+          "name": "Clefable",
+          "picks": 1,
+          "bans": 0,
+          "wins": 1,
+          "losses": 0
+        },
+        {
+          "name": "Dodrio",
+          "picks": 1,
+          "bans": 0,
+          "wins": 1,
+          "losses": 0
+        },
+        {
+          "name": "Eldegoss",
+          "picks": 1,
+          "bans": 0,
+          "wins": 1,
+          "losses": 0
+        },
+        {
+          "name": "Feraligatr",
+          "picks": 1,
+          "bans": 0,
+          "wins": 1,
+          "losses": 0
+        },
+        {
+          "name": "Greedent",
+          "picks": 1,
+          "bans": 0,
+          "wins": 1,
+          "losses": 0
+        },
+        {
+          "name": "Gyarados",
+          "picks": 1,
+          "bans": 0,
+          "wins": 1,
+          "losses": 0
+        },
+        {
+          "name": "Mamoswine",
+          "picks": 1,
+          "bans": 0,
+          "wins": 1,
+          "losses": 0
+        },
+        {
+          "name": "Mega Charizard X",
+          "picks": 1,
+          "bans": 0,
+          "wins": 1,
+          "losses": 0
+        },
+        {
+          "name": "Meganium",
+          "picks": 1,
+          "bans": 0,
+          "wins": 1,
+          "losses": 0
+        },
+        {
+          "name": "Metagross",
+          "picks": 1,
+          "bans": 0,
+          "wins": 1,
+          "losses": 0
+        },
+        {
+          "name": "Mewtwo Y",
+          "picks": 1,
+          "bans": 0,
+          "wins": 1,
+          "losses": 0
+        },
+        {
+          "name": "Miraidon",
+          "picks": 1,
+          "bans": 0,
+          "wins": 1,
+          "losses": 0
+        },
+        {
+          "name": "Quaquaval",
+          "picks": 1,
+          "bans": 0,
+          "wins": 1,
+          "losses": 0
+        },
+        {
+          "name": "Slowbro",
+          "picks": 1,
+          "bans": 0,
+          "wins": 1,
+          "losses": 0
+        },
+        {
+          "name": "Tsareena",
+          "picks": 1,
+          "bans": 0,
+          "wins": 1,
+          "losses": 0
+        },
+        {
+          "name": "Articuno",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Buzzwole",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Crustle",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Darkrai",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Decidueye",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Espeon",
+          "picks": 1,
+          "bans": 1,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Galarian Rapidash",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Lapras",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Leafeon",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Lucario",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Mega Lucario",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Mewtwo X",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Mimikyu",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Pikachu",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Psyduck",
+          "picks": 1,
+          "bans": 1,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Scizor",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Sirfetch'd",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Trevenant",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Umbreon",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Zapdos",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Hoopa",
+          "picks": 0,
+          "bans": 4,
+          "wins": 0,
+          "losses": 0
+        },
+        {
+          "name": "Machamp",
+          "picks": 0,
+          "bans": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        {
+          "name": "Mew",
+          "picks": 0,
+          "bans": 4,
+          "wins": 0,
+          "losses": 0
+        },
+        {
+          "name": "Snorlax",
+          "picks": 0,
+          "bans": 4,
+          "wins": 0,
+          "losses": 0
+        },
+        {
+          "name": "Urshifu",
+          "picks": 0,
+          "bans": 3,
+          "wins": 0,
+          "losses": 0
+        },
+        {
+          "name": "Zacian",
+          "picks": 0,
+          "bans": 4,
+          "wins": 0,
+          "losses": 0
+        }
+      ],
+      "meta": {
+        "inReferencePeriod": false,
+        "periodNote": "Late September 2026, immediately before the October reference period.",
+        "stagesIncluded": "Asian Games/2026 + Group Stage + Knockout Stage (generated with the Liquipedia HeroStats template through the public MediaWiki API; Liquipedia has no Statistics subpage for this event)",
+        "gameVersionAtEvent": "Drive to Victory (live from 2026-09-03; inferred from patch dates)",
+        "dataCompleteness": "PARTIAL: Liquipedia match data contains hero picks/bans for only 4 games. Not representative; use with caution or ignore.",
+        "statsSource": "Liquipedia Pokemon wiki HeroStats tables (match2/LPDB data), retrieved 2026-11-26 through the public MediaWiki API (liquipedia.net/pokemon/api.php, action=parse) because the HTML site served a human-verification page to automated clients.",
+        "rowsOmit": "Liquipedia lists only Pokemon picked or banned at least once; see derived.rosterPokemonWithZeroPicksAndBans.",
+        "derived": {
+          "sumPicks": 40,
+          "sumBans": 24,
+          "picksPerGame": 10.0,
+          "bansPerGame": 6.0,
+          "liquipediaNameAliases": {
+            "Mewtwo X": "Mega Mewtwo X",
+            "Mewtwo Y": "Mega Mewtwo Y"
+          },
+          "rosterPokemonWithZeroPicksAndBans": [
+            "Toxtricity",
+            "Falinks",
+            "Duraludon",
+            "Palkia",
+            "Tyranitar",
+            "Gengar",
+            "Empoleon",
+            "Tinkaton",
+            "Dragonite",
+            "Mega Charizard Y",
+            "Dhelmise",
+            "Dragapult",
+            "Garchomp",
+            "Greninja",
+            "Latias",
+            "Ho-Oh",
+            "Wigglytuff",
+            "Jolteon",
+            "Mega Gyarados",
+            "Solgaleo",
+            "Reshiram",
+            "Cramorant",
+            "Ceruledge",
+            "Absol",
+            "Charizard",
+            "Delphox",
+            "Zoroark",
+            "Armarouge",
+            "Meowscarada",
+            "Pawmot",
+            "Mr. Mime",
+            "Latios",
+            "Chandelure",
+            "Gardevoir",
+            "Suicune",
+            "Meowth",
+            "Azumarill",
+            "Alolan Ninetales",
+            "Cinderace",
+            "Typhlosion",
+            "Sylveon",
+            "Skeledirge",
+            "Talonflame",
+            "Inteleon",
+            "Vaporeon",
+            "Zeraora",
+            "Venusaur",
+            "Glaceon",
+            "Yveltal",
+            "Goodra",
+            "Comfey",
+            "Flareon",
+            "Alcremie",
+            "Sableye",
+            "Moltres",
+            "Morpeko"
+          ],
+          "rosterPokemonWithZeroPicksAndBansNote": "Computed by comparing this table against the 102-Pokemon list on uniteapi.dev/meta (Nov 2026 roster). Liquipedia omits Pokemon that were never picked or banned, so these had 0 picks and 0 bans in the recorded games. Some may not have been released yet at event time (verified: Jolteon and Flareon were added 2026-10-13 per the official Vortex of Astral Thunder patch notes; Morpeko was announced as coming soon in the 2026-09-03 Drive to Victory patch notes). Other release dates were not verified."
+        }
+      }
+    },
+    {
+      "name": "Pokemon UNITE Championship Series 2026 - Final Stretch",
+      "url": "https://liquipedia.net/pokemon/Pokemon_UNITE_Championship_Series/2026/Final_Stretch",
+      "tier": "Liquipedia Tier 1 (UCS International Championship)",
+      "region": "International, Americas/Europe circuit (New Orleans, USA)",
+      "startDate": "2026-06-12",
+      "endDate": "2026-06-14",
+      "gamesPlayed": 38,
+      "rows": [
+        {
+          "name": "Psyduck",
+          "picks": 22,
+          "bans": 10,
+          "wins": 15,
+          "losses": 7
+        },
+        {
+          "name": "Espeon",
+          "picks": 19,
+          "bans": 8,
+          "wins": 12,
+          "losses": 7
+        },
+        {
+          "name": "Mew",
+          "picks": 18,
+          "bans": 5,
+          "wins": 9,
+          "losses": 9
+        },
+        {
+          "name": "Snorlax",
+          "picks": 17,
+          "bans": 21,
+          "wins": 9,
+          "losses": 8
+        },
+        {
+          "name": "Mega Lucario",
+          "picks": 15,
+          "bans": 0,
+          "wins": 7,
+          "losses": 8
+        },
+        {
+          "name": "Hoopa",
+          "picks": 13,
+          "bans": 25,
+          "wins": 8,
+          "losses": 5
+        },
+        {
+          "name": "Moltres",
+          "picks": 13,
+          "bans": 25,
+          "wins": 7,
+          "losses": 6
+        },
+        {
+          "name": "Feraligatr",
+          "picks": 12,
+          "bans": 19,
+          "wins": 7,
+          "losses": 5
+        },
+        {
+          "name": "Mamoswine",
+          "picks": 12,
+          "bans": 1,
+          "wins": 7,
+          "losses": 5
+        },
+        {
+          "name": "Garchomp",
+          "picks": 12,
+          "bans": 5,
+          "wins": 4,
+          "losses": 8
+        },
+        {
+          "name": "Leafeon",
+          "picks": 11,
+          "bans": 1,
+          "wins": 7,
+          "losses": 4
+        },
+        {
+          "name": "Zacian",
+          "picks": 11,
+          "bans": 20,
+          "wins": 7,
+          "losses": 4
+        },
+        {
+          "name": "Blastoise",
+          "picks": 11,
+          "bans": 1,
+          "wins": 3,
+          "losses": 8
+        },
+        {
+          "name": "Machamp",
+          "picks": 10,
+          "bans": 12,
+          "wins": 4,
+          "losses": 6
+        },
+        {
+          "name": "Mimikyu",
+          "picks": 9,
+          "bans": 0,
+          "wins": 6,
+          "losses": 3
+        },
+        {
+          "name": "Blissey",
+          "picks": 9,
+          "bans": 13,
+          "wins": 4,
+          "losses": 5
+        },
+        {
+          "name": "Miraidon",
+          "picks": 9,
+          "bans": 0,
+          "wins": 4,
+          "losses": 5
+        },
+        {
+          "name": "Umbreon",
+          "picks": 9,
+          "bans": 4,
+          "wins": 4,
+          "losses": 5
+        },
+        {
+          "name": "Zapdos",
+          "picks": 8,
+          "bans": 2,
+          "wins": 3,
+          "losses": 5
+        },
+        {
+          "name": "Cinderace",
+          "picks": 7,
+          "bans": 0,
+          "wins": 5,
+          "losses": 2
+        },
+        {
+          "name": "Alcremie",
+          "picks": 7,
+          "bans": 0,
+          "wins": 3,
+          "losses": 4
+        },
+        {
+          "name": "Mr. Mime",
+          "picks": 7,
+          "bans": 0,
+          "wins": 2,
+          "losses": 5
+        },
+        {
+          "name": "Crustle",
+          "picks": 6,
+          "bans": 2,
+          "wins": 3,
+          "losses": 3
+        },
+        {
+          "name": "Greninja",
+          "picks": 6,
+          "bans": 3,
+          "wins": 3,
+          "losses": 3
+        },
+        {
+          "name": "Vapereon",
+          "picks": 6,
+          "bans": 0,
+          "wins": 3,
+          "losses": 3
+        },
+        {
+          "name": "Buzzwole",
+          "picks": 6,
+          "bans": 0,
+          "wins": 2,
+          "losses": 4
+        },
+        {
+          "name": "Eldegoss",
+          "picks": 6,
+          "bans": 0,
+          "wins": 1,
+          "losses": 5
+        },
+        {
+          "name": "Urshifu",
+          "picks": 6,
+          "bans": 0,
+          "wins": 1,
+          "losses": 5
+        },
+        {
+          "name": "Metagross",
+          "picks": 5,
+          "bans": 1,
+          "wins": 4,
+          "losses": 1
+        },
+        {
+          "name": "Articuno",
+          "picks": 5,
+          "bans": 3,
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "name": "Duraludon",
+          "picks": 5,
+          "bans": 0,
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "name": "Inteleon",
+          "picks": 5,
+          "bans": 1,
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "name": "Comfey",
+          "picks": 5,
+          "bans": 10,
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "name": "Mega Charizard X",
+          "picks": 5,
+          "bans": 2,
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "name": "Mega Charizard Y",
+          "picks": 4,
+          "bans": 22,
+          "wins": 4,
+          "losses": 0
+        },
+        {
+          "name": "Dhelmise",
+          "picks": 4,
+          "bans": 0,
+          "wins": 2,
+          "losses": 2
+        },
+        {
+          "name": "Mewtwo Y",
+          "picks": 4,
+          "bans": 0,
+          "wins": 2,
+          "losses": 2
+        },
+        {
+          "name": "Typhlosion",
+          "picks": 4,
+          "bans": 0,
+          "wins": 2,
+          "losses": 2
+        },
+        {
+          "name": "Decidueye",
+          "picks": 4,
+          "bans": 0,
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "name": "Glaceon",
+          "picks": 3,
+          "bans": 0,
+          "wins": 2,
+          "losses": 1
+        },
+        {
+          "name": "Sirfetch'd",
+          "picks": 3,
+          "bans": 1,
+          "wins": 2,
+          "losses": 1
+        },
+        {
+          "name": "Tsareena",
+          "picks": 3,
+          "bans": 0,
+          "wins": 2,
+          "losses": 1
+        },
+        {
+          "name": "Slowbro",
+          "picks": 3,
+          "bans": 1,
+          "wins": 1,
+          "losses": 2
+        },
+        {
+          "name": "Dragonite",
+          "picks": 2,
+          "bans": 0,
+          "wins": 1,
+          "losses": 1
+        },
+        {
+          "name": "Scizor",
+          "picks": 2,
+          "bans": 0,
+          "wins": 1,
+          "losses": 1
+        },
+        {
+          "name": "Latios",
+          "picks": 2,
+          "bans": 0,
+          "wins": 0,
+          "losses": 2
+        },
+        {
+          "name": "Talonflame",
+          "picks": 2,
+          "bans": 3,
+          "wins": 0,
+          "losses": 2
+        },
+        {
+          "name": "Zoroark",
+          "picks": 2,
+          "bans": 0,
+          "wins": 0,
+          "losses": 2
+        },
+        {
+          "name": "Cramorant",
+          "picks": 1,
+          "bans": 0,
+          "wins": 1,
+          "losses": 0
+        },
+        {
+          "name": "Gengar",
+          "picks": 1,
+          "bans": 0,
+          "wins": 1,
+          "losses": 0
+        },
+        {
+          "name": "Lapras",
+          "picks": 1,
+          "bans": 0,
+          "wins": 1,
+          "losses": 0
+        },
+        {
+          "name": "Alolan Raichu",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Clefable",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Darkrai",
+          "picks": 1,
+          "bans": 3,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Delphox",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Latias",
+          "picks": 1,
+          "bans": 1,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Meowscarada",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Sableye",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Trevenant",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Dodrio",
+          "picks": 0,
+          "bans": 2,
+          "wins": 0,
+          "losses": 0
+        },
+        {
+          "name": "Greedent",
+          "picks": 0,
+          "bans": 1,
+          "wins": 0,
+          "losses": 0
+        }
+      ],
+      "meta": {
+        "inReferencePeriod": false,
+        "periodNote": "OUTSIDE the Aug-Oct window (June 2026). Included as a fallback because no regional event held in Aug-Oct 2026 has pick/ban data on Liquipedia.",
+        "stagesIncluded": "Main page + Playoffs (generated with the Liquipedia HeroStats template through the public MediaWiki API)",
+        "gameVersionAtEvent": null,
+        "dataCompleteness": "Complete for recorded games: 38 games, 380 picks.",
+        "statsSource": "Liquipedia Pokemon wiki HeroStats tables (match2/LPDB data), retrieved 2026-11-26 through the public MediaWiki API (liquipedia.net/pokemon/api.php, action=parse) because the HTML site served a human-verification page to automated clients.",
+        "rowsOmit": "Liquipedia lists only Pokemon picked or banned at least once; see derived.rosterPokemonWithZeroPicksAndBans.",
+        "derived": {
+          "sumPicks": 380,
+          "sumBans": 228,
+          "picksPerGame": 10.0,
+          "bansPerGame": 6.0,
+          "liquipediaNameAliases": {
+            "Mewtwo Y": "Mega Mewtwo Y",
+            "Vapereon": "Vaporeon"
+          },
+          "rosterPokemonWithZeroPicksAndBans": [
+            "Toxtricity",
+            "Mega Mewtwo X",
+            "Galarian Rapidash",
+            "Falinks",
+            "Palkia",
+            "Tyranitar",
+            "Empoleon",
+            "Tinkaton",
+            "Dragapult",
+            "Gyarados",
+            "Ho-Oh",
+            "Blaziken",
+            "Wigglytuff",
+            "Jolteon",
+            "Mega Gyarados",
+            "Solgaleo",
+            "Reshiram",
+            "Ceruledge",
+            "Absol",
+            "Charizard",
+            "Meganium",
+            "Armarouge",
+            "Quaquaval",
+            "Pawmot",
+            "Chandelure",
+            "Gardevoir",
+            "Suicune",
+            "Aegislash",
+            "Pikachu",
+            "Meowth",
+            "Azumarill",
+            "Alolan Ninetales",
+            "Sylveon",
+            "Skeledirge",
+            "Zeraora",
+            "Venusaur",
+            "Yveltal",
+            "Goodra",
+            "Flareon",
+            "Lucario",
+            "Morpeko"
+          ],
+          "rosterPokemonWithZeroPicksAndBansNote": "Computed by comparing this table against the 102-Pokemon list on uniteapi.dev/meta (Nov 2026 roster). Liquipedia omits Pokemon that were never picked or banned, so these had 0 picks and 0 bans in the recorded games. Some may not have been released yet at event time (verified: Jolteon and Flareon were added 2026-10-13 per the official Vortex of Astral Thunder patch notes; Morpeko was announced as coming soon in the 2026-09-03 Drive to Victory patch notes). Other release dates were not verified."
+        }
+      }
+    },
+    {
+      "name": "Pokemon UNITE Championship Series 2026 - Thailand",
+      "url": "https://liquipedia.net/pokemon/Pokemon_UNITE_Championship_Series/2026/Thailand/Statistics",
+      "tier": "Liquipedia Tier 2 (UCS regional)",
+      "region": "Thailand (regional, online)",
+      "startDate": "2026-05-02",
+      "endDate": "2026-05-03",
+      "gamesPlayed": 34,
+      "rows": [
+        {
+          "name": "Blastoise",
+          "picks": 18,
+          "bans": 0,
+          "wins": 9,
+          "losses": 9
+        },
+        {
+          "name": "Vapereon",
+          "picks": 16,
+          "bans": 0,
+          "wins": 10,
+          "losses": 6
+        },
+        {
+          "name": "Sirfetch'd",
+          "picks": 14,
+          "bans": 1,
+          "wins": 7,
+          "losses": 7
+        },
+        {
+          "name": "Zapdos",
+          "picks": 13,
+          "bans": 0,
+          "wins": 8,
+          "losses": 5
+        },
+        {
+          "name": "Mew",
+          "picks": 13,
+          "bans": 0,
+          "wins": 7,
+          "losses": 6
+        },
+        {
+          "name": "Snorlax",
+          "picks": 13,
+          "bans": 0,
+          "wins": 6,
+          "losses": 7
+        },
+        {
+          "name": "Psyduck",
+          "picks": 12,
+          "bans": 0,
+          "wins": 5,
+          "losses": 7
+        },
+        {
+          "name": "Crustle",
+          "picks": 11,
+          "bans": 0,
+          "wins": 6,
+          "losses": 5
+        },
+        {
+          "name": "Machamp",
+          "picks": 11,
+          "bans": 1,
+          "wins": 5,
+          "losses": 6
+        },
+        {
+          "name": "Zacian",
+          "picks": 11,
+          "bans": 0,
+          "wins": 3,
+          "losses": 8
+        },
+        {
+          "name": "Blaziken",
+          "picks": 10,
+          "bans": 0,
+          "wins": 7,
+          "losses": 3
+        },
+        {
+          "name": "Umbreon",
+          "picks": 10,
+          "bans": 0,
+          "wins": 6,
+          "losses": 4
+        },
+        {
+          "name": "Talonflame",
+          "picks": 10,
+          "bans": 0,
+          "wins": 5,
+          "losses": 5
+        },
+        {
+          "name": "Blissey",
+          "picks": 10,
+          "bans": 0,
+          "wins": 4,
+          "losses": 6
+        },
+        {
+          "name": "Mega Charizard Y",
+          "picks": 9,
+          "bans": 3,
+          "wins": 6,
+          "losses": 3
+        },
+        {
+          "name": "Mamoswine",
+          "picks": 9,
+          "bans": 0,
+          "wins": 5,
+          "losses": 4
+        },
+        {
+          "name": "Dhelmise",
+          "picks": 8,
+          "bans": 2,
+          "wins": 6,
+          "losses": 2
+        },
+        {
+          "name": "Cramorant",
+          "picks": 8,
+          "bans": 0,
+          "wins": 5,
+          "losses": 3
+        },
+        {
+          "name": "Clefable",
+          "picks": 8,
+          "bans": 1,
+          "wins": 2,
+          "losses": 6
+        },
+        {
+          "name": "Miraidon",
+          "picks": 7,
+          "bans": 1,
+          "wins": 3,
+          "losses": 4
+        },
+        {
+          "name": "Trevenant",
+          "picks": 6,
+          "bans": 0,
+          "wins": 4,
+          "losses": 2
+        },
+        {
+          "name": "Dragonite",
+          "picks": 6,
+          "bans": 0,
+          "wins": 3,
+          "losses": 3
+        },
+        {
+          "name": "Ceruledge",
+          "picks": 6,
+          "bans": 0,
+          "wins": 2,
+          "losses": 4
+        },
+        {
+          "name": "Inteleon",
+          "picks": 6,
+          "bans": 0,
+          "wins": 2,
+          "losses": 4
+        },
+        {
+          "name": "Mimikyu",
+          "picks": 6,
+          "bans": 0,
+          "wins": 1,
+          "losses": 5
+        },
+        {
+          "name": "Moltres",
+          "picks": 5,
+          "bans": 1,
+          "wins": 5,
+          "losses": 0
+        },
+        {
+          "name": "Delphox",
+          "picks": 5,
+          "bans": 0,
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "name": "Suicune",
+          "picks": 5,
+          "bans": 0,
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "name": "Cinderace",
+          "picks": 4,
+          "bans": 0,
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "name": "Mega Lucario",
+          "picks": 4,
+          "bans": 3,
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "name": "Mega Gyarados",
+          "picks": 4,
+          "bans": 0,
+          "wins": 2,
+          "losses": 2
+        },
+        {
+          "name": "Mewtwo Y",
+          "picks": 4,
+          "bans": 0,
+          "wins": 2,
+          "losses": 2
+        },
+        {
+          "name": "Urshifu",
+          "picks": 4,
+          "bans": 0,
+          "wins": 2,
+          "losses": 2
+        },
+        {
+          "name": "Gengar",
+          "picks": 4,
+          "bans": 0,
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "name": "Comfey",
+          "picks": 4,
+          "bans": 0,
+          "wins": 0,
+          "losses": 4
+        },
+        {
+          "name": "Darkrai",
+          "picks": 3,
+          "bans": 0,
+          "wins": 2,
+          "losses": 1
+        },
+        {
+          "name": "Alcremie",
+          "picks": 3,
+          "bans": 0,
+          "wins": 1,
+          "losses": 2
+        },
+        {
+          "name": "Espeon",
+          "picks": 3,
+          "bans": 0,
+          "wins": 1,
+          "losses": 2
+        },
+        {
+          "name": "Greninja",
+          "picks": 3,
+          "bans": 0,
+          "wins": 1,
+          "losses": 2
+        },
+        {
+          "name": "Eldegoss",
+          "picks": 2,
+          "bans": 0,
+          "wins": 2,
+          "losses": 0
+        },
+        {
+          "name": "Garchomp",
+          "picks": 2,
+          "bans": 0,
+          "wins": 2,
+          "losses": 0
+        },
+        {
+          "name": "Latios",
+          "picks": 2,
+          "bans": 0,
+          "wins": 2,
+          "losses": 0
+        },
+        {
+          "name": "Meowth",
+          "picks": 2,
+          "bans": 0,
+          "wins": 2,
+          "losses": 0
+        },
+        {
+          "name": "Alolan Raichu",
+          "picks": 2,
+          "bans": 0,
+          "wins": 1,
+          "losses": 1
+        },
+        {
+          "name": "Leafeon",
+          "picks": 2,
+          "bans": 1,
+          "wins": 1,
+          "losses": 1
+        },
+        {
+          "name": "Meowscarada",
+          "picks": 2,
+          "bans": 0,
+          "wins": 1,
+          "losses": 1
+        },
+        {
+          "name": "Falinks",
+          "picks": 2,
+          "bans": 0,
+          "wins": 0,
+          "losses": 2
+        },
+        {
+          "name": "Glaceon",
+          "picks": 2,
+          "bans": 0,
+          "wins": 0,
+          "losses": 2
+        },
+        {
+          "name": "Lapras",
+          "picks": 2,
+          "bans": 0,
+          "wins": 0,
+          "losses": 2
+        },
+        {
+          "name": "Zoroark",
+          "picks": 2,
+          "bans": 0,
+          "wins": 0,
+          "losses": 2
+        },
+        {
+          "name": "Decidueye",
+          "picks": 1,
+          "bans": 0,
+          "wins": 1,
+          "losses": 0
+        },
+        {
+          "name": "Gardevoir",
+          "picks": 1,
+          "bans": 0,
+          "wins": 1,
+          "losses": 0
+        },
+        {
+          "name": "Tsareena",
+          "picks": 1,
+          "bans": 2,
+          "wins": 1,
+          "losses": 0
+        },
+        {
+          "name": "Aegislash",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Empoleon",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Lucario",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Mega Charizard X",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Mr. Mime",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Pawmot",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Slowbro",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Tyranitar",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Zeraora",
+          "picks": 1,
+          "bans": 2,
+          "wins": 0,
+          "losses": 1
+        }
+      ],
+      "meta": {
+        "inReferencePeriod": false,
+        "periodNote": "OUTSIDE the Aug-Oct window (May 2026). Fallback regional event.",
+        "stagesIncluded": "Whole event (existing Liquipedia Statistics page)",
+        "gameVersionAtEvent": null,
+        "dataCompleteness": "Picks complete for 34 games (340 picks) but only 18 bans recorded in total, so ban counts are incomplete.",
+        "statsSource": "Liquipedia Pokemon wiki HeroStats tables (match2/LPDB data), retrieved 2026-11-26 through the public MediaWiki API (liquipedia.net/pokemon/api.php, action=parse) because the HTML site served a human-verification page to automated clients.",
+        "rowsOmit": "Liquipedia lists only Pokemon picked or banned at least once; see derived.rosterPokemonWithZeroPicksAndBans.",
+        "derived": {
+          "sumPicks": 340,
+          "sumBans": 18,
+          "picksPerGame": 10.0,
+          "bansPerGame": 0.53,
+          "liquipediaNameAliases": {
+            "Mewtwo Y": "Mega Mewtwo Y",
+            "Vapereon": "Vaporeon"
+          },
+          "rosterPokemonWithZeroPicksAndBans": [
+            "Toxtricity",
+            "Mega Mewtwo X",
+            "Galarian Rapidash",
+            "Duraludon",
+            "Palkia",
+            "Tinkaton",
+            "Dragapult",
+            "Gyarados",
+            "Latias",
+            "Greedent",
+            "Ho-Oh",
+            "Wigglytuff",
+            "Jolteon",
+            "Feraligatr",
+            "Solgaleo",
+            "Reshiram",
+            "Scizor",
+            "Absol",
+            "Charizard",
+            "Metagross",
+            "Meganium",
+            "Dodrio",
+            "Armarouge",
+            "Quaquaval",
+            "Hoopa",
+            "Chandelure",
+            "Pikachu",
+            "Azumarill",
+            "Alolan Ninetales",
+            "Typhlosion",
+            "Articuno",
+            "Sylveon",
+            "Skeledirge",
+            "Buzzwole",
+            "Venusaur",
+            "Yveltal",
+            "Goodra",
+            "Flareon",
+            "Sableye",
+            "Morpeko"
+          ],
+          "rosterPokemonWithZeroPicksAndBansNote": "Computed by comparing this table against the 102-Pokemon list on uniteapi.dev/meta (Nov 2026 roster). Liquipedia omits Pokemon that were never picked or banned, so these had 0 picks and 0 bans in the recorded games. Some may not have been released yet at event time (verified: Jolteon and Flareon were added 2026-10-13 per the official Vortex of Astral Thunder patch notes; Morpeko was announced as coming soon in the 2026-09-03 Drive to Victory patch notes). Other release dates were not verified."
+        }
+      }
+    },
+    {
+      "name": "Pokemon UNITE Championship Series 2026 - Europe League",
+      "url": "https://liquipedia.net/pokemon/Pokemon_UNITE_Championship_Series/2026/Europe/Statistics",
+      "tier": "Liquipedia Tier 2 (UCS regional league)",
+      "region": "Europe (regional, online)",
+      "startDate": "2026-01-17",
+      "endDate": "2026-04-26",
+      "gamesPlayed": 89,
+      "rows": [
+        {
+          "name": "Hoopa",
+          "picks": 41,
+          "bans": 6,
+          "wins": 24,
+          "losses": 17
+        },
+        {
+          "name": "Mew",
+          "picks": 39,
+          "bans": 18,
+          "wins": 22,
+          "losses": 17
+        },
+        {
+          "name": "Crustle",
+          "picks": 37,
+          "bans": 3,
+          "wins": 24,
+          "losses": 13
+        },
+        {
+          "name": "Umbreon",
+          "picks": 37,
+          "bans": 29,
+          "wins": 21,
+          "losses": 16
+        },
+        {
+          "name": "Blastoise",
+          "picks": 36,
+          "bans": 41,
+          "wins": 17,
+          "losses": 19
+        },
+        {
+          "name": "Psyduck",
+          "picks": 35,
+          "bans": 32,
+          "wins": 21,
+          "losses": 14
+        },
+        {
+          "name": "Snorlax",
+          "picks": 35,
+          "bans": 1,
+          "wins": 18,
+          "losses": 17
+        },
+        {
+          "name": "Talonflame",
+          "picks": 28,
+          "bans": 1,
+          "wins": 20,
+          "losses": 8
+        },
+        {
+          "name": "Mega Lucario",
+          "picks": 28,
+          "bans": 51,
+          "wins": 14,
+          "losses": 14
+        },
+        {
+          "name": "Blaziken",
+          "picks": 26,
+          "bans": 6,
+          "wins": 17,
+          "losses": 9
+        },
+        {
+          "name": "Mimikyu",
+          "picks": 26,
+          "bans": 17,
+          "wins": 14,
+          "losses": 12
+        },
+        {
+          "name": "Mewtwo Y",
+          "picks": 25,
+          "bans": 20,
+          "wins": 11,
+          "losses": 14
+        },
+        {
+          "name": "Greninja",
+          "picks": 24,
+          "bans": 3,
+          "wins": 8,
+          "losses": 16
+        },
+        {
+          "name": "Mamoswine",
+          "picks": 22,
+          "bans": 2,
+          "wins": 9,
+          "losses": 13
+        },
+        {
+          "name": "Machamp",
+          "picks": 21,
+          "bans": 10,
+          "wins": 6,
+          "losses": 15
+        },
+        {
+          "name": "Mewtwo X",
+          "picks": 20,
+          "bans": 6,
+          "wins": 9,
+          "losses": 11
+        },
+        {
+          "name": "Eldegoss",
+          "picks": 20,
+          "bans": 0,
+          "wins": 8,
+          "losses": 12
+        },
+        {
+          "name": "Scizor",
+          "picks": 20,
+          "bans": 8,
+          "wins": 7,
+          "losses": 13
+        },
+        {
+          "name": "Inteleon",
+          "picks": 19,
+          "bans": 7,
+          "wins": 11,
+          "losses": 8
+        },
+        {
+          "name": "Trevenant",
+          "picks": 19,
+          "bans": 9,
+          "wins": 10,
+          "losses": 9
+        },
+        {
+          "name": "Miraidon",
+          "picks": 19,
+          "bans": 4,
+          "wins": 9,
+          "losses": 10
+        },
+        {
+          "name": "Zacian",
+          "picks": 18,
+          "bans": 8,
+          "wins": 10,
+          "losses": 8
+        },
+        {
+          "name": "Vapereon",
+          "picks": 18,
+          "bans": 46,
+          "wins": 6,
+          "losses": 12
+        },
+        {
+          "name": "Garchomp",
+          "picks": 14,
+          "bans": 3,
+          "wins": 9,
+          "losses": 5
+        },
+        {
+          "name": "Mega Gyarados",
+          "picks": 14,
+          "bans": 24,
+          "wins": 8,
+          "losses": 6
+        },
+        {
+          "name": "Buzzwole",
+          "picks": 14,
+          "bans": 0,
+          "wins": 6,
+          "losses": 8
+        },
+        {
+          "name": "Espeon",
+          "picks": 13,
+          "bans": 0,
+          "wins": 5,
+          "losses": 8
+        },
+        {
+          "name": "Darkrai",
+          "picks": 13,
+          "bans": 8,
+          "wins": 3,
+          "losses": 10
+        },
+        {
+          "name": "Slowbro",
+          "picks": 12,
+          "bans": 2,
+          "wins": 6,
+          "losses": 6
+        },
+        {
+          "name": "Galarian Rapidash",
+          "picks": 11,
+          "bans": 2,
+          "wins": 7,
+          "losses": 4
+        },
+        {
+          "name": "Suicune",
+          "picks": 11,
+          "bans": 3,
+          "wins": 3,
+          "losses": 8
+        },
+        {
+          "name": "Clefable",
+          "picks": 10,
+          "bans": 1,
+          "wins": 3,
+          "losses": 7
+        },
+        {
+          "name": "Decidueye",
+          "picks": 9,
+          "bans": 0,
+          "wins": 7,
+          "losses": 2
+        },
+        {
+          "name": "Ceruledge",
+          "picks": 9,
+          "bans": 2,
+          "wins": 4,
+          "losses": 5
+        },
+        {
+          "name": "Dhelmise",
+          "picks": 9,
+          "bans": 0,
+          "wins": 4,
+          "losses": 5
+        },
+        {
+          "name": "Pawmot",
+          "picks": 9,
+          "bans": 0,
+          "wins": 4,
+          "losses": 5
+        },
+        {
+          "name": "Sirfetch'd",
+          "picks": 9,
+          "bans": 17,
+          "wins": 3,
+          "losses": 6
+        },
+        {
+          "name": "Cinderace",
+          "picks": 8,
+          "bans": 0,
+          "wins": 4,
+          "losses": 4
+        },
+        {
+          "name": "Urshifu",
+          "picks": 7,
+          "bans": 0,
+          "wins": 4,
+          "losses": 3
+        },
+        {
+          "name": "Blissey",
+          "picks": 7,
+          "bans": 29,
+          "wins": 2,
+          "losses": 5
+        },
+        {
+          "name": "Mega Charizard Y",
+          "picks": 6,
+          "bans": 51,
+          "wins": 4,
+          "losses": 2
+        },
+        {
+          "name": "Moltres",
+          "picks": 6,
+          "bans": 7,
+          "wins": 4,
+          "losses": 2
+        },
+        {
+          "name": "Tsareena",
+          "picks": 6,
+          "bans": 1,
+          "wins": 4,
+          "losses": 2
+        },
+        {
+          "name": "Comfey",
+          "picks": 6,
+          "bans": 0,
+          "wins": 3,
+          "losses": 3
+        },
+        {
+          "name": "Dragonite",
+          "picks": 5,
+          "bans": 6,
+          "wins": 4,
+          "losses": 1
+        },
+        {
+          "name": "Lucario",
+          "picks": 5,
+          "bans": 0,
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "name": "Latias",
+          "picks": 5,
+          "bans": 0,
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "name": "Leafeon",
+          "picks": 5,
+          "bans": 2,
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "name": "Gyarados",
+          "picks": 5,
+          "bans": 0,
+          "wins": 1,
+          "losses": 4
+        },
+        {
+          "name": "Glaceon",
+          "picks": 5,
+          "bans": 2,
+          "wins": 0,
+          "losses": 5
+        },
+        {
+          "name": "Venusaur",
+          "picks": 4,
+          "bans": 0,
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "name": "Absol",
+          "picks": 4,
+          "bans": 0,
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "name": "Mega Charizard X",
+          "picks": 4,
+          "bans": 0,
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "name": "Dodrio",
+          "picks": 3,
+          "bans": 3,
+          "wins": 2,
+          "losses": 1
+        },
+        {
+          "name": "Mr. Mime",
+          "picks": 3,
+          "bans": 0,
+          "wins": 2,
+          "losses": 1
+        },
+        {
+          "name": "Sableye",
+          "picks": 3,
+          "bans": 0,
+          "wins": 2,
+          "losses": 1
+        },
+        {
+          "name": "Zoroark",
+          "picks": 3,
+          "bans": 0,
+          "wins": 2,
+          "losses": 1
+        },
+        {
+          "name": "Greedent",
+          "picks": 2,
+          "bans": 0,
+          "wins": 2,
+          "losses": 0
+        },
+        {
+          "name": "Sylveon",
+          "picks": 2,
+          "bans": 0,
+          "wins": 1,
+          "losses": 1
+        },
+        {
+          "name": "Zapdos",
+          "picks": 2,
+          "bans": 0,
+          "wins": 1,
+          "losses": 1
+        },
+        {
+          "name": "Zeraora",
+          "picks": 2,
+          "bans": 0,
+          "wins": 1,
+          "losses": 1
+        },
+        {
+          "name": "Alcremie",
+          "picks": 2,
+          "bans": 0,
+          "wins": 0,
+          "losses": 2
+        },
+        {
+          "name": "Delphox",
+          "picks": 2,
+          "bans": 0,
+          "wins": 0,
+          "losses": 2
+        },
+        {
+          "name": "Lapras",
+          "picks": 2,
+          "bans": 0,
+          "wins": 0,
+          "losses": 2
+        },
+        {
+          "name": "Alolan Ninetales",
+          "picks": 1,
+          "bans": 0,
+          "wins": 1,
+          "losses": 0
+        },
+        {
+          "name": "Ho-Oh",
+          "picks": 1,
+          "bans": 0,
+          "wins": 1,
+          "losses": 0
+        },
+        {
+          "name": "Armarouge",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Empoleon",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Metagross",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        },
+        {
+          "name": "Pikachu",
+          "picks": 1,
+          "bans": 0,
+          "wins": 0,
+          "losses": 1
+        }
+      ],
+      "meta": {
+        "inReferencePeriod": false,
+        "periodNote": "OUTSIDE the Aug-Oct window (Jan-Apr 2026). Fallback regional event.",
+        "stagesIncluded": "Whole event (existing Liquipedia Statistics page)",
+        "gameVersionAtEvent": null,
+        "dataCompleteness": "Recorded games: 89.",
+        "statsSource": "Liquipedia Pokemon wiki HeroStats tables (match2/LPDB data), retrieved 2026-11-26 through the public MediaWiki API (liquipedia.net/pokemon/api.php, action=parse) because the HTML site served a human-verification page to automated clients.",
+        "rowsOmit": "Liquipedia lists only Pokemon picked or banned at least once; see derived.rosterPokemonWithZeroPicksAndBans.",
+        "derived": {
+          "sumPicks": 890,
+          "sumBans": 491,
+          "picksPerGame": 10.0,
+          "bansPerGame": 5.52,
+          "liquipediaNameAliases": {
+            "Mewtwo X": "Mega Mewtwo X",
+            "Mewtwo Y": "Mega Mewtwo Y",
+            "Vapereon": "Vaporeon"
+          },
+          "rosterPokemonWithZeroPicksAndBans": [
+            "Toxtricity",
+            "Falinks",
+            "Duraludon",
+            "Palkia",
+            "Tyranitar",
+            "Gengar",
+            "Tinkaton",
+            "Dragapult",
+            "Wigglytuff",
+            "Jolteon",
+            "Feraligatr",
+            "Solgaleo",
+            "Reshiram",
+            "Cramorant",
+            "Charizard",
+            "Meganium",
+            "Meowscarada",
+            "Quaquaval",
+            "Latios",
+            "Chandelure",
+            "Gardevoir",
+            "Aegislash",
+            "Meowth",
+            "Azumarill",
+            "Typhlosion",
+            "Articuno",
+            "Skeledirge",
+            "Alolan Raichu",
+            "Yveltal",
+            "Goodra",
+            "Flareon",
+            "Morpeko"
+          ],
+          "rosterPokemonWithZeroPicksAndBansNote": "Computed by comparing this table against the 102-Pokemon list on uniteapi.dev/meta (Nov 2026 roster). Liquipedia omits Pokemon that were never picked or banned, so these had 0 picks and 0 bans in the recorded games. Some may not have been released yet at event time (verified: Jolteon and Flareon were added 2026-10-13 per the official Vortex of Astral Thunder patch notes; Morpeko was announced as coming soon in the 2026-09-03 Drive to Victory patch notes). Other release dates were not verified."
+        }
+      }
+    }
+  ],
+  "gameVersions": [
+    {
+      "version": "Aeos Summer Rush (version number not stated in official notes)",
+      "date": "2026-08-06",
+      "url": "https://community.pokemon.com/en-us/discussion/25338/aeos-summer-rush-patch-notes",
+      "liveUntil": "2026-09-03",
+      "note": "Update time 2026-08-06 07:00 UTC (per Dittobase summary of the official notes). Live during the 2026 World Championships (Aug 28-30). Official URL taken from Dittobase; not opened directly."
+    },
+    {
+      "version": "Drive to Victory (Ver. 1.24.1.1 per Perfectly Nintendo; the official notes state no version number)",
+      "date": "2026-09-03",
+      "url": "https://community.pokemon.com/en-us/discussion/25774/drive-to-victory-patch-notes",
+      "liveUntil": "2026-10-13",
+      "note": "Official notes: update 2026-09-03 04:00 UTC. LIVE IN OCTOBER 2026 from Oct 1 to Oct 13. Also live during the 2026 Asian Games (Sep 25-27)."
+    },
+    {
+      "version": "Vortex of Astral Thunder (version number not stated in official notes; official title is spelled \"Vortext of Astral Thunder\")",
+      "date": "2026-10-13",
+      "url": "https://community.pokemon.com/en-us/discussion/26460/vortext-of-astral-thunder-patch-notes",
+      "liveUntil": "2026-11-12",
+      "note": "Official notes: update 2026-10-13 07:00 UTC; adds Jolteon and Flareon; balance changes to Solgaleo, Slowbro, Ho-Oh, Inteleon, Miraidon (buffs) and Morpeko, Cinderace, Dragapult, Latios, Latias (nerfs). LIVE IN OCTOBER 2026 from Oct 13 to Oct 31. Also the version of the uniteapi Nov 2-9 snapshot."
+    },
+    {
+      "version": "Echoes of Aeos (Ver. 1.25.1.1 per Perfectly Nintendo; not confirmed in official notes)",
+      "date": "2026-11-12",
+      "url": "https://community.pokemon.com/en-us/discussion/26869/echoes-of-aeos-patch-notes",
+      "liveUntil": null,
+      "note": "After the reference period; listed for context only. 2026-11-12 04:00 UTC per Dittobase. Official URL taken from Dittobase; not opened directly."
+    }
+  ],
+  "gameStatusNote": "Official unite.pokemon.com news (2026-10-26): Pokemon UNITE service ends 2027-03-23 00:00 UTC; Aeos gem sales suspended 2026-10-27; Aeos Crown 2027 Tokyo qualifiers begin 2026-12-05. Source: https://unite.pokemon.com/en-us/news/unite-end-of-service/",
+  "customMatchRules": {
+    "summary": "Standard (non-draft) pick rules: the same Pokemon cannot be used twice on the SAME team, but the two opposing teams CAN have the same Pokemon (Game8). Custom Battles let the host pick stages from Casual/Ranked/Quick, fill slots with friends or CPUs, use uneven team sizes, and add up to 5 spectating admins (Bulbapedia). Draft Pick is available in Custom Battle and Tournament Mode (Game8). In Draft Pick, a Pokemon picked by one team can no longer be picked by the other (\"No Duplicate Picks\"), and banned Pokemon are unavailable to both teams (Game8; Bulbapedia: \"All Pokemon can only be picked once, meaning that both teams may not have the same Pokemon\"). Tournament Mode = Custom Battle plus optional Custom Rules (all held items/licenses unlocked at max grade, server choice); only Theia Sky Ruins with regular or draft rules (Bulbapedia).",
+    "sameMonOnBothTeams": true,
+    "sameMonOnBothTeamsInDraft": false,
+    "sameMonOnSameTeam": false,
+    "draftModeRules": "Phases: ban phase, pick phase, preparation (~20 s for items). Pick order 1-2-2-2-2-1 alternating between teams; players may request to swap pick positions. No duplicate picks across teams; banned Pokemon unavailable to everyone. Ranked draft bans: 2 per team from Season 18, 3 per team (team vote) from Season 30 (Bulbapedia). Liquipedia 2026 tournament data averages ~6 bans per game (Worlds 2026: 498 bans / 84 games = 5.93; Final Stretch: 6.0), consistent with 3 bans per team; the exact in-game ban count setting for Tournament Mode was not found in a primary source. All-Star Draft Pick option (since version 1.22.2.10, Tournament Mode): Pokemon used in previous games of the set cannot be used again (fearless), and the ban list can be adjusted manually (Bulbapedia). Example: the 2026 Japan Championship used \"full fearless draft\" for all matches (Liquipedia).",
+    "sources": [
+      "https://game8.co/games/Pokemon-UNITE/archives/341896",
+      "https://game8.co/games/Pokemon-UNITE/archives/398618",
+      "https://bulbapedia.bulbagarden.net/wiki/Unite_Battle",
+      "https://liquipedia.net/pokemon/Pokemon_Championships/National/Japan/2026/UNITE"
+    ]
+  }
+}

@@ -1,0 +1,4245 @@
+{
+ "generatedAt": "2026-11-26",
+ "license": "All artwork © Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company. No redistribution license is granted by any of these sources.",
+ "pokemon": [
+  {
+   "id": "absol",
+   "name": "Absol",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Absol UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/b/b3/latest/20221013195523/Artwork_Absol_UNITE.png/800px-Artwork_Absol_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/b/b3/latest/20221013195523/Artwork_Absol_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Absol_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 353314,
+    "bytes": 318636
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_absol.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_absol.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 257993
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Absol_art.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/6/6f/Absol_art.png/revision/latest?cb=20210807171156",
+     "width": 896,
+     "height": 896
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "absol.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/absol.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 53294
+    }
+   ]
+  },
+  {
+   "id": "alolan-ninetales",
+   "name": "Alolan Ninetales",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Ninetales de Alola UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/0/02/latest/20221013200204/Artwork_Ninetales_de_Alola_UNITE.png/800px-Artwork_Ninetales_de_Alola_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/0/02/latest/20221013200204/Artwork_Ninetales_de_Alola_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Ninetales_de_Alola_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 370941,
+    "bytes": 338725
+   },
+   "alternatives": [
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Alolan_Ninetales_art.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/8/8e/Alolan_Ninetales_art.png/revision/latest?cb=20210804194719",
+     "width": 896,
+     "height": 896
+    }
+   ]
+  },
+  {
+   "id": "charizard",
+   "name": "Charizard",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Charizard UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/1/14/latest/20221013195324/Artwork_Charizard_UNITE.png/800px-Artwork_Charizard_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/1/14/latest/20221013195324/Artwork_Charizard_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Charizard_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 599337,
+    "bytes": 521022
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_charizard.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_charizard.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 515154
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Charizard_art.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/3/3a/Charizard_art.png/revision/latest?cb=20210804195243",
+     "width": 896,
+     "height": 896
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "charizard.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/charizard.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 71160
+    }
+   ]
+  },
+  {
+   "id": "cinderace",
+   "name": "Cinderace",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Cinderace UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/2/2d/latest/20221013195823/Artwork_Cinderace_UNITE.png/800px-Artwork_Cinderace_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/2/2d/latest/20221013195823/Artwork_Cinderace_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Cinderace_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 265200,
+    "bytes": 240606
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_cinderace.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_cinderace.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 234849
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Cinderace_art.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/2/20/Cinderace_art.png/revision/latest?cb=20210728232838",
+     "width": 448,
+     "height": 448
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "cinderace.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/cinderace.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 45090
+    }
+   ]
+  },
+  {
+   "id": "cramorant",
+   "name": "Cramorant",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Cramorant UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/b/b4/latest/20221013195745/Artwork_Cramorant_UNITE.png/800px-Artwork_Cramorant_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/b/b4/latest/20221013195745/Artwork_Cramorant_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Cramorant_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 414058,
+    "bytes": 362768
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_cramorant.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_cramorant.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 298823
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Cramorant_art.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/6/63/Cramorant_art.png/revision/latest?cb=20210805142415",
+     "width": 448,
+     "height": 448
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "cramorant.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/cramorant.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 62661
+    }
+   ]
+  },
+  {
+   "id": "crustle",
+   "name": "Crustle",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Crustle UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/0/05/latest/20221013194758/Artwork_Crustle_UNITE.png/800px-Artwork_Crustle_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/0/05/latest/20221013194758/Artwork_Crustle_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Crustle_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 518369,
+    "bytes": 436635
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_crustle.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_crustle.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 345610
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Crustle_art.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/8/82/Crustle_art.png/revision/latest?cb=20210830164327",
+     "width": 448,
+     "height": 448
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "crustle.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/crustle.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 57312
+    }
+   ]
+  },
+  {
+   "id": "eldegoss",
+   "name": "Eldegoss",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Eldegoss UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/4/45/latest/20221013194228/Artwork_Eldegoss_UNITE.png/800px-Artwork_Eldegoss_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/4/45/latest/20221013194228/Artwork_Eldegoss_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Eldegoss_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 344987,
+    "bytes": 320429
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_eldegoss.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_eldegoss.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 245571
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Eldegoss_2.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/8/8b/Eldegoss_2.png/revision/latest?cb=20220205124318",
+     "width": 896,
+     "height": 896
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "eldegoss.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/eldegoss.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 46716
+    }
+   ]
+  },
+  {
+   "id": "garchomp",
+   "name": "Garchomp",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Garchomp UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/1/19/latest/20221013195151/Artwork_Garchomp_UNITE.png/800px-Artwork_Garchomp_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/1/19/latest/20221013195151/Artwork_Garchomp_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Garchomp_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 441192,
+    "bytes": 375390
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_garchomp.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_garchomp.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 345493
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Garchomp_art.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/c/c2/Garchomp_art.png/revision/latest?cb=20210824024551",
+     "width": 448,
+     "height": 448
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "garchomp.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/garchomp.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 72715
+    }
+   ]
+  },
+  {
+   "id": "gengar",
+   "name": "Gengar",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Gengar UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/d/db/latest/20221013195613/Artwork_Gengar_UNITE.png/800px-Artwork_Gengar_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/d/db/latest/20221013195613/Artwork_Gengar_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Gengar_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 448401,
+    "bytes": 389428
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_gengar.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_gengar.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 272330
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Gengar_art.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/c/c6/Gengar_art.png/revision/latest?cb=20210805141820",
+     "width": 448,
+     "height": 448
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "gengar.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/gengar.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 59964
+    }
+   ]
+  },
+  {
+   "id": "greninja",
+   "name": "Greninja",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Greninja UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/9/91/latest/20221013195947/Artwork_Greninja_UNITE.png/800px-Artwork_Greninja_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/9/91/latest/20221013195947/Artwork_Greninja_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Greninja_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 486800,
+    "bytes": 420002
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_greninja.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_greninja.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 294953
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Greninja_art.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/d/d1/Greninja_art.png/revision/latest?cb=20210804195620",
+     "width": 896,
+     "height": 896
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "greninja.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/greninja.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 70391
+    }
+   ]
+  },
+  {
+   "id": "lucario",
+   "name": "Lucario",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Lucario UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/a/a9/latest/20221013195110/Artwork_Lucario_UNITE.png/800px-Artwork_Lucario_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/a/a9/latest/20221013195110/Artwork_Lucario_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Lucario_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 349075,
+    "bytes": 300278
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_lucario.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_lucario.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 322671
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Lucario_Art.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/c/c9/Lucario_Art.png/revision/latest?cb=20220213180347",
+     "width": 896,
+     "height": 896
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "lucario.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/lucario.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 47324
+    }
+   ]
+  },
+  {
+   "id": "machamp",
+   "name": "Machamp",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Machamp UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/9/97/latest/20221013195232/Artwork_Machamp_UNITE.png/800px-Artwork_Machamp_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/9/97/latest/20221013195232/Artwork_Machamp_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Machamp_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 410750,
+    "bytes": 337761
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_machamp.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_machamp.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 374509
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Machamp_art.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/4/41/Machamp_art.png/revision/latest?cb=20210806140343",
+     "width": 896,
+     "height": 896
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "machamp.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/machamp.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 53658
+    }
+   ]
+  },
+  {
+   "id": "mr-mime",
+   "name": "Mr. Mime",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Mr. Mime UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/6/6d/latest/20221013194457/Artwork_Mr._Mime_UNITE.png/800px-Artwork_Mr._Mime_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/6/6d/latest/20221013194457/Artwork_Mr._Mime_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Mr._Mime_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 466176,
+    "bytes": 397134
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_mrmime.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_mrmime.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 404872
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Mr_Mime.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/9/97/UNITE_Mr_Mime.png/revision/latest?cb=20220613083627",
+     "width": 636,
+     "height": 543
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "mrmime.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/mrmime.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 67953
+    }
+   ]
+  },
+  {
+   "id": "pikachu",
+   "name": "Pikachu",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Pikachu UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/a/a3/latest/20221013200240/Artwork_Pikachu_UNITE.png/800px-Artwork_Pikachu_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/a/a3/latest/20221013200240/Artwork_Pikachu_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Pikachu_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 441997,
+    "bytes": 381605
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_pikachu.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_pikachu.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 301539
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Pikachu_art.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/d/d9/Pikachu_art.png/revision/latest?cb=20210728164009",
+     "width": 896,
+     "height": 896
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "pikachu.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/pikachu.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 52160
+    }
+   ]
+  },
+  {
+   "id": "slowbro",
+   "name": "Slowbro",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Slowbro UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/d/dc/latest/20221013194935/Artwork_Slowbro_UNITE.png/800px-Artwork_Slowbro_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/d/dc/latest/20221013194935/Artwork_Slowbro_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Slowbro_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 402577,
+    "bytes": 358239
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_slowbro.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_slowbro.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 331335
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Slowbro_art.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/1/12/Slowbro_art.png/revision/latest?cb=20210805134450",
+     "width": 448,
+     "height": 448
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "slowbro.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/slowbro.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 59446
+    }
+   ]
+  },
+  {
+   "id": "snorlax",
+   "name": "Snorlax",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Snorlax UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/1/1e/latest/20221013194849/Artwork_Snorlax_UNITE.png/800px-Artwork_Snorlax_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/1/1e/latest/20221013194849/Artwork_Snorlax_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Snorlax_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 340986,
+    "bytes": 302324
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_snorlax.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_snorlax.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 294727
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Snorlax_art.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/6/68/Snorlax_art.png/revision/latest?cb=20210806134506",
+     "width": 896,
+     "height": 896
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "snorlax.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/snorlax.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 49545
+    }
+   ]
+  },
+  {
+   "id": "talonflame",
+   "name": "Talonflame",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Talonflame UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/6/6e/latest/20221013195444/Artwork_Talonflame_UNITE.png/800px-Artwork_Talonflame_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/6/6e/latest/20221013195444/Artwork_Talonflame_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Talonflame_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 465218,
+    "bytes": 412569
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_talonflame.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_talonflame.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 468477
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Talonflame_art.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/5/5e/Talonflame_art.png/revision/latest?cb=20210806135203",
+     "width": 896,
+     "height": 896
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "talonflame.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/talonflame.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 61993
+    }
+   ]
+  },
+  {
+   "id": "venusaur",
+   "name": "Venusaur",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Venusaur UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/a/a4/latest/20221013200321/Artwork_Venusaur_UNITE.png/800px-Artwork_Venusaur_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/a/a4/latest/20221013200321/Artwork_Venusaur_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Venusaur_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 338972,
+    "bytes": 297093
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_venusaur.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_venusaur.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 402810
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Venusaur_art.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/e/ed/Venusaur_art.png/revision/latest?cb=20210810145902",
+     "width": 896,
+     "height": 896
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "venusaur.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/venusaur.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 57594
+    }
+   ]
+  },
+  {
+   "id": "wigglytuff",
+   "name": "Wigglytuff",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Wigglytuff UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/0/0b/latest/20221013194542/Artwork_Wigglytuff_UNITE.png/800px-Artwork_Wigglytuff_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/0/0b/latest/20221013194542/Artwork_Wigglytuff_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Wigglytuff_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 367653,
+    "bytes": 331575
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_wigglytuff.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_wigglytuff.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 312168
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Wigglytuff_art.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/2/23/Wigglytuff_art.png/revision/latest?cb=20210830231808",
+     "width": 448,
+     "height": 448
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "wigglytuff.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/wigglytuff.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 60392
+    }
+   ]
+  },
+  {
+   "id": "zeraora",
+   "name": "Zeraora",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Zeraora UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/9/99/latest/20221013195355/Artwork_Zeraora_UNITE.png/800px-Artwork_Zeraora_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/9/99/latest/20221013195355/Artwork_Zeraora_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Zeraora_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 99390,
+    "bytes": 379397
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_zeraora.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_zeraora.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 420743
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Zeraora_art.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/9/9a/Zeraora_art.png/revision/latest?cb=20210805141259",
+     "width": 448,
+     "height": 448
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "zeraora.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/zeraora.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 55177
+    }
+   ]
+  },
+  {
+   "id": "gardevoir",
+   "name": "Gardevoir",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Gardevoir UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/c/c7/latest/20221013200018/Artwork_Gardevoir_UNITE.png/800px-Artwork_Gardevoir_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/c/c7/latest/20221013200018/Artwork_Gardevoir_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Gardevoir_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 89987,
+    "bytes": 289328
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_gardevoir.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_gardevoir.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 300340
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Gardevoir_art.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/3/35/Gardevoir_art.png/revision/latest?cb=20210805142834",
+     "width": 896,
+     "height": 896
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "gardevoir.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/gardevoir.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 54161
+    }
+   ]
+  },
+  {
+   "id": "blissey",
+   "name": "Blissey",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Blissey UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/f/fc/latest/20221013194316/Artwork_Blissey_UNITE.png/800px-Artwork_Blissey_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/f/fc/latest/20221013194316/Artwork_Blissey_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Blissey_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 124910,
+    "bytes": 428884
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_blissey.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_blissey.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 276164
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Blissey_Art.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/0/00/Blissey_Art.png/revision/latest?cb=20220206030113",
+     "width": 896,
+     "height": 896
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "blissey.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/blissey.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 58663
+    }
+   ]
+  },
+  {
+   "id": "blastoise",
+   "name": "Blastoise",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Blastoise UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/2/22/latest/20221013195015/Artwork_Blastoise_UNITE.png/800px-Artwork_Blastoise_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/2/22/latest/20221013195015/Artwork_Blastoise_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Blastoise_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 626785,
+    "bytes": 497442
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_blastoise.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_blastoise.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 423426
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Blastoise.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/0/08/UNITE_Blastoise.png/revision/latest?cb=20220613083909",
+     "width": 577,
+     "height": 535
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "blastoise.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/blastoise.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 82714
+    }
+   ]
+  },
+  {
+   "id": "mamoswine",
+   "name": "Mamoswine",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Mamoswine UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/4/4f/latest/20221013194705/Artwork_Mamoswine_UNITE.png/800px-Artwork_Mamoswine_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/4/4f/latest/20221013194705/Artwork_Mamoswine_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Mamoswine_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 114116,
+    "bytes": 438253
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_mamoswine.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_mamoswine.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 356612
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Mamoswine_art.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/8/8e/Mamoswine_art.png/revision/latest?cb=20210819035709",
+     "width": 1000,
+     "height": 851
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "mamoswine.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/mamoswine.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 54462
+    }
+   ]
+  },
+  {
+   "id": "sylveon",
+   "name": "Sylveon",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Sylveon UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/3/3c/latest/20221013195901/Artwork_Sylveon_UNITE.png/800px-Artwork_Sylveon_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/3/3c/latest/20221013195901/Artwork_Sylveon_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Sylveon_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 120556,
+    "bytes": 476557
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_sylveon.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_sylveon.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 296595
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Sylveon_art.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/0/05/Sylveon_art.png/revision/latest?cb=20210819014734",
+     "width": 1000,
+     "height": 817
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "sylveon.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sylveon.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 73685
+    }
+   ]
+  },
+  {
+   "id": "greedent",
+   "name": "Greedent",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Greedent UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/9/9e/latest/20221013194626/Artwork_Greedent_UNITE.png/800px-Artwork_Greedent_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/9/9e/latest/20221013194626/Artwork_Greedent_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Greedent_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 130701,
+    "bytes": 478142
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_greedent.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_greedent.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 342779
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Greedent.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/9/9d/Greedent.png/revision/latest?cb=20211021104227",
+     "width": 819,
+     "height": 745
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "greedent.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/greedent.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 71544
+    }
+   ]
+  },
+  {
+   "id": "decidueye",
+   "name": "Decidueye",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Decidueye UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/e/ea/latest/20221013195656/Artwork_Decidueye_UNITE.png/800px-Artwork_Decidueye_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/e/ea/latest/20221013195656/Artwork_Decidueye_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Decidueye_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 91293,
+    "bytes": 358380
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_decidueye.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_decidueye.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 320610
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Decidueye.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/d/d3/Decidueye.png/revision/latest?cb=20220208130309",
+     "width": 896,
+     "height": 896
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "decidueye.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/decidueye.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 65954
+    }
+   ]
+  },
+  {
+   "id": "tsareena",
+   "name": "Tsareena",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Tsareena UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/e/e2/latest/20221013194015/Artwork_Tsareena_UNITE.png/800px-Artwork_Tsareena_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/e/e2/latest/20221013194015/Artwork_Tsareena_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Tsareena_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 106305,
+    "bytes": 445835
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_tsareena.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_tsareena.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 326054
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "1013px-UNITE_Tsareena.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/f/f9/1013px-UNITE_Tsareena.png/revision/latest?cb=20240801194942",
+     "width": 1013,
+     "height": 900
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "tsareena.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/tsareena.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 61810
+    }
+   ]
+  },
+  {
+   "id": "dragonite",
+   "name": "Dragonite",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Dragonite UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/4/40/latest/20211212123330/Artwork_Dragonite_UNITE.png/800px-Artwork_Dragonite_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/4/40/latest/20211212123330/Artwork_Dragonite_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Dragonite_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 1383619,
+    "bytes": 289168
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_dragonite.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_dragonite.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 349109
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Dragonite_Art.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/a/a8/Dragonite_Art.png/revision/latest?cb=20211213143501",
+     "width": 779,
+     "height": 708
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "dragonite.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/dragonite.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 54087
+    }
+   ]
+  },
+  {
+   "id": "trevenant",
+   "name": "Trevenant",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Trevenant UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/e/e2/latest/20221013194052/Artwork_Trevenant_UNITE.png/800px-Artwork_Trevenant_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/e/e2/latest/20221013194052/Artwork_Trevenant_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Trevenant_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 126040,
+    "bytes": 504917
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_trevenant.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_trevenant.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 496663
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Trevenant.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/e/ee/Trevenant.png/revision/latest?cb=20220121170814",
+     "width": 777,
+     "height": 799
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "trevenant.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/trevenant.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 87824
+    }
+   ]
+  },
+  {
+   "id": "aegislash",
+   "name": "Aegislash",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Aegislash UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/c/c3/latest/20221013194137/Artwork_Aegislash_UNITE.png/800px-Artwork_Aegislash_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/c/c3/latest/20221013194137/Artwork_Aegislash_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Aegislash_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 132704,
+    "bytes": 477671
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_aegislash.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_aegislash.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 357226
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Aegislash.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/8/86/Aegislash.png/revision/latest?cb=20220211144025",
+     "width": 786,
+     "height": 779
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "aegislash.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/aegislash.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 71181
+    }
+   ]
+  },
+  {
+   "id": "hoopa",
+   "name": "Hoopa",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Hoopa UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/1/13/latest/20221013193909/Artwork_Hoopa_UNITE.png/800px-Artwork_Hoopa_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/1/13/latest/20221013193909/Artwork_Hoopa_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Hoopa_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 126111,
+    "bytes": 511161
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_hoopa.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_hoopa.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 342450
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Hoopa_Art.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/8/8c/Hoopa_Art.png/revision/latest?cb=20220224105242",
+     "width": 896,
+     "height": 896
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "hoopa.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/hoopa.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 71897
+    }
+   ]
+  },
+  {
+   "id": "duraludon",
+   "name": "Duraludon",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Duraludon UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/0/0e/latest/20221013193753/Artwork_Duraludon_UNITE.png/800px-Artwork_Duraludon_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/0/0e/latest/20221013193753/Artwork_Duraludon_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Duraludon_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 582261,
+    "bytes": 439743
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_duraludon.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_duraludon.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 389687
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Duraludon.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/2/28/Duraludon.png/revision/latest?cb=20220309235518",
+     "width": 725,
+     "height": 705
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "duraludon.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/duraludon.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 54408
+    }
+   ]
+  },
+  {
+   "id": "azumarill",
+   "name": "Azumarill",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Azumarill UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/8/81/latest/20220509012811/Artwork_Azumarill_UNITE.png/800px-Artwork_Azumarill_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/8/81/latest/20220509012811/Artwork_Azumarill_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Azumarill_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 293477,
+    "bytes": 442879
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_azumarill.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_azumarill.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 395113
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "azumarill.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/azumarill.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 60549
+    }
+   ]
+  },
+  {
+   "id": "espeon",
+   "name": "Espeon",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Espeon UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/9/9a/latest/20221013193612/Artwork_Espeon_UNITE.png/800px-Artwork_Espeon_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/9/9a/latest/20221013193612/Artwork_Espeon_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Espeon_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 108995,
+    "bytes": 311853
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_espeon.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_espeon.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 256643
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "espeon.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/espeon.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 44863
+    }
+   ]
+  },
+  {
+   "id": "delphox",
+   "name": "Delphox",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Delphox UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/a/a3/latest/20221013193511/Artwork_Delphox_UNITE.png/800px-Artwork_Delphox_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/a/a3/latest/20221013193511/Artwork_Delphox_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Delphox_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 96418,
+    "bytes": 395416
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_delphox.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_delphox.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 435308
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Delphox.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/b/b4/Delphox.png/revision/latest?cb=20220607150028",
+     "width": 717,
+     "height": 1079
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "delphox.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/delphox.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 67659
+    }
+   ]
+  },
+  {
+   "id": "glaceon",
+   "name": "Glaceon",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Glaceon UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/8/8a/latest/20221013193419/Artwork_Glaceon_UNITE.png/800px-Artwork_Glaceon_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/8/8a/latest/20221013193419/Artwork_Glaceon_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Glaceon_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 86780,
+    "bytes": 291909
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_glaceon.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_glaceon.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 254600
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Glaceon_2.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/c/c2/Glaceon_2.png/revision/latest?cb=20240301130602",
+     "width": 448,
+     "height": 448
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "glaceon.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/glaceon.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 44795
+    }
+   ]
+  },
+  {
+   "id": "buzzwole",
+   "name": "Buzzwole",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Buzzwole UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/8/85/latest/20221013193316/Artwork_Buzzwole_UNITE.png/800px-Artwork_Buzzwole_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/8/85/latest/20221013193316/Artwork_Buzzwole_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Buzzwole_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 132287,
+    "bytes": 522763
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_buzzwole.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_buzzwole.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 432279
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Buzzwole.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/3/3f/UNITE_Buzzwole.png/revision/latest?cb=20220818123359",
+     "width": 540,
+     "height": 599
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "buzzwole.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/buzzwole.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 81394
+    }
+   ]
+  },
+  {
+   "id": "tyranitar",
+   "name": "Tyranitar",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Tyranitar UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/2/28/latest/20221013193224/Artwork_Tyranitar_UNITE.png/800px-Artwork_Tyranitar_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/2/28/latest/20221013193224/Artwork_Tyranitar_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Tyranitar_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 701118,
+    "bytes": 509972
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_tyranitar.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_tyranitar.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 402943
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Tyranitar.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/6/6c/UNITE_Tyranitar.png/revision/latest?cb=20220912162727",
+     "width": 565,
+     "height": 600
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "tyranitar.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/tyranitar.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 64356
+    }
+   ]
+  },
+  {
+   "id": "mew",
+   "name": "Mew",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Mew UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/6/6f/latest/20221013193123/Artwork_Mew_UNITE.png/800px-Artwork_Mew_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/6/6f/latest/20221013193123/Artwork_Mew_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Mew_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 375008,
+    "bytes": 281727
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_mew.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_mew.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 215413
+    }
+   ]
+  },
+  {
+   "id": "dodrio",
+   "name": "Dodrio",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Dodrio UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/0/01/latest/20221013192933/Artwork_Dodrio_UNITE.png/800px-Artwork_Dodrio_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/0/01/latest/20221013192933/Artwork_Dodrio_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Dodrio_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 336468,
+    "bytes": 293003
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_dodrio.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_dodrio.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 243289
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "dodrio.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/dodrio.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 39197
+    }
+   ]
+  },
+  {
+   "id": "scizor",
+   "name": "Scizor",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Scizor UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/3/32/latest/20221013192838/Artwork_Scizor_UNITE.png/800px-Artwork_Scizor_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/3/32/latest/20221013192838/Artwork_Scizor_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Scizor_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 378684,
+    "bytes": 338109
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_scizor.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_scizor.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 297658
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "scizor.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/scizor.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 49644
+    }
+   ]
+  },
+  {
+   "id": "clefable",
+   "name": "Clefable",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Clefable UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/d/d9/latest/20221013192510/Artwork_Clefable_UNITE.png/800px-Artwork_Clefable_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/d/d9/latest/20221013192510/Artwork_Clefable_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Clefable_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 770961,
+    "bytes": 448191
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_clefable.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_clefable.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 424004
+    }
+   ]
+  },
+  {
+   "id": "zoroark",
+   "name": "Zoroark",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Zoroark UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/5/53/latest/20221028191845/Artwork_Zoroark_UNITE.png/800px-Artwork_Zoroark_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/5/53/latest/20221028191845/Artwork_Zoroark_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Zoroark_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 218158,
+    "bytes": 310800
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_zoroark.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_zoroark.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 274249
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Zoroark.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/1/15/UNITE_Zoroark.png/revision/latest?cb=20221026232555",
+     "width": 714,
+     "height": 987
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "zoroark.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/zoroark.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 46037
+    }
+   ]
+  },
+  {
+   "id": "sableye",
+   "name": "Sableye",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Sableye UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/2/2f/latest/20221117034049/Artwork_Sableye_UNITE.png/800px-Artwork_Sableye_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/2/2f/latest/20221117034049/Artwork_Sableye_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Sableye_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 330192,
+    "bytes": 414745
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_sableye.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_sableye.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 293043
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Sableye.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/3/39/UNITE_Sableye.png/revision/latest?cb=20231013142530",
+     "width": 893,
+     "height": 842
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "sableye.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sableye.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 42820
+    }
+   ]
+  },
+  {
+   "id": "urshifu",
+   "name": "Urshifu",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Urshifu UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/c/c9/latest/20221201210357/Artwork_Urshifu_UNITE.png/800px-Artwork_Urshifu_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/c/c9/latest/20221201210357/Artwork_Urshifu_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Urshifu_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 369807,
+    "bytes": 447028
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_urshifu.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_urshifu.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 417193
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "urshifu.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/urshifu.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 59180
+    }
+   ]
+  },
+  {
+   "id": "dragapult",
+   "name": "Dragapult",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Dragapult UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/4/46/latest/20230107014652/Artwork_Dragapult_UNITE.png/800px-Artwork_Dragapult_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/4/46/latest/20230107014652/Artwork_Dragapult_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Dragapult_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 433149,
+    "bytes": 334114
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_dragapult.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_dragapult.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 292655
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Dragapult.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/d/dc/UNITE_Dragapult.png/revision/latest?cb=20230131114612",
+     "width": 643,
+     "height": 600
+    }
+   ]
+  },
+  {
+   "id": "comfey",
+   "name": "Comfey",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Comfey UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/1/1b/latest/20230202183235/Artwork_Comfey_UNITE.png/800px-Artwork_Comfey_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/1/1b/latest/20230202183235/Artwork_Comfey_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Comfey_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 261273,
+    "bytes": 389076
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_comfey.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_comfey.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 435838
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Comfey-unite.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/f/f4/Comfey-unite.png/revision/latest?cb=20230426084356",
+     "width": 448,
+     "height": 448
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "comfey-1.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/comfey-1.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 57246
+    }
+   ]
+  },
+  {
+   "id": "zacian",
+   "name": "Zacian",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Zacian UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/b/bf/latest/20230228031020/Artwork_Zacian_UNITE.png/800px-Artwork_Zacian_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/b/bf/latest/20230228031020/Artwork_Zacian_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Zacian_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 629519,
+    "bytes": 471473
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_zacian.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_zacian.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 329356
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Zacian.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/a/a3/UNITE_Zacian.png/revision/latest?cb=20230306130717",
+     "width": 410,
+     "height": 322
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "zacian-1.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/zacian-1.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 73049
+    }
+   ]
+  },
+  {
+   "id": "goodra",
+   "name": "Goodra",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Goodra UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/a/af/latest/20230317213336/Artwork_Goodra_UNITE.png/800px-Artwork_Goodra_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/a/af/latest/20230317213336/Artwork_Goodra_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Goodra_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 462286,
+    "bytes": 334451
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_goodra.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_goodra.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 277763
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "goodra.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/goodra.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 39297
+    }
+   ]
+  },
+  {
+   "id": "lapras",
+   "name": "Lapras",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Lapras UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/4/4d/latest/20230413235844/Artwork_Lapras_UNITE.png/800px-Artwork_Lapras_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/4/4d/latest/20230413235844/Artwork_Lapras_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Lapras_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 551305,
+    "bytes": 388693
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_lapras.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_lapras.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 369330
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Lapras-unite.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/d/d9/Lapras-unite.png/revision/latest?cb=20230418013922",
+     "width": 448,
+     "height": 448
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "lapras.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/lapras.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 50968
+    }
+   ]
+  },
+  {
+   "id": "chandelure",
+   "name": "Chandelure",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Chandelure UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/9/9a/latest/20230427195950/Artwork_Chandelure_UNITE.png/800px-Artwork_Chandelure_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/9/9a/latest/20230427195950/Artwork_Chandelure_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Chandelure_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 478260,
+    "bytes": 401225
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_chandelure.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_chandelure.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 301475
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Chandelure-unite.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/d/dc/Chandelure-unite.png/revision/latest?cb=20230426084805",
+     "width": 512,
+     "height": 512
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "chandelure.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/chandelure.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 53768
+    }
+   ]
+  },
+  {
+   "id": "umbreon",
+   "name": "Umbreon",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Umbreon UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/c/c1/latest/20230525184947/Artwork_Umbreon_UNITE.png/800px-Artwork_Umbreon_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/c/c1/latest/20230525184947/Artwork_Umbreon_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Umbreon_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 451080,
+    "bytes": 330377
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_umbreon.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_umbreon.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 278776
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Umbreon-unite.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/a/af/Umbreon-unite.png/revision/latest?cb=20230511124917",
+     "width": 512,
+     "height": 512
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "umbreon-1.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/umbreon-1.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 42459
+    }
+   ]
+  },
+  {
+   "id": "leafeon",
+   "name": "Leafeon",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Leafeon UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/a/a9/latest/20230609193648/Artwork_Leafeon_UNITE.png/800px-Artwork_Leafeon_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/a/a9/latest/20230609193648/Artwork_Leafeon_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Leafeon_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 568463,
+    "bytes": 411652
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_leafeon.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_leafeon.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 264865
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Leafeon-unite.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/d/d2/Leafeon-unite.png/revision/latest?cb=20230529103935",
+     "width": 545,
+     "height": 545
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "leafeon.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/leafeon.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 38436
+    }
+   ]
+  },
+  {
+   "id": "inteleon",
+   "name": "Inteleon",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Inteleon UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/3/3b/latest/20230705204208/Artwork_Inteleon_UNITE.png/800px-Artwork_Inteleon_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/3/3b/latest/20230705204208/Artwork_Inteleon_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Inteleon_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 123127,
+    "bytes": 267516
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_inteleon.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_inteleon.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 287049
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "Inteleon-unite.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/f/f1/Inteleon-unite.png/revision/latest?cb=20230625104452",
+     "width": 936,
+     "height": 936
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "inteleon-1.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/inteleon-1.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 42469
+    }
+   ]
+  },
+  {
+   "id": "mewtwo-x",
+   "name": "Mewtwo X",
+   "primary": {
+    "source": "pokemonunite.jp (official)",
+    "kind": "render 750×889 with name banner at the bottom (needs crop)",
+    "file": "sp_en_mewtwo_x.png",
+    "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_mewtwo_x.png",
+    "width": 750,
+    "height": 889,
+    "originalBytes": 208314,
+    "bytes": 208314
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "mewtwo_x-1.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/mewtwo_x-1.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 47478
+    }
+   ]
+  },
+  {
+   "id": "mewtwo-y",
+   "name": "Mewtwo Y",
+   "primary": {
+    "source": "pokemonunite.jp (official)",
+    "kind": "render 750×889 with name banner at the bottom (needs crop)",
+    "file": "sp_en_mewtwo_y.png",
+    "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_mewtwo_y.png",
+    "width": 750,
+    "height": 889,
+    "originalBytes": 205999,
+    "bytes": 205999
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "mewtwo_y-1.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/mewtwo_y-1.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 46381
+    }
+   ]
+  },
+  {
+   "id": "blaziken",
+   "name": "Blaziken",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Blaziken UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/e/e8/latest/20230915004604/Artwork_Blaziken_UNITE.png/800px-Artwork_Blaziken_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/e/e8/latest/20230915004604/Artwork_Blaziken_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Blaziken_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 185607,
+    "bytes": 434986
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_blaziken.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_blaziken.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 377396
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Blaziken.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/4/48/UNITE_Blaziken.png/revision/latest?cb=20230910115506",
+     "width": 675,
+     "height": 633
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "blaziken.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/blaziken.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 54075
+    }
+   ]
+  },
+  {
+   "id": "mimikyu",
+   "name": "Mimikyu",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Mimikyu UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/6/6d/latest/20231020064000/Artwork_Mimikyu_UNITE.png/800px-Artwork_Mimikyu_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/6/6d/latest/20231020064000/Artwork_Mimikyu_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Mimikyu_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 270865,
+    "bytes": 330059
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_mimikyu.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_mimikyu.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 325454
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Mimikyu.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/0/04/UNITE_Mimikyu.png/revision/latest?cb=20231012085938",
+     "width": 379,
+     "height": 430
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "mimikyu.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/mimikyu.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 46214
+    }
+   ]
+  },
+  {
+   "id": "meowscarada",
+   "name": "Meowscarada",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Meowscarada UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/e/e8/latest/20230823205000/Artwork_Meowscarada_UNITE.png/800px-Artwork_Meowscarada_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/e/e8/latest/20230823205000/Artwork_Meowscarada_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Meowscarada_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 312789,
+    "bytes": 298409
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_meowscarada.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_meowscarada.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 248441
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Meowscarada.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/8/88/UNITE_Meowscarada.png/revision/latest?cb=20231205134645",
+     "width": 316,
+     "height": 469
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "meowscarada.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/meowscarada.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 37343
+    }
+   ]
+  },
+  {
+   "id": "metagross",
+   "name": "Metagross",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Metagross UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/3/31/latest/20240125193535/Artwork_Metagross_UNITE.png/800px-Artwork_Metagross_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/3/31/latest/20240125193535/Artwork_Metagross_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Metagross_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 359641,
+    "bytes": 289556
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_metagross.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_metagross.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 262531
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Metagross.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/1/14/UNITE_Metagross.png/revision/latest?cb=20231215112345",
+     "width": 448,
+     "height": 315
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "metagross.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/metagross.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 38821
+    }
+   ]
+  },
+  {
+   "id": "gyarados",
+   "name": "Gyarados",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Gyarados UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/1/18/latest/20240125193540/Artwork_Gyarados_UNITE.png/800px-Artwork_Gyarados_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/1/18/latest/20240125193540/Artwork_Gyarados_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Gyarados_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 391894,
+    "bytes": 312370
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_gyarados.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_gyarados.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 321082
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Gyarados.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/2/2c/UNITE_Gyarados.png/revision/latest?cb=20231215112418",
+     "width": 353,
+     "height": 441
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "gyarados.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/gyarados.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 48775
+    }
+   ]
+  },
+  {
+   "id": "miraidon",
+   "name": "Miraidon",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Miraidon UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/b/be/latest/20240228202722/Artwork_Miraidon_UNITE.png/800px-Artwork_Miraidon_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/b/be/latest/20240228202722/Artwork_Miraidon_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Miraidon_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 378644,
+    "bytes": 328741
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_miraidon.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_miraidon.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 337537
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Miraidon.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/1/18/UNITE_Miraidon.png/revision/latest?cb=20240301120031",
+     "width": 448,
+     "height": 448
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "miraidon-1.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/miraidon-1.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 57239
+    }
+   ]
+  },
+  {
+   "id": "falinks",
+   "name": "Falinks",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Falinks UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/2/2a/latest/20240425202901/Artwork_Falinks_UNITE.png/800px-Artwork_Falinks_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/2/2a/latest/20240425202901/Artwork_Falinks_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Falinks_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 518197,
+    "bytes": 460137
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_falinks.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_falinks.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 386896
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Falinks.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/9/93/UNITE_Falinks.png/revision/latest?cb=20240202185134",
+     "width": 642,
+     "height": 626
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "falinks.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/falinks.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 52572
+    }
+   ]
+  },
+  {
+   "id": "ceruledge",
+   "name": "Ceruledge",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Ceruledge UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/8/8e/latest/20240613223024/Artwork_Ceruledge_UNITE.png/800px-Artwork_Ceruledge_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/8/8e/latest/20240613223024/Artwork_Ceruledge_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Ceruledge_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 298524,
+    "bytes": 246799
+   },
+   "alternatives": [
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Ceruledge.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/1/1c/UNITE_Ceruledge.png/revision/latest?cb=20240514130455",
+     "width": 790,
+     "height": 661
+    }
+   ]
+  },
+  {
+   "id": "ho-oh",
+   "name": "Ho-Oh",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Ho-Oh UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/7/75/latest/20240824183708/Artwork_Ho-Oh_UNITE.png/800px-Artwork_Ho-Oh_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/7/75/latest/20240824183708/Artwork_Ho-Oh_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Ho-Oh_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 13591039,
+    "bytes": 341734
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_ho-oh.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_ho-oh.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 381569
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Ho-Oh.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/4/40/UNITE_Ho-Oh.png/revision/latest?cb=20240719105857",
+     "width": 511,
+     "height": 670
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Ho-Oh.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Ho-Oh.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 68617
+    }
+   ]
+  },
+  {
+   "id": "armarouge",
+   "name": "Armarouge",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Armarouge UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/1/17/latest/20240824183427/Artwork_Armarouge_UNITE.png/800px-Artwork_Armarouge_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/1/17/latest/20240824183427/Artwork_Armarouge_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Armarouge_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 14057525,
+    "bytes": 334848
+   },
+   "alternatives": [
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Armarouge.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/8/8d/UNITE_Armarouge.png/revision/latest?cb=20240911190118",
+     "width": 601,
+     "height": 672
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Armarouge.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Armarouge.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 63394
+    }
+   ]
+  },
+  {
+   "id": "darkrai",
+   "name": "Darkrai",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Darkrai UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/9/91/latest/20240824183529/Artwork_Darkrai_UNITE.png/800px-Artwork_Darkrai_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/9/91/latest/20240824183529/Artwork_Darkrai_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Darkrai_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 14492951,
+    "bytes": 317216
+   },
+   "alternatives": [
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Darkrai.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/8/8c/UNITE_Darkrai.png/revision/latest?cb=20241014113740",
+     "width": 611,
+     "height": 683
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Darkrai.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Darkrai.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 62906
+    }
+   ]
+  },
+  {
+   "id": "psyduck",
+   "name": "Psyduck",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Psyduck UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/0/0d/latest/20240824183250/Artwork_Psyduck_UNITE.png/800px-Artwork_Psyduck_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/0/0d/latest/20240824183250/Artwork_Psyduck_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Psyduck_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 19606984,
+    "bytes": 378109
+   },
+   "alternatives": [
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Psyduck.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/6/64/UNITE_Psyduck.png/revision/latest?cb=20241107125446",
+     "width": 423,
+     "height": 582
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Psyduck.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Psyduck.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 54093
+    }
+   ]
+  },
+  {
+   "id": "tinkaton",
+   "name": "Tinkaton",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Tinkaton UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/c/ce/latest/20241212224549/Artwork_Tinkaton_UNITE.png/800px-Artwork_Tinkaton_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/c/ce/latest/20241212224549/Artwork_Tinkaton_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Tinkaton_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 530781,
+    "bytes": 401798
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_tinkaton.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_tinkaton.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 401861
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Tinkaton.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/e/ef/UNITE_Tinkaton.png/revision/latest?cb=20241122220055",
+     "width": 652,
+     "height": 688
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Tinkaton.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Tinkaton.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 71939
+    }
+   ]
+  },
+  {
+   "id": "galarian-rapidash",
+   "name": "Galarian Rapidash",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Rapidash de Galar UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/d/df/latest/20250123184857/Artwork_Rapidash_de_Galar_UNITE.png/800px-Artwork_Rapidash_de_Galar_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/d/df/latest/20250123184857/Artwork_Rapidash_de_Galar_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Rapidash_de_Galar_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 883383,
+    "bytes": 334195
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_galarianrapidash.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_galarianrapidash.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 315982
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Galarian_Rapidash.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/f/fa/UNITE_Galarian_Rapidash.png/revision/latest?cb=20241123103947",
+     "width": 500,
+     "height": 745
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Galarian-Rapidash.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Galarian-Rapidash.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 56622
+    }
+   ]
+  },
+  {
+   "id": "suicune",
+   "name": "Suicune",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Suicune UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/c/c3/latest/20250206192722/Artwork_Suicune_UNITE.png/800px-Artwork_Suicune_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/c/c3/latest/20250206192722/Artwork_Suicune_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Suicune_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 1255803,
+    "bytes": 364942
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_suicune.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_suicune.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 299491
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Suicune.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/0/07/UNITE_Suicune.png/revision/latest?cb=20250207140817",
+     "width": 800,
+     "height": 673
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Suicune.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Suicune.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 70892
+    }
+   ]
+  },
+  {
+   "id": "alolan-raichu",
+   "name": "Alolan Raichu",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Raichu de Alola UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/f/f4/latest/20250418052832/Artwork_Raichu_de_Alola_UNITE.png/800px-Artwork_Raichu_de_Alola_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/f/f4/latest/20250418052832/Artwork_Raichu_de_Alola_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Raichu_de_Alola_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 1881903,
+    "bytes": 323202
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_alolanraichu.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_alolanraichu.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 253142
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Alolan_Raichu.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/7/7c/UNITE_Alolan_Raichu.png/revision/latest?cb=20250421083510",
+     "width": 660,
+     "height": 682
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Alolan-Raichu.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Alolan-Raichu.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 53888
+    }
+   ]
+  },
+  {
+   "id": "alcremie",
+   "name": "Alcremie",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Alcremie UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/b/b0/latest/20250418053356/Artwork_Alcremie_UNITE.png/800px-Artwork_Alcremie_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/b/b0/latest/20250418053356/Artwork_Alcremie_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Alcremie_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 465938,
+    "bytes": 390502
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_alcremie.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_alcremie.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 255594
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Alcremie.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/d/d6/UNITE_Alcremie.png/revision/latest?cb=20250522095018",
+     "width": 394,
+     "height": 531
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Alcremie.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Alcremie.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 50649
+    }
+   ]
+  },
+  {
+   "id": "latios",
+   "name": "Latios",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Latios UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/2/24/latest/20250622165541/Artwork_Latios_UNITE.png/800px-Artwork_Latios_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/2/24/latest/20250622165541/Artwork_Latios_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Latios_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 99504,
+    "bytes": 225606
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_latios.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_latios.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 177806
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Latios.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/a/a7/UNITE_Latios.png/revision/latest?cb=20250619095413",
+     "width": 837,
+     "height": 570
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Latios.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Latios.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 38676
+    }
+   ]
+  },
+  {
+   "id": "latias",
+   "name": "Latias",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Latias UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/a/a9/latest/20250622165537/Artwork_Latias_UNITE.png/800px-Artwork_Latias_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/a/a9/latest/20250622165537/Artwork_Latias_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Latias_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 134684,
+    "bytes": 229847
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_latias.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_latias.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 188448
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Latias.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/4/41/UNITE_Latias.png/revision/latest?cb=20250619095451",
+     "width": 818,
+     "height": 632
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Latias.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Latias.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 41192
+    }
+   ]
+  },
+  {
+   "id": "pawmot",
+   "name": "Pawmot",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Pawmot UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/b/bb/latest/20250904210642/Artwork_Pawmot_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/b/bb/latest/20250904210642/Artwork_Pawmot_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Pawmot_UNITE.png",
+    "width": 671,
+    "height": 671,
+    "originalBytes": 199249,
+    "bytes": 199249
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_pawmot.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_pawmot.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 291967
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Pawmot.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/c/c8/UNITE_Pawmot.png/revision/latest?cb=20250819201822",
+     "width": 464,
+     "height": 548
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Pawmot.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Pawmot.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 60201
+    }
+   ]
+  },
+  {
+   "id": "empoleon",
+   "name": "Empoleon",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Empoleon UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/1/14/latest/20250904210808/Artwork_Empoleon_UNITE.png/800px-Artwork_Empoleon_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/1/14/latest/20250904210808/Artwork_Empoleon_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Empoleon_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 249352,
+    "bytes": 296250
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_empoleon.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_empoleon.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 261968
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Empoleon.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/0/09/UNITE_Empoleon.png/revision/latest?cb=20250905112040",
+     "width": 800,
+     "height": 898
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Empoleon.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Empoleon.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 58245
+    }
+   ]
+  },
+  {
+   "id": "mega-lucario",
+   "name": "Mega Lucario",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Mega-Lucario UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/5/5c/latest/20260628180927/Artwork_Mega-Lucario_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/5/5c/latest/20260628180927/Artwork_Mega-Lucario_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Mega-Lucario_UNITE.png",
+    "width": 710,
+    "height": 710,
+    "originalBytes": 264338,
+    "bytes": 264338
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_megalucario.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_megalucario.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 297269
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Mega_Lucario.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/7/76/UNITE_Mega_Lucario.png/revision/latest?cb=20251209190337",
+     "width": 428,
+     "height": 699
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Mega-Lucario.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Mega-Lucario.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 60864
+    }
+   ]
+  },
+  {
+   "id": "mega-charizard-x",
+   "name": "Mega Charizard X",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Mega-Charizard X UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/8/85/latest/20260628180622/Artwork_Mega-Charizard_X_UNITE.png/800px-Artwork_Mega-Charizard_X_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/8/85/latest/20260628180622/Artwork_Mega-Charizard_X_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Mega-Charizard_X_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 868991,
+    "bytes": 310709
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_megacharizardx.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_megacharizardx.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 328725
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Mega_Charizard_X.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/2/25/UNITE_Mega_Charizard_X.png/revision/latest?cb=20260831183504",
+     "width": 800,
+     "height": 1000
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Mega-Charizard-X.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Mega-Charizard-X.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 52775
+    }
+   ]
+  },
+  {
+   "id": "dhelmise",
+   "name": "Dhelmise",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Dhelmise UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/b/bb/latest/20250904210711/Artwork_Dhelmise_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/b/bb/latest/20250904210711/Artwork_Dhelmise_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Dhelmise_UNITE.png",
+    "width": 687,
+    "height": 687,
+    "originalBytes": 242476,
+    "bytes": 242476
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_dhelmise.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_dhelmise.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 374948
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Dhelmise.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/5/58/UNITE_Dhelmise.png/revision/latest?cb=20250905112124",
+     "width": 540,
+     "height": 683
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Dhelmise.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Dhelmise.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 77450
+    }
+   ]
+  },
+  {
+   "id": "vaporeon",
+   "name": "Vaporeon",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Vaporeon UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/b/b8/latest/20250904210739/Artwork_Vaporeon_UNITE.png/800px-Artwork_Vaporeon_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/b/b8/latest/20250904210739/Artwork_Vaporeon_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Vaporeon_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 186688,
+    "bytes": 277831
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_vaporeon.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_vaporeon.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 266812
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Vaporeon.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/d/df/UNITE_Vaporeon.png/revision/latest?cb=20250905111949",
+     "width": 583,
+     "height": 808
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Vaporeon.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Vaporeon.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 43964
+    }
+   ]
+  },
+  {
+   "id": "mega-gyarados",
+   "name": "Mega Gyarados",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Mega-Gyarados UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/a/ac/latest/20260628181408/Artwork_Mega-Gyarados_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/a/ac/latest/20260628181408/Artwork_Mega-Gyarados_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Mega-Gyarados_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 383736,
+    "bytes": 383736
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_megagyarados.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_megagyarados.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 320876
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Mega_Gyarados.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/0/01/UNITE_Mega_Gyarados.png/revision/latest?cb=20260904132549",
+     "width": 795,
+     "height": 790
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Mega-Gyarados.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Mega-Gyarados.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 54737
+    }
+   ]
+  },
+  {
+   "id": "mega-charizard-y",
+   "name": "Mega Charizard Y",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Mega-Charizard Y UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/8/81/latest/20260628180455/Artwork_Mega-Charizard_Y_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/8/81/latest/20260628180455/Artwork_Mega-Charizard_Y_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Mega-Charizard_Y_UNITE.png",
+    "width": 560,
+    "height": 560,
+    "originalBytes": 167999,
+    "bytes": 167999
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_megacharizardy.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_megacharizardy.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 280929
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Mega_Charizard_Y.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/9/97/UNITE_Mega_Charizard_Y.png/revision/latest?cb=20260903140327",
+     "width": 554,
+     "height": 474
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Mega-Charizard-Y.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Mega-Charizard-Y.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 46696
+    }
+   ]
+  },
+  {
+   "id": "meowth",
+   "name": "Meowth",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Meowth UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/1/15/latest/20260628181958/Artwork_Meowth_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/1/15/latest/20260628181958/Artwork_Meowth_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Meowth_UNITE.png",
+    "width": 630,
+    "height": 630,
+    "originalBytes": 228840,
+    "bytes": 228840
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_meowth.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_meowth.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 292110
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Meowth.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/0/08/UNITE_Meowth.png/revision/latest?cb=20260106132007",
+     "width": 522,
+     "height": 621
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Meowth.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Meowth.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 49753
+    }
+   ]
+  },
+  {
+   "id": "sirfetchd",
+   "name": "Sirfetch'd",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Sirfetch’d UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/1/1a/latest/20260628182202/Artwork_Sirfetch%E2%80%99d_UNITE.png/800px-Artwork_Sirfetch%E2%80%99d_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/1/1a/latest/20260628182202/Artwork_Sirfetch%E2%80%99d_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Sirfetch%E2%80%99d_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 322086,
+    "bytes": 245617
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_sirfetchd.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_sirfetchd.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 218567
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Sirfetch'd.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/3/37/UNITE_Sirfetch%27d.png/revision/latest?cb=20260213133112",
+     "width": 696,
+     "height": 956
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Sirfetchd-1.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Sirfetchd-1.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 62906
+    }
+   ]
+  },
+  {
+   "id": "zapdos",
+   "name": "Zapdos",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Zapdos UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/b/b7/latest/20260628181137/Artwork_Zapdos_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/b/b7/latest/20260628181137/Artwork_Zapdos_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Zapdos_UNITE.png",
+    "width": 700,
+    "height": 700,
+    "originalBytes": 232585,
+    "bytes": 232585
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_zapdos.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_zapdos.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 263840
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Zapdos.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Zapdos.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 47229
+    }
+   ]
+  },
+  {
+   "id": "moltres",
+   "name": "Moltres",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Moltres UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/e/e4/latest/20260628181045/Artwork_Moltres_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/e/e4/latest/20260628181045/Artwork_Moltres_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Moltres_UNITE.png",
+    "width": 630,
+    "height": 630,
+    "originalBytes": 161309,
+    "bytes": 161309
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_moltres.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_moltres.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 231553
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Moltres.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/4/47/UNITE_Moltres.png/revision/latest?cb=20260905142210",
+     "width": 623,
+     "height": 589
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "moltres.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/moltres.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 58760
+    }
+   ]
+  },
+  {
+   "id": "articuno",
+   "name": "Articuno",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Articuno UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/9/91/latest/20260628181255/Artwork_Articuno_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/9/91/latest/20260628181255/Artwork_Articuno_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Articuno_UNITE.png",
+    "width": 573,
+    "height": 579,
+    "originalBytes": 179676,
+    "bytes": 179676
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_articuno.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_articuno.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 274082
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "articuno.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/articuno.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 70568
+    }
+   ]
+  },
+  {
+   "id": "typhlosion",
+   "name": "Typhlosion",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Typhlosion UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/5/5b/latest/20260628182742/Artwork_Typhlosion_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/5/5b/latest/20260628182742/Artwork_Typhlosion_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Typhlosion_UNITE.png",
+    "width": 660,
+    "height": 660,
+    "originalBytes": 202677,
+    "bytes": 202677
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_typhlosion.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_typhlosion.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 262623
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Typhlosion.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Typhlosion.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 63146
+    }
+   ]
+  },
+  {
+   "id": "feraligatr",
+   "name": "Feraligatr",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Feraligatr UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/4/45/latest/20260628182429/Artwork_Feraligatr_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/4/45/latest/20260628182429/Artwork_Feraligatr_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Feraligatr_UNITE.png",
+    "width": 660,
+    "height": 660,
+    "originalBytes": 235710,
+    "bytes": 235710
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_feraligatr.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_feraligatr.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 370106
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Feraligatr.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/5/56/UNITE_Feraligatr.png/revision/latest?cb=20260626132225",
+     "width": 648,
+     "height": 588
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Feraligatr.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Feraligatr.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 75831
+    }
+   ]
+  },
+  {
+   "id": "meganium",
+   "name": "Meganium",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Meganium UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/6/66/latest/20260628181508/Artwork_Meganium_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/6/66/latest/20260628181508/Artwork_Meganium_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Meganium_UNITE.png",
+    "width": 700,
+    "height": 700,
+    "originalBytes": 209859,
+    "bytes": 209859
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_meganium.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_meganium.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 323035
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Meganium.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/c/c0/UNITE_Meganium.png/revision/latest?cb=20260831105745",
+     "width": 565,
+     "height": 687
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Meganium.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Meganium.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 53793
+    }
+   ]
+  },
+  {
+   "id": "skeledirge",
+   "name": "Skeledirge",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Skeledirge UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/c/ce/latest/20260628175619/Artwork_Skeledirge_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/c/ce/latest/20260628175619/Artwork_Skeledirge_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Skeledirge_UNITE.png",
+    "width": 670,
+    "height": 670,
+    "originalBytes": 211871,
+    "bytes": 211871
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_skeledirge.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_skeledirge.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 359140
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Skeledirge.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/2/2c/UNITE_Skeledirge.png/revision/latest?cb=20260907110825",
+     "width": 569,
+     "height": 661
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Skeledirge.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Skeledirge.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 73237
+    }
+   ]
+  },
+  {
+   "id": "quaquaval",
+   "name": "Quaquaval",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Quaquaval UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/1/16/latest/20260628175755/Artwork_Quaquaval_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/1/16/latest/20260628175755/Artwork_Quaquaval_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Quaquaval_UNITE.png",
+    "width": 700,
+    "height": 700,
+    "originalBytes": 161798,
+    "bytes": 161798
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_quaquaval.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_quaquaval.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 279383
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Quaquaval.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/e/ec/UNITE_Quaquaval.png/revision/latest?cb=20260907113626",
+     "width": 461,
+     "height": 694
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Quaquaval.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Quaquaval.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 47564
+    }
+   ]
+  },
+  {
+   "id": "yveltal",
+   "name": "Yveltal",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Yveltal UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/a/a2/latest/20260628182042/Artwork_Yveltal_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/a/a2/latest/20260628182042/Artwork_Yveltal_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Yveltal_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 187716,
+    "bytes": 187716
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_yveltal.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_yveltal.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 232038
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Yveltal.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/e/ed/UNITE_Yveltal.png/revision/latest?cb=20260907120641",
+     "width": 790,
+     "height": 623
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Yveltal.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Yveltal.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 58689
+    }
+   ]
+  },
+  {
+   "id": "palkia",
+   "name": "Palkia",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Palkia UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/a/a3/latest/20260628182703/Artwork_Palkia_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/a/a3/latest/20260628182703/Artwork_Palkia_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Palkia_UNITE.png",
+    "width": 760,
+    "height": 760,
+    "originalBytes": 284702,
+    "bytes": 284702
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_palkia.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_palkia.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 389799
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Palkia.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/0/09/UNITE_Palkia.png/revision/latest?cb=20260907122950",
+     "width": 598,
+     "height": 750
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Palkia.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Palkia.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 71482
+    }
+   ]
+  },
+  {
+   "id": "reshiram",
+   "name": "Reshiram",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Reshiram UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/a/ac/latest/20260628181709/Artwork_Reshiram_UNITE.png/800px-Artwork_Reshiram_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/a/ac/latest/20260628181709/Artwork_Reshiram_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Reshiram_UNITE.png",
+    "width": 800,
+    "height": 800,
+    "originalBytes": 261230,
+    "bytes": 235459
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_reshiram.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_reshiram.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 198799
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Reshiram.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/9/91/UNITE_Reshiram.png/revision/latest?cb=20260907125554",
+     "width": 948,
+     "height": 649
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Reshiram.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Reshiram.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 52478
+    }
+   ]
+  },
+  {
+   "id": "solgaleo",
+   "name": "Solgaleo",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Solgaleo UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/5/53/latest/20260628182315/Artwork_Solgaleo_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/5/53/latest/20260628182315/Artwork_Solgaleo_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Solgaleo_UNITE.png",
+    "width": 650,
+    "height": 650,
+    "originalBytes": 246011,
+    "bytes": 246011
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_solgaleo.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_solgaleo.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 393371
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Solgaleo.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/4/47/UNITE_Solgaleo.png/revision/latest?cb=20260907133128",
+     "width": 633,
+     "height": 642
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Solgaleo.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Solgaleo.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 92137
+    }
+   ]
+  },
+  {
+   "id": "morpeko",
+   "name": "Morpeko",
+   "primary": {
+    "source": "WikiDex",
+    "kind": "UNITE render (transparent, no text)",
+    "file": "Artwork Morpeko saciada UNITE.png",
+    "url": "https://images.wikidexcdn.net/mwuploads/wikidex/a/aa/latest/20261006222820/Artwork_Morpeko_saciada_UNITE.png",
+    "original": "https://images.wikidexcdn.net/mwuploads/wikidex/a/aa/latest/20261006222820/Artwork_Morpeko_saciada_UNITE.png",
+    "page": "https://www.wikidex.net/wiki/Archivo:Artwork_Morpeko_saciada_UNITE.png",
+    "width": 463,
+    "height": 669,
+    "originalBytes": 90066,
+    "bytes": 90066
+   },
+   "alternatives": [
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "render 750×889 with name banner at the bottom (needs crop)",
+     "file": "sp_en_morpeko.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_morpeko.png",
+     "width": 750,
+     "height": 889,
+     "originalBytes": 228540
+    },
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Morpeko.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/c/ce/UNITE_Morpeko.png/revision/latest?cb=20260907140444",
+     "width": 463,
+     "height": 669
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Morpeko.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Morpeko.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 46977
+    }
+   ]
+  },
+  {
+   "id": "toxtricity",
+   "name": "Toxtricity",
+   "primary": {
+    "source": "pokemonunite.jp (official)",
+    "kind": "render 750×889 with name banner at the bottom (needs crop)",
+    "file": "sp_en_toxtricity.png",
+    "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_toxtricity.png",
+    "width": 750,
+    "height": 889,
+    "originalBytes": 294566,
+    "bytes": 294566
+   },
+   "alternatives": [
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Toxtricity.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/7/79/UNITE_Toxtricity.png/revision/latest?cb=20260924102323",
+     "width": 340,
+     "height": 676
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Toxtricity.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Toxtricity.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 53163
+    }
+   ]
+  },
+  {
+   "id": "flareon",
+   "name": "Flareon",
+   "primary": {
+    "source": "pokemonunite.jp (official)",
+    "kind": "render 750×889 with name banner at the bottom (needs crop)",
+    "file": "sp_en_flareon.png",
+    "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_flareon.png",
+    "width": 750,
+    "height": 889,
+    "originalBytes": 347780,
+    "bytes": 347780
+   },
+   "alternatives": [
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Flareon.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/5/51/UNITE_Flareon.png/revision/latest?cb=20261014095230",
+     "width": 433,
+     "height": 621
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Flareon.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Flareon.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 66836
+    }
+   ]
+  },
+  {
+   "id": "jolteon",
+   "name": "Jolteon",
+   "primary": {
+    "source": "pokemonunite.jp (official)",
+    "kind": "render 750×889 with name banner at the bottom (needs crop)",
+    "file": "sp_en_jolteon.png",
+    "url": "https://www.pokemonunite.jp/wp-content/uploads/sp_en_jolteon.png",
+    "width": 750,
+    "height": 889,
+    "originalBytes": 268225,
+    "bytes": 268225
+   },
+   "alternatives": [
+    {
+     "source": "Pokémon UNITE Wiki (Fandom)",
+     "kind": "infobox image",
+     "file": "UNITE_Jolteon.png",
+     "url": "https://static.wikia.nocookie.net/pokemonunite/images/6/67/UNITE_Jolteon.png/revision/latest?cb=20261013174627",
+     "width": 593,
+     "height": 611
+    },
+    {
+     "source": "pokemonunite.jp (official)",
+     "kind": "roster icon 260×260",
+     "file": "Jolteon.png",
+     "url": "https://www.pokemonunite.jp/wp-content/uploads/Jolteon.png",
+     "width": 260,
+     "height": 260,
+     "originalBytes": 79188
+    }
+   ]
+  }
+ ]
+}

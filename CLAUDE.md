@@ -1,0 +1,105 @@
+# CLAUDE.md — UNITE Spin
+
+Persistent instructions for future sessions. Read this first, then `TASKS.md`.
+
+## What this is
+
+UNITE Spin: an unofficial, community-made web app that generates two 5-Pokémon teams for
+Pokémon UNITE custom matches through a 10-reel vertical slot machine. Tool-first: the tool IS the
+landing page. No accounts, no backend, no forms. Spanish (default prerender) + English.
+
+## Priorities (in order)
+
+1. UX of pressing **GENERAR EQUIPOS** (memorable, fluid, skippable) 2. correctness 3. visual
+   quality 4. audiovisual fluency 5. performance 6. accessibility 7. maintainability 8. scalability
+2. healthy retention 10. extras. Never trade the core interaction for a secondary feature.
+
+## Non-negotiables
+
+- **Never invent data.** Unknown ⇒ `null` + documented. Modes whose data is missing disable
+  themselves (`modeAvailability`) and say why.
+- **Official Pokémon UNITE artwork is included without a redistribution license, by the owner's
+  explicit decision (2026-11-26).** Every image must have its source + rights notice recorded
+  (`assets-src/pokemon/licenses.json` → catalog `assetSource/assetLicense`); keep the footer notice;
+  never add logos or official audio. Removal procedure: `ASSET_LICENSES.md`. Emblems remain the
+  fallback while artwork decodes. Pipeline: `scripts/fetch-artwork.ts` → `npm run optimize:assets`.
+- The result is computed **before** the animation; the machine only reveals it. Same result at
+  every speed / skip.
+- Balance is about **functional roles** (how a Pokémon is actually played), not official labels:
+  balanced modes never put two farm-hungry junglers (or none) on a team. Don't reintroduce
+  official-role templates for balance; official roles stay for themed modes (Solo <rol>, etc.).
+- No dark patterns: no streaks, fake scarcity, near-miss signals, coin/casino sounds, forced waits.
+- Don't claim a target is met without a measurement (reports live in `docs/reports/`).
+- Snapshots in `src/data/meta|tournaments/` are historical: add new periods, never rewrite old ones.
+
+## Commands
+
+```
+npm install            npm run dev            npm test            npm run test:stats
+npm run build          npm run preview        npm run test:e2e    npm run audit:visual
+npm run lint           npm run typecheck      npm run validate:catalog   npm run validate:assets
+npm run update:catalog -- --from <roster.json> --version YYYY.MM.DD
+npm run update:stats   -- --from <competitive.json> --period YYYY-MM
+npm run optimize:assets
+npm run update:daily   # Liquipedia + unite-db + UNITE API → history → model → validate → tests
+npm run fetch:tournaments | build:tournaments | fetch:unitedb | fetch:ranked | build:model
+```
+
+Scripts run with `tsx --tsconfig tsconfig.node.json` (path alias `@/` → `src/`).
+Playwright uses the installed Google Chrome (`channel: 'chrome'`); run `npm run build` first.
+
+## Architecture map (details in ARCHITECTURE.md)
+
+- `src/features/team-generator` — seeded RNG, mode strategies (`modes.ts`), `TeamGenerator`
+  (generate / reroll / swap / pools), `ConstraintValidator`. Pure TS, tested without a DOM.
+- `src/features/team-balancer` — `TeamBalancer` (balanceScore 0–100, heuristic, renormalised) and
+  `CompositionModel` (functional roles jungle/tank/support/carry/bruiser learned from every pro
+  game; coherence percentile, per-team role assignment, critical issues such as two junglers).
+  Data: `src/data/competitive-model.json`, rebuilt by `npm run build:model` from
+  `src/data/history/tournament-games.json` (build-time only, never import it at runtime).
+- `src/features/animation-engine` — `timeline.ts` (shared timeline + reel kinematics) and
+  `AnimationEngine` (state machine, single rAF loop, master clock, skip/cancel/visibility).
+- `src/features/audio-engine` — `AudioEngine` + `voices.ts` (synthesised SFX scheduled on the
+  AudioContext clock from the same timeline).
+- `src/stores` — zustand: `settingsStore` (persisted), `spinStore` (spin controller),
+  `libraryStore` (history/favorites/stats), `uiStore` (panels/toasts).
+- `src/components/roulette/PokemonReel.tsx` — imperative reel view: 3 recycled DOM cells,
+  transforms only, never React state per frame. `reelEffects.ts` — blur levels + idle GPU
+  pre-warm (desktop only; fixes first-spin shader-compile hitches — see performance report).
+- `src/components/Panels.tsx` — all dialogs, lazy (mounted on first open; Motion lives only here).
+  `DockedCta` shows a bottom CTA while the in-flow CTA is below the fold.
+- Catalog validation (zod) is build/test-only: `features/pokemon-catalog/catalog-validation.ts`.
+  Don't import zod schemas into runtime paths (startup cost on phones).
+- Data: `src/data/pokemon.json` (catalog), `src/data/meta/**`, `src/data/tournaments/**`,
+  `src/data/meta/index.json` (active period, labels, end-of-service date).
+
+## Conventions
+
+- All UI text lives in `src/i18n/locales/{es,en}.ts` (typed by `Messages`). No literals in components.
+- Design tokens: `src/styles/index.css` (@theme) + `tokens.css`; documented in `DESIGN_SYSTEM.md`.
+- Keep `TASKS.md` updated (done / pending / blocked) and record decisions in `IMPLEMENTATION_PLAN.md`.
+- Don't publish or deploy without the user's explicit authorisation.
+
+## Performance guardrails
+
+- Production HTML is prerendered and **hydrated**: the first client render must equal the server
+  render (Spanish, default settings). Apply saved state/language in effects only.
+- Keep `formatDate` free of `Intl` for date-only styles; avoid work at module top level.
+- Re-measure with `npx playwright test tests/e2e/av-sync.spec.ts` and Lighthouse (see docs/reports).
+
+## Known context (2026-11-26)
+
+- Pro history: 2,975 Liquipedia games, 2022-01 → 2026-09 (no 2021 picks exist). 91 % of pro teams
+  field exactly one jungler, tank, support, carry and bruiser. Theia Sky Ruins: first Altaria /
+  Swablu lane camps at 8:50; junglers reach ~Lv5 around 9:00.
+- Guide research (Game8/GameWith) predates the 2026-11-12 patch; UNITE API is weekly (stale since
+  Nov 9 on 2026-11-26).
+- A Windows scheduled task «UNITE Spin - actualizacion diaria» runs `scripts/daily-update.cmd`
+  every day at 08:00 (update:daily + build, log in `logs/daily-update.log`). It never commits or
+  deploys. Expect `src/data/*` and `docs/reports/*` to change between sessions because of it.
+
+- Roster: 102 licenses, final — official end of service **2027-03-23** (announced 2026-10-26).
+- No exact October-2026 ranked capture exists; period `2026-10` uses UniteAPI Nov 2–9 (same patch
+  as Oct 13–31) + Worlds 2026. Explained in UI and `DATA_SOURCES.md`.
+- The development machine has OS-level "reduce motion" on: the app honours it (fade mode). Set
+  Ajustes → Movimiento reducido → Desactivado to see the full reel choreography.

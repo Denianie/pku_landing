@@ -1,0 +1,3515 @@
+[
+  {
+    "slug": "pikachu",
+    "name": "Pikachu",
+    "nameEs": "Pikachu",
+    "nameJa": "ピカチュウ",
+    "role": "Attacker",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Novice",
+    "stats": {
+      "offense": 4.5,
+      "endurance": 1.5,
+      "mobility": 2.5,
+      "scoring": 2.0,
+      "support": 1.5
+    },
+    "dexNumber": 25,
+    "releaseDateGlobal": "2021-07-21",
+    "recommendedLanes": [
+      "Top"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/pikachu/",
+      "https://www.pokemonunite.jp/ja/pokemon/pikachu/",
+      "https://unite.pokemon.com/en-us/pokemon/pikachu/",
+      "https://www.serebii.net/pokemonunite/pokemon/pikachu.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Pikachu_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/335464"
+    ],
+    "notes": "Launch roster (Nintendo Switch launch 2021-07-21; the official End of Service notice confirms that start date). Mobile launched later. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 3/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "charizard",
+    "name": "Charizard",
+    "nameEs": "Charizard",
+    "nameJa": "リザードン",
+    "role": "All-Rounder",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Novice",
+    "stats": {
+      "offense": 3.5,
+      "endurance": 3.0,
+      "mobility": 2.5,
+      "scoring": 3.0,
+      "support": 0.5
+    },
+    "dexNumber": 6,
+    "releaseDateGlobal": "2021-07-21",
+    "recommendedLanes": [
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/charizard/",
+      "https://www.pokemonunite.jp/ja/pokemon/charizard/",
+      "https://unite.pokemon.com/en-us/pokemon/charizard/",
+      "https://www.serebii.net/pokemonunite/pokemon/charizard.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Glurak_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/335465"
+    ],
+    "notes": "Stat-chart conflict: chose [3.5, 3.0, 2.5, 3.0, 0.5] (agreeing sources: official-archive+serebii+pokewiki); dissent: official=[3.0, 3.0, 2.5, 2.0, 2.0]. unite.pokemon.com currently shows Charizard as 3/3/2.5/2/2, identical to its base Mewtwo chart, which looks like a copy error. The page showed 3.5/3/2.5/3/0.5 in every Wayback snapshot from 2021-10 to 2025-08, and that value is used here. Launch roster (Nintendo Switch launch 2021-07-21; the official End of Service notice confirms that start date). Mobile launched later. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 3/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "official-archive+serebii+pokewiki"
+  },
+  {
+    "slug": "snorlax",
+    "name": "Snorlax",
+    "nameEs": "Snorlax",
+    "nameJa": "カビゴン",
+    "role": "Defender",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Novice",
+    "stats": {
+      "offense": 1.5,
+      "endurance": 5.0,
+      "mobility": 2.0,
+      "scoring": 1.5,
+      "support": 2.5
+    },
+    "dexNumber": 143,
+    "releaseDateGlobal": "2021-07-21",
+    "recommendedLanes": [
+      "Top"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/snorlax/",
+      "https://www.pokemonunite.jp/ja/pokemon/snorlax/",
+      "https://unite.pokemon.com/en-us/pokemon/snorlax/",
+      "https://www.serebii.net/pokemonunite/pokemon/snorlax.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Relaxo_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/335466"
+    ],
+    "notes": "Launch roster (Nintendo Switch launch 2021-07-21; the official End of Service notice confirms that start date). Mobile launched later. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 2/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Damage; Path Tank.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "crustle",
+    "name": "Crustle",
+    "nameEs": "Crustle",
+    "nameJa": "イワパレス",
+    "role": "Defender",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Novice",
+    "stats": {
+      "offense": 1.5,
+      "endurance": 4.0,
+      "mobility": 1.5,
+      "scoring": 2.0,
+      "support": 3.0
+    },
+    "dexNumber": 558,
+    "releaseDateGlobal": "2021-07-21",
+    "recommendedLanes": [
+      "Top"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/crustle/",
+      "https://www.pokemonunite.jp/ja/pokemon/crustle/",
+      "https://unite.pokemon.com/en-us/pokemon/crustle/",
+      "https://www.serebii.net/pokemonunite/pokemon/crustle.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Castellith_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/335467"
+    ],
+    "notes": "Difficulty conflict: chose Novice (en-official+serebii); dissent: unite-db=Intermediate, bulbapedia=Intermediate. Launch roster (Nintendo Switch launch 2021-07-21; the official End of Service notice confirms that start date). Mobile launched later. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 2/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Damage; Path Tank.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "greninja",
+    "name": "Greninja",
+    "nameEs": "Greninja",
+    "nameJa": "ゲッコウガ",
+    "role": "Attacker",
+    "attackType": "Physical",
+    "range": "Ranged",
+    "difficulty": "Expert",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 2.0,
+      "mobility": 3.0,
+      "scoring": 3.0,
+      "support": 0.5
+    },
+    "dexNumber": 658,
+    "releaseDateGlobal": "2021-07-21",
+    "recommendedLanes": [
+      "Jungle"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/greninja/",
+      "https://www.pokemonunite.jp/ja/pokemon/greninja/",
+      "https://unite.pokemon.com/en-us/pokemon/greninja/",
+      "https://www.serebii.net/pokemonunite/pokemon/greninja.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Quajutsu_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/335468"
+    ],
+    "notes": "Launch roster (Nintendo Switch launch 2021-07-21; the official End of Service notice confirms that start date). Mobile launched later. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 5/5, Bottom 3/5. unite-db build lane labels (Path = side lane, Center = jungle): Center Damage; Path Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "lucario",
+    "name": "Lucario",
+    "nameEs": "Lucario",
+    "nameJa": "ルカリオ",
+    "role": "All-Rounder",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Expert",
+    "stats": {
+      "offense": 3.0,
+      "endurance": 2.5,
+      "mobility": 3.5,
+      "scoring": 3.0,
+      "support": 0.5
+    },
+    "dexNumber": 448,
+    "releaseDateGlobal": "2021-07-21",
+    "recommendedLanes": [
+      "Top",
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/lucario/",
+      "https://www.pokemonunite.jp/ja/pokemon/lucario/",
+      "https://unite.pokemon.com/en-us/pokemon/lucario/",
+      "https://www.serebii.net/pokemonunite/pokemon/lucario.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Lucario_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/335471"
+    ],
+    "notes": "Launch roster (Nintendo Switch launch 2021-07-21; the official End of Service notice confirms that start date). Mobile launched later. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 2/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "venusaur",
+    "name": "Venusaur",
+    "nameEs": "Venusaur",
+    "nameJa": "フシギバナ",
+    "role": "Attacker",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.5,
+      "endurance": 2.0,
+      "mobility": 2.0,
+      "scoring": 2.5,
+      "support": 1.0
+    },
+    "dexNumber": 3,
+    "releaseDateGlobal": "2021-07-21",
+    "recommendedLanes": [
+      "Top"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/venusaur/",
+      "https://www.pokemonunite.jp/ja/pokemon/venusaur/",
+      "https://unite.pokemon.com/en-us/pokemon/venusaur/",
+      "https://www.serebii.net/pokemonunite/pokemon/venusaur.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Bisaflor_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/335472"
+    ],
+    "notes": "Difficulty conflict: chose Intermediate (en-official+serebii); dissent: unite-db=Novice, bulbapedia=Novice. Launch roster (Nintendo Switch launch 2021-07-21; the official End of Service notice confirms that start date). Mobile launched later. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 3/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "talonflame",
+    "name": "Talonflame",
+    "nameEs": "Talonflame",
+    "nameJa": "ファイアロー",
+    "role": "Speedster",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Novice",
+    "stats": {
+      "offense": 2.5,
+      "endurance": 1.5,
+      "mobility": 5.0,
+      "scoring": 3.5,
+      "support": 0.5
+    },
+    "dexNumber": 663,
+    "releaseDateGlobal": "2021-07-21",
+    "recommendedLanes": [
+      "Jungle"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/talonflame/",
+      "https://www.pokemonunite.jp/ja/pokemon/talonflame/",
+      "https://unite.pokemon.com/en-us/pokemon/talonflame/",
+      "https://www.serebii.net/pokemonunite/pokemon/talonflame.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Fiaro_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/335470"
+    ],
+    "notes": "Difficulty conflict: chose Novice (en-official+serebii); dissent: unite-db=Intermediate, bulbapedia=Intermediate. Launch roster (Nintendo Switch launch 2021-07-21; the official End of Service notice confirms that start date). Mobile launched later. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 1/5, Jungle 5/5, Bottom 2/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage; Center Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "eldegoss",
+    "name": "Eldegoss",
+    "nameEs": "Eldegoss",
+    "nameJa": "ワタシラガ",
+    "role": "Supporter",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Novice",
+    "stats": {
+      "offense": 1.5,
+      "endurance": 2.0,
+      "mobility": 2.5,
+      "scoring": 2.5,
+      "support": 4.0
+    },
+    "dexNumber": 830,
+    "releaseDateGlobal": "2021-07-21",
+    "recommendedLanes": [
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/eldegoss/",
+      "https://www.pokemonunite.jp/ja/pokemon/eldegoss/",
+      "https://unite.pokemon.com/en-us/pokemon/eldegoss/",
+      "https://www.serebii.net/pokemonunite/pokemon/eldegoss.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Cottomi_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/335469"
+    ],
+    "notes": "Launch roster (Nintendo Switch launch 2021-07-21; the official End of Service notice confirms that start date). Mobile launched later. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 1/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Support.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "mr-mime",
+    "name": "Mr. Mime",
+    "nameEs": "Mr. Mime",
+    "nameJa": "バリヤード",
+    "role": "Supporter",
+    "attackType": "Special",
+    "range": "Melee",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 1.5,
+      "endurance": 4.0,
+      "mobility": 1.0,
+      "scoring": 1.5,
+      "support": 4.0
+    },
+    "dexNumber": 122,
+    "releaseDateGlobal": "2021-07-21",
+    "recommendedLanes": [
+      "Top",
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/mrmime/",
+      "https://www.pokemonunite.jp/ja/pokemon/mrmime/",
+      "https://unite.pokemon.com/en-us/pokemon/mr-mime/",
+      "https://www.serebii.net/pokemonunite/pokemon/mr.mime.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Pantimos_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/335473"
+    ],
+    "notes": "Launch roster (Nintendo Switch launch 2021-07-21; the official End of Service notice confirms that start date). Mobile launched later. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 1/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Disrupter; Path Support; Path Supporter.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "zeraora",
+    "name": "Zeraora",
+    "nameEs": "Zeraora",
+    "nameJa": "ゼラオラ",
+    "role": "Speedster",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Expert",
+    "stats": {
+      "offense": 3.5,
+      "endurance": 1.5,
+      "mobility": 4.0,
+      "scoring": 3.0,
+      "support": 0.5
+    },
+    "dexNumber": 807,
+    "releaseDateGlobal": "2021-07-21",
+    "recommendedLanes": [
+      "Jungle"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/zeraora/",
+      "https://www.pokemonunite.jp/ja/pokemon/zeraora/",
+      "https://unite.pokemon.com/en-us/pokemon/zeraora/",
+      "https://www.serebii.net/pokemonunite/pokemon/zeraora.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Zeraora_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/337594"
+    ],
+    "notes": "Difficulty conflict: chose Expert (en-official+serebii); dissent: unite-db=Intermediate, bulbapedia=Intermediate. Launch roster (Nintendo Switch launch 2021-07-21; the official End of Service notice confirms that start date). Mobile launched later. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 2/5, Jungle 5/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "cinderace",
+    "name": "Cinderace",
+    "nameEs": "Cinderace",
+    "nameJa": "エースバーン",
+    "role": "Attacker",
+    "attackType": "Physical",
+    "range": "Ranged",
+    "difficulty": "Novice",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 1.5,
+      "mobility": 3.0,
+      "scoring": 2.5,
+      "support": 0.5
+    },
+    "dexNumber": 815,
+    "releaseDateGlobal": "2021-07-21",
+    "recommendedLanes": [
+      "Jungle"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/cinderace/",
+      "https://www.pokemonunite.jp/ja/pokemon/cinderace/",
+      "https://unite.pokemon.com/en-us/pokemon/cinderace/",
+      "https://www.serebii.net/pokemonunite/pokemon/cinderace.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Liberlo_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/335482"
+    ],
+    "notes": "Launch roster (Nintendo Switch launch 2021-07-21; the official End of Service notice confirms that start date). Mobile launched later. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 5/5, Bottom 3/5. unite-db build lane labels (Path = side lane, Center = jungle): Center Damage; Path Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "gengar",
+    "name": "Gengar",
+    "nameEs": "Gengar",
+    "nameJa": "ゲンガー",
+    "role": "Speedster",
+    "attackType": "Special",
+    "range": "Melee",
+    "difficulty": "Expert",
+    "stats": {
+      "offense": 3.5,
+      "endurance": 2.0,
+      "mobility": 4.0,
+      "scoring": 3.0,
+      "support": 0.5
+    },
+    "dexNumber": 94,
+    "releaseDateGlobal": "2021-07-21",
+    "recommendedLanes": [
+      "Jungle"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/gengar/",
+      "https://www.pokemonunite.jp/ja/pokemon/gengar/",
+      "https://unite.pokemon.com/en-us/pokemon/gengar/",
+      "https://www.serebii.net/pokemonunite/pokemon/gengar.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Gengar_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/335480"
+    ],
+    "notes": "Stat-chart conflict: chose [3.5, 2.0, 4.0, 3.0, 0.5] (agreeing sources: official+pokewiki); dissent: serebii=[3.5, 2.0, 4.0, 1.5, 0.5]. Launch roster (Nintendo Switch launch 2021-07-21; the official End of Service notice confirms that start date). Mobile launched later. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 2/5, Jungle 5/5, Bottom 3/5. unite-db build lane labels (Path = side lane, Center = jungle): Center Damage.",
+    "statsSource": "official+pokewiki"
+  },
+  {
+    "slug": "alolan-ninetales",
+    "name": "Alolan Ninetales",
+    "nameEs": "Ninetales de Alola",
+    "nameJa": "アローラキュウコン",
+    "role": "Attacker",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 1.5,
+      "mobility": 1.5,
+      "scoring": 2.5,
+      "support": 3.0
+    },
+    "dexNumber": 38,
+    "releaseDateGlobal": "2021-07-21",
+    "recommendedLanes": [
+      "Top",
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/ninetales/",
+      "https://www.pokemonunite.jp/ja/pokemon/ninetales/",
+      "https://unite.pokemon.com/en-us/pokemon/alolan-ninetales/",
+      "https://www.serebii.net/pokemonunite/pokemon/alolanninetales.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Alola-Vulnona_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/335478"
+    ],
+    "notes": "Difficulty conflict: chose Intermediate (en-official+serebii); dissent: unite-db=Novice, bulbapedia=Novice. Spanish: es-es page \"Ninetales de Alola\", es-mx page \"Alolan Ninetales\"; es-es value used. Launch roster (Nintendo Switch launch 2021-07-21; the official End of Service notice confirms that start date). Mobile launched later. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 1/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "machamp",
+    "name": "Machamp",
+    "nameEs": "Machamp",
+    "nameJa": "カイリキー",
+    "role": "All-Rounder",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 2.5,
+      "mobility": 2.5,
+      "scoring": 2.5,
+      "support": 1.0
+    },
+    "dexNumber": 68,
+    "releaseDateGlobal": "2021-07-21",
+    "recommendedLanes": [
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/machamp/",
+      "https://www.pokemonunite.jp/ja/pokemon/machamp/",
+      "https://unite.pokemon.com/en-us/pokemon/machamp/",
+      "https://www.serebii.net/pokemonunite/pokemon/machamp.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Machomei_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/335476"
+    ],
+    "notes": "Launch roster (Nintendo Switch launch 2021-07-21; the official End of Service notice confirms that start date). Mobile launched later. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 3/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "cramorant",
+    "name": "Cramorant",
+    "nameEs": "Cramorant",
+    "nameJa": "ウッウ",
+    "role": "Attacker",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Expert",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 3.0,
+      "mobility": 3.0,
+      "scoring": 1.5,
+      "support": 1.0
+    },
+    "dexNumber": 845,
+    "releaseDateGlobal": "2021-07-21",
+    "recommendedLanes": [
+      "Top"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/cramorant/",
+      "https://www.pokemonunite.jp/ja/pokemon/cramorant/",
+      "https://unite.pokemon.com/en-us/pokemon/cramorant/",
+      "https://www.serebii.net/pokemonunite/pokemon/cramorant.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Urgl_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/335479"
+    ],
+    "notes": "Stat-chart conflict: chose [4.0, 3.0, 3.0, 1.5, 1.0] (agreeing sources: official+pokewiki); dissent: serebii=[4.0, 3.0, 3.0, 1.5, 0.5]. Launch roster (Nintendo Switch launch 2021-07-21; the official End of Service notice confirms that start date). Mobile launched later. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 3/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage; Path Damage.",
+    "statsSource": "official+pokewiki"
+  },
+  {
+    "slug": "wigglytuff",
+    "name": "Wigglytuff",
+    "nameEs": "Wigglytuff",
+    "nameJa": "プクリン",
+    "role": "Supporter",
+    "attackType": "Special",
+    "range": "Melee",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 1.0,
+      "endurance": 2.5,
+      "mobility": 2.5,
+      "scoring": 2.0,
+      "support": 4.5
+    },
+    "dexNumber": 40,
+    "releaseDateGlobal": "2021-07-21",
+    "recommendedLanes": [
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/wigglytuff/",
+      "https://www.pokemonunite.jp/ja/pokemon/wigglytuff/",
+      "https://unite.pokemon.com/en-us/pokemon/wigglytuff/",
+      "https://www.serebii.net/pokemonunite/pokemon/wigglytuff.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Knuddeluff_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/335477"
+    ],
+    "notes": "Range conflict: chose Melee (serebii+unite-db+bulbapedia); dissent: en-official=Ranged. Stat-chart conflict: chose [1.0, 2.5, 2.5, 2.0, 4.5] (agreeing sources: official+pokewiki); dissent: serebii=[1.0, 2.5, 2.5, 1.0, 4.5]. Launch roster (Nintendo Switch launch 2021-07-21; the official End of Service notice confirms that start date). Mobile launched later. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 2/5, Jungle 3/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Support or Tank; Path Tank.",
+    "statsSource": "official+pokewiki"
+  },
+  {
+    "slug": "slowbro",
+    "name": "Slowbro",
+    "nameEs": "Slowbro",
+    "nameJa": "ヤドラン",
+    "role": "Defender",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 1.5,
+      "endurance": 4.0,
+      "mobility": 1.5,
+      "scoring": 1.5,
+      "support": 4.0
+    },
+    "dexNumber": 80,
+    "releaseDateGlobal": "2021-07-21",
+    "recommendedLanes": [
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/slowbro/",
+      "https://www.pokemonunite.jp/ja/pokemon/slowbro/",
+      "https://unite.pokemon.com/en-us/pokemon/slowbro/",
+      "https://www.serebii.net/pokemonunite/pokemon/slowbro.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Lahmus_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/335474"
+    ],
+    "notes": "Difficulty conflict: chose Intermediate (en-official+serebii); dissent: unite-db=Novice, bulbapedia=Novice. Launch roster (Nintendo Switch launch 2021-07-21; the official End of Service notice confirms that start date). Mobile launched later. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 1/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Damage; Path Tank.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "absol",
+    "name": "Absol",
+    "nameEs": "Absol",
+    "nameJa": "アブソル",
+    "role": "Speedster",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Expert",
+    "stats": {
+      "offense": 3.5,
+      "endurance": 2.0,
+      "mobility": 4.0,
+      "scoring": 2.5,
+      "support": 0.5
+    },
+    "dexNumber": 359,
+    "releaseDateGlobal": "2021-07-21",
+    "recommendedLanes": [
+      "Jungle"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/absol/",
+      "https://www.pokemonunite.jp/ja/pokemon/absol/",
+      "https://unite.pokemon.com/en-us/pokemon/absol/",
+      "https://www.serebii.net/pokemonunite/pokemon/absol.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Absol_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/335475"
+    ],
+    "notes": "Launch roster (Nintendo Switch launch 2021-07-21; the official End of Service notice confirms that start date). Mobile launched later. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 2/5, Jungle 5/5, Bottom 3/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "garchomp",
+    "name": "Garchomp",
+    "nameEs": "Garchomp",
+    "nameJa": "ガブリアス",
+    "role": "All-Rounder",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 3.5,
+      "endurance": 3.5,
+      "mobility": 2.5,
+      "scoring": 2.5,
+      "support": 0.5
+    },
+    "dexNumber": 445,
+    "releaseDateGlobal": "2021-07-21",
+    "recommendedLanes": [
+      "Jungle"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/garchomp/",
+      "https://www.pokemonunite.jp/ja/pokemon/garchomp/",
+      "https://unite.pokemon.com/en-us/pokemon/garchomp/",
+      "https://www.serebii.net/pokemonunite/pokemon/garchomp.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Knakrack_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/335481"
+    ],
+    "notes": "Launch roster (Nintendo Switch launch 2021-07-21; the official End of Service notice confirms that start date). Mobile launched later. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 3/5, Jungle 5/5, Bottom 2/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage; Path Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "gardevoir",
+    "name": "Gardevoir",
+    "nameEs": "Gardevoir",
+    "nameJa": "サーナイト",
+    "role": "Attacker",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.5,
+      "endurance": 1.5,
+      "mobility": 1.5,
+      "scoring": 3.0,
+      "support": 1.5
+    },
+    "dexNumber": 282,
+    "releaseDateGlobal": "2021-07-28",
+    "recommendedLanes": [
+      "Top"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/gardevoir/",
+      "https://www.pokemonunite.jp/ja/pokemon/gardevoir/",
+      "https://unite.pokemon.com/en-us/pokemon/gardevoir/",
+      "https://www.serebii.net/pokemonunite/pokemon/gardevoir.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Guardevoir_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/338308"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 4/5, Bottom 3/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage; Anywhere damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "blissey",
+    "name": "Blissey",
+    "nameEs": "Blissey",
+    "nameJa": "ハピナス",
+    "role": "Supporter",
+    "attackType": "Special",
+    "range": "Melee",
+    "difficulty": "Novice",
+    "stats": {
+      "offense": 1.0,
+      "endurance": 3.5,
+      "mobility": 1.5,
+      "scoring": 1.5,
+      "support": 4.5
+    },
+    "dexNumber": 242,
+    "releaseDateGlobal": "2021-08-18",
+    "recommendedLanes": [
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/blissey/",
+      "https://www.pokemonunite.jp/ja/pokemon/blissey/",
+      "https://unite.pokemon.com/en-us/pokemon/blissey/",
+      "https://www.serebii.net/pokemonunite/pokemon/blissey.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Heiteira_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/340261"
+    ],
+    "notes": "Difficulty conflict: chose Novice (en-official+serebii); dissent: unite-db=Intermediate, bulbapedia=Intermediate. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 2/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Support.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "blastoise",
+    "name": "Blastoise",
+    "nameEs": "Blastoise",
+    "nameJa": "カメックス",
+    "role": "Defender",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 2.0,
+      "endurance": 3.5,
+      "mobility": 2.0,
+      "scoring": 2.0,
+      "support": 3.0
+    },
+    "dexNumber": 9,
+    "releaseDateGlobal": "2021-09-01",
+    "recommendedLanes": [
+      "Top",
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/blastoise/",
+      "https://www.pokemonunite.jp/ja/pokemon/blastoise/",
+      "https://unite.pokemon.com/en-us/pokemon/blastoise/",
+      "https://www.serebii.net/pokemonunite/pokemon/blastoise.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Turtok_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/341572",
+      "https://game8.co/games/Pokemon-UNITE/archives/336791"
+    ],
+    "notes": "Difficulty conflict: chose Intermediate (en-official+serebii); dissent: unite-db=Novice, bulbapedia=Novice. Stat-chart conflict: chose [2.0, 3.5, 2.0, 2.0, 3.0] (agreeing sources: official+pokewiki+game8); dissent: serebii=[1.0, 3.5, 2.0, 2.0, 3.0]. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 3/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Damage; Path Tank; Utility Carry.",
+    "statsSource": "official+pokewiki+game8"
+  },
+  {
+    "slug": "mamoswine",
+    "name": "Mamoswine",
+    "nameEs": "Mamoswine",
+    "nameJa": "マンムー",
+    "role": "Defender",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 2.5,
+      "endurance": 4.0,
+      "mobility": 2.0,
+      "scoring": 1.5,
+      "support": 2.5
+    },
+    "dexNumber": 473,
+    "releaseDateGlobal": "2021-09-29",
+    "recommendedLanes": [
+      "Top",
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/mamoswine/",
+      "https://www.pokemonunite.jp/ja/pokemon/mamoswine/",
+      "https://unite.pokemon.com/en-us/pokemon/mamoswine/",
+      "https://www.serebii.net/pokemonunite/pokemon/mamoswine.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Mamutel_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/342790"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 3/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Tank.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "sylveon",
+    "name": "Sylveon",
+    "nameEs": "Sylveon",
+    "nameJa": "ニンフィア",
+    "role": "Attacker",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 3.5,
+      "endurance": 1.5,
+      "mobility": 1.5,
+      "scoring": 3.5,
+      "support": 3.5
+    },
+    "dexNumber": 700,
+    "releaseDateGlobal": "2021-10-06",
+    "recommendedLanes": [
+      "Top",
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/sylveon/",
+      "https://www.pokemonunite.jp/ja/pokemon/sylveon/",
+      "https://unite.pokemon.com/en-us/pokemon/sylveon/",
+      "https://www.serebii.net/pokemonunite/pokemon/sylveon.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Feelinara_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/342821"
+    ],
+    "notes": "Difficulty conflict: chose Intermediate (en-official+serebii); dissent: unite-db=Novice, bulbapedia=Novice. Release date: Bulbapedia 2021-10-06 vs Game8 2021-10-05 (timezone); Bulbapedia value used. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 3/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Center Split / Path Damage; Center Split / Path Damage / Support.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "greedent",
+    "name": "Greedent",
+    "nameEs": "Greedent",
+    "nameJa": "ヨクバリス",
+    "role": "Defender",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Expert",
+    "stats": {
+      "offense": 1.5,
+      "endurance": 5.0,
+      "mobility": 2.0,
+      "scoring": 1.0,
+      "support": 3.5
+    },
+    "dexNumber": 820,
+    "releaseDateGlobal": "2021-10-20",
+    "recommendedLanes": [
+      "Top",
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/greedent/",
+      "https://www.pokemonunite.jp/ja/pokemon/greedent/",
+      "https://unite.pokemon.com/en-us/pokemon/greedent/",
+      "https://www.serebii.net/pokemonunite/pokemon/greedent.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Schlaraffel_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/346811",
+      "https://game8.co/games/Pokemon-UNITE/archives/346813"
+    ],
+    "notes": "Stat-chart conflict: chose [1.5, 5.0, 2.0, 1.0, 3.5] (agreeing sources: serebii+pokewiki+game8); dissent: official=[4.0, 1.5, 2.0, 1.0, 1.0]. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 3/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Damage.",
+    "statsSource": "serebii+pokewiki+game8"
+  },
+  {
+    "slug": "decidueye",
+    "name": "Decidueye",
+    "nameEs": "Decidueye",
+    "nameJa": "ジュナイパー",
+    "role": "Attacker",
+    "attackType": "Physical",
+    "range": "Ranged",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 3.5,
+      "endurance": 1.5,
+      "mobility": 1.5,
+      "scoring": 3.5,
+      "support": 3.5
+    },
+    "dexNumber": 724,
+    "releaseDateGlobal": "2021-11-19",
+    "recommendedLanes": [
+      "Jungle"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/decidueye/",
+      "https://www.pokemonunite.jp/ja/pokemon/decidueye/",
+      "https://unite.pokemon.com/en-us/pokemon/decidueye/",
+      "https://www.serebii.net/pokemonunite/pokemon/decidueye.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Silvarro_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/350365"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 3/5, Jungle 5/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage; Center Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "tsareena",
+    "name": "Tsareena",
+    "nameEs": "Tsareena",
+    "nameJa": "アマージョ",
+    "role": "All-Rounder",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Expert",
+    "stats": {
+      "offense": 3.5,
+      "endurance": 3.0,
+      "mobility": 3.0,
+      "scoring": 1.5,
+      "support": 0.5
+    },
+    "dexNumber": 763,
+    "releaseDateGlobal": "2021-12-09",
+    "recommendedLanes": [
+      "Jungle"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/tsareena/",
+      "https://www.pokemonunite.jp/ja/pokemon/tsareena/",
+      "https://unite.pokemon.com/en-us/pokemon/tsareena/",
+      "https://www.serebii.net/pokemonunite/pokemon/tsareena.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Fruyal_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/351366",
+      "https://game8.co/games/Pokemon-UNITE/archives/351769"
+    ],
+    "notes": "Stat-chart conflict: chose [3.5, 3.0, 3.0, 1.5, 0.5] (agreeing sources: official+pokewiki+game8); dissent: serebii=[3.5, 3.0, 3.0, 3.0, 1.5]. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 5/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage; Path Damage.",
+    "statsSource": "official+pokewiki+game8"
+  },
+  {
+    "slug": "dragonite",
+    "name": "Dragonite",
+    "nameEs": "Dragonite",
+    "nameJa": "カイリュー",
+    "role": "All-Rounder",
+    "attackType": "Physical",
+    "range": "Ranged",
+    "difficulty": "Novice",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 2.5,
+      "mobility": 2.5,
+      "scoring": 3.0,
+      "support": 0.5
+    },
+    "dexNumber": 149,
+    "releaseDateGlobal": "2021-12-20",
+    "recommendedLanes": [
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/dragonite/",
+      "https://www.pokemonunite.jp/ja/pokemon/dragonite/",
+      "https://unite.pokemon.com/en-us/pokemon/dragonite/",
+      "https://www.serebii.net/pokemonunite/pokemon/dragonite.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Dragoran_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/352950"
+    ],
+    "notes": "Range conflict: chose Ranged (serebii+unite-db+bulbapedia); dissent: en-official=Melee. Difficulty conflict: chose Novice (en-official+serebii); dissent: unite-db=Intermediate, bulbapedia=Intermediate. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 3/5, Jungle 4/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "trevenant",
+    "name": "Trevenant",
+    "nameEs": "Trevenant",
+    "nameJa": "オーロット",
+    "role": "Defender",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 2.0,
+      "endurance": 4.0,
+      "mobility": 2.0,
+      "scoring": 2.5,
+      "support": 2.5
+    },
+    "dexNumber": 709,
+    "releaseDateGlobal": "2022-01-20",
+    "recommendedLanes": [
+      "Top",
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/trevenant/",
+      "https://www.pokemonunite.jp/ja/pokemon/trevenant/",
+      "https://unite.pokemon.com/en-us/pokemon/trevenant/",
+      "https://www.serebii.net/pokemonunite/pokemon/trevenant.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Trombork_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/354161"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 2/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Tank.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "aegislash",
+    "name": "Aegislash",
+    "nameEs": "Aegislash",
+    "nameJa": "ギルガルド",
+    "role": "All-Rounder",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Expert",
+    "stats": {
+      "offense": 3.5,
+      "endurance": 2.0,
+      "mobility": 4.0,
+      "scoring": 2.5,
+      "support": 0.5
+    },
+    "dexNumber": 681,
+    "releaseDateGlobal": "2022-02-11",
+    "recommendedLanes": [
+      "Jungle"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/aegislash/",
+      "https://www.pokemonunite.jp/ja/pokemon/aegislash/",
+      "https://unite.pokemon.com/en-us/pokemon/aegislash/",
+      "https://www.serebii.net/pokemonunite/pokemon/aegislash.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Durengard_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/356538"
+    ],
+    "notes": "Role conflict (resolved to official pokemonunite.jp): serebii=Attacker. Stats are the official (Blade Forme) chart; Serebii/PokéWiki also list a Shield Forme chart. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 5/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "hoopa",
+    "name": "Hoopa",
+    "nameEs": "Hoopa",
+    "nameJa": "フーパ",
+    "role": "Supporter",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Expert",
+    "stats": {
+      "offense": 3.0,
+      "endurance": 2.0,
+      "mobility": 3.0,
+      "scoring": 2.0,
+      "support": 3.5
+    },
+    "dexNumber": 720,
+    "releaseDateGlobal": "2022-02-24",
+    "recommendedLanes": [
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/hoopa/",
+      "https://www.pokemonunite.jp/ja/pokemon/hoopa/",
+      "https://unite.pokemon.com/en-us/pokemon/hoopa/",
+      "https://www.serebii.net/pokemonunite/pokemon/hoopa.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Hoopa_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/368852"
+    ],
+    "notes": "Stat-chart conflict: chose [3.0, 2.0, 3.0, 2.0, 3.5] (agreeing sources: official+pokewiki); dissent: serebii=[3.0, 2.0, 3.0, 2.0, 2.5]. Serebii and PokéWiki also list a Hoopa Unbound chart (Serebii 4.5/2/1.5/1.5/2.5, PokéWiki 4.5/4/1.5/1.5/2.5). Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 1/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Support.",
+    "statsSource": "official+pokewiki"
+  },
+  {
+    "slug": "duraludon",
+    "name": "Duraludon",
+    "nameEs": "Duraludon",
+    "nameJa": "ジュラルドン",
+    "role": "Attacker",
+    "attackType": "Physical",
+    "range": "Ranged",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.5,
+      "endurance": 2.0,
+      "mobility": 2.5,
+      "scoring": 2.5,
+      "support": 1.5
+    },
+    "dexNumber": 884,
+    "releaseDateGlobal": "2022-03-15",
+    "recommendedLanes": [
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/duraludon/",
+      "https://www.pokemonunite.jp/ja/pokemon/duraludon/",
+      "https://unite.pokemon.com/en-us/pokemon/duraludon/",
+      "https://www.serebii.net/pokemonunite/pokemon/duraludon.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Duraludon_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/369142",
+      "https://game8.co/games/Pokemon-UNITE/archives/370674"
+    ],
+    "notes": "Stat-chart conflict: chose [4.5, 2.0, 2.5, 2.5, 1.5] (agreeing sources: serebii+pokewiki+game8); dissent: official=[3.5, 3.5, 2.5, 2.5, 0.5]. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 2/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "serebii+pokewiki+game8"
+  },
+  {
+    "slug": "azumarill",
+    "name": "Azumarill",
+    "nameEs": "Azumarill",
+    "nameJa": "マリルリ",
+    "role": "All-Rounder",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Novice",
+    "stats": {
+      "offense": 3.0,
+      "endurance": 3.0,
+      "mobility": 2.5,
+      "scoring": 2.5,
+      "support": 0.5
+    },
+    "dexNumber": 184,
+    "releaseDateGlobal": "2022-04-08",
+    "recommendedLanes": [
+      "Jungle"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/azumarill/",
+      "https://www.pokemonunite.jp/ja/pokemon/azumarill/",
+      "https://unite.pokemon.com/en-us/pokemon/azumarill/",
+      "https://www.serebii.net/pokemonunite/pokemon/azumarill.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Azumarill_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/374847"
+    ],
+    "notes": "Difficulty conflict: chose Novice (en-official+unite-db+bulbapedia); dissent: serebii=Intermediate. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 3/5, Jungle 5/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Center Split / Path Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "espeon",
+    "name": "Espeon",
+    "nameEs": "Espeon",
+    "nameJa": "エーフィ",
+    "role": "Attacker",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 2.0,
+      "mobility": 1.5,
+      "scoring": 2.0,
+      "support": 3.0
+    },
+    "dexNumber": 196,
+    "releaseDateGlobal": "2022-05-16",
+    "recommendedLanes": [
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/espeon/",
+      "https://www.pokemonunite.jp/ja/pokemon/espeon/",
+      "https://unite.pokemon.com/en-us/pokemon/espeon/",
+      "https://www.serebii.net/pokemonunite/pokemon/espeon.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Psiana_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/377102"
+    ],
+    "notes": "Difficulty conflict: chose Intermediate (serebii+unite-db+bulbapedia); dissent: en-official=Novice. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 4/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Center Split / Path Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "delphox",
+    "name": "Delphox",
+    "nameEs": "Delphox",
+    "nameJa": "マフォクシー",
+    "role": "Attacker",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 1.5,
+      "mobility": 3.0,
+      "scoring": 2.5,
+      "support": 0.5
+    },
+    "dexNumber": 655,
+    "releaseDateGlobal": "2022-06-09",
+    "recommendedLanes": [
+      "Top"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/delphox/",
+      "https://www.pokemonunite.jp/ja/pokemon/delphox/",
+      "https://unite.pokemon.com/en-us/pokemon/delphox/",
+      "https://www.serebii.net/pokemonunite/pokemon/delphox.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Fennexis_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/379004"
+    ],
+    "notes": "Difficulty conflict: chose Intermediate (serebii+unite-db+bulbapedia); dissent: en-official=Novice. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 3/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage; Center Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "glaceon",
+    "name": "Glaceon",
+    "nameEs": "Glaceon",
+    "nameJa": "グレイシア",
+    "role": "Attacker",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 2.0,
+      "mobility": 3.0,
+      "scoring": 1.0,
+      "support": 0.5
+    },
+    "dexNumber": 471,
+    "releaseDateGlobal": "2022-07-21",
+    "recommendedLanes": [
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/glaceon/",
+      "https://www.pokemonunite.jp/ja/pokemon/glaceon/",
+      "https://unite.pokemon.com/en-us/pokemon/glaceon/",
+      "https://www.serebii.net/pokemonunite/pokemon/glaceon.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Glaziola_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/382859"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 3/5, Jungle 4/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Center / Center Split; Center / Center Split Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "buzzwole",
+    "name": "Buzzwole",
+    "nameEs": "Buzzwole",
+    "nameJa": "マッシブーン",
+    "role": "All-Rounder",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 3.0,
+      "mobility": 2.5,
+      "scoring": 2.0,
+      "support": 2.0
+    },
+    "dexNumber": 794,
+    "releaseDateGlobal": "2022-08-04",
+    "recommendedLanes": [
+      "Top",
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/buzzwole/",
+      "https://www.pokemonunite.jp/ja/pokemon/buzzwole/",
+      "https://unite.pokemon.com/en-us/pokemon/buzzwole/",
+      "https://www.serebii.net/pokemonunite/pokemon/buzzwole.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Masskito_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/384073"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 1/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "tyranitar",
+    "name": "Tyranitar",
+    "nameEs": "Tyranitar",
+    "nameJa": "バンギラス",
+    "role": "All-Rounder",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 4.0,
+      "mobility": 2.0,
+      "scoring": 1.5,
+      "support": 1.0
+    },
+    "dexNumber": 248,
+    "releaseDateGlobal": "2022-08-16",
+    "recommendedLanes": [
+      "Jungle"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/tyranitar/",
+      "https://www.pokemonunite.jp/ja/pokemon/tyranitar/",
+      "https://unite.pokemon.com/en-us/pokemon/tyranitar/",
+      "https://www.serebii.net/pokemonunite/pokemon/tyranitar.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Despotar_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/384983"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 3/5, Jungle 5/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "mew",
+    "name": "Mew",
+    "nameEs": "Mew",
+    "nameJa": "ミュウ",
+    "role": "Attacker",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Novice",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 2.0,
+      "mobility": 3.0,
+      "scoring": 2.0,
+      "support": 3.0
+    },
+    "dexNumber": 151,
+    "releaseDateGlobal": "2022-09-02",
+    "recommendedLanes": [
+      "Top",
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/mew/",
+      "https://www.pokemonunite.jp/ja/pokemon/mew/",
+      "https://unite.pokemon.com/en-us/pokemon/mew/",
+      "https://www.serebii.net/pokemonunite/pokemon/mew.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Mew_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/387579"
+    ],
+    "notes": "Difficulty conflict: chose Novice (en-official+serebii); dissent: unite-db=Expert, bulbapedia=Expert. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 1/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage; Support.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "dodrio",
+    "name": "Dodrio",
+    "nameEs": "Dodrio",
+    "nameJa": "ドードリオ",
+    "role": "Speedster",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Expert",
+    "stats": {
+      "offense": 3.0,
+      "endurance": 2.0,
+      "mobility": 4.0,
+      "scoring": 4.0,
+      "support": 0.5
+    },
+    "dexNumber": 85,
+    "releaseDateGlobal": "2022-09-15",
+    "recommendedLanes": [
+      "Jungle"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/dodrio/",
+      "https://www.pokemonunite.jp/ja/pokemon/dodrio/",
+      "https://unite.pokemon.com/en-us/pokemon/dodrio/",
+      "https://www.serebii.net/pokemonunite/pokemon/dodrio.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Dodri_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/388961"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 5/5, Bottom 3/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "scizor",
+    "name": "Scizor",
+    "nameEs": "Scizor",
+    "nameJa": "ハッサム",
+    "role": "All-Rounder",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.5,
+      "endurance": 2.5,
+      "mobility": 4.0,
+      "scoring": 2.0,
+      "support": 1.0
+    },
+    "dexNumber": 212,
+    "releaseDateGlobal": "2022-09-29",
+    "recommendedLanes": [
+      "Jungle"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/scizor/",
+      "https://www.pokemonunite.jp/ja/pokemon/scizor/",
+      "https://unite.pokemon.com/en-us/pokemon/scizor/",
+      "https://www.serebii.net/pokemonunite/pokemon/scizor.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Scherox_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/387074",
+      "https://game8.co/games/Pokemon-UNITE/archives/391565"
+    ],
+    "notes": "Stat-chart conflict: chose [4.5, 2.5, 4.0, 2.0, 1.0] (agreeing sources: serebii+pokewiki+game8); dissent: official=[4.5, 2.5, 4.5, 2.5, 1.0]. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 5/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "serebii+pokewiki+game8"
+  },
+  {
+    "slug": "clefable",
+    "name": "Clefable",
+    "nameEs": "Clefable",
+    "nameJa": "ピクシー",
+    "role": "Supporter",
+    "attackType": "Special",
+    "range": "Melee",
+    "difficulty": "Novice",
+    "stats": {
+      "offense": 2.0,
+      "endurance": 3.0,
+      "mobility": 1.5,
+      "scoring": 1.5,
+      "support": 4.5
+    },
+    "dexNumber": 36,
+    "releaseDateGlobal": "2022-10-13",
+    "recommendedLanes": [
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/clefable/",
+      "https://www.pokemonunite.jp/ja/pokemon/clefable/",
+      "https://unite.pokemon.com/en-us/pokemon/clefable/",
+      "https://www.serebii.net/pokemonunite/pokemon/clefable.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Pixi_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/393362"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 1/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Support; Path Support or Tank.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "zoroark",
+    "name": "Zoroark",
+    "nameEs": "Zoroark",
+    "nameJa": "ゾロアーク",
+    "role": "Speedster",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Expert",
+    "stats": {
+      "offense": 3.5,
+      "endurance": 1.5,
+      "mobility": 4.0,
+      "scoring": 2.0,
+      "support": 0.5
+    },
+    "dexNumber": 571,
+    "releaseDateGlobal": "2022-10-27",
+    "recommendedLanes": [
+      "Jungle"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/zoroark/",
+      "https://www.pokemonunite.jp/ja/pokemon/zoroark/",
+      "https://unite.pokemon.com/en-us/pokemon/zoroark/",
+      "https://www.serebii.net/pokemonunite/pokemon/zoroark.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Zoroark_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/393582",
+      "https://game8.co/games/Pokemon-UNITE/archives/394421"
+    ],
+    "notes": "Stat-chart conflict: chose [3.5, 1.5, 4.0, 2.0, 0.5] (agreeing sources: official+pokewiki+game8); dissent: serebii=[3.5, 1.5, 4.0, 2.0, 3.5]. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 3/5, Jungle 5/5, Bottom 2/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "official+pokewiki+game8"
+  },
+  {
+    "slug": "sableye",
+    "name": "Sableye",
+    "nameEs": "Sableye",
+    "nameJa": "ヤミラミ",
+    "role": "Supporter",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 1.0,
+      "endurance": 2.5,
+      "mobility": 2.5,
+      "scoring": 3.5,
+      "support": 3.5
+    },
+    "dexNumber": 302,
+    "releaseDateGlobal": "2022-11-16",
+    "recommendedLanes": [
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/sableye/",
+      "https://www.pokemonunite.jp/ja/pokemon/sableye/",
+      "https://unite.pokemon.com/en-us/pokemon/sableye/",
+      "https://www.serebii.net/pokemonunite/pokemon/sableye.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Zobiris_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/395142",
+      "https://game8.co/games/Pokemon-UNITE/archives/396577"
+    ],
+    "notes": "Stat-chart conflict: chose [1.0, 2.5, 2.5, 3.5, 3.5] (agreeing sources: official+pokewiki+game8); dissent: serebii=[1.0, 2.5, 2.5, 2.0, 2.5]. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 2/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Support.",
+    "statsSource": "official+pokewiki+game8"
+  },
+  {
+    "slug": "urshifu",
+    "name": "Urshifu",
+    "nameEs": "Urshifu",
+    "nameJa": "ウーラオス",
+    "role": "All-Rounder",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.5,
+      "endurance": 3.0,
+      "mobility": 2.5,
+      "scoring": 2.5,
+      "support": 1.0
+    },
+    "dexNumber": 892,
+    "releaseDateGlobal": "2022-12-01",
+    "recommendedLanes": [
+      "Jungle"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/urshifu/",
+      "https://www.pokemonunite.jp/ja/pokemon/urshifu/",
+      "https://unite.pokemon.com/en-us/pokemon/urshifu/",
+      "https://www.serebii.net/pokemonunite/pokemon/urshifu.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Wulaosu_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/398542"
+    ],
+    "notes": "One license with two styles chosen in-match; stats are Single Strike Style. Rapid Strike Style chart (official): offense 4.5, endurance 2.5, mobility 3.5, scoring 2.5, support 0.5. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 3/5, Jungle 5/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Center Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "dragapult",
+    "name": "Dragapult",
+    "nameEs": "Dragapult",
+    "nameJa": "ドラパルト",
+    "role": "Attacker",
+    "attackType": "Physical",
+    "range": "Ranged",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 1.5,
+      "mobility": 4.0,
+      "scoring": 2.5,
+      "support": 0.5
+    },
+    "dexNumber": 887,
+    "releaseDateGlobal": "2022-12-29",
+    "recommendedLanes": [
+      "Jungle"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/dragapult/",
+      "https://www.pokemonunite.jp/ja/pokemon/dragapult/",
+      "https://unite.pokemon.com/en-us/pokemon/dragapult/",
+      "https://www.serebii.net/pokemonunite/pokemon/dragapult.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Katapuldra_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/401092",
+      "https://game8.co/games/Pokemon-UNITE/archives/401654"
+    ],
+    "notes": "Difficulty conflict: chose Intermediate (serebii+unite-db+bulbapedia); dissent: en-official=Expert, game8=Expert. Stat-chart conflict: chose [4.0, 1.5, 4.0, 2.5, 0.5] (agreeing sources: serebii+pokewiki+game8); dissent: official=[4.0, 2.5, 4.0, 1.5, 0.5]. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 3/5, Jungle 5/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Center Damage.",
+    "statsSource": "serebii+pokewiki+game8"
+  },
+  {
+    "slug": "comfey",
+    "name": "Comfey",
+    "nameEs": "Comfey",
+    "nameJa": "キュワワー",
+    "role": "Supporter",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Novice",
+    "stats": {
+      "offense": 2.0,
+      "endurance": 2.5,
+      "mobility": 3.5,
+      "scoring": 2.5,
+      "support": 5.0
+    },
+    "dexNumber": 764,
+    "releaseDateGlobal": "2023-02-02",
+    "recommendedLanes": [
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/comfey/",
+      "https://www.pokemonunite.jp/ja/pokemon/comfey/",
+      "https://unite.pokemon.com/en-us/pokemon/comfey/",
+      "https://www.serebii.net/pokemonunite/pokemon/comfey.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Curelei_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/403333",
+      "https://game8.co/games/Pokemon-UNITE/archives/403757"
+    ],
+    "notes": "Stat-chart conflict: chose [2.0, 2.5, 3.5, 2.5, 5.0] (agreeing sources: serebii+pokewiki+game8); dissent: official=[2.0, 3.0, 1.5, 1.5, 4.5]. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 3/5, Jungle 1/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Support.",
+    "statsSource": "serebii+pokewiki+game8"
+  },
+  {
+    "slug": "zacian",
+    "name": "Zacian",
+    "nameEs": "Zacian",
+    "nameJa": "ザシアン",
+    "role": "All-Rounder",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 5.0,
+      "endurance": 4.0,
+      "mobility": 3.0,
+      "scoring": 1.0,
+      "support": 2.0
+    },
+    "dexNumber": 888,
+    "releaseDateGlobal": "2023-02-27",
+    "recommendedLanes": [
+      "Jungle"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/zacian/",
+      "https://www.pokemonunite.jp/ja/pokemon/zacian/",
+      "https://unite.pokemon.com/en-us/pokemon/zacian/",
+      "https://www.serebii.net/pokemonunite/pokemon/zacian.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Zacian_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/406091"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 3/5, Jungle 5/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "goodra",
+    "name": "Goodra",
+    "nameEs": "Goodra",
+    "nameJa": "ヌメルゴン",
+    "role": "Defender",
+    "attackType": "Special",
+    "range": "Melee",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 2.5,
+      "endurance": 4.0,
+      "mobility": 2.5,
+      "scoring": 2.5,
+      "support": 2.0
+    },
+    "dexNumber": 706,
+    "releaseDateGlobal": "2023-03-16",
+    "recommendedLanes": [
+      "Top",
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/goodra/",
+      "https://www.pokemonunite.jp/ja/pokemon/goodra/",
+      "https://unite.pokemon.com/en-us/pokemon/goodra/",
+      "https://www.serebii.net/pokemonunite/pokemon/goodra.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Viscogon_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/408002"
+    ],
+    "notes": "Range conflict: chose Melee (en-official+unite-db+bulbapedia); dissent: serebii=Ranged. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 1/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Tank.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "lapras",
+    "name": "Lapras",
+    "nameEs": "Lapras",
+    "nameJa": "ラプラス",
+    "role": "Defender",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 3.0,
+      "endurance": 3.5,
+      "mobility": 2.0,
+      "scoring": 2.0,
+      "support": 3.0
+    },
+    "dexNumber": 131,
+    "releaseDateGlobal": "2023-04-13",
+    "recommendedLanes": [
+      "Top",
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/lapras/",
+      "https://www.pokemonunite.jp/ja/pokemon/lapras/",
+      "https://unite.pokemon.com/en-us/pokemon/lapras/",
+      "https://www.serebii.net/pokemonunite/pokemon/lapras.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Lapras_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/409651"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 1/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Damage; Path Tank; Path Utility.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "chandelure",
+    "name": "Chandelure",
+    "nameEs": "Chandelure",
+    "nameJa": "シャンデラ",
+    "role": "Attacker",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Novice",
+    "stats": {
+      "offense": 5.0,
+      "endurance": 1.0,
+      "mobility": 1.0,
+      "scoring": 2.0,
+      "support": 3.0
+    },
+    "dexNumber": 609,
+    "releaseDateGlobal": "2023-04-27",
+    "recommendedLanes": [
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/chandelure/",
+      "https://www.pokemonunite.jp/ja/pokemon/chandelure/",
+      "https://unite.pokemon.com/en-us/pokemon/chandelure/",
+      "https://www.serebii.net/pokemonunite/pokemon/chandelure.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Skelabra_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/410270"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 3/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "umbreon",
+    "name": "Umbreon",
+    "nameEs": "Umbreon",
+    "nameJa": "ブラッキー",
+    "role": "Defender",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Novice",
+    "stats": {
+      "offense": 1.5,
+      "endurance": 4.0,
+      "mobility": 1.5,
+      "scoring": 1.5,
+      "support": 4.0
+    },
+    "dexNumber": 197,
+    "releaseDateGlobal": "2023-05-25",
+    "recommendedLanes": [
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/umbreon/",
+      "https://www.pokemonunite.jp/ja/pokemon/umbreon/",
+      "https://unite.pokemon.com/en-us/pokemon/umbreon/",
+      "https://www.serebii.net/pokemonunite/pokemon/umbreon.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Nachtara_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/405140",
+      "https://game8.co/games/Pokemon-UNITE/archives/413312"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 1/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Disrupter; Path Support.",
+    "statsSource": "official+serebii+pokewiki+game8"
+  },
+  {
+    "slug": "leafeon",
+    "name": "Leafeon",
+    "nameEs": "Leafeon",
+    "nameJa": "リーフィア",
+    "role": "Speedster",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 3.5,
+      "endurance": 1.5,
+      "mobility": 2.5,
+      "scoring": 2.5,
+      "support": 2.5
+    },
+    "dexNumber": 470,
+    "releaseDateGlobal": "2023-06-08",
+    "recommendedLanes": [
+      "Jungle"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/leafeon/",
+      "https://www.pokemonunite.jp/ja/pokemon/leafeon/",
+      "https://unite.pokemon.com/en-us/pokemon/leafeon/",
+      "https://www.serebii.net/pokemonunite/pokemon/leafeon.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Folipurba_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/414584"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 3/5, Jungle 5/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "inteleon",
+    "name": "Inteleon",
+    "nameEs": "Inteleon",
+    "nameJa": "インテレオン",
+    "role": "Attacker",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.5,
+      "endurance": 1.5,
+      "mobility": 3.5,
+      "scoring": 1.5,
+      "support": 0.5
+    },
+    "dexNumber": 818,
+    "releaseDateGlobal": "2023-07-04",
+    "recommendedLanes": [
+      "Jungle"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/inteleon/",
+      "https://www.pokemonunite.jp/ja/pokemon/inteleon/",
+      "https://unite.pokemon.com/en-us/pokemon/inteleon/",
+      "https://www.serebii.net/pokemonunite/pokemon/inteleon.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Intelleon_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/411757",
+      "https://game8.co/games/Pokemon-UNITE/archives/417092"
+    ],
+    "notes": "Stat-chart conflict: chose [4.5, 1.5, 3.5, 1.5, 0.5] (agreeing sources: official+pokewiki+game8); dissent: serebii=[3.5, 1.5, 2.5, 1.5, 0.5]. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 2/5, Jungle 5/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "official+pokewiki+game8"
+  },
+  {
+    "slug": "mewtwo-x",
+    "name": "Mewtwo X",
+    "nameEs": null,
+    "nameJa": "ミュウツーX",
+    "role": "All-Rounder",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Novice",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 4.0,
+      "mobility": 3.0,
+      "scoring": 2.0,
+      "support": 2.0
+    },
+    "dexNumber": 150,
+    "releaseDateGlobal": "2023-07-21",
+    "recommendedLanes": [
+      "Jungle"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/mewtwox/",
+      "https://www.pokemonunite.jp/ja/pokemon/mewtwox/",
+      "https://unite.pokemon.com/en-us/pokemon/mewtwo/",
+      "https://www.serebii.net/pokemonunite/pokemon/mewtwox.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Mewtu_(X)_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/418658"
+    ],
+    "notes": "unite.pokemon.com has a single \"Mewtwo\" page labelled Attacker/Ranged (which describes the Y license); the X license is an All-Rounder/Melee per pokemonunite.jp and all other sources. Stats are the Mega form chart; the pre-Mega Mewtwo chart for this license is [3.0, 3.0, 2.5, 2.0, 2.0] (Serebii/PokéWiki; for X it also equals the \"Mewtwo\" chart on unite.pokemon.com). Mewtwo has two separate Unite licenses (X and Y), shown on one combined page at unite.pokemon.com and as two entries on pokemonunite.jp, Serebii, unite-db, Bulbapedia and Game8. nameEs left null: the official Spanish pages only label the Mega form (\"Mega-Mewtwo X\"), not the license. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 5/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "mewtwo-y",
+    "name": "Mewtwo Y",
+    "nameEs": null,
+    "nameJa": "ミュウツーY",
+    "role": "Attacker",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Novice",
+    "stats": {
+      "offense": 5.0,
+      "endurance": 3.0,
+      "mobility": 3.5,
+      "scoring": 2.0,
+      "support": 2.0
+    },
+    "dexNumber": 150,
+    "releaseDateGlobal": "2023-08-17",
+    "recommendedLanes": [
+      "Jungle"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/mewtwoy/",
+      "https://www.pokemonunite.jp/ja/pokemon/mewtwoy/",
+      "https://unite.pokemon.com/en-us/pokemon/mewtwo/",
+      "https://www.serebii.net/pokemonunite/pokemon/mewtwoy.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Mewtu_(Y)_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/417035",
+      "https://game8.co/games/Pokemon-UNITE/archives/421807"
+    ],
+    "notes": "Role conflict (resolved to official pokemonunite.jp): game8=All-Rounder. Range conflict: chose Ranged (en-official+serebii+unite-db+bulbapedia); dissent: game8=Melee. Attack-type conflict: chose Special (serebii+unite-db+bulbapedia); dissent: game8=Physical. Stat-chart conflict: chose [5.0, 3.0, 3.5, 2.0, 2.0] (agreeing sources: official+serebii+pokewiki); dissent: game8=[4.0, 4.0, 3.0, 2.0, 2.0]. Stats are the Mega form chart; the pre-Mega Mewtwo chart for this license is [4.0, 2.0, 3.0, 2.0, 2.0] (Serebii/PokéWiki; for X it also equals the \"Mewtwo\" chart on unite.pokemon.com). Mewtwo has two separate Unite licenses (X and Y), shown on one combined page at unite.pokemon.com and as two entries on pokemonunite.jp, Serebii, unite-db, Bulbapedia and Game8. nameEs left null: the official Spanish pages only label the Mega form (\"Mega-Mewtwo Y\"), not the license. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 5/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "blaziken",
+    "name": "Blaziken",
+    "nameEs": "Blaziken",
+    "nameJa": "バシャーモ",
+    "role": "All-Rounder",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Expert",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 2.5,
+      "mobility": 4.0,
+      "scoring": 1.0,
+      "support": 0.5
+    },
+    "dexNumber": 257,
+    "releaseDateGlobal": "2023-09-14",
+    "recommendedLanes": [
+      "Jungle"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/blaziken/",
+      "https://www.pokemonunite.jp/ja/pokemon/blaziken/",
+      "https://unite.pokemon.com/en-us/pokemon/blaziken/",
+      "https://www.serebii.net/pokemonunite/pokemon/blaziken.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Lohgock_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/420584",
+      "https://game8.co/games/Pokemon-UNITE/archives/425697"
+    ],
+    "notes": "Difficulty conflict: chose Expert (en-official+unite-db+bulbapedia+game8); dissent: serebii=Novice. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 3/5, Jungle 5/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Center Damage; Path Damage.",
+    "statsSource": "official+pokewiki+game8"
+  },
+  {
+    "slug": "mimikyu",
+    "name": "Mimikyu",
+    "nameEs": "Mimikyu",
+    "nameJa": "ミミッキュ",
+    "role": "All-Rounder",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 2.5,
+      "mobility": 3.5,
+      "scoring": 1.0,
+      "support": 1.0
+    },
+    "dexNumber": 778,
+    "releaseDateGlobal": "2023-10-19",
+    "recommendedLanes": [
+      "Top"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/mimikyu/",
+      "https://www.pokemonunite.jp/ja/pokemon/mimikyu/",
+      "https://unite.pokemon.com/en-us/pokemon/mimikyu/",
+      "https://www.serebii.net/pokemonunite/pokemon/mimikyu.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Mimigma_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/430325"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 3/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage; Path Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "meowscarada",
+    "name": "Meowscarada",
+    "nameEs": "Meowscarada",
+    "nameJa": "マスカーニャ",
+    "role": "Speedster",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.5,
+      "endurance": 1.0,
+      "mobility": 3.0,
+      "scoring": 2.5,
+      "support": 0.5
+    },
+    "dexNumber": 908,
+    "releaseDateGlobal": "2023-12-07",
+    "recommendedLanes": [
+      "Jungle"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/meowscarada/",
+      "https://www.pokemonunite.jp/ja/pokemon/meowscarada/",
+      "https://unite.pokemon.com/en-us/pokemon/meowscarada/",
+      "https://www.serebii.net/pokemonunite/pokemon/meowscarada.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Maskagato_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/435733"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 3/5, Jungle 5/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage; Center Damage; Path Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "metagross",
+    "name": "Metagross",
+    "nameEs": "Metagross",
+    "nameJa": "メタグロス",
+    "role": "All-Rounder",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 3.5,
+      "endurance": 4.0,
+      "mobility": 2.5,
+      "scoring": 1.0,
+      "support": 1.0
+    },
+    "dexNumber": 376,
+    "releaseDateGlobal": "2023-12-26",
+    "recommendedLanes": [
+      "Top"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/metagross/",
+      "https://www.pokemonunite.jp/ja/pokemon/metagross/",
+      "https://unite.pokemon.com/en-us/pokemon/metagross/",
+      "https://www.serebii.net/pokemonunite/pokemon/metagross.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Metagross_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/437811"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 1/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "gyarados",
+    "name": "Gyarados",
+    "nameEs": "Gyarados",
+    "nameJa": "ギャラドス",
+    "role": "All-Rounder",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 3.0,
+      "mobility": 2.5,
+      "scoring": 2.0,
+      "support": 1.0
+    },
+    "dexNumber": 130,
+    "releaseDateGlobal": "2024-01-25",
+    "recommendedLanes": [
+      "Top",
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/gyarados/",
+      "https://www.pokemonunite.jp/ja/pokemon/gyarados/",
+      "https://unite.pokemon.com/en-us/pokemon/gyarados/",
+      "https://www.serebii.net/pokemonunite/pokemon/gyarados.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Garados_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/438258",
+      "https://game8.co/games/Pokemon-UNITE/archives/440248"
+    ],
+    "notes": "Stat-chart conflict: chose [4.0, 3.0, 2.5, 2.0, 1.0] (agreeing sources: serebii+pokewiki+game8); dissent: official=[4.0, 2.5, 4.0, 1.0, 0.5]. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 1/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Damage.",
+    "statsSource": "serebii+pokewiki+game8"
+  },
+  {
+    "slug": "miraidon",
+    "name": "Miraidon",
+    "nameEs": "Miraidon",
+    "nameJa": "ミライドン",
+    "role": "Attacker",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Expert",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 1.5,
+      "mobility": 4.0,
+      "scoring": 2.0,
+      "support": 2.0
+    },
+    "dexNumber": 1008,
+    "releaseDateGlobal": "2024-02-27",
+    "recommendedLanes": [
+      "Top",
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/miraidon/",
+      "https://www.pokemonunite.jp/ja/pokemon/miraidon/",
+      "https://unite.pokemon.com/en-us/pokemon/miraidon/",
+      "https://www.serebii.net/pokemonunite/pokemon/miraidon.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Miraidon_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/445983"
+    ],
+    "notes": "Difficulty conflict: chose Expert (en-official+serebii); dissent: unite-db=Novice, bulbapedia=Novice. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 4/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "falinks",
+    "name": "Falinks",
+    "nameEs": "Falinks",
+    "nameJa": "タイレーツ",
+    "role": "All-Rounder",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Expert",
+    "stats": {
+      "offense": 3.5,
+      "endurance": 4.5,
+      "mobility": 2.5,
+      "scoring": 2.0,
+      "support": 1.0
+    },
+    "dexNumber": 870,
+    "releaseDateGlobal": "2024-04-25",
+    "recommendedLanes": [
+      "Top",
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/falinks/",
+      "https://www.pokemonunite.jp/ja/pokemon/falinks/",
+      "https://unite.pokemon.com/en-us/pokemon/falinks/",
+      "https://www.serebii.net/pokemonunite/pokemon/falinks.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Legios_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/442444",
+      "https://game8.co/games/Pokemon-UNITE/archives/451488"
+    ],
+    "notes": "Stat-chart conflict: chose [3.5, 4.5, 2.5, 2.0, 1.0] (agreeing sources: official+pokewiki+game8); dissent: serebii=[3.0, 3.0, 3.0, 1.0, 1.0]. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 4/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Center Split / Path Damage.",
+    "statsSource": "official+pokewiki+game8"
+  },
+  {
+    "slug": "ceruledge",
+    "name": "Ceruledge",
+    "nameEs": "Ceruledge",
+    "nameJa": "ソウブレイズ",
+    "role": "All-Rounder",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 2.5,
+      "mobility": 2.5,
+      "scoring": 2.5,
+      "support": 0.5
+    },
+    "dexNumber": 937,
+    "releaseDateGlobal": "2024-06-13",
+    "recommendedLanes": [
+      "Jungle",
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/ceruledge/",
+      "https://www.pokemonunite.jp/ja/pokemon/ceruledge/",
+      "https://unite.pokemon.com/en-us/pokemon/ceruledge/",
+      "https://www.serebii.net/pokemonunite/pokemon/ceruledge.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Azugladis_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/457527"
+    ],
+    "notes": "unite.pokemon.com shows the name in lowercase (\"ceruledge\"); capitalised here. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 3/5, Jungle 5/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "ho-oh",
+    "name": "Ho-Oh",
+    "nameEs": "Ho-oh",
+    "nameJa": "ホウオウ",
+    "role": "Defender",
+    "attackType": "Physical",
+    "range": "Ranged",
+    "difficulty": "Novice",
+    "stats": {
+      "offense": 3.0,
+      "endurance": 4.0,
+      "mobility": 2.0,
+      "scoring": 1.0,
+      "support": 3.0
+    },
+    "dexNumber": 250,
+    "releaseDateGlobal": "2024-07-19",
+    "recommendedLanes": [
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/ho-oh/",
+      "https://www.pokemonunite.jp/ja/pokemon/ho-oh/",
+      "https://unite.pokemon.com/en-us/pokemon/ho-oh/",
+      "https://www.serebii.net/pokemonunite/pokemon/ho-oh.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Ho-Oh_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/459775",
+      "https://game8.co/games/Pokemon-UNITE/archives/461986"
+    ],
+    "notes": "unite.pokemon.com (en-us, es) spells it \"Ho-oh\"; pokemonunite.jp/en and the species name use \"Ho-Oh\". Attack-type conflict: chose Physical (unite-db+bulbapedia+game8); dissent: serebii=Special. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 1/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Damage; Path Damage Support; Path Protector; Path Support Protector.",
+    "statsSource": "official+serebii+pokewiki+game8"
+  },
+  {
+    "slug": "armarouge",
+    "name": "Armarouge",
+    "nameEs": "Armarouge",
+    "nameJa": "グレンアルマ",
+    "role": "Attacker",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 2.0,
+      "mobility": 2.5,
+      "scoring": 2.0,
+      "support": 0.5
+    },
+    "dexNumber": 936,
+    "releaseDateGlobal": "2024-09-12",
+    "recommendedLanes": [
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/armarouge/",
+      "https://www.pokemonunite.jp/ja/pokemon/armarouge/",
+      "https://unite.pokemon.com/en-us/pokemon/armarouge/",
+      "https://www.serebii.net/pokemonunite/pokemon/armarouge.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Crimanzo_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/468389",
+      "https://game8.co/games/Pokemon-UNITE/archives/471865"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 3/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Center / Path Damage.",
+    "statsSource": "official+serebii+pokewiki+game8"
+  },
+  {
+    "slug": "darkrai",
+    "name": "Darkrai",
+    "nameEs": "Darkrai",
+    "nameJa": "ダークライ",
+    "role": "Speedster",
+    "attackType": "Special",
+    "range": "Melee",
+    "difficulty": "Expert",
+    "stats": {
+      "offense": 4.5,
+      "endurance": 1.5,
+      "mobility": 3.0,
+      "scoring": 2.0,
+      "support": 2.0
+    },
+    "dexNumber": 491,
+    "releaseDateGlobal": "2024-10-17",
+    "recommendedLanes": [
+      "Jungle"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/darkrai/",
+      "https://www.pokemonunite.jp/ja/pokemon/darkrai/",
+      "https://unite.pokemon.com/en-us/pokemon/darkrai/",
+      "https://www.serebii.net/pokemonunite/pokemon/darkrai.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Darkrai_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/479620"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 3/5, Jungle 5/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "psyduck",
+    "name": "Psyduck",
+    "nameEs": "Psyduck",
+    "nameJa": "コダック",
+    "role": "Supporter",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Novice",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 1.0,
+      "mobility": 2.0,
+      "scoring": 1.0,
+      "support": 3.0
+    },
+    "dexNumber": 54,
+    "releaseDateGlobal": "2024-11-14",
+    "recommendedLanes": [
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/psyduck/",
+      "https://www.pokemonunite.jp/ja/pokemon/psyduck/",
+      "https://unite.pokemon.com/en-us/pokemon/psyduck/",
+      "https://www.serebii.net/pokemonunite/pokemon/psyduck.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Enton_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/483949"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 1/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Support.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "tinkaton",
+    "name": "Tinkaton",
+    "nameEs": "Tinkaton",
+    "nameJa": "デカヌチャン",
+    "role": "All-Rounder",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Novice",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 3.5,
+      "mobility": 2.5,
+      "scoring": 2.0,
+      "support": 1.0
+    },
+    "dexNumber": 959,
+    "releaseDateGlobal": "2024-12-12",
+    "recommendedLanes": [
+      "Top"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/tinkaton/",
+      "https://www.pokemonunite.jp/ja/pokemon/tinkaton/",
+      "https://unite.pokemon.com/en-us/pokemon/tinkaton/",
+      "https://www.serebii.net/pokemonunite/pokemon/tinkaton.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Granforgita_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/486311"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 3/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "galarian-rapidash",
+    "name": "Galarian Rapidash",
+    "nameEs": "Rapidash de Galar",
+    "nameJa": "ガラルギャロップ",
+    "role": "Speedster",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 4.0,
+      "mobility": 4.0,
+      "scoring": 2.0,
+      "support": 1.0
+    },
+    "dexNumber": 78,
+    "releaseDateGlobal": "2025-01-23",
+    "recommendedLanes": [
+      "Jungle"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/galarianrapidash/",
+      "https://www.pokemonunite.jp/ja/pokemon/galarianrapidash/",
+      "https://unite.pokemon.com/en-us/pokemon/galarian-rapidash/",
+      "https://www.serebii.net/pokemonunite/pokemon/galarianrapidash.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Galar-Gallopa_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/492652",
+      "https://game8.co/games/Pokemon-UNITE/archives/494885"
+    ],
+    "notes": "Range conflict: chose Ranged (en-official+unite-db+bulbapedia+game8); dissent: serebii=Melee. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 5/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "official+serebii+pokewiki+game8"
+  },
+  {
+    "slug": "suicune",
+    "name": "Suicune",
+    "nameEs": "Suicune",
+    "nameJa": "スイクン",
+    "role": "All-Rounder",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 5.0,
+      "endurance": 2.5,
+      "mobility": 2.5,
+      "scoring": 2.0,
+      "support": 2.0
+    },
+    "dexNumber": 245,
+    "releaseDateGlobal": "2025-03-01",
+    "recommendedLanes": [
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/suicune/",
+      "https://www.pokemonunite.jp/ja/pokemon/suicune/",
+      "https://unite.pokemon.com/en-us/pokemon/suicune/",
+      "https://www.serebii.net/pokemonunite/pokemon/suicune.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Suicune_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/500680"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 1/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Damage; Path Tank / Support.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "alolan-raichu",
+    "name": "Alolan Raichu",
+    "nameEs": "Raichu de Alola",
+    "nameJa": "アローラライチュウ",
+    "role": "Attacker",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 1.5,
+      "mobility": 3.5,
+      "scoring": 3.0,
+      "support": 1.0
+    },
+    "dexNumber": 26,
+    "releaseDateGlobal": "2025-04-17",
+    "recommendedLanes": [
+      "Top"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/alolanraichu/",
+      "https://www.pokemonunite.jp/ja/pokemon/alolanraichu/",
+      "https://unite.pokemon.com/en-us/pokemon/alolan-raichu/",
+      "https://www.serebii.net/pokemonunite/pokemon/alolanraichu.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Alola-Raichu_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/507028"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 4/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "alcremie",
+    "name": "Alcremie",
+    "nameEs": "Alcremie",
+    "nameJa": "マホイップ",
+    "role": "Supporter",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Novice",
+    "stats": {
+      "offense": 1.5,
+      "endurance": 2.0,
+      "mobility": 2.5,
+      "scoring": 2.5,
+      "support": 4.0
+    },
+    "dexNumber": 869,
+    "releaseDateGlobal": "2025-06-12",
+    "recommendedLanes": [
+      "Top",
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/alcremie/",
+      "https://www.pokemonunite.jp/ja/pokemon/alcremie/",
+      "https://unite.pokemon.com/en-us/pokemon/alcremie/",
+      "https://www.serebii.net/pokemonunite/pokemon/alcremie.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Pokusan_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/522774"
+    ],
+    "notes": "Difficulty conflict: chose Novice (en-official+unite-db+bulbapedia); dissent: serebii=Intermediate. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 1/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Support.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "latios",
+    "name": "Latios",
+    "nameEs": "Latios",
+    "nameJa": "ラティオス",
+    "role": "Attacker",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 1.5,
+      "mobility": 4.0,
+      "scoring": 2.5,
+      "support": 0.5
+    },
+    "dexNumber": 381,
+    "releaseDateGlobal": "2025-07-18",
+    "recommendedLanes": [
+      "Top"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/latios/",
+      "https://www.pokemonunite.jp/ja/pokemon/latios/",
+      "https://unite.pokemon.com/en-us/pokemon/latios/",
+      "https://www.serebii.net/pokemonunite/pokemon/latios.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Latios_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/530620",
+      "https://game8.co/games/Pokemon-UNITE/archives/534323"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 4/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "official+serebii+pokewiki+game8"
+  },
+  {
+    "slug": "latias",
+    "name": "Latias",
+    "nameEs": "Latias",
+    "nameJa": "ラティアス",
+    "role": "Supporter",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Novice",
+    "stats": {
+      "offense": 3.5,
+      "endurance": 2.5,
+      "mobility": 4.0,
+      "scoring": 2.5,
+      "support": 3.0
+    },
+    "dexNumber": 380,
+    "releaseDateGlobal": "2025-08-08",
+    "recommendedLanes": [
+      "Top"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/latias/",
+      "https://www.pokemonunite.jp/ja/pokemon/latias/",
+      "https://unite.pokemon.com/en-us/pokemon/latias/",
+      "https://www.serebii.net/pokemonunite/pokemon/latias.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Latias_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/530621",
+      "https://game8.co/games/Pokemon-UNITE/archives/536859"
+    ],
+    "notes": "Stat-chart conflict: chose [3.5, 2.5, 4.0, 2.5, 3.0] (agreeing sources: serebii+pokewiki+game8); dissent: official=[2.0, 2.5, 3.5, 2.5, 5.0]. Spanish: es-es page \"Latias\", es-mx page \"Dhelmise\" (es-mx page appears to be a copy error); es-es value used. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 3/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Support.",
+    "statsSource": "serebii+pokewiki+game8"
+  },
+  {
+    "slug": "pawmot",
+    "name": "Pawmot",
+    "nameEs": "Pawmot",
+    "nameJa": "パーモット",
+    "role": "All-Rounder",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 3.5,
+      "endurance": 2.0,
+      "mobility": 3.0,
+      "scoring": 2.0,
+      "support": 2.0
+    },
+    "dexNumber": 923,
+    "releaseDateGlobal": "2025-09-04",
+    "recommendedLanes": [
+      "Jungle",
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/pawmot/",
+      "https://www.pokemonunite.jp/ja/pokemon/pawmot/",
+      "https://unite.pokemon.com/en-us/pokemon/pawmot/",
+      "https://www.serebii.net/pokemonunite/pokemon/pawmot.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Pamomamo_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/548761"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 5/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "empoleon",
+    "name": "Empoleon",
+    "nameEs": "Empoleon",
+    "nameJa": "エンペルト",
+    "role": "All-Rounder",
+    "attackType": "Special",
+    "range": "Melee",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 3.5,
+      "endurance": 3.5,
+      "mobility": 2.5,
+      "scoring": 2.5,
+      "support": 1.5
+    },
+    "dexNumber": 395,
+    "releaseDateGlobal": "2025-09-19",
+    "recommendedLanes": [
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/empoleon/",
+      "https://www.pokemonunite.jp/ja/pokemon/empoleon/",
+      "https://unite.pokemon.com/en-us/pokemon/empoleon/",
+      "https://www.serebii.net/pokemonunite/pokemon/empoleon.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Impoleon_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/550737"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 4/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "mega-lucario",
+    "name": "Mega Lucario",
+    "nameEs": "Mega-Lucario",
+    "nameJa": "メガルカリオ",
+    "role": "All-Rounder",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Expert",
+    "stats": {
+      "offense": 4.5,
+      "endurance": 2.0,
+      "mobility": 3.5,
+      "scoring": 3.0,
+      "support": 0.5
+    },
+    "dexNumber": 448,
+    "releaseDateGlobal": "2025-09-28",
+    "recommendedLanes": [
+      "Top",
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/megalucario/",
+      "https://www.pokemonunite.jp/ja/pokemon/megalucario/",
+      "https://unite.pokemon.com/en-us/pokemon/lucario/",
+      "https://www.serebii.net/pokemonunite/pokemon/megalucario.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Mega-Lucario_(Pok%C3%A9mon_UNITE)",
+      "https://unite.pokemon.com/en-us/news/mega-lucario-and-mega-charizard-x/",
+      "https://game8.co/games/Pokemon-UNITE/archives/553661"
+    ],
+    "notes": "Release date also confirmed by official unite.pokemon.com news (Mega Lucario 2025-09-28, Mega Charizard X 2025-10-24). Separate Mega Evolution Unite license (distinct from the regular license; both may be picked on the same team), per the official unite.pokemon.com news of Sept 2025. Fixed single moveset, two held-item slots (one is the Mega Stone). nameEs from the chart label on the official es-es/es-mx Lucario page. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 3/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "mega-charizard-x",
+    "name": "Mega Charizard X",
+    "nameEs": "Mega-Charizard X",
+    "nameJa": "メガリザードンX",
+    "role": "All-Rounder",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Novice",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 3.5,
+      "mobility": 2.5,
+      "scoring": 3.0,
+      "support": 0.5
+    },
+    "dexNumber": 6,
+    "releaseDateGlobal": "2025-10-24",
+    "recommendedLanes": [
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/megacharizardx/",
+      "https://www.pokemonunite.jp/ja/pokemon/megacharizardx/",
+      "https://unite.pokemon.com/en-us/pokemon/charizard/",
+      "https://www.serebii.net/pokemonunite/pokemon/megacharizardx.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Mega-Glurak_X_(Pok%C3%A9mon_UNITE)",
+      "https://unite.pokemon.com/en-us/news/mega-lucario-and-mega-charizard-x/",
+      "https://game8.co/games/Pokemon-UNITE/archives/559532"
+    ],
+    "notes": "Stat-chart conflict: chose [4.0, 3.5, 2.5, 3.0, 0.5] (agreeing sources: serebii+pokewiki); dissent: official=[3.5, 3.0, 2.5, 3.0, 0.5]. Release date also confirmed by official unite.pokemon.com news (Mega Lucario 2025-09-28, Mega Charizard X 2025-10-24). Separate Mega Evolution Unite license (distinct from the regular license; both may be picked on the same team), per the official unite.pokemon.com news of Sept 2025. Fixed single moveset, two held-item slots (one is the Mega Stone). The \"Mega Charizard X\" chart on unite.pokemon.com equals Charizard's pre-Oct-2025 chart; Serebii and PokéWiki both give 4/3.5/2.5/3/0.5. nameEs from the chart label on the official es-es/es-mx Charizard page. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 3/5, Jungle 2/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "serebii+pokewiki"
+  },
+  {
+    "slug": "dhelmise",
+    "name": "Dhelmise",
+    "nameEs": "Dhelmise",
+    "nameJa": "ダダリン",
+    "role": "All-Rounder",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.5,
+      "endurance": 1.5,
+      "mobility": 1.0,
+      "scoring": 1.0,
+      "support": 1.0
+    },
+    "dexNumber": 781,
+    "releaseDateGlobal": "2025-11-14",
+    "recommendedLanes": [
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/dhelmise/",
+      "https://www.pokemonunite.jp/ja/pokemon/dhelmise/",
+      "https://unite.pokemon.com/en-us/pokemon/dhelmise/",
+      "https://www.serebii.net/pokemonunite/pokemon/dhelmise.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Moruda_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/565010"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 3/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Utility Damage.",
+    "statsSource": "official+serebii+pokewiki"
+  },
+  {
+    "slug": "vaporeon",
+    "name": "Vaporeon",
+    "nameEs": "Vaporeon",
+    "nameJa": "シャワーズ",
+    "role": "Defender",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 2.0,
+      "endurance": 4.0,
+      "mobility": 3.0,
+      "scoring": 2.0,
+      "support": 4.0
+    },
+    "dexNumber": 134,
+    "releaseDateGlobal": "2025-11-20",
+    "recommendedLanes": [
+      "Top"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/vaporeon/",
+      "https://www.pokemonunite.jp/ja/pokemon/vaporeon/",
+      "https://unite.pokemon.com/en-us/pokemon/vaporeon/",
+      "https://www.serebii.net/pokemonunite/pokemon/vaporeon.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Aquana_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/544586",
+      "https://game8.co/games/Pokemon-UNITE/archives/566943"
+    ],
+    "notes": "Difficulty conflict: chose Intermediate (en-official+unite-db+bulbapedia+game8); dissent: serebii=Novice. Stat-chart conflict: chose [2.0, 4.0, 3.0, 2.0, 4.0] (agreeing sources: official+pokewiki+game8); dissent: serebii=[3.0, 4.0, 3.0, 2.0, 4.0]. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 1/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Disruption; Path Disruption (Unite Emphasis); Path Support.",
+    "statsSource": "official+pokewiki+game8"
+  },
+  {
+    "slug": "mega-gyarados",
+    "name": "Mega Gyarados",
+    "nameEs": null,
+    "nameJa": "メガギャラドス",
+    "role": "All-Rounder",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.5,
+      "endurance": 3.5,
+      "mobility": 2.5,
+      "scoring": 2.0,
+      "support": 1.5
+    },
+    "dexNumber": 130,
+    "releaseDateGlobal": "2025-12-05",
+    "recommendedLanes": [
+      "Top"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/megagyarados/",
+      "https://www.pokemonunite.jp/ja/pokemon/megagyarados/",
+      "https://www.serebii.net/pokemonunite/pokemon/megagyarados.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Mega-Garados_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/569475"
+    ],
+    "notes": "Separate Mega Evolution Unite license (distinct from the regular license; both may be picked on the same team), per the official unite.pokemon.com news of Sept 2025. Fixed single moveset, two held-item slots (one is the Mega Stone). Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 2/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Damage.",
+    "statsSource": "serebii+pokewiki"
+  },
+  {
+    "slug": "mega-charizard-y",
+    "name": "Mega Charizard Y",
+    "nameEs": null,
+    "nameJa": "メガリザードンY",
+    "role": "All-Rounder",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Novice",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 3.0,
+      "mobility": 4.0,
+      "scoring": 3.0,
+      "support": 0.5
+    },
+    "dexNumber": 6,
+    "releaseDateGlobal": "2025-12-19",
+    "recommendedLanes": [
+      "Top",
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/megacharizardy/",
+      "https://www.pokemonunite.jp/ja/pokemon/megacharizardy/",
+      "https://www.serebii.net/pokemonunite/pokemon/megacharizardy.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Mega-Glurak_Y_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/572027"
+    ],
+    "notes": "Separate Mega Evolution Unite license (distinct from the regular license; both may be picked on the same team), per the official unite.pokemon.com news of Sept 2025. Fixed single moveset, two held-item slots (one is the Mega Stone). Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 3/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "serebii+pokewiki"
+  },
+  {
+    "slug": "meowth",
+    "name": "Meowth",
+    "nameEs": null,
+    "nameJa": "ニャース",
+    "role": "Speedster",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 2.0,
+      "endurance": 2.0,
+      "mobility": 4.0,
+      "scoring": 3.0,
+      "support": 2.0
+    },
+    "dexNumber": 52,
+    "releaseDateGlobal": "2026-01-09",
+    "recommendedLanes": [
+      "Jungle"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/meowth/",
+      "https://www.pokemonunite.jp/ja/pokemon/meowth/",
+      "https://www.serebii.net/pokemonunite/pokemon/meowth.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Mauzi_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/572634",
+      "https://game8.co/games/Pokemon-UNITE/archives/572849"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 3/5, Jungle 5/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "serebii+pokewiki+game8"
+  },
+  {
+    "slug": "sirfetchd",
+    "name": "Sirfetch'd",
+    "nameEs": null,
+    "nameJa": "ネギガナイト",
+    "role": "All-Rounder",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Expert",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 3.0,
+      "mobility": 3.0,
+      "scoring": 2.0,
+      "support": 1.0
+    },
+    "dexNumber": 865,
+    "releaseDateGlobal": "2026-01-30",
+    "recommendedLanes": [
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/sirfetchd/",
+      "https://www.pokemonunite.jp/ja/pokemon/sirfetchd/",
+      "https://www.serebii.net/pokemonunite/pokemon/sirfetch'd.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Lauchzelot_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/575834",
+      "https://game8.co/games/Pokemon-UNITE/archives/576652"
+    ],
+    "notes": "pokemonunite.jp/en writes Sirfetch’d with a typographic apostrophe; ASCII apostrophe used here. Difficulty conflict: chose Expert (unite-db+bulbapedia+game8); dissent: serebii=Intermediate. Stat-chart conflict: chose [4.0, 3.0, 3.0, 2.0, 1.0] (agreeing sources: pokewiki+game8); dissent: serebii=[4.0, 3.0, 3.0, 1.0, 0.5]. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 3/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "pokewiki+game8"
+  },
+  {
+    "slug": "zapdos",
+    "name": "Zapdos",
+    "nameEs": null,
+    "nameJa": "サンダー",
+    "role": "Attacker",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Novice",
+    "stats": {
+      "offense": 5.0,
+      "endurance": 2.0,
+      "mobility": 1.0,
+      "scoring": 2.0,
+      "support": 2.0
+    },
+    "dexNumber": 145,
+    "releaseDateGlobal": "2026-02-27",
+    "recommendedLanes": [
+      "Top",
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/zapdos/",
+      "https://www.pokemonunite.jp/ja/pokemon/zapdos/",
+      "https://www.serebii.net/pokemonunite/pokemon/zapdos.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Zapdos_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/581635",
+      "https://game8.co/games/Pokemon-UNITE/archives/582262"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 3/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Damage.",
+    "statsSource": "pokewiki+game8"
+  },
+  {
+    "slug": "moltres",
+    "name": "Moltres",
+    "nameEs": null,
+    "nameJa": "ファイヤー",
+    "role": "All-Rounder",
+    "attackType": "Special",
+    "range": "Melee",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 3.0,
+      "mobility": 2.0,
+      "scoring": 2.0,
+      "support": 2.0
+    },
+    "dexNumber": 146,
+    "releaseDateGlobal": "2026-03-13",
+    "recommendedLanes": [
+      "Jungle"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/moltres/",
+      "https://www.pokemonunite.jp/ja/pokemon/moltres/",
+      "https://www.serebii.net/pokemonunite/pokemon/moltres.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Lavados_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/581637",
+      "https://game8.co/games/Pokemon-UNITE/archives/585933"
+    ],
+    "notes": "Range conflict: chose Melee (unite-db+bulbapedia+game8); dissent: serebii=Ranged. Difficulty conflict: chose Intermediate (unite-db+bulbapedia+game8); dissent: serebii=Novice. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 5/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Damage.",
+    "statsSource": "serebii+pokewiki+game8"
+  },
+  {
+    "slug": "articuno",
+    "name": "Articuno",
+    "nameEs": null,
+    "nameJa": "フリーザー",
+    "role": "Defender",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Novice",
+    "stats": {
+      "offense": 2.0,
+      "endurance": 4.0,
+      "mobility": 1.0,
+      "scoring": 2.0,
+      "support": 4.0
+    },
+    "dexNumber": 144,
+    "releaseDateGlobal": "2026-04-10",
+    "recommendedLanes": [
+      "Top"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/articuno/",
+      "https://www.pokemonunite.jp/ja/pokemon/articuno/",
+      "https://www.serebii.net/pokemonunite/pokemon/articuno.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Arktos_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/581636",
+      "https://game8.co/games/Pokemon-UNITE/archives/590356"
+    ],
+    "notes": "Role conflict (resolved to official pokemonunite.jp): serebii=Attacker. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 1/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Tank.",
+    "statsSource": "pokewiki+game8"
+  },
+  {
+    "slug": "typhlosion",
+    "name": "Typhlosion",
+    "nameEs": null,
+    "nameJa": "バクフーン",
+    "role": "Attacker",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 2.0,
+      "mobility": 3.0,
+      "scoring": 2.0,
+      "support": 1.0
+    },
+    "dexNumber": 157,
+    "releaseDateGlobal": "2026-04-24",
+    "recommendedLanes": [
+      "Top",
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/typhlosion/",
+      "https://www.pokemonunite.jp/ja/pokemon/typhlosion/",
+      "https://www.serebii.net/pokemonunite/pokemon/typhlosion.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Tornupto_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/583472",
+      "https://game8.co/games/Pokemon-UNITE/archives/595445"
+    ],
+    "notes": "Difficulty conflict: chose Intermediate (unite-db+bulbapedia+game8); dissent: serebii=Novice. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 4/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "serebii+pokewiki+game8"
+  },
+  {
+    "slug": "feraligatr",
+    "name": "Feraligatr",
+    "nameEs": null,
+    "nameJa": "オーダイル",
+    "role": "All-Rounder",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 3.0,
+      "mobility": 2.5,
+      "scoring": 2.0,
+      "support": 1.0
+    },
+    "dexNumber": 160,
+    "releaseDateGlobal": "2026-05-08",
+    "recommendedLanes": [
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/feraligatr/",
+      "https://www.pokemonunite.jp/ja/pokemon/feraligatr/",
+      "https://www.serebii.net/pokemonunite/pokemon/feraligatr.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Impergator_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/583473",
+      "https://game8.co/games/Pokemon-UNITE/archives/598402"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 3/5, Jungle 4/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Damage.",
+    "statsSource": "serebii+pokewiki+game8"
+  },
+  {
+    "slug": "meganium",
+    "name": "Meganium",
+    "nameEs": null,
+    "nameJa": "メガニウム",
+    "role": "Supporter",
+    "attackType": "Special",
+    "range": "Melee",
+    "difficulty": "Novice",
+    "stats": {
+      "offense": 2.0,
+      "endurance": 3.0,
+      "mobility": 2.0,
+      "scoring": 2.0,
+      "support": 4.0
+    },
+    "dexNumber": 154,
+    "releaseDateGlobal": "2026-05-22",
+    "recommendedLanes": [
+      "Top"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/meganium/",
+      "https://www.pokemonunite.jp/ja/pokemon/meganium/",
+      "https://www.serebii.net/pokemonunite/pokemon/meganium.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Meganie_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/582504",
+      "https://game8.co/games/Pokemon-UNITE/archives/599255"
+    ],
+    "notes": "Difficulty conflict: chose Novice (unite-db+bulbapedia+game8); dissent: serebii=Intermediate. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 1/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Support.",
+    "statsSource": "serebii+pokewiki+game8"
+  },
+  {
+    "slug": "skeledirge",
+    "name": "Skeledirge",
+    "nameEs": null,
+    "nameJa": "ラウドボーン",
+    "role": "Attacker",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 1.0,
+      "mobility": 3.0,
+      "scoring": 2.0,
+      "support": 1.0
+    },
+    "dexNumber": 911,
+    "releaseDateGlobal": "2026-06-04",
+    "recommendedLanes": [
+      "Top",
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/skeledirge/",
+      "https://www.pokemonunite.jp/ja/pokemon/skeledirge/",
+      "https://www.serebii.net/pokemonunite/pokemon/skeledirge.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Skelokrok_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/602356",
+      "https://game8.co/games/Pokemon-UNITE/archives/603364"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 3/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "serebii+pokewiki+game8"
+  },
+  {
+    "slug": "quaquaval",
+    "name": "Quaquaval",
+    "nameEs": null,
+    "nameJa": "ウェーニバル",
+    "role": "All-Rounder",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 3.0,
+      "mobility": 3.0,
+      "scoring": 1.0,
+      "support": 1.0
+    },
+    "dexNumber": 914,
+    "releaseDateGlobal": "2026-06-19",
+    "recommendedLanes": [
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/quaquaval/",
+      "https://www.pokemonunite.jp/ja/pokemon/quaquaval/",
+      "https://www.serebii.net/pokemonunite/pokemon/quaquaval.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Bailonda_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/602357",
+      "https://game8.co/games/Pokemon-UNITE/archives/605742"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 4/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "serebii+pokewiki+game8"
+  },
+  {
+    "slug": "yveltal",
+    "name": "Yveltal",
+    "nameEs": null,
+    "nameJa": "イベルタル",
+    "role": "Attacker",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Novice",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 3.0,
+      "mobility": 1.0,
+      "scoring": 2.0,
+      "support": 3.0
+    },
+    "dexNumber": 717,
+    "releaseDateGlobal": "2026-07-03",
+    "recommendedLanes": [
+      "Top"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/yveltal/",
+      "https://www.pokemonunite.jp/ja/pokemon/yveltal/",
+      "https://www.serebii.net/pokemonunite/pokemon/yveltal.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Yveltal_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/606982",
+      "https://game8.co/games/Pokemon-UNITE/archives/607331"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 3/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "serebii+pokewiki+game8"
+  },
+  {
+    "slug": "palkia",
+    "name": "Palkia",
+    "nameEs": null,
+    "nameJa": "パルキア",
+    "role": "All-Rounder",
+    "attackType": "Special",
+    "range": "Melee",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 3.0,
+      "mobility": 3.0,
+      "scoring": 2.0,
+      "support": 1.0
+    },
+    "dexNumber": 484,
+    "releaseDateGlobal": "2026-07-17",
+    "recommendedLanes": [
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/palkia/",
+      "https://www.pokemonunite.jp/ja/pokemon/palkia/",
+      "https://www.serebii.net/pokemonunite/pokemon/palkia.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Palkia_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/377269",
+      "https://game8.co/games/Pokemon-UNITE/archives/611242"
+    ],
+    "notes": "Stat-chart conflict: chose [4.0, 3.0, 3.0, 2.0, 1.0] (agreeing sources: pokewiki+game8); dissent: serebii=[2.0, 4.0, 2.0, 2.5, 2.5]. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 4/5, Jungle 3/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Path Damage.",
+    "statsSource": "pokewiki+game8"
+  },
+  {
+    "slug": "reshiram",
+    "name": "Reshiram",
+    "nameEs": null,
+    "nameJa": "レシラム",
+    "role": "Attacker",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 1.0,
+      "mobility": 4.0,
+      "scoring": 2.0,
+      "support": 1.0
+    },
+    "dexNumber": 643,
+    "releaseDateGlobal": "2026-08-07",
+    "recommendedLanes": [
+      "Jungle"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/reshiram/",
+      "https://www.pokemonunite.jp/ja/pokemon/reshiram/",
+      "https://www.serebii.net/pokemonunite/pokemon/reshiram.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Reshiram_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/377271",
+      "https://game8.co/games/Pokemon-UNITE/archives/613911"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 3/5, Jungle 5/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "serebii+pokewiki+game8"
+  },
+  {
+    "slug": "solgaleo",
+    "name": "Solgaleo",
+    "nameEs": null,
+    "nameJa": "ソルガレオ",
+    "role": "All-Rounder",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 5.0,
+      "endurance": 3.0,
+      "mobility": 2.0,
+      "scoring": 2.0,
+      "support": 1.0
+    },
+    "dexNumber": 791,
+    "releaseDateGlobal": "2026-08-21",
+    "recommendedLanes": [
+      "Jungle",
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/solgaleo/",
+      "https://www.pokemonunite.jp/ja/pokemon/solgaleo/",
+      "https://www.serebii.net/pokemonunite/pokemon/solgaleo.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Solgaleo_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/377272",
+      "https://game8.co/games/Pokemon-UNITE/archives/616293"
+    ],
+    "notes": "Range conflict: chose Melee (unite-db+bulbapedia+game8); dissent: serebii=Ranged. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 3/5, Jungle 5/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "serebii+pokewiki+game8"
+  },
+  {
+    "slug": "morpeko",
+    "name": "Morpeko",
+    "nameEs": null,
+    "nameJa": "モルペコ",
+    "role": "Speedster",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 3.0,
+      "mobility": 3.0,
+      "scoring": 2.0,
+      "support": 1.0
+    },
+    "dexNumber": 877,
+    "releaseDateGlobal": "2026-09-04",
+    "recommendedLanes": [
+      "Jungle"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/morpeko/",
+      "https://www.pokemonunite.jp/ja/pokemon/morpeko/",
+      "https://www.serebii.net/pokemonunite/pokemon/morpeko.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Morpeko_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/618035",
+      "https://game8.co/games/Pokemon-UNITE/archives/618271"
+    ],
+    "notes": "Stats are the default (Full Belly) chart; Serebii and PokéWiki also list a Hangry Mode chart: 3, 1.5, 4, 2, 1. Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 3/5, Jungle 5/5, Bottom 3/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "serebii+pokewiki+game8"
+  },
+  {
+    "slug": "toxtricity",
+    "name": "Toxtricity",
+    "nameEs": null,
+    "nameJa": "ストリンダー",
+    "role": "Attacker",
+    "attackType": "Special",
+    "range": "Ranged",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 5.0,
+      "endurance": 2.0,
+      "mobility": 2.0,
+      "scoring": 1.0,
+      "support": 1.0
+    },
+    "dexNumber": 849,
+    "releaseDateGlobal": "2026-09-24",
+    "recommendedLanes": [
+      "Top"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/toxtricity/",
+      "https://www.pokemonunite.jp/ja/pokemon/toxtricity/",
+      "https://www.serebii.net/pokemonunite/pokemon/toxtricity.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Riffex_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/618036",
+      "https://game8.co/games/Pokemon-UNITE/archives/624955"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 5/5, Jungle 4/5, Bottom 4/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "serebii+pokewiki+game8"
+  },
+  {
+    "slug": "jolteon",
+    "name": "Jolteon",
+    "nameEs": null,
+    "nameJa": "サンダース",
+    "role": "Speedster",
+    "attackType": "Special",
+    "range": "Melee",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 2.0,
+      "mobility": 4.0,
+      "scoring": 2.0,
+      "support": 1.0
+    },
+    "dexNumber": 135,
+    "releaseDateGlobal": "2026-10-13",
+    "recommendedLanes": [
+      "Jungle"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/jolteon/",
+      "https://www.pokemonunite.jp/ja/pokemon/jolteon/",
+      "https://www.serebii.net/pokemonunite/pokemon/jolteon.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Blitza_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/618037",
+      "https://game8.co/games/Pokemon-UNITE/archives/630470"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 3/5, Jungle 5/5, Bottom 3/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "serebii+pokewiki+game8"
+  },
+  {
+    "slug": "flareon",
+    "name": "Flareon",
+    "nameEs": null,
+    "nameJa": "ブースター",
+    "role": "All-Rounder",
+    "attackType": "Physical",
+    "range": "Melee",
+    "difficulty": "Intermediate",
+    "stats": {
+      "offense": 4.0,
+      "endurance": 3.0,
+      "mobility": 3.0,
+      "scoring": 2.0,
+      "support": 1.0
+    },
+    "dexNumber": 136,
+    "releaseDateGlobal": "2026-10-13",
+    "recommendedLanes": [
+      "Bottom"
+    ],
+    "sources": [
+      "https://www.pokemonunite.jp/en/pokemon/flareon/",
+      "https://www.pokemonunite.jp/ja/pokemon/flareon/",
+      "https://www.serebii.net/pokemonunite/pokemon/flareon.shtml",
+      "https://unite-db.com/pokemon.json",
+      "https://web.archive.org/web/20261112010355/https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_in_Pok%C3%A9mon_UNITE",
+      "https://www.pokewiki.de/Flamara_(Pok%C3%A9mon_UNITE)",
+      "https://game8.co/games/Pokemon-UNITE/archives/618038",
+      "https://game8.co/games/Pokemon-UNITE/archives/630671"
+    ],
+    "notes": "Lanes = highest-rated lane(s) in Game8 \"Best Lanes\" (community guide, not official): Top 3/5, Jungle 3/5, Bottom 5/5. unite-db build lane labels (Path = side lane, Center = jungle): Anywhere Damage.",
+    "statsSource": "serebii+pokewiki+game8"
+  }
+]

@@ -1,0 +1,83 @@
+[
+  {
+    "name": "Pokémon UNITE — sitio oficial / official website",
+    "url": "https://unite.pokemon.com/en-us/pokemon/",
+    "accessed": "2026-11-26",
+    "use": {
+      "es": "Roster, nombres, roles, tipo y alcance de ataque, dificultad y valoraciones oficiales de 5 ejes (oficial).",
+      "en": "Roster, names, roles, attack type and range, difficulty and the official 5-axis ratings (official)."
+    }
+  },
+  {
+    "name": "Pokémon UNITE (JP) — pokemonunite.jp",
+    "url": "https://www.pokemonunite.jp/en/pokemon/",
+    "accessed": "2026-11-26",
+    "use": {
+      "es": "Verificación cruzada del roster y nombres japoneses (oficial).",
+      "en": "Roster cross-check and Japanese names (official)."
+    }
+  },
+  {
+    "name": "Notas de parche oficiales / Official patch notes",
+    "url": "https://community.pokemon.com/en-us/categories/pokemon-unite",
+    "accessed": "2026-11-26",
+    "use": {
+      "es": "Fechas de lanzamiento y versiones del juego (oficial).",
+      "en": "Release dates and game versions (official)."
+    }
+  },
+  {
+    "name": "Serebii · Unite-DB · Bulbapedia · Pokéwiki",
+    "url": "https://www.serebii.net/pokemonunite/",
+    "accessed": "2026-11-26",
+    "use": {
+      "es": "Verificación cruzada de valoraciones y fechas (terceros).",
+      "en": "Cross-checks of ratings and dates (third party)."
+    }
+  },
+  {
+    "name": "Game8 — Best Lanes",
+    "url": "https://game8.co/games/Pokemon-UNITE",
+    "accessed": "2026-11-26",
+    "use": {
+      "es": "Carriles recomendados (guía comunitaria, no oficial). Solo afecta al criterio de cobertura de carriles.",
+      "en": "Recommended lanes (community guide, unofficial). Only feeds the lane-coverage criterion."
+    }
+  },
+  {
+    "name": "WikiDex — Ilustraciones de Pokémon UNITE",
+    "url": "https://www.wikidex.net/wiki/Categor%C3%ADa:Ilustraciones_de_Pok%C3%A9mon_UNITE",
+    "accessed": "2026-11-26",
+    "use": {
+      "es": "Ilustraciones de 97 Pokémon (renders oficiales del juego, © The Pokémon Company; sin licencia de redistribución).",
+      "en": "Artwork for 97 Pokémon (official in-game renders, © The Pokémon Company; no redistribution license)."
+    }
+  },
+  {
+    "name": "pokemonunite.jp — fichas de Pokémon",
+    "url": "https://www.pokemonunite.jp/en/pokemon/",
+    "accessed": "2026-11-26",
+    "use": {
+      "es": "Ilustraciones de Mewtwo X, Mewtwo Y, Toxtricity, Jolteon y Flareon (oficial, © The Pokémon Company; sin licencia de redistribución).",
+      "en": "Artwork for Mewtwo X, Mewtwo Y, Toxtricity, Jolteon and Flareon (official, © The Pokémon Company; no redistribution license)."
+    }
+  },
+  {
+    "name": "Liquipedia — Pokémon wiki (tournament history)",
+    "url": "https://liquipedia.net/pokemon/",
+    "accessed": "2026-11-26",
+    "use": {
+      "es": "Todas las partidas de torneo registradas desde 2022 (2 975 partidas, 86 torneos): roles funcionales aprendidos y fuerza en torneos. Contenido CC-BY-SA 3.0.",
+      "en": "Every recorded tournament game since 2022 (2,975 games, 86 tournaments): learned functional roles and tournament strength. Content CC-BY-SA 3.0."
+    }
+  },
+  {
+    "name": "unite-db.com",
+    "url": "https://unite-db.com/",
+    "accessed": "2026-11-26",
+    "use": {
+      "es": "Datos del kit: niveles de evolución y de mejora de movimientos, tipos de movimiento (desplazamientos) y etiquetas de build (comunidad).",
+      "en": "Kit data: evolution and move-upgrade levels, move types (dashes) and build labels (community)."
+    }
+  }
+]

@@ -1,0 +1,52 @@
+# Daily data refresh (see scripts/update-daily.ts and docs/DEPLOYMENT.md § Datos diarios).
+# MANUAL ONLY for now: the daily refresh runs as a local Windows scheduled task. To move it to
+# GitHub, uncomment `schedule` below and remove the local task (two updaters would conflict).
+# When it runs, it commits refreshed data to the default branch; if a host (Cloudflare Pages /
+# Vercel / Netlify) is connected to that branch, that push redeploys the site.
+name: Daily data refresh
+
+on:
+  # schedule:
+  #   - cron: '30 6 * * *' # 06:30 UTC every day
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Raw caches are gitignored: keep them between runs so Liquipedia is fetched incrementally.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            assets-src/liquipedia
+            assets-src/unitedb
+          key: data-cache-${{ github.run_id }}
+          restore-keys: data-cache-
+      # Fetch, rebuild the model, validate and unit-test; fails (and commits nothing) on any error.
+      - run: npm run update:daily
+      - run: npm run build
+      - name: Commit refreshed data
+        run: |
+          if [ -z "$(git status --porcelain src/data docs/reports)" ]; then
+            echo "No data changes today."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data docs/reports
+          git commit -m "data: daily refresh $(date -u +%F)"
+          git push
