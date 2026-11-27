@@ -23,20 +23,30 @@ export function DockedCta() {
   useEffect(() => {
     const anchor = document.getElementById('cta-anchor');
     if (!anchor || typeof IntersectionObserver === 'undefined') return;
+    // The stage CTA counts as "in view" too: no docked copy while either real CTA is visible.
+    const hero = document.getElementById('cta-hero');
+    const seen = new Map<Element, { visible: boolean; below: boolean }>();
     const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry) return;
-        setBelow(!entry.isIntersecting && entry.boundingClientRect.top > 0);
+      (entries) => {
+        for (const e of entries)
+          seen.set(e.target, {
+            visible: e.isIntersecting,
+            below: e.boundingClientRect.top > 0,
+          });
+        const a = seen.get(anchor);
+        const h = hero ? seen.get(hero) : undefined;
+        setBelow(!!a && !a.visible && a.below && !h?.visible);
       },
       { threshold: 0.6 },
     );
     io.observe(anchor);
+    if (hero) io.observe(hero);
     return () => io.disconnect();
   }, []);
 
   if (!below || panelOpen) return null;
   return createPortal(
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center bg-gradient-to-t from-bg via-bg/80 to-transparent px-4 pb-4 pt-8">
+    <div className="surface-light dock-wrap pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-4 pb-4 pt-8">
       <button
         type="button"
         className="cta cta-dock pointer-events-auto w-full max-w-[380px]"

@@ -12,8 +12,9 @@ export const BLUR_LEVELS = ['', 'blur(0.6px)', 'blur(1.4px)', 'blur(2.2px)'] as 
 /**
  * First-use GPU costs (shader compilation for the blur/rounded-clip/shadow passes, first raster of
  * the spinning styles) cost 100–300 ms per effect on integrated GPUs and would hitch the very first
- * spin. At idle we replay the spin visuals once on a clone of the machine drawn at 1 % opacity
- * (imperceptible, no pointer events), so the real first spin runs at steady-state cost.
+ * spin. At idle we replay the spin visuals once on a clone of the machine drawn at 0.4 % opacity
+ * (below one 8-bit step even over the light pastel page, but still painted, so the shaders
+ * compile; no pointer events), so the real first spin runs at steady-state cost.
  * Measured impact: docs/reports/performance-report.md.
  */
 let warmed = false;
@@ -33,7 +34,7 @@ export function prewarmGpu(): void {
   const host = document.createElement('div');
   host.setAttribute('aria-hidden', 'true');
   host.inert = true;
-  host.style.cssText = `position:fixed;left:0;top:0;width:${Math.round(rect.width)}px;opacity:0.01;pointer-events:none;z-index:2147483646;`;
+  host.style.cssText = `position:fixed;left:0;top:0;width:${Math.round(rect.width)}px;opacity:0.004;pointer-events:none;z-index:2147483646;`;
   const ghost = src.cloneNode(true) as HTMLElement;
   for (const el of ghost.querySelectorAll('[id]')) el.removeAttribute('id');
   ghost.dataset.energized = 'true';

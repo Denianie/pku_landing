@@ -28,6 +28,7 @@ Every engine is framework-free TypeScript and testable without rendering.
 | ConstraintValidator       | Independent re-check of all invariants (tests + stats suite)                                                                                            | `team-generator/ConstraintValidator.ts`                                |
 | TeamBalancer              | balanceScore heuristic with renormalised weights                                                                                                        | `team-balancer/TeamBalancer.ts`                                        |
 | CompositionModel          | functional roles learned from 2,975 pro games; team coherence percentile, role assignment, critical issues (two junglers / none)                        | `team-balancer/CompositionModel.ts`, `src/data/competitive-model.json` |
+| Mode stage (hero)         | full-screen pastel scene per mode (giant word, data-chosen cast), measured panel wipe, parallax, idle shuffle; drives `--page`              | `components/hero/HeroStage.tsx`, `features/hero/{stage,cast}.ts`, `styles/stage.css` |
 | AnimationEngine           | State machine IDLE→PREPARING→SPINNING→DECELERATING→REVEALING→COMPLETED (+CANCELLED); one rAF loop; event dispatch; skip/cancel; background-tab handling | `animation-engine/*`                                                   |
 | AudioEngine               | Lazy AudioContext (gesture), limiter, per-spin bus, ahead-of-time scheduling, cancel/fade, UI sounds, volume/mute                                       | `audio-engine/*`                                                       |
 | AssetManager              | One art contract: licensed thumbnail or original emblem; imperative cell painting; decode-before-spin                                                   | `asset-manager/*`                                                      |
@@ -55,7 +56,7 @@ Virtual infinite strip: cell _i_ at `y = (position − i) × H`. Three DOM cells
 
 ## Rendering strategy
 
-- `scripts/prerender.ts` SSR-renders the idle landing (Spanish) into `dist/index.html`; the client mounts with `createRoot` (replace, not hydrate) so saved state/language never cause hydration mismatches.
+- `scripts/prerender.ts` SSR-renders the idle landing (Spanish, default settings) into `dist/index.html`; the client **hydrates** it (`hydrateRoot`, only when real markup exists) and applies saved state/language in effects. The stage's entrance is pure CSS, so it plays on the prerendered HTML before JS.
 - Dialogs are code-split (`components/Panels.tsx`) and load on idle or first open; Motion features load lazily (`LazyMotion`).
 
 ## Extensibility

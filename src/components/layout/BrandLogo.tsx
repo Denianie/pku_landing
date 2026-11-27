@@ -61,8 +61,8 @@ export function BrandLogo() {
   return (
     <span className="flex items-center gap-2.5">
       <BrandMark />
-      <span className="font-display text-[17px] font-bold tracking-[0.14em] text-ink">
-        UNITE <span className="text-purple-hi">SPIN</span>
+      <span className="brand-word whitespace-nowrap font-display text-[17px] font-bold tracking-[0.14em] text-ink">
+        UNITE <span className="brand-accent">SPIN</span>
       </span>
     </span>
   );

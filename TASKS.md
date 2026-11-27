@@ -1,6 +1,6 @@
 # Tareas
 
-Actualizado: 26 nov 2026.
+Actualizado: 27 nov 2026.
 
 ## Completadas
 
@@ -20,6 +20,7 @@ Actualizado: 26 nov 2026.
 - [x] Corrección: «Omitir» pulsado durante la preparación ahora resuelve la tirada al instante.
 - [x] **Equilibrio por roles funcionales** (26 nov 2026): histórico completo de torneos (2 975 partidas, 2022–2026, Liquipedia), roles reales aprendidos con EM y validados fuera de muestra (2026), 20 pseudo-roles detectados (Urshifu, Scizor, Pawmot… juegan de jungla; Vaporeon de apoyo; Mr. Mime y Wigglytuff de tanque; Greedent de luchador). Equilibrado usa jungla/tanque/apoyo/tirador/luchador reales; regla de composición (nunca dos junglas ni ninguna) con guarda durante el relleno; balanceScore con coherencia de composición, fuerza (clasificatorias + torneos), inicio de partida y tope a 45 si solo un equipo tiene un conflicto crítico; panel «Cómo juega cada equipo».
 - [x] Investigación por Pokémon (102): inicio de partida, farmeo, picos, movilidad, si el rol engaña — `docs/research/pokemon-playstyle.md`.
+- [x] **Rediseño de la landing** (27 nov 2026, skills F.R.A.M.E. + MotionSites, referencia «Smoothie Slider»): escenario de modos a pantalla completa (color pastel por modo, palabra gigante, elenco elegido por datos), cortina medida de 970 ms con paralaje, paralaje de puntero, flotación, barajado en reposo, «boop», sonidos `swipe`/`pop`; página clara con tinta (contraste ≥ 5,4:1 probado) y máquina oscura como objeto; barra de modo sobre la máquina; CTA de tinta. `docs/design/FRAME.md`.
 - [x] Actualización diaria: `npm run update:daily` + workflow de GitHub Actions (inactivo hasta que exista el repositorio).
 
 ## Pendientes
@@ -32,7 +33,7 @@ Actualizado: 26 nov 2026.
 - [ ] Pruebas manuales con NVDA / VoiceOver / TalkBack.
 - [ ] Pruebas en móviles físicos de gama media; INP de campo (RUM) si se activa analítica.
 - [ ] Verificación acústica de la sincronía (micrófono + cámara rápida).
-- [ ] Rendimiento móvil simulado ≥ 90 de forma estable (mediana actual 88): prerender por idioma (`/en/` con hreflang), aligerar la hidratación.
+- [ ] Rendimiento móvil simulado ≥ 90 de forma estable (antes del rediseño, mediana 88). Con el escenario el LCP móvil simulado es la imagen central, ~3,0 s: probar una variante de ~480 px para el sujeto y medir en dispositivos reales (A/B en `docs/reports/performance-report.md`). También: prerender por idioma (`/en/` con hreflang) y aligerar la hidratación.
 - [ ] Traducciones PT / JA / FR (la arquitectura las admite; los nombres JA del catálogo ya existen).
 - [ ] Proveedor de analítica con consentimiento (la capa de eventos ya está instrumentada).
 - [ ] Nuevos snapshots competitivos cuando se publiquen (UNITE API semanal; Aeos Crown 2027 desde el 5 dic 2026) — ahora automático con `npm run update:daily` una vez programado.
@@ -40,6 +41,9 @@ Actualizado: 26 nov 2026.
 - [ ] Publicar los datos diarios en la web: requiere desplegar (y, si se quiere automático, el workflow de GitHub Actions); decisión pendiente del propietario.
 - [ ] Las guías usadas (Game8, GameWith) son anteriores al parche del 12 nov 2026: repetir la investigación de guías cuando se actualicen (`docs/research/playstyle.research.json`).
 - [ ] Revisar a mano los Pokémon con pocas partidas profesionales (Reshiram, Solgaleo, Morpeko, Toxtricity, Flareon, Jolteon): su rol funcional depende del _prior_ (kit + guías).
+
+- [ ] Imagen OG y PNG para compartir siguen con el estilo oscuro anterior: valorar versión pastel.
+- [ ] Escuchar los sonidos nuevos (`swipe`, `pop`) en altavoces reales y móviles; ajustar niveles si hace falta.
 
 ## Bloqueadas
 

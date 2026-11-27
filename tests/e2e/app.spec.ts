@@ -7,7 +7,8 @@ test.describe('Core flow', () => {
   }) => {
     await page.route('**/*.js', (route) => route.abort());
     await page.goto('/');
-    await expect(page.locator('h1')).toContainText('El azar decide.');
+    await expect(page.locator('h1')).toContainText('Equipos al azar, roles reales.');
+    await expect(page.locator('#cta-hero')).toBeInViewport();
     await expect(page.locator('#machine')).toBeVisible();
   });
 
@@ -16,10 +17,10 @@ test.describe('Core flow', () => {
     await setSettings(page, { speed: 'fast' });
     await page.goto('/');
     await expect(cta(page)).toHaveText(/generar equipos/i);
-    // The CTA is reachable without scrolling: either in flow or docked at the bottom of the viewport.
+    // A CTA is reachable without scrolling: the stage's, the machine's, or the docked copy.
     await expect
       .poll(() =>
-        page.locator('#cta-main, .cta-dock').evaluateAll(
+        page.locator('#cta-hero, #cta-main, .cta-dock').evaluateAll(
           (els) =>
             els.filter((e) => {
               const r = e.getBoundingClientRect();
@@ -155,7 +156,7 @@ test.describe('Core flow', () => {
     const before = await ids();
     expect(before.every(Boolean)).toBe(true);
     await page.getByRole('button', { name: /idioma/i }).click();
-    await expect(page.locator('h1')).toContainText('Let chance decide.');
+    await expect(page.locator('h1')).toContainText('Random teams, real roles.');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(cta(page)).toHaveText(/generate again/i);
     expect(await ids()).toEqual(before);

@@ -12,7 +12,17 @@ export interface VoiceContext {
   track: (node: AudioScheduledSourceNode) => void;
 }
 
-export type UiSound = 'select' | 'hover' | 'lock' | 'unlock' | 'share' | 'error' | 'open';
+export type UiSound =
+  | 'select'
+  | 'hover'
+  | 'lock'
+  | 'unlock'
+  | 'share'
+  | 'error'
+  | 'open'
+  | 'swipe'
+  | 'swipe-back'
+  | 'pop';
 
 const PENTA = [293.66, 329.63, 369.99, 440.0, 493.88]; // D4 E4 F#4 A4 B4
 
@@ -257,6 +267,51 @@ export const voices = {
       case 'error':
         tone(vc, when, 220, { type: 'triangle', peak: 0.07, decay: 0.12 });
         tone(vc, when + 0.09, 207.65, { type: 'triangle', peak: 0.06, decay: 0.16 });
+        break;
+      case 'swipe':
+      case 'swipe-back': {
+        // Stage wipe (970 ms): an airy sweep that follows the panel, then the new scene lands.
+        const fwd = sound === 'swipe';
+        noiseBurst(vc, when, {
+          filter: 'bandpass',
+          freq: fwd ? 520 : 2600,
+          freqTo: fwd ? 2600 : 520,
+          q: 1.4,
+          attack: 0.22,
+          peak: 0.05,
+          decay: 0.38,
+        });
+        tone(vc, when + 0.04, fwd ? note(3) : note(5), {
+          type: 'triangle',
+          attack: 0.03,
+          peak: 0.035,
+          decay: 0.3,
+          glideTo: fwd ? note(5) : note(3),
+          glide: 0.32,
+        });
+        // landing: soft body + a bright pentatonic chime as the subject settles
+        tone(vc, when + 0.6, 98, {
+          peak: 0.09,
+          attack: 0.006,
+          decay: 0.16,
+          glideTo: 62,
+          glide: 0.12,
+        });
+        tone(vc, when + 0.62, note(fwd ? 7 : 6), { type: 'sine', peak: 0.045, decay: 0.32 });
+        tone(vc, when + 0.66, note(fwd ? 9 : 8), { type: 'sine', peak: 0.022, decay: 0.28 });
+        break;
+      }
+      case 'pop':
+        // Booping a floating Pokémon: a rubbery upward blip.
+        tone(vc, when, 392, {
+          type: 'sine',
+          peak: 0.08,
+          attack: 0.003,
+          decay: 0.12,
+          glideTo: 880,
+          glide: 0.07,
+        });
+        tone(vc, when + 0.05, 1318.5, { type: 'triangle', peak: 0.018, decay: 0.08 });
         break;
     }
   },

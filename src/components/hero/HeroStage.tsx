@@ -1,0 +1,818 @@
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useReducer,
+  useRef,
+  useState,
+  type CSSProperties,
+} from 'react';
+import { ArrowLeft, ArrowRight, Plus, Shuffle } from 'lucide-react';
+import { useSettings } from '@/stores/settingsStore';
+import { useSpin } from '@/stores/spinStore';
+import { useUi } from '@/stores/uiStore';
+import { useT } from '@/hooks/useT';
+import { useReducedMotion, isReducedMotion } from '@/hooks/useReducedMotion';
+import { selectMode, useModeAvailability } from '@/hooks/useModeAvailability';
+import { FEATURED_MODES, type ModeId } from '@/features/team-generator/modes';
+import { catalog, compositionModel, generator } from '@/services/data';
+import { audioEngine } from '@/services/engines';
+import { format } from '@/i18n';
+import {
+  CENTER,
+  CORNERS,
+  FLOATERS,
+  LAYER_DEPTH,
+  LAYER_TRAVEL,
+  SHADOWS,
+  WIPE_DRIFT,
+  WIPE_MS,
+  WORD_CAP_Y,
+  WORD_MAX,
+  WORD_MAX_INK,
+  arrive,
+  bobTiming,
+  cover,
+  estimateInkRatio,
+  stageColor,
+  type PieceSpot,
+  type StageLayer,
+} from '@/features/hero/stage';
+import { stageCast, type StageCast } from '@/features/hero/cast';
+import { Header } from '@/components/layout/Header';
+
+/* ───────────────────────── data ───────────────────────── */
+
+const ART_BASE = (import.meta.env?.BASE_URL ?? '/') + 'pokemon/';
+const casts = new Map<ModeId, StageCast>();
+function castOf(id: ModeId): StageCast {
+  let c = casts.get(id);
+  if (!c) {
+    c = stageCast(id, { catalog, model: compositionModel, generator });
+    casts.set(id, c);
+  }
+  return c;
+}
+
+function srcSet(id: string): string {
+  return `${ART_BASE}${id}-spin.webp 200w, ${ART_BASE}${id}-thumb.webp 384w, ${ART_BASE}${id}.webp 640w`;
+}
+function sizes(w: number): string {
+  return `(max-width: 820px) ${((w / 640) * 100).toFixed(1)}vw, ${((w / 1440) * 100).toFixed(1)}vw`;
+}
+
+const preloaded = new Set<string>();
+/** Warms the exact srcset candidate the stage will pick, so swaps and wipes never pop. */
+function preloadArt(id: string, w: number): Promise<void> {
+  const key = `${id}@${w}`;
+  if (preloaded.has(key) || typeof Image === 'undefined') return Promise.resolve();
+  preloaded.add(key);
+  const img = new Image();
+  img.decoding = 'async';
+  img.sizes = sizes(w);
+  img.srcset = srcSet(id);
+  return img.decode().catch(() => undefined);
+}
+function preloadCast(cast: StageCast) {
+  void preloadArt(cast.center, CENTER.w);
+  cast.floaters.forEach((id, i) => void preloadArt(id, FLOATERS[i]!.w));
+  cast.corners.forEach((id) => {
+    if (typeof Image !== 'undefined') new Image().src = `${ART_BASE}${id}-spin.webp`;
+  });
+}
+
+/* ───────────────────────── state ───────────────────────── */
+
+interface StageState {
+  shown: ModeId;
+  leaving: { id: ModeId; dir: 1 | -1; key: number } | null;
+  /** Last non-featured mode chosen this session: it keeps its own slide. */
+  extra: ModeId | null;
+}
+type StageAction =
+  | { type: 'show'; id: ModeId; animate: boolean; dir: 1 | -1 | null }
+  | { type: 'settled'; key: number };
+
+function slideList(extra: ModeId | null): ModeId[] {
+  return extra && !FEATURED_MODES.includes(extra) ? [...FEATURED_MODES, extra] : FEATURED_MODES;
+}
+
+let wipeKey = 0;
+function reducer(s: StageState, a: StageAction): StageState {
+  if (a.type === 'settled') return s.leaving?.key === a.key ? { ...s, leaving: null } : s;
+  const extra = FEATURED_MODES.includes(a.id) ? s.extra : a.id;
+  if (a.id === s.shown) return extra === s.extra ? s : { ...s, extra };
+  if (!a.animate) return { shown: a.id, leaving: null, extra };
+  const list = slideList(extra);
+  const dir = a.dir ?? (list.indexOf(a.id) >= list.indexOf(s.shown) ? 1 : -1);
+  return { shown: a.id, leaving: { id: s.shown, dir, key: ++wipeKey }, extra };
+}
+
+/* ───────────────────────── view ───────────────────────── */
+
+function Piece({
+  id,
+  spot,
+  index,
+  kind,
+  pop,
+}: {
+  id: string;
+  spot: PieceSpot;
+  index: number;
+  kind: 'center' | 'fruit' | 'corner';
+  pop?: 'out' | 'in';
+}) {
+  const bob = bobTiming(index);
+  const style = {
+    '--arrive': `${index * 70}ms`,
+    '--x': spot.x,
+    '--y': spot.y,
+    '--w': spot.w,
+    '--rot': `${spot.rot}deg`,
+    '--dur': `${bob.duration.toFixed(2)}s`,
+    '--delay': `${bob.delay.toFixed(2)}s`,
+  } as CSSProperties;
+  const boop = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (kind === 'corner' || isReducedMotion()) return;
+    const el = e.currentTarget;
+    delete el.dataset.boop;
+    void el.offsetWidth; // restart the keyframes on rapid taps
+    el.dataset.boop = '';
+    audioEngine.play('pop');
+    window.setTimeout(() => delete el.dataset.boop, 650);
+  };
+  return (
+    <div className="stage-piece" data-kind={kind} data-pop={pop} style={style} onPointerDown={boop}>
+      <div className="stage-bob">
+        {kind === 'corner' ? (
+          <img
+            src={`${ART_BASE}${id}-spin.webp`}
+            alt=""
+            draggable={false}
+            decoding="async"
+            fetchPriority="low"
+          />
+        ) : (
+          <img
+            srcSet={srcSet(id)}
+            sizes={sizes(spot.w)}
+            src={`${ART_BASE}${id}-thumb.webp`}
+            alt=""
+            draggable={false}
+            // The subject is the LCP element: decode it with the first paint, not a frame later
+            // (that frame would wait behind hydration on slow phones).
+            decoding={kind === 'center' ? 'sync' : 'async'}
+            fetchPriority={kind === 'center' ? 'high' : 'low'}
+          />
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Slide({
+  modeId,
+  word,
+  role,
+  floaters,
+  full,
+  pop,
+  register,
+}: {
+  modeId: ModeId;
+  word: string;
+  role: 'current' | 'leaving';
+  floaters: string[];
+  /** false in the prerendered HTML: only the subject competes for LCP bandwidth. */
+  full: boolean;
+  pop: { slot: number; phase: 'out' | 'in' } | null;
+  register: (id: ModeId, el: HTMLDivElement | null) => void;
+}) {
+  const cast = castOf(modeId);
+  const ratio = estimateInkRatio(word);
+  const layer = (name: StageLayer) =>
+    ({ '--travel': LAYER_TRAVEL[name], '--depth': LAYER_DEPTH[name] }) as CSSProperties;
+  return (
+    <div
+      className="stage-slide"
+      data-role={role}
+      ref={(el) => register(modeId, el)}
+      style={{ '--slide': stageColor(modeId) } as CSSProperties}
+    >
+      <div className="stage-frame">
+        <div className="stage-layer" data-layer="word" style={layer('word')}>
+          <span
+            className="stage-word"
+            data-word={word}
+            style={
+              {
+                '--cap': WORD_CAP_Y,
+                '--r': ratio.toFixed(3),
+                '--fs': Math.min(WORD_MAX, WORD_MAX_INK / ratio).toFixed(1),
+              } as CSSProperties
+            }
+          >
+            {word}
+          </span>
+        </div>
+        <div className="stage-layer" data-layer="shadow" style={layer('shadow')}>
+          {SHADOWS.map(([cx, cy, w, h], i) => (
+            <span
+              key={i}
+              className="stage-shadow"
+              style={{ '--cx': cx, '--cy': cy, '--sw': w, '--sh': h } as CSSProperties}
+            />
+          ))}
+        </div>
+        <div className="stage-layer" data-layer="center" style={layer('center')}>
+          <Piece id={cast.center} spot={CENTER} index={0} kind="center" />
+        </div>
+        <div className="stage-layer" data-layer="fruit" style={layer('fruit')}>
+          {full &&
+            FLOATERS.map((spot, i) => (
+              <Piece
+                key={i}
+                id={floaters[i] ?? cast.floaters[i]!}
+                spot={spot}
+                index={i + 1}
+                kind="fruit"
+                pop={pop?.slot === i ? pop.phase : undefined}
+              />
+            ))}
+        </div>
+        <div className="stage-layer" data-layer="corner" style={layer('corner')}>
+          {full &&
+            CORNERS.map((spot, i) => (
+              <Piece key={i} id={cast.corners[i]!} spot={spot} index={i + 6} kind="corner" />
+            ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Full-screen mode stage: each featured mode is a flat pastel "flavour" with its name as a giant
+ * word behind a real Pokémon cast. Changing mode plays the measured panel wipe with parallax and
+ * a synced sweep sound; GENERAR EQUIPOS starts the spin and brings the machine into view.
+ * The DOM is prerendered (rest state visible); motion is CSS + one rAF loop per wipe.
+ */
+export function HeroStage() {
+  const t = useT();
+  const modeId = useSettings((s) => s.modeId);
+  const busy = useSpin((s) => s.busy);
+  const hasResult = useSpin((s) => !!s.result);
+  const spin = useSpin((s) => s.spin);
+  const open = useUi((s) => s.open);
+  const reduced = useReducedMotion();
+  const availability = useModeAvailability();
+
+  const [state, dispatch] = useReducer(reducer, null, () => ({
+    shown: modeId,
+    leaving: null,
+    extra: FEATURED_MODES.includes(modeId) ? null : modeId,
+  }));
+  const slides = slideList(state.extra);
+  const [overrides, setOverrides] = useState<Partial<Record<ModeId, string[]>>>({});
+  const overridesRef = useRef(overrides);
+  const [pop, setPop] = useState<{ mode: ModeId; slot: number; phase: 'out' | 'in' } | null>(null);
+  const [pulse, setPulse] = useState(false);
+  /** Floaters + corners join after load (or on the first interaction): LCP stays one image. */
+  const [full, setFull] = useState(false);
+  /** The visitor has interacted: only then warm the other modes' artwork. */
+  const [engaged, setEngaged] = useState(false);
+
+  const stageRef = useRef<HTMLElement>(null);
+  const slideEls = useRef(new Map<ModeId, HTMLDivElement>());
+  const interacted = useRef(false);
+  const pendingDir = useRef<1 | -1 | null>(null);
+  const inView = useRef(true);
+  const live = useRef({ busy, state, reduced });
+  live.current = { busy, state, reduced };
+
+  const register = useCallback((id: ModeId, el: HTMLDivElement | null) => {
+    if (el) slideEls.current.set(id, el);
+    else slideEls.current.delete(id);
+  }, []);
+
+  /* first real interaction: from then on, mode changes animate (saved settings apply instantly) */
+  useEffect(() => {
+    const mark = () => {
+      interacted.current = true;
+      setFull(true);
+      setEngaged(true);
+    };
+    window.addEventListener('pointerdown', mark, { capture: true, once: true });
+    window.addEventListener('keydown', mark, { capture: true, once: true });
+    const id = window.setTimeout(() => stageRef.current?.removeAttribute('data-intro'), 1700);
+    return () => {
+      window.removeEventListener('pointerdown', mark, { capture: true });
+      window.removeEventListener('keydown', mark, { capture: true });
+      window.clearTimeout(id);
+    };
+  }, []);
+
+  /* the rest of the cast arrives once the page has loaded and the main thread is idle */
+  useEffect(() => {
+    if (full) return;
+    let idle = 0;
+    let timer = 0;
+    const w: Window = window;
+    const go = () => {
+      idle =
+        typeof w.requestIdleCallback === 'function'
+          ? w.requestIdleCallback(() => setFull(true), { timeout: 1500 })
+          : window.setTimeout(() => setFull(true), 300);
+    };
+    if (document.readyState === 'complete') timer = window.setTimeout(go, 150);
+    else window.addEventListener('load', go, { once: true });
+    return () => {
+      window.removeEventListener('load', go);
+      window.clearTimeout(timer);
+      if (typeof w.cancelIdleCallback === 'function') w.cancelIdleCallback(idle);
+      window.clearTimeout(idle);
+    };
+  }, [full]);
+
+  useEffect(() => {
+    if (!full) return;
+    const id = window.setTimeout(() => stageRef.current?.setAttribute('data-arrived', ''), 1400);
+    return () => window.clearTimeout(id);
+  }, [full]);
+
+  /* follow the selected mode (tabs, arrows, keys, swipes, the modes panel, saved settings) */
+  useEffect(() => {
+    const dir = pendingDir.current;
+    pendingDir.current = null;
+    dispatch({ type: 'show', id: modeId, animate: interacted.current && !reduced, dir });
+  }, [modeId, reduced]);
+
+  /* page colour follows the stage (the machine section sits on the same flat colour) */
+  useEffect(() => {
+    const color = stageColor(state.shown);
+    document.documentElement.style.setProperty('--page', color);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color);
+  }, [state.shown]);
+
+  /* the panel wipe: one rAF loop drives clip + parallax of both slides */
+  const leaving = state.leaving;
+  useLayoutEffect(() => {
+    if (!leaving) return;
+    const out = slideEls.current.get(leaving.id);
+    const inn = slideEls.current.get(state.shown);
+    const settle = () => dispatch({ type: 'settled', key: leaving.key });
+    if (!out || !inn) {
+      settle();
+      return;
+    }
+    stageRef.current?.removeAttribute('data-intro');
+    const frameW = inn.querySelector<HTMLElement>('.stage-frame')?.offsetWidth ?? 1440;
+    const outLayers = [...out.querySelectorAll<HTMLElement>('[data-layer]')];
+    const inLayers = [...inn.querySelectorAll<HTMLElement>('[data-layer]')];
+    const travel = (el: HTMLElement) => LAYER_TRAVEL[el.dataset.layer as StageLayer] ?? 0.3;
+    const dir = leaving.dir;
+    const paint = (t: number) => {
+      const c = cover(t);
+      out.style.clipPath = dir > 0 ? `inset(0 ${c * 100}% 0 0)` : `inset(0 0 0 ${c * 100}%)`;
+      const drift = -dir * c * WIPE_DRIFT * frameW;
+      for (const l of outLayers) l.style.transform = `translate3d(${drift.toFixed(1)}px,0,0)`;
+      const k = arrive(t);
+      for (const l of inLayers)
+        l.style.transform = `translate3d(${(dir * (1 - k) * travel(l) * frameW).toFixed(1)}px,0,0)`;
+    };
+    paint(0);
+    const start = performance.now();
+    let raf = requestAnimationFrame(function step(now) {
+      const t = (now - start) / WIPE_MS;
+      paint(Math.min(1, t));
+      if (t < 1) raf = requestAnimationFrame(step);
+      else settle();
+    });
+    return () => {
+      cancelAnimationFrame(raf);
+      for (const l of inLayers) l.style.transform = '';
+    };
+  }, [leaving, state.shown]);
+
+  /* slide changes from the stage's own controls */
+  const choose = useCallback(
+    (id: ModeId, dir: 1 | -1) => {
+      if (live.current.busy || live.current.state.leaving || id === modeId) return;
+      interacted.current = true;
+      pendingDir.current = dir;
+      selectMode(id, dir > 0 ? 'swipe' : 'swipe-back');
+    },
+    [modeId],
+  );
+  const go = useCallback(
+    (dir: 1 | -1) => {
+      const list = slideList(live.current.state.extra);
+      const from = list.indexOf(live.current.state.shown);
+      for (let k = 1; k < list.length; k++) {
+        const id = list[(((from + dir * k) % list.length) + list.length) % list.length]!;
+        if (availability(id).available) return choose(id, dir);
+      }
+    },
+    [availability, choose],
+  );
+
+  /* keyboard ← → while the stage is on screen and nothing else has focus semantics for arrows */
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('input, textarea, select, [contenteditable], [role="slider"], dialog'))
+        return;
+      const ui = useUi.getState();
+      if (ui.panel !== null || ui.cardActions !== null || !inView.current) return;
+      e.preventDefault();
+      go(e.key === 'ArrowRight' ? 1 : -1);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [go]);
+
+  /* swipe / drag on the stage */
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    let start: { x: number; y: number } | null = null;
+    const down = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      start = { x: e.clientX, y: e.clientY };
+    };
+    const up = (e: PointerEvent) => {
+      if (!start) return;
+      const dx = e.clientX - start.x;
+      const dy = e.clientY - start.y;
+      start = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
+    };
+    const cancel = () => {
+      start = null;
+    };
+    el.addEventListener('pointerdown', down);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', cancel);
+    return () => {
+      el.removeEventListener('pointerdown', down);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', cancel);
+    };
+  }, [go]);
+
+  /* is the stage on screen? (keys, idle motion) */
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        inView.current = !!entry && entry.intersectionRatio > 0.35;
+        el.dataset.offscreen = String(!entry?.isIntersecting);
+      },
+      { threshold: [0, 0.35] },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  /* pointer parallax (fine pointers only) */
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || reduced || !window.matchMedia?.('(hover: hover) and (pointer: fine)').matches)
+      return;
+    let tx = 0;
+    let ty = 0;
+    let x = 0;
+    let y = 0;
+    let raf = 0;
+    const loop = () => {
+      x += (tx - x) * 0.08;
+      y += (ty - y) * 0.08;
+      el.style.setProperty('--mx', x.toFixed(4));
+      el.style.setProperty('--my', y.toFixed(4));
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.002 ? requestAnimationFrame(loop) : 0;
+    };
+    const kick = () => {
+      if (!raf) raf = requestAnimationFrame(loop);
+    };
+    const move = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = el.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      kick();
+    };
+    const leave = () => {
+      tx = 0;
+      ty = 0;
+      kick();
+    };
+    el.addEventListener('pointermove', move);
+    el.addEventListener('pointerleave', leave);
+    return () => {
+      cancelAnimationFrame(raf);
+      el.removeEventListener('pointermove', move);
+      el.removeEventListener('pointerleave', leave);
+      el.style.removeProperty('--mx');
+      el.style.removeProperty('--my');
+    };
+  }, [reduced]);
+
+  /* idle shuffle: one floating Pokémon at a time is swapped for another from the same pool —
+     the randomness the tool is about. Calm cadence, only while visible and idle. */
+  useEffect(() => {
+    if (reduced || !full) return;
+    let alive = true;
+    const timers: number[] = [];
+    const tick = () => {
+      const { busy: b, state: s } = live.current;
+      if (document.hidden || b || s.leaving || !inView.current) return;
+      const mode = s.shown;
+      const cast = castOf(mode);
+      const current = overridesRef.current[mode] ?? cast.floaters;
+      const slot = Math.floor(Math.random() * FLOATERS.length);
+      const onStage = new Set([cast.center, ...current, ...cast.corners]);
+      const options = (cast.pools[slot] ?? []).filter((x) => !onStage.has(x));
+      const next = options[Math.floor(Math.random() * options.length)];
+      if (!next) return;
+      void preloadArt(next, FLOATERS[slot]!.w).then(() => {
+        if (!alive || live.current.state.shown !== mode || live.current.state.leaving) return;
+        setPop({ mode, slot, phase: 'out' });
+        timers.push(
+          window.setTimeout(() => {
+            const list = [...(overridesRef.current[mode] ?? cast.floaters)];
+            list[slot] = next;
+            overridesRef.current = { ...overridesRef.current, [mode]: list };
+            setOverrides(overridesRef.current);
+            setPop({ mode, slot, phase: 'in' });
+            timers.push(window.setTimeout(() => setPop(null), 650));
+          }, 240),
+        );
+      });
+    };
+    const id = window.setInterval(tick, 2900);
+    return () => {
+      alive = false;
+      window.clearInterval(id);
+      timers.forEach((x) => window.clearTimeout(x));
+    };
+  }, [reduced, full]);
+
+  /* fit each giant word to its real ink width once the display font is ready */
+  useEffect(() => {
+    let cancelled = false;
+    const fit = () => {
+      if (cancelled) return;
+      const ctx = document.createElement('canvas').getContext('2d');
+      if (!ctx) return;
+      const family = getComputedStyle(document.documentElement)
+        .getPropertyValue('--font-display')
+        .trim();
+      ctx.font = `700 100px ${family || 'sans-serif'}`;
+      stageRef.current?.querySelectorAll<HTMLElement>('.stage-word').forEach((el) => {
+        const m = ctx.measureText(el.dataset.word ?? '');
+        const ink = (m.actualBoundingBoxLeft + m.actualBoundingBoxRight || m.width) / 100;
+        if (!(ink > 0)) return;
+        el.style.setProperty('--r', ink.toFixed(3));
+        el.style.setProperty('--fs', Math.min(WORD_MAX, WORD_MAX_INK / ink).toFixed(1));
+        el.style.setProperty('--ls', WORD_MAX_INK / ink < WORD_MAX ? '-0.03em' : '0.005em');
+      });
+    };
+    void document.fonts?.ready.then(fit);
+    fit();
+    return () => {
+      cancelled = true;
+    };
+  }, [state.shown, state.leaving]);
+
+  /* warm the other slides' artwork once the visitor engages (never competes with the load) */
+  useEffect(() => {
+    if (!engaged) return;
+    const run = () => slides.forEach((id) => preloadCast(castOf(id)));
+    const w: Window = window;
+    if (typeof w.requestIdleCallback === 'function') {
+      const id = w.requestIdleCallback(run, { timeout: 4000 });
+      return () => w.cancelIdleCallback(id);
+    }
+    const id = window.setTimeout(run, 2500);
+    return () => window.clearTimeout(id);
+  }, [slides, engaged]);
+
+  useEffect(() => {
+    if (!pulse) return;
+    const id = window.setTimeout(() => setPulse(false), 450);
+    return () => window.clearTimeout(id);
+  }, [pulse]);
+
+  const generate = () => {
+    if (busy) return;
+    setPulse(true);
+    void spin();
+    // Bring the reels to the top of the viewport (CTA + skip fit below them on laptops).
+    document
+      .querySelector('#machine .machine')
+      ?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  };
+
+  const word = (id: ModeId) => t.hero.words[id] ?? t.modes.items[id].name;
+  const current = availability(state.shown);
+  const index = slides.indexOf(state.shown);
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const rendered: { id: ModeId; role: 'current' | 'leaving' }[] = [
+    { id: state.shown, role: 'current' },
+  ];
+  if (state.leaving && state.leaving.id !== state.shown)
+    rendered.push({ id: state.leaving.id, role: 'leaving' });
+
+  return (
+    <section ref={stageRef} className="stage" data-intro="" aria-labelledby="hero-title">
+      <div className="stage-slides" aria-hidden="true">
+        {rendered.map(({ id, role }) => (
+          <Slide
+            key={id}
+            modeId={id}
+            word={word(id)}
+            role={role}
+            floaters={overrides[id] ?? castOf(id).floaters}
+            full={full}
+            pop={pop?.mode === id ? pop : null}
+            register={register}
+          />
+        ))}
+      </div>
+
+      <Header
+        variant="stage"
+        center={
+          <ModeTabs
+            slides={slides}
+            modeId={modeId}
+            busy={busy}
+            onPick={(id) => {
+              const list = slides;
+              choose(id, list.indexOf(id) >= list.indexOf(state.shown) ? 1 : -1);
+            }}
+            onMore={() => {
+              audioEngine.play('open');
+              open('modes');
+            }}
+          />
+        }
+      />
+
+      <div className="stage-bottom">
+        <h1
+          id="hero-title"
+          className="stage-title"
+          data-rise=""
+          style={{ '--rise': 250 } as CSSProperties}
+        >
+          <span className="stage-title-1">{t.hero.line1}</span>
+          <span className="stage-title-2">{t.hero.line2}</span>
+        </h1>
+        <div className="stage-center" data-rise="" style={{ '--rise': 200 } as CSSProperties}>
+          <p className="stage-desc" aria-live="polite">
+            {current.available
+              ? t.modes.items[state.shown].short
+              : t.modes.reasons[current.reason ?? 'insufficient-pool']}
+          </p>
+          <button
+            type="button"
+            id="cta-hero"
+            className="cta stage-cta"
+            data-busy={busy}
+            data-pulse={pulse}
+            disabled={!current.available && !busy}
+            aria-disabled={busy || !current.available}
+            onClick={generate}
+          >
+            <Shuffle className="cta-icon" aria-hidden="true" />
+            <span>{busy ? t.cta.generating : hasResult ? t.cta.again : t.cta.generate}</span>
+          </button>
+        </div>
+        <div className="stage-nav" data-rise="" style={{ '--rise': 570 } as CSSProperties}>
+          <button
+            type="button"
+            className="stage-arrow"
+            aria-label={t.hero.prev}
+            title={t.hero.prev}
+            disabled={busy}
+            onClick={() => go(-1)}
+          >
+            <ArrowLeft aria-hidden="true" />
+          </button>
+          <span className="stage-index">
+            <span aria-hidden="true">
+              {pad(index + 1)} <i>/</i> {pad(slides.length)}
+            </span>
+            <span className="sr-only">
+              {format(t.hero.position, { i: index + 1, n: slides.length })}
+            </span>
+          </span>
+          <button
+            type="button"
+            className="stage-arrow"
+            aria-label={t.hero.next}
+            title={t.hero.next}
+            disabled={busy}
+            onClick={() => go(1)}
+          >
+            <ArrowRight aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ModeTabs({
+  slides,
+  modeId,
+  busy,
+  onPick,
+  onMore,
+}: {
+  slides: ModeId[];
+  modeId: ModeId;
+  busy: boolean;
+  onPick: (id: ModeId) => void;
+  onMore: () => void;
+}) {
+  const t = useT();
+  const availability = useModeAvailability();
+  const rowRef = useRef<HTMLDivElement>(null);
+  const [bar, setBar] = useState<{ x: number; w: number; instant: boolean } | null>(null);
+  const measured = useRef(false);
+
+  useLayoutEffect(() => {
+    const row = rowRef.current;
+    if (!row) return;
+    const measure = () => {
+      const el = row.querySelector<HTMLElement>('.stage-tab[aria-pressed="true"]');
+      if (!el) return setBar(null);
+      // the first placement jumps; later changes glide
+      setBar({ x: el.offsetLeft, w: el.offsetWidth, instant: !measured.current });
+      measured.current = true;
+    };
+    measure();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
+    ro?.observe(row);
+    void document.fonts?.ready.then(measure);
+    return () => ro?.disconnect();
+  }, [modeId, slides, t]);
+
+  return (
+    <div
+      className="stage-tabs"
+      ref={rowRef}
+      role="group"
+      aria-label={t.modes.label}
+      data-measured={!!bar}
+    >
+      {slides.map((id) => {
+        const a = availability(id);
+        return (
+          <button
+            key={id}
+            type="button"
+            className="stage-tab"
+            aria-pressed={modeId === id}
+            disabled={busy || !a.available}
+            title={a.reason ? t.modes.reasons[a.reason] : t.modes.items[id].short}
+            onClick={() => onPick(id)}
+          >
+            {t.modes.items[id].name}
+          </button>
+        );
+      })}
+      <button
+        type="button"
+        className="stage-tab stage-tab-more"
+        onClick={onMore}
+        disabled={busy}
+        aria-haspopup="dialog"
+        aria-label={t.modes.more}
+        title={t.modes.more}
+      >
+        <Plus aria-hidden="true" />
+        <span className="stage-tab-more-label">{t.modes.more}</span>
+      </button>
+      <span
+        className="stage-tab-bar"
+        aria-hidden="true"
+        style={
+          bar
+            ? {
+                width: bar.w,
+                transform: `translateX(${bar.x}px)`,
+                transition: bar.instant ? 'none' : undefined,
+              }
+            : undefined
+        }
+      />
+    </div>
+  );
+}

@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { Header } from '@/components/layout/Header';
-import { Hero } from '@/components/layout/Hero';
+import { HeroStage } from '@/components/hero/HeroStage';
+import { ModeBar } from '@/components/modes/ModeBar';
 import { Footer } from '@/components/layout/Footer';
 import { GameModeSelector } from '@/components/modes/GameModeSelector';
 import { RouletteMachine } from '@/components/roulette/RouletteMachine';
@@ -68,30 +69,39 @@ export function App() {
   return (
     <>
       <RoleSprite />
-      <div className="stage-bg" aria-hidden="true" />
       <a href="#machine" className="skip-link">
         {t.cta.generate}
       </a>
-      <Header />
-      <main id="main" className="mx-auto w-full max-w-[1100px] px-3 min-[360px]:px-4 sm:px-6">
-        {!streamer && <Hero />}
-        <div className={streamer ? 'mt-4' : 'mt-5 sm:mt-6'}>
-          <GameModeSelector />
-        </div>
-        <ErrorBanner />
-        <section
-          id="machine"
-          aria-label="UNITE Spin"
-          className={`mx-auto mt-4 w-full ${streamer ? 'max-w-[1240px]' : 'max-w-[960px]'} scroll-mt-4 bg-bg`}
+      <div className="surface-light">
+        {streamer ? <Header /> : <HeroStage />}
+        <main
+          id="main"
+          className={`mx-auto w-full max-w-[1100px] px-3 min-[360px]:px-4 sm:px-6 ${streamer ? '' : 'pt-10 sm:pt-14'}`}
         >
-          <RouletteMachine />
-          <div className="mt-5 flex flex-col items-center gap-3 pb-1 sm:mt-6">
-            <GenerateButton />
-            {!streamer && <ResultActions />}
-          </div>
-        </section>
-      </main>
-      {!streamer && <Footer />}
+          {streamer ? (
+            <div className="mt-4">
+              <GameModeSelector />
+            </div>
+          ) : (
+            <div className="mx-auto w-full max-w-[960px]">
+              <ModeBar />
+            </div>
+          )}
+          <ErrorBanner />
+          <section
+            id="machine"
+            aria-label="UNITE Spin"
+            className={`relative mx-auto mt-4 w-full ${streamer ? 'max-w-[1240px]' : 'max-w-[960px]'} scroll-mt-4`}
+          >
+            <RouletteMachine />
+            <div className="mt-6 flex flex-col items-center gap-3 pb-1 sm:mt-7">
+              <GenerateButton />
+              {!streamer && <ResultActions />}
+            </div>
+          </section>
+        </main>
+        {!streamer && <Footer />}
+      </div>
       {panelsReady && (
         <Suspense fallback={null}>
           <Panels />

@@ -22,7 +22,7 @@
 5. **Equilibrio** = heurística de similitud con pesos renormalizados; nunca se muestra como porcentaje de victoria; etiqueta + medidor de 4 segmentos + explicación por criterio.
 6. **Reels imperativos.** 3 celdas DOM recicladas por carrete, solo `transform` por frame; React solo cambia en transiciones de fase y revelaciones.
 7. **Reloj único.** Posiciones calculadas desde `performance.now() − t0`; el audio se programa por adelantado en el reloj de AudioContext mapeado con `getOutputTimestamp()`; `t0` se fija después de que el audio esté listo.
-8. **Precalentamiento.** El primer giro sufría tirones de 100–330 ms por compilación de shaders/primer rasterizado en GPU (medido con trazas). Se replica la animación en un clon al 1 % de opacidad en reposo (solo escritorio). Resultado: primer giro a 60 fps.
+8. **Precalentamiento.** El primer giro sufría tirones de 100–330 ms por compilación de shaders/primer rasterizado en GPU (medido con trazas). Se replica la animación en un clon casi transparente en reposo (solo escritorio; 1 % hasta el 27 nov 2026, 0,4 % desde el fondo pastel, donde el 1 % dejaba un rastro visible). Resultado: primer giro a 60 fps.
 9. **CTA anclado.** En viewports reales (≈790 px en un portátil 1440×900) el CTA del wireframe queda bajo el pliegue; un CTA anclado aparece solo mientras el botón principal no está visible y desplaza a la máquina completa al pulsarlo. Las tarjetas se dimensionan para que máquina + CTA quepan juntos.
 10. **Prerender + hidratación** (no reemplazo) para LCP de texto inmediato y evitar un segundo cálculo de estilos en móviles.
 11. **Contraste**: `ink-3` del brief (#64748B, 4,0:1) no cumple AA en texto pequeño → #8593AA (≥ 4,6:1 en todas las superficies).
@@ -42,3 +42,30 @@
   estrellas de carril de Game8 (Urshifu 4/5 en carril inferior: no detecta el conflicto).
 - **Datos diarios**: `npm run update:daily` + workflow; activar la programación requiere
   autorización del propietario (publica si hay un host conectado).
+
+## Decisión 2026-11-27 — landing como «escenario de modos»
+
+- **Petición**: un diseño más orientado al propósito, con mucho movimiento, sonido y efectos,
+  tomando como referencia el diseño «Smoothie Slider» de MotionSites (colores pastel, minimalismo,
+  cortina con paralaje).
+- **Decisión**:
+  - El primer pantallazo es un escenario a pantalla completa. Cada modo destacado es un «sabor»:
+    un color pastel plano, su nombre gigante detrás de un Pokémon real y un elenco elegido por
+    datos.
+  - Cambiar de pestaña cambia el modo de verdad, con la cortina medida y sonido.
+  - «Generar equipos» inicia la tirada y lleva la máquina a la vista.
+  - La máquina conserva su diseño oscuro (rendimiento y contraste ya medidos) y se apoya sobre el
+    color del modo.
+- **Prioridad 1 intacta**: el CTA principal sigue en el primer viewport. La máquina queda debajo
+  (antes asomaba en el primer viewport).
+- **Descartado**:
+  - Autoplay de modos (cambiaría un ajuste del usuario sin pedirlo). En su lugar, el barajado en
+    reposo cambia solo una pieza decorativa.
+  - Generar fondos o vídeo con IA: coste, y obras derivadas de personajes.
+  - Una tercera familia tipográfica.
+- **Accesibilidad**:
+  - El texto pequeño es tinta sobre pastel (≥ 5,4:1); el blanco solo se usa en la palabra
+    decorativa (`aria-hidden`).
+  - Las flechas, pestañas y CTA son botones reales de ≥ 44 px.
+  - ← / → solo funcionan con el escenario a la vista.
+  - Movimiento reducido: cambios instantáneos, sin entrada, flotación, barajado ni paralaje.

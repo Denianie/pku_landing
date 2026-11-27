@@ -16,6 +16,45 @@ Datos brutos: `docs/reports/lighthouse/runs.csv` e informes HTML/JSON en la mism
 | **Transferencia inicial total (Lighthouse)**                   |         |  **228 KiB** (objetivo < 1 MB ✅) |
 | Diálogos (diferidos, se cargan tras la primera interacción)    |  136 KB |                             45 KB |
 
+## Rediseño «escenario de modos» (27 nov 2026) — A/B en las mismas condiciones
+
+La máquina de medición estaba más cargada que el 26 nov (`benchmarkIndex` 540–1460, antes 887),
+así que las cifras absolutas no son comparables con las de abajo. Se midió el commit anterior
+(`32e0c49`, sin rediseño) y el rediseño **alternando** ejecuciones de Lighthouse 13.6 sobre el
+build de producción (`vite preview`), con perfil móvil simulado y escritorio.
+
+| Perfil | Versión | Ejecuciones | Rendimiento | LCP | TBT | Peso inicial | A11y / BP / SEO |
+| --- | --- | --: | --- | --- | --- | --- | --- |
+| Móvil | anterior | 3 | 72, 71, 87 | 0,83–0,91 s (texto) | 0,5–2,3 s | 240 KiB | 100 / 100 / 100 |
+| Móvil | rediseño | 3 | 69, 76, 69 | 2,94–3,04 s (imagen) | 0,8–1,4 s | 275–351 KiB | 100 / 100 / 100 |
+| Escritorio | anterior | 2 | 91, 89 | 0,23 s | 238–269 ms | 240 KiB | 100 / 100 / 100 |
+| Escritorio | rediseño | 2 | 97, 99 | 0,40–0,41 s | 59–120 ms | 343 KiB | 100\* / 100 / 100 |
+
+\* La primera medición dio 95 por un `aria-label` en un `<span>` (índice «01 / 03»); corregido con
+texto `sr-only` y **re-medido: 100 en escritorio y móvil**. En esa misma pasada final (una sola
+ejecución, máquina cargada) el rendimiento salió 66 en escritorio (TBT 982 ms) y 64 en móvil
+(LCP 3,1 s). La varianza entre ejecuciones aisladas es grande en esta máquina; por eso solo valen
+las comparaciones alternadas de la tabla.
+
+- **Coste estructural**: el LCP pasa de ser texto a ser la imagen del Pokémon central. En la
+  simulación de 4G lenta esa imagen (37 KB) comparte ancho de banda con el JS y las fuentes, y
+  el LCP simulado queda en ~3,0 s (> 2,5 s, «mejorable»). En escritorio el LCP es la palabra gigante.
+- **Mitigaciones aplicadas** (medidas en la misma serie A/B):
+  - Solo el sujeto va en el HTML prerenderizado: se precarga el primero, con
+    `fetchpriority=high` y decodificación síncrona.
+  - Los demás Pokémon llegan tras la carga, con prioridad baja.
+  - El arte de los otros modos solo se descarga tras la primera interacción.
+  - Se quitaron el grano SVG y el `blur` de las sombras.
+  - El módulo de la app se ejecuta un frame después del primer pintado (`assets/boot-*.js` +
+    `modulepreload`).
+
+  Efecto en móvil: 57–65 → 69–76, peso 351 → 275 KiB en carga y TBT por debajo de la versión
+  anterior. En escritorio, de 72 a 97–99.
+- **Sincronía A/V y fluidez**: `av-sync-report.md` (27 nov). Desfase máximo de 17,9 ms; primer
+  giro con 3 frames > 25 ms (antes 5).
+- **Pendiente** para bajar el LCP móvil de 2,5 s: una variante de ~480 px para el sujeto, o
+  servir el JS con menor prioridad que la imagen. Hay que medirlo en dispositivos reales.
+
 ## Lighthouse
 
 | Perfil              | Ejecuciones | Rendimiento                          | Accesibilidad | Buenas prácticas | SEO | LCP         | TBT        | CLS     |
@@ -51,7 +90,8 @@ principal responde en el mismo frame (estado _busy_ + pulso) y el trabajo pesado
 **Hallazgo**: sin precalentamiento, el primer giro tenía 5–7 tirones de 100–330 ms. Una traza de
 Chrome los situó en el proceso de GPU (`FinishPaintRenderPass` 144 ms, primer rasterizado 65 ms):
 compilación de shaders del desenfoque, recorte redondeado y sombras en su primer uso. Ahora se
-reproduce la animación en un clon al 1 % de opacidad durante el reposo (solo escritorio) y el
+reproduce la animación en un clon casi transparente (0,4 %; era 1 % antes del fondo pastel del
+27 nov 2026) durante el reposo (solo escritorio) y el
 asentamiento usa solo `transform`. Si el usuario pulsa durante los primeros ~2 s tras cargar, aún
 puede haber 1–2 tirones (~100 ms) en la fase de activación (antes de que los carretes se muevan).
 

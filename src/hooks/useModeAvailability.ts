@@ -5,6 +5,7 @@ import type { ModeId } from '@/features/team-generator/modes';
 import { generator } from '@/services/data';
 import { audioEngine } from '@/services/engines';
 import { analytics } from '@/features/analytics/AnalyticsService';
+import type { UiSound } from '@/features/audio-engine/voices';
 
 export function useModeAvailability() {
   const bans = useSettings((s) => s.bannedIds);
@@ -23,10 +24,10 @@ export function useModeAvailability() {
   }, [bans, dupes, custom, draftRuleId]);
 }
 
-export function selectMode(id: ModeId) {
+export function selectMode(id: ModeId, sound: UiSound = 'select') {
   const s = useSettings.getState();
   if (s.modeId === id) return;
   s.set('modeId', id);
-  audioEngine.play('select');
+  audioEngine.play(sound);
   analytics.track('mode_selected', { mode: id });
 }

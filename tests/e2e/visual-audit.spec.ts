@@ -15,6 +15,8 @@ test.describe('Visual audit', () => {
       await setSettings(page, { speed: 'instant' });
       await page.goto('/');
       await page.evaluate(() => document.fonts.ready);
+      // let the stage entrance (≤ 1.6 s) and the floaters' arrival finish: audit the rest state
+      await page.waitForTimeout(2200);
       await page.screenshot({ path: `${OUT}/${width}-idle.png` });
       await spinAndWait(page);
       await page.waitForTimeout(500);

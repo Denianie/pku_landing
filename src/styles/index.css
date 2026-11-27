@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import './tokens.css';
 @import './machine.css';
+@import './stage.css';
 
 @theme {
   --font-display: 'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
@@ -44,15 +45,15 @@
 
 @layer base {
   html {
-    color-scheme: dark;
-    background: var(--color-bg);
+    color-scheme: light;
+    background: var(--page);
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
   }
   body {
     margin: 0;
     min-height: 100svh;
-    background: var(--color-bg);
+    background: var(--page);
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 15px;
@@ -61,7 +62,7 @@
     overflow-x: clip;
   }
   :focus-visible {
-    outline: 3px solid var(--color-purple-hi);
+    outline: 3px solid var(--focus, var(--color-purple-hi));
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -91,29 +92,6 @@
   }
   .skip-link:focus {
     top: 12px;
-  }
-
-  /* Calm, static stage lighting. Nothing moves when the user isn't interacting. */
-  .stage-bg {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background:
-      radial-gradient(60% 45% at 18% 18%, rgb(139 92 246 / 0.13), transparent 70%),
-      radial-gradient(55% 45% at 85% 88%, rgb(245 158 11 / 0.08), transparent 70%),
-      linear-gradient(180deg, #0b0f19 0%, #0d1220 55%, #0b0f19 100%);
-  }
-  .stage-bg::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    opacity: 0.35;
-    background-image:
-      linear-gradient(rgb(148 163 184 / 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(148 163 184 / 0.05) 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: radial-gradient(70% 60% at 50% 45%, #000 20%, transparent 75%);
   }
 
   .icon-btn {

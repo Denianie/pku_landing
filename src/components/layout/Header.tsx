@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Settings2, Volume2, VolumeX, Languages, Minimize2 } from 'lucide-react';
 import { useSettings } from '@/stores/settingsStore';
 import { useUi } from '@/stores/uiStore';
@@ -7,7 +8,14 @@ import { audioEngine } from '@/services/engines';
 import { analytics } from '@/features/analytics/AnalyticsService';
 import { BrandLogo } from './BrandLogo';
 
-export function Header() {
+/**
+ * 'bar': the in-flow header (streamer mode). 'stage': overlaid on the full-screen mode stage,
+ * with the mode tabs in the centre slot (second row on phones).
+ */
+export function Header({
+  variant = 'bar',
+  center,
+}: { variant?: 'bar' | 'stage'; center?: ReactNode } = {}) {
   const t = useT();
   const locale = useLocale();
   const soundEnabled = useSettings((s) => s.soundEnabled);
@@ -26,11 +34,33 @@ export function Header() {
     SUPPORTED_LOCALES[(SUPPORTED_LOCALES.indexOf(locale) + 1) % SUPPORTED_LOCALES.length]!;
 
   return (
-    <header className="mx-auto flex w-full max-w-[1100px] items-center justify-between gap-3 px-4 pt-3 sm:px-6 sm:pt-4">
-      <a href="./" className="-ml-1 rounded-[10px] p-1" aria-label={t.header.brandLabel}>
+    <header
+      className={
+        variant === 'stage'
+          ? 'stage-header'
+          : 'mx-auto flex w-full max-w-[1100px] items-center justify-between gap-3 px-4 pt-3 sm:px-6 sm:pt-4'
+      }
+    >
+      <a
+        href="./"
+        className="-ml-1 rounded-[10px] p-1"
+        aria-label={t.header.brandLabel}
+        data-rise=""
+        style={{ ['--rise' as string]: 0 }}
+      >
         <BrandLogo />
       </a>
-      <nav className="flex items-center gap-1" aria-label={t.settings.title}>
+      {center && (
+        <div className="stage-header-center" data-rise="" style={{ ['--rise' as string]: 80 }}>
+          {center}
+        </div>
+      )}
+      <nav
+        className="flex items-center gap-1"
+        aria-label={t.settings.title}
+        data-rise=""
+        style={{ ['--rise' as string]: 160 }}
+      >
         {streamer && (
           <button type="button" className="ghost-btn" onClick={() => set('streamer', false)}>
             <Minimize2 size={16} aria-hidden="true" />

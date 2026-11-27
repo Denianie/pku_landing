@@ -34,6 +34,37 @@ let html = readFileSync(join(dist, 'index.html'), 'utf8');
 if (!html.includes('<!--app-html-->')) throw new Error('Missing <!--app-html--> placeholder');
 html = html.replace('<!--app-html-->', appHtml);
 
+// Paint first, then run the app: the module entry would otherwise evaluate (and hydrate) before
+// the first rendering opportunity whenever it arrives quickly, holding back the prerendered stage
+// and its LCP image on slow CPUs. A tiny external boot module (CSP: no inline scripts) waits one
+// frame (only when visible; background tabs load right away; a 300 ms timer covers browsers that
+// throttle frames of visible-but-occluded windows), while modulepreload keeps the download early.
+const entryTag = html.match(
+  /<script type="module" crossorigin src="(\/assets\/index-[^"]+\.js)"><\/script>/,
+);
+if (!entryTag) throw new Error('Module entry <script> not found in dist/index.html');
+const entryUrl = entryTag[1]!;
+const boot =
+  `let started=0;const go=()=>{if(!started){started=1;import(${JSON.stringify(entryUrl)})}};` +
+  `if(document.visibilityState==="visible"){requestAnimationFrame(()=>setTimeout(go,0));setTimeout(go,300)}else go();\n`;
+const bootName = `boot-${createHash('sha256').update(boot).digest('hex').slice(0, 8)}.js`;
+writeFileSync(join(dist, 'assets', bootName), boot);
+html = html.replace(
+  entryTag[0],
+  `<link rel="modulepreload" crossorigin href="${entryUrl}" />
+    <script type="module" crossorigin src="/assets/${bootName}"></script>`,
+);
+
+// The stage subject is the LCP element: request it first, ahead of fonts and the app module.
+const lcpImg = appHtml.match(/<img srcSet="([^"]+)" sizes="([^"]+)"[^>]*fetchPriority="high"/i);
+if (lcpImg) {
+  html = html.replace(
+    '<meta charset="UTF-8" />',
+    `<meta charset="UTF-8" />
+    <link rel="preload" as="image" imagesrcset="${lcpImg[1]}" imagesizes="${lcpImg[2]}" fetchpriority="high" />`,
+  );
+}
+
 const assets = readdirSync(join(dist, 'assets'));
 const fonts = assets.filter((f) => /^(inter|space-grotesk)-latin-wght-normal.*\.woff2$/.test(f));
 const preload = fonts

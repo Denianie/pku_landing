@@ -66,6 +66,15 @@ Playwright uses the installed Google Chrome (`channel: 'chrome'`); run `npm run 
 - `src/components/roulette/PokemonReel.tsx` — imperative reel view: 3 recycled DOM cells,
   transforms only, never React state per frame. `reelEffects.ts` — blur levels + idle GPU
   pre-warm (desktop only; fixes first-spin shader-compile hitches — see performance report).
+- `src/components/hero/HeroStage.tsx` — the landing's first screen: full-screen pastel "mode
+  stage" (one flat colour per mode, giant white word behind a real Pokémon, data-chosen cast from
+  `features/hero/cast.ts`), measured 970 ms panel wipe + parallax (`features/hero/stage.ts`),
+  idle shuffle, synced `swipe`/`pop` sounds. Its tabs/arrows/keys/swipes change the real mode; its
+  CTA spins and scrolls to the machine. Styles: `src/styles/stage.css`. Design record:
+  `docs/design/FRAME.md`.
+- Light page: `.surface-light` flips the ink tokens to dark ink on the pastel `--page`; the machine,
+  dialogs and toasts keep the dark tokens. Small text on pastel is always ink (≥ 4.5:1); white is
+  only for the decorative giant word.
 - `src/components/Panels.tsx` — all dialogs, lazy (mounted on first open; Motion lives only here).
   `DockedCta` shows a bottom CTA while the in-flow CTA is below the fold.
 - Catalog validation (zod) is build/test-only: `features/pokemon-catalog/catalog-validation.ts`.
@@ -101,5 +110,6 @@ Playwright uses the installed Google Chrome (`channel: 'chrome'`); run `npm run 
 - Roster: 102 licenses, final — official end of service **2027-03-23** (announced 2026-10-26).
 - No exact October-2026 ranked capture exists; period `2026-10` uses UniteAPI Nov 2–9 (same patch
   as Oct 13–31) + Worlds 2026. Explained in UI and `DATA_SOURCES.md`.
-- The development machine has OS-level "reduce motion" on: the app honours it (fade mode). Set
-  Ajustes → Movimiento reducido → Desactivado to see the full reel choreography.
+- The development machine has OS-level "reduce motion" on: the app honours it (fade mode, and the
+  stage swaps modes instantly with no entrance, bob, shuffle or parallax). Set Ajustes →
+  Movimiento reducido → Desactivado to see the full reel and stage choreography.
