@@ -170,3 +170,49 @@ After a gesture unlocks the AudioContext, `t0` is fixed and the whole timeline i
 gain → DynamicsCompressor (limiter). Each spin has its own bus so skip/cancel/mute fade it in
 40 ms and stop every pending source. Tonal material is D-major pentatonic so overlapping stops and
 reveals never clash. Measured offset: `docs/reports/av-sync-report.md`.
+
+## 7. Tournament draft and counterpicks (`features/draft/engine.ts`)
+
+Data: `scripts/build-draft-data.ts` → `src/data/draft-data.json` (report:
+`docs/reports/draft-model-report.md`). Order: ban phase (3 per team in the Aeos Crown 2027
+qualifiers), then Draft Pick 1-2-2-2-2-1; All-Star Draft locks the 10 Pokémon of every game for
+both teams for the rest of the series.
+
+**Score of a candidate for a side** (sum of log-scale terms):
+
+| Term      | Source                                                         | Formula                                                                                                                                      |
+| --------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| prior     | Liquipedia picks, half-life 240 d, tier weights 1 / 0.85 / 0.7 | ln(pick share among post-release pro teams, shrunk with 20 pseudo team-games towards 5/102); ×1.15 buffed / ×0.87 nerfed in the latest patch |
+| contest   | Liquipedia ban rate                                            | (1, .6, .6, .3, .3, 0…)[pick number] · ln(1 + 3·ban rate): early picks secure contested Pokémon                                              |
+| role      | competitive model (functional roles)                           | 2 · ln(membership in the best still-open role); × 0.35 for a second jungler                                                                  |
+| syn       | same-team lift, stratified by half-year, smoothed (K = 3)      | 0.75 · Σ ln lift(ally, candidate)                                                                                                            |
+| answer    | opposite-team lift ("pros field B against A")                  | 0.75 · Σ ln lift(enemy → candidate)                                                                                                          |
+| kit       | unite-db move text, annotated with quotes                      | 0.9 · Σ rule values (below)                                                                                                                  |
+| objective | thermometer axes of the chosen moveset                         | 0.15 · mean of the axes the 2:00 legendary rewards                                                                                           |
+
+Kit rules (candidate vs each opposing pick; the move and its unite-db sentence travel with the
+reason): reliable lockdown (targeted, bind or trap ≥ 0.5 s from an upgrade) vs a mobile pick;
+anti-heal vs ally/self healing; dive (mobility + offense ≥ 3.5) vs an immobile ranged carry;
+self-unstoppable vs a high-CC kit; ranged poke vs an immobile melee; early-strong vs a late scaler
+(lane denial); ally shields/heals vs a mobile burst threat; ally cleanse vs heavy CC.
+
+**Categories**: _safe_ = best of the top 8 by total − 0.6 · exposure (strength of the other side's
+two best answers after the pick); _counter_ = kit + answer + 0.35 · (prior + role) — before the
+opponent has picked it becomes _flex_: total + 0.4 · (flexibility − 2); _deny_ = the other side's
+2 · syn + 0.5 · (prior + role + contest), among picks that also fit us (role fit ≥ 0.25). The
+double-pick combo is greedy (counter first, then the best pick with it added). _Likely answers_ =
+the other side's top 15 re-ranked by total + answer + kit.
+
+**Flexibility** = roles with membership ≥ 0.15 + 1.5 · largest L1 distance between the moveset
+profiles + 0.5 · (lane kinds − 1).
+
+**Thermometer**: per moveset, roster-normalised to the 90th percentile — burst (official offense +
+execute), sustain (endurance + self/ally shields, heals, unstoppable, cleanse), CC (Σ seconds ×
+delivery weight × cooldown factor + slows), mobility (official mobility + dashes), securing
+(offense + execute/wild bonus + jungle membership). A full team is read as a percentile of pro
+teams since June 2025.
+
+**Validation** (train < 2026-03-01, 382 test games): the engine ranks a pro team's hidden 5th pick
+in its top 5 42.8 % of the time vs 18.7 % for popularity alone. Matchup win rates reach 49 %
+winner accuracy (chance), so they are not used. The kit rules can't be tested against results with
+public data.

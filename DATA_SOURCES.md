@@ -73,6 +73,29 @@ movimiento, tipo de movimiento (Dash, Sure Hit…), enfriamientos y etiquetas de
 nivel de la primera mejora (pico de poder), las opciones de desplazamiento y las etiquetas de
 build (en el _prior_ de roles).
 
+## 3 ter bis. Mecánicas de cada movimiento — `docs/research/kits/`
+
+Anotación movimiento a movimiento del texto de unite-db (28 nov 2026): control duro (tipo,
+segundos, entrega apuntada/habilidad/área/condicional), ralentizaciones, anticuración,
+movilidad, imparable, escudos, curas, limpieza, invulnerabilidad, remate y bonificación contra
+salvajes. Cada etiqueta lleva una cita literal que `npm run build:draft` vuelve a comprobar contra
+el texto vigente (las que no aparecen se descartan y se listan en
+`docs/reports/draft-model-report.md`). Criterios y correcciones: `docs/research/kits/README.md`.
+
+## 3 ter ter. Reglas y mapa del Aeos Crown 2027
+
+- Reglas LATAM Sur (consultado 28 nov 2026):
+  https://www.start.gg/tournament/pok-mon-unite-aeos-crown-2027-regional-qualifier-latin-america-south/details
+  — 5 dic Draft Pick con 3 bans, Bo3 (gran final Bo5); 12–13 dic «Modo Veto con Descarte»;
+  lado: mejor cabeza de serie en la partida 1, luego el perdedor. Manual UCS 2026 (rev. 21 may 2026).
+- All-Star Draft: notas del parche del 16 abr 2026 — https://www.pokemonunite.jp/en/topics/battle/20260415-1/
+- Último parche: Echoes of Aeos (12 nov 2026) — https://www.pokemonunite.jp/en/topics/update/20261112-1/
+- Objetivos de Theia Sky Ruins (Rayquaza, Groudon, Kyogre a las 2:00; Regis a las 7:00, Regidrago a
+  las 8:00): guías de Game8 (https://game8.co/games/Pokemon-UNITE/archives/386218, …/549139,
+  …/598508) y foro oficial (https://community.pokemon.com/en-us/discussion/19885). Que la
+  clasificatoria use el mapa de Groudon solo lo dice la cobertura de Alerta Geek (23 nov 2026):
+  la UI pide confirmarlo.
+
 ## 3 quater. Investigación de guías — `docs/research/playstyle.research.json`
 
 Tres pasadas de investigación sobre las guías de Game8 de cada Pokémon (actualizadas del 21 sep

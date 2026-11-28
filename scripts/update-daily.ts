@@ -11,6 +11,8 @@
  *    superseded weekly files move to src/data/meta/archive/ (kept, but out of the bundle). The
  *    reference period (October 2026) and the tournament period stay as they are.
  * 4. build:model → src/data/competitive-model.json (functional roles, pro strength)
+ *    build:draft → src/data/draft-data.json (draft priors, synergies, kits; re-checks every kit
+ *    quote against the fresh unite-db text and reports dropped tags in draft-model-report.md)
  * 5. validate:catalog + unit tests. Any failure exits non-zero, so CI never publishes bad data.
  *
  * Every run appends one line to docs/reports/data-updates.md. Nothing here publishes or deploys.
@@ -70,6 +72,7 @@ function main() {
   }
   run('Tournament history dataset', [...TSX, 'scripts/build-tournament-history.ts']);
   run('Competitive model', [...TSX, 'scripts/build-competitive-model.ts', '--no-validate']);
+  run('Tournament draft data', [...TSX, 'scripts/build-draft-data.ts']);
   run('Catalog + snapshot validation', [...TSX, 'scripts/validate-pokemon-catalog.ts']);
   run('Unit tests', ['vitest', 'run']);
 

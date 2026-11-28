@@ -7,6 +7,7 @@ import { GameModeSelector } from '@/components/modes/GameModeSelector';
 import { RouletteMachine } from '@/components/roulette/RouletteMachine';
 import { GenerateButton } from '@/components/roulette/GenerateButton';
 import { DockedCta } from '@/components/roulette/DockedCta';
+import { DraftSection } from '@/components/draft/DraftSection';
 import { ResultActions } from '@/components/feedback/ResultActions';
 import { ErrorBanner } from '@/components/feedback/ErrorBanner';
 import { Toaster } from '@/components/feedback/Toaster';
@@ -99,6 +100,7 @@ export function App() {
               {!streamer && <ResultActions />}
             </div>
           </section>
+          {!streamer && <DraftSection />}
         </main>
         {!streamer && <Footer />}
       </div>

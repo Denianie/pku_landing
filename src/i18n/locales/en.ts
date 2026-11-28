@@ -365,6 +365,17 @@ const en: Messages = {
     sampleSize: '{n} games',
     accessed: 'accessed {date}',
   },
+  draft: {
+    nav: 'Draft',
+    navLabel: 'Go to the tournament draft simulator',
+    eyebrow: 'Aeos Crown 2027 · LATAM qualifiers',
+    title: 'Tournament draft and counterpicks',
+    lead: 'Simulate the pick phase (1-2-2-2-2-1) and get picks, counters and denials based on each moveset’s mechanics and on how pro teams draft.',
+    open: 'Open the simulator',
+    loading: 'Loading tournament data…',
+    loadError: 'The draft data could not be loaded.',
+    retry: 'Retry',
+  },
   toast: {
     locked: '{name} locked',
     unlocked: '{name} unlocked',

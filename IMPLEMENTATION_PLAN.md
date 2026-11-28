@@ -43,6 +43,31 @@
 - **Datos diarios**: `npm run update:daily` + workflow; activar la programación requiere
   autorización del propietario (publica si hay un host conectado).
 
+## Decisión 2026-11-28 — simulador de draft para torneos
+
+- **Petición**: una sección aparte de los modos personalizados para preparar el draft del Aeos
+  Crown 2027. Debe recomendar picks (first pick propio, respuesta al first pick rival), counters y
+  negaciones analizando habilidades y recursos, con un termómetro de composición e indicadores
+  post-partida para novatos.
+- **Decisión**:
+  - Motor puro y testeable (`features/draft`).
+  - Base de datos propia del draft generada en el build.
+  - Las mecánicas salen del texto de unite-db, anotado movimiento a movimiento con una cita
+    literal por etiqueta. El build las vuelve a verificar.
+  - La «popularidad» y las sinergias salen de lo que hacen los equipos pro, validado fuera de
+    muestra.
+  - Se carga bajo demanda: el bundle inicial solo crece 1 KB gzip.
+- **Descartado**:
+  - **Counters por % de victoria por emparejamiento**: con 2.975 partidas no predicen ganadores
+    (49 %, como el azar), así que mostrarlos sería precisión falsa.
+  - **«Frecuencia de first pick»**: Liquipedia no registra el orden de picks de forma fiable. La
+    prioridad se lee de pick + ban.
+  - **Estadísticas por jugador**: no hay datos públicos de nivel al 2:00, KP o segundos de
+    control en torneos. La revisión post-partida calcula los indicadores con los números que el
+    equipo anota de sus repeticiones, sin inventar referencias.
+- **Objetivo final**: se elige Groudon, Kyogre o Rayquaza. Cada uno cambia la explicación y
+  pondera ligeramente los ejes que premia.
+
 ## Decisión 2026-11-27 — landing como «escenario de modos»
 
 - **Petición**: un diseño más orientado al propósito, con mucho movimiento, sonido y efectos,

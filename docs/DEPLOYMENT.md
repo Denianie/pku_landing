@@ -1,7 +1,8 @@
 # Despliegue
 
 Salida estática en `dist/` (HTML prerenderizado + assets con hash + `sw.js`). No hay variables
-secretas. **No se ha publicado nada**: el despliegue requiere tu autorización y tu cuenta.
+secretas. **Publicado el 27 nov 2026 en el VPS del propietario** (nginx, puerto 8080, HTTP; ver
+§ VPS propio). Cualquier otro destino requiere su autorización.
 
 ## Build
 
@@ -13,6 +14,42 @@ npm run preview                                    # verificación local en :417
 
 `SITE_URL` añade `<link rel="canonical">`, `og:url`, `og:image` absoluto, `sitemap.xml` y la línea
 `Sitemap:` de `robots.txt`. Sin él, se omiten (no se inventa un dominio).
+
+## VPS propio (nginx) — despliegue actual
+
+- **Servidor**: Ubuntu 24.04 con nginx 1.24. En el puerto 80 ya hay otro sitio (un Next.js en
+  :3000), así que UNITE Spin se sirve **en el puerto 8080** con su propio sitio de nginx y no lo
+  toca.
+- **Configuración**: `deploy/nginx/unite-spin.conf`, instalada en
+  `/etc/nginx/sites-available/unite-spin.conf` con enlace en `sites-enabled`. Incluye:
+  - caché `immutable` para `/assets/`, 7 días para `/pokemon/` e `/icons/`, `no-cache` para
+    HTML y `sw.js`;
+  - gzip y fallback SPA;
+  - CSP, `nosniff`, `Referrer-Policy`, `Permissions-Policy` y `X-Frame-Options`.
+- **Solo HTTP por ahora** (no hay dominio): sin HSTS, sin `upgrade-insecure-requests` (rompería la
+  carga) y sin COOP (el navegador lo ignora fuera de HTTPS). El service worker, el portapapeles y
+  Web Share solo funcionan en contextos seguros, así que en HTTP la app usa sus alternativas.
+  Con dominio: crear un `server_name`, usar `certbot --nginx`, volver a poner esas tres cabeceras
+  y compilar con `SITE_URL`.
+- **Estructura**: `/var/www/unite-spin/releases/<fecha>`, con `current` como enlace simbólico. El
+  cambio es atómico y se conservan las 5 últimas publicaciones.
+- **Acceso**: solo por clave SSH dedicada (`~/.ssh/id_ed25519_unitespin`, comentario
+  `unite-spin-deploy`). Para revocarla, borra esa línea de `/root/.ssh/authorized_keys`.
+- **Publicar una versión nueva**:
+
+  ```bash
+  npm run build
+  DEPLOY_HOST=root@<servidor> bash scripts/deploy-vps.sh
+  ```
+
+- **Volver a la anterior**:
+
+  ```bash
+  ln -sfn /var/www/unite-spin/releases/<anterior> /var/www/unite-spin/current
+  ```
+
+- La tarea diaria local **no publica**: compila en local. Para que los datos nuevos lleguen al
+  servidor hay que ejecutar el script de despliegue.
 
 ## Cloudflare Pages
 

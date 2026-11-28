@@ -41,7 +41,8 @@ npm run lint           npm run typecheck      npm run validate:catalog   npm run
 npm run update:catalog -- --from <roster.json> --version YYYY.MM.DD
 npm run update:stats   -- --from <competitive.json> --period YYYY-MM
 npm run optimize:assets
-npm run update:daily   # Liquipedia + unite-db + UNITE API → history → model → validate → tests
+npm run update:daily   # Liquipedia + unite-db + UNITE API → history → model → draft → validate → tests
+npm run build:draft    # draft priors/synergies/kits → src/data/draft-data.json + draft-model-report.md
 npm run fetch:tournaments | build:tournaments | fetch:unitedb | fetch:ranked | build:model
 ```
 
@@ -72,6 +73,13 @@ Playwright uses the installed Google Chrome (`channel: 'chrome'`); run `npm run 
   idle shuffle, synced `swipe`/`pop` sounds. Its tabs/arrows/keys/swipes change the real mode; its
   CTA spins and scrolls to the machine. Styles: `src/styles/stage.css`. Design record:
   `docs/design/FRAME.md`.
+- `src/features/draft` + `src/components/draft` — tournament draft / counterpick simulator (section
+  `#draft`, below the machine). Pure engine (`engine.ts`: pick order 1-2-2-2-2-1, scores, safe /
+  counter / deny, reading of an enemy pick, bans, thermometer); data built by
+  `scripts/build-draft-data.ts` from pro history + competitive model + unite-db kit text annotated
+  with verbatim quotes (`docs/research/kits/`, re-checked every build). The section shell is in the
+  main bundle; the simulator, its data and its strings (`i18n/locales/draft.{es,en}.ts`) load
+  lazily. Method and backtest: `docs/ALGORITHMS.md` § 7, `docs/reports/draft-model-report.md`.
 - Light page: `.surface-light` flips the ink tokens to dark ink on the pastel `--page`; the machine,
   dialogs and toasts keep the dark tokens. Small text on pastel is always ink (≥ 4.5:1); white is
   only for the decorative giant word.
@@ -107,6 +115,16 @@ Playwright uses the installed Google Chrome (`channel: 'chrome'`); run `npm run 
   every day at 08:00 (update:daily + build, log in `logs/daily-update.log`). It never commits or
   deploys. Expect `src/data/*` and `docs/reports/*` to change between sessions because of it.
 
+- Deployed (2026-11-27) to the owner's VPS: nginx, **port 8080, plain HTTP** (port 80 belongs to
+  another site of theirs — never touch it). Redeploy: `npm run build` then
+  `DEPLOY_HOST=root@<server> bash scripts/deploy-vps.sh` (SSH key `~/.ssh/id_ed25519_unitespin`,
+  never passwords). Config: `deploy/nginx/unite-spin.conf`; details in `docs/DEPLOYMENT.md`.
+- Aeos Crown 2027 (last UNITE championship): LATAM qualifiers online Dec 5–6 and 12–13, 2026.
+  LATAM South: Dec 5 Draft Pick with 3 bans per team, Bo3; Dec 12–13 All-Star Draft ("Modo Veto
+  con Descarte": each game's 10 Pokémon locked for both teams for the rest of the series). Theia Sky
+  Ruins final objective at 2:00 can be Rayquaza, Groudon or Kyogre (Regis 7:00, Regidrago 8:00).
+  Latest balance patch: Echoes of Aeos (2026-11-12), after every pro game in the history.
+- Pro win rates per matchup do not predict winners (backtest ≈ 49 %): never use them as "counters".
 - Roster: 102 licenses, final — official end of service **2027-03-23** (announced 2026-10-26).
 - No exact October-2026 ranked capture exists; period `2026-10` uses UniteAPI Nov 2–9 (same patch
   as Oct 13–31) + Worlds 2026. Explained in UI and `DATA_SOURCES.md`.

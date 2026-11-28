@@ -30,6 +30,7 @@
     "fetch:unitedb": "tsx --tsconfig tsconfig.node.json scripts/fetch-unitedb.ts",
     "fetch:ranked": "tsx --tsconfig tsconfig.node.json scripts/fetch-ranked-snapshot.ts",
     "build:model": "tsx --tsconfig tsconfig.node.json scripts/build-competitive-model.ts",
+    "build:draft": "tsx --tsconfig tsconfig.node.json scripts/build-draft-data.ts",
     "update:daily": "tsx --tsconfig tsconfig.node.json scripts/update-daily.ts"
   },
   "dependencies": {

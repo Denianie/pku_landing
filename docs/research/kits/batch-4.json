@@ -1,0 +1,585 @@
+{
+  "batch": 4,
+  "pokemon": [
+    {
+      "id": "mega-lucario",
+      "moves": [
+        { "name": "Attack", "slot": "basic",
+          "hardCC": [ { "kind": "throw", "seconds": 0.5, "delivery": "conditional", "evidence": "in the area a second time and throwing them for 0.5s" } ] },
+        { "name": "Quick Attack", "slot": "move1",
+          "mobility": [ { "kind": "dash", "evidence": "Dashes forward, damaging opposing Pokémon hit." } ] },
+        { "name": "Power-Up Punch", "slot": "move1-upgrade",
+          "hardCC": [
+            { "kind": "shove", "seconds": 0.5, "delivery": "skillshot", "evidence": "dealing additional missing HP damage to the target and shoving them for 0.5s" },
+            { "kind": "throw", "seconds": 1, "delivery": "conditional", "evidence": "can be overcharged for an additional 0.4s to throw all opposing Pokémon it hits for 1s" }
+          ],
+          "mobility": [ { "kind": "dash", "evidence": "then dashes forward with a devastating punch when released" } ],
+          "unstoppable": [ { "target": "self", "evidence": "Becomes unstoppable while charging this move." } ],
+          "execute": [ { "evidence": "dealing additional missing HP damage to the target" } ] },
+        { "name": "Meteor Mash", "slot": "move2",
+          "hardCC": [
+            { "kind": "shove", "seconds": null, "delivery": "skillshot", "evidence": "damaging opposing Pokémon hit and shoving them in the designated direction" },
+            { "kind": "stun", "seconds": 0.4, "delivery": "skillshot", "evidence": "stunning those hit for 0.4s" }
+          ] },
+        { "name": "Close Combat", "slot": "move2-upgrade",
+          "unstoppable": [ { "target": "self", "evidence": "The user becomes unstoppable and rapidly punches in the designated direction" } ],
+          "heal": [ { "target": "self", "evidence": "restoring the user's HP each time this move hits" } ] },
+        { "name": "Aura Cannon", "slot": "unite",
+          "unstoppable": [ { "target": "self", "evidence": "The user becomes unstoppable and channels aura into a huge sphere" } ] }
+      ]
+    },
+    {
+      "id": "mega-charizard-x",
+      "moves": [
+        { "name": "Solar Power", "slot": "passive",
+          "heal": [ { "target": "self", "evidence": "the user restores 2% of its missing HP" } ] },
+        { "name": "Flame Burst", "slot": "move1",
+          "statDebuff": [ { "stat": "Attack", "evidence": "The Attack of opposing Pokémon burned by this move is decreased by 5%." } ],
+          "mobility": [ { "kind": "speed_buff", "evidence": "When this move hits, the user's movement speed is increased by 20% for 3s." } ] },
+        { "name": "Fire Punch", "slot": "move1-upgrade",
+          "hardCC": [ { "kind": "shove", "seconds": null, "delivery": "skillshot", "evidence": "damaging opposing Pokémon hit and shoving them, and burning the first opposing Pokémon hit" } ],
+          "statDebuff": [ { "stat": "Attack", "evidence": "The Attack of the target burned by this move is decreased by 5%." } ],
+          "mobility": [ { "kind": "dash", "evidence": "The user dashes with a fiery fist forward" } ] },
+        { "name": "Fire Spin", "slot": "move2",
+          "slow": [ { "percent": 25, "seconds": 1, "evidence": "decreasing their movement speed by 25% for 1s when hit" } ] },
+        { "name": "Flare Blitz", "slot": "move2-upgrade",
+          "hardCC": [
+            { "kind": "throw", "seconds": null, "delivery": "targeted", "evidence": "damaging opposing Pokémon, throwing the target, and granting the user a shield for 5s when this move hits" },
+            { "kind": "throw", "seconds": null, "delivery": "conditional", "evidence": "knocks up all opposing Pokémon hit by the explosion" }
+          ],
+          "slow": [ { "percent": 40, "seconds": 3, "evidence": "Decreases the movement speed of the target by 40% for 3s when this move hits." } ],
+          "mobility": [ { "kind": "dash", "evidence": "The user charges at the designated opposing Pokémon cloaked in fire" } ],
+          "shield": [ { "target": "self", "evidence": "granting the user a shield for 5s when this move hits" } ] },
+        { "name": "Seismic Slam", "slot": "unite",
+          "hardCC": [ { "kind": "bind", "seconds": null, "delivery": "targeted", "evidence": "grabs the designated Pokémon from the opposing team. The target is bound" } ],
+          "mobility": [ { "kind": "speed_buff", "evidence": "During Mega evolution, Mega Charizard X receives 50% movement speed increase." } ],
+          "unstoppable": [ { "target": "self", "evidence": "The user briefly becomes unstoppable" } ],
+          "untargetable": [ { "kind": "invincible", "evidence": "the user and the target become invincible as the user flies up then slams them onto the ground" } ] }
+      ]
+    },
+    {
+      "id": "dhelmise",
+      "moves": [
+        { "name": "Steelworker", "slot": "passive",
+          "shield": [ { "target": "self", "evidence": "Dhelmise is granted a shield whenever one of the user's moves deals damage to Pokémon from the opposing team" } ],
+          "heal": [ { "target": "self", "evidence": "HP proportional to the amount of remaining shields is restored." } ] },
+        { "name": "Payback", "slot": "move1",
+          "slow": [ { "percent": 30, "seconds": 2, "evidence": "applying a 30% slow for 2s to opposing Pokémon hit" } ] },
+        { "name": "Power Whip", "slot": "move1-upgrade",
+          "hardCC": [ { "kind": "unable_to_act", "seconds": 0.5, "plusSeconds": 1, "delivery": "conditional", "evidence": "The edge of the anchor deals additional damage and leaves the opposing Pokémon it hits unable to act for 0.5s" } ],
+          "slow": [ { "percent": 40, "seconds": 2, "evidence": "dealing damage, applying a 40% slow for 2s, and granting the user a shield for 3s" } ],
+          "shield": [ { "target": "self", "evidence": "granting the user a shield for 3s" } ] },
+        { "name": "Whirlpool", "slot": "move1-upgrade",
+          "hardCC": [ { "kind": "pull", "seconds": 2, "delivery": "conditional", "evidence": "Every third time this move is used, it generates a whirlpool centered on the user for 2s, continuously pulling in nearby opposing Pokémon every tick." } ],
+          "slow": [ { "percent": 40, "seconds": 2, "evidence": "Dhelmise swings their anchor diagonally, dealing damage and applying a 40% slow for 2s to opposing Pokémon hit." } ] },
+        { "name": "Bulldoze", "slot": "move2",
+          "hardCC": [ { "kind": "throw", "seconds": 0.5, "delivery": "area", "evidence": "dealing damage to opposing Pokémon and throwing them for 0.5s" } ] },
+        { "name": "Anchor Shot", "slot": "move2-upgrade",
+          "hardCC": [
+            { "kind": "unable_to_act", "seconds": 0.8, "delivery": "skillshot", "evidence": "catching the first opposing Pokémon hit, dealing damage and leaving them unable to act" },
+            { "kind": "pull", "seconds": null, "delivery": "skillshot", "evidence": "The user then pulls the target toward Dhelmise." }
+          ],
+          "statDebuff": [ { "stat": "damage taken (+50%)", "evidence": "increasing the amount of damage they receive from all sources by 50% for 0.8s" } ] },
+        { "name": "Heavy Slam", "slot": "move2-upgrade",
+          "hardCC": [
+            { "kind": "unable_to_act", "seconds": 0.5, "delivery": "skillshot", "evidence": "dealing damage to opposing Pokémon at the central point of impact and leaving them unable to act for 0.5s" },
+            { "kind": "unable_to_act", "seconds": 0.5, "delivery": "skillshot", "evidence": "opposing Pokémon at the center of the point of impact are left unable to act for 0.5s" }
+          ],
+          "slow": [ { "percent": 40, "seconds": 2, "evidence": "Opposing Pokémon near the point of impact take damage and are slowed by 40% for 2s." } ],
+          "mobility": [ { "kind": "leap", "evidence": "The user then slams their heavy body down at the anchor's point of impact" } ] },
+        { "name": "Seaweed Snare", "slot": "unite",
+          "hardCC": [
+            { "kind": "unable_to_act", "seconds": 0.45, "delivery": "targeted", "evidence": "ensnare a designated Pokémon from the opposing team, dealing damage and leaving the target unable to act for 0.45s" },
+            { "kind": "unable_to_act", "seconds": 0.45, "delivery": "targeted", "evidence": "The user then charges at the target, dealing damage and leaving them unable to act for 0.45s." },
+            { "kind": "shove", "seconds": 0.7, "delivery": "conditional", "evidence": "If other Pokémon from the opposing team are hit by the anchor or the charge, they take damage and are shoved for 0.7s." }
+          ],
+          "mobility": [ { "kind": "dash", "evidence": "The user then charges at the target" } ],
+          "heal": [ { "target": "self", "evidence": "healing Dhelmise with each tick based on damage dealt" } ] }
+      ]
+    },
+    {
+      "id": "vaporeon",
+      "moves": [
+        { "name": "Run Away", "slot": "passive",
+          "heal": [ { "target": "self", "evidence": "Restores the Pokémon's HP and nullifies damage from Pokémon from the opposing team." } ] },
+        { "name": "Swift", "slot": "move1",
+          "slow": [ { "percent": 35, "seconds": 0.3, "evidence": "reducing their movement speed by 35% for 0.3s" } ] },
+        { "name": "Hydro Pump", "slot": "move1-upgrade",
+          "hardCC": [ { "kind": "shove", "seconds": 1, "delivery": "skillshot", "evidence": "The move ends by unleashing a powerful blast of water, dealing damage to opposing Pokémon hit and shoves them for 1s." } ],
+          "slow": [ { "percent": 50, "seconds": 0.3, "evidence": "This move slows opposing Pokémon hit by 50% for 0.3s, further extended with each hit." } ] },
+        { "name": "Muddy Water", "slot": "move1-upgrade",
+          "hardCC": [ { "kind": "throw", "seconds": 0.6, "delivery": "area", "evidence": "slowing them by 30% for 1s, and throwing them for 0.6s" } ],
+          "slow": [ { "percent": 30, "seconds": 1, "evidence": "slowing them by 30% for 1s" } ] },
+        { "name": "Tackle", "slot": "move2",
+          "hardCC": [ { "kind": "shove", "seconds": 0.25, "delivery": "skillshot", "evidence": "dealing damage to opposing Pokémon hit and shoves them for 0.25s" } ],
+          "mobility": [ { "kind": "dash", "evidence": "Has the user charge in the designated direction" } ] },
+        { "name": "Aqua Ring", "slot": "move2-upgrade",
+          "mobility": [ { "kind": "leap", "evidence": "Vaporeon jumps in a designated direction" } ],
+          "heal": [ { "target": "allies", "evidence": "Vaporeon and any ally Pokémon that come in contact with a wave gains a buff that lasts 1.5s, healing once every 0.5s." } ] },
+        { "name": "Flip Turn", "slot": "move2-upgrade",
+          "hardCC": [ { "kind": "shove", "seconds": 0.6, "delivery": "skillshot", "evidence": "dealing damage and shoving opposing Pokémon for 0.6s" } ],
+          "mobility": [
+            { "kind": "speed_buff", "evidence": "increasing movement speed by 40%, ramping up by 5% every 0.25s up to 60%" },
+            { "kind": "dash", "evidence": "This move can be used again within 3s to charge in a designated direction" },
+            { "kind": "leap", "evidence": "before jumping back in the opposite direction and gaining a shield" }
+          ],
+          "shield": [ { "target": "self", "evidence": "jumping back in the opposite direction and gaining a shield" } ] },
+        { "name": "Aquamarine Splash", "slot": "unite",
+          "hardCC": [
+            { "kind": "pull", "seconds": 0.3, "delivery": "area", "evidence": "creating a current that pulls in nearby opposing Pokémon for 0.3s" },
+            { "kind": "throw", "seconds": 1, "delivery": "area", "evidence": "dealing damage to nearby opposing Pokémon and throws them for 1s" }
+          ] }
+      ]
+    },
+    {
+      "id": "mega-gyarados",
+      "moves": [
+        { "name": "Swift Swim", "slot": "passive",
+          "mobility": [ { "kind": "speed_buff", "evidence": "When the Pokémon uses a move, their movement speed increases by 30% for 3s." } ] },
+        { "name": "Dragon Breath", "slot": "move1-upgrade",
+          "slow": [ { "percent": 30, "seconds": 3, "evidence": "paralyzing them for 3s when it hits, decreasing their movement speed and basic attack speed by 30%" } ],
+          "statDebuff": [ { "stat": "basic attack speed", "evidence": "paralyzing them for 3s when it hits, decreasing their movement speed and basic attack speed by 30%" } ],
+          "mobility": [ { "kind": "dash", "evidence": "chases down and performs 5 special auto attacks on targets hit by this attack" } ],
+          "unstoppable": [ { "target": "self", "evidence": "Mega Gyarados becomes unstoppable then chases down" } ] },
+        { "name": "Splash", "slot": "move2",
+          "mobility": [ { "kind": "leap", "evidence": "Jumps to the designated location forward." } ] },
+        { "name": "Waterfall", "slot": "move2-upgrade",
+          "hardCC": [ { "kind": "throw", "seconds": 0.45, "delivery": "conditional", "evidence": "If all three charges hit opposing Pokémon, the third charge throws opposing Pokémon hit for 0.45s." } ],
+          "mobility": [ { "kind": "dash", "evidence": "Charges forward up to 3 times, damaging opposing Pokémon hit with each charge" } ],
+          "shield": [ { "target": "self", "evidence": "If two charges hit opposing Pokémon, grants a shield for 2s." } ] },
+        { "name": "Dragon Current", "slot": "unite",
+          "hardCC": [ { "kind": "throw", "seconds": 1, "delivery": "conditional", "evidence": "creates a waterspout when surfacing, throwing opposing Pokémon hit for 1s" } ],
+          "slow": [ { "percent": null, "seconds": null, "evidence": "creates a whirlpool when surfacing, applying a continuous slow to opposing Pokémon hit" } ],
+          "mobility": [ { "kind": "speed_buff", "evidence": "increasing movement speed by 45%" } ],
+          "untargetable": [ { "kind": "untargetable", "evidence": "Becomes untargetable and dives underwater for up to 4s while this Unite Move is held" } ] }
+      ]
+    },
+    {
+      "id": "mega-charizard-y",
+      "moves": [
+        { "name": "Flame Burst", "slot": "move1",
+          "statDebuff": [ { "stat": "Attack", "evidence": "The Attack of opposing Pokémon burned by this move is decreased by 5%." } ],
+          "mobility": [ { "kind": "speed_buff", "evidence": "When this move hits, the user's movement speed is increased by 20% for 3s." } ] },
+        { "name": "Flamethrower", "slot": "move1-upgrade",
+          "statDebuff": [ { "stat": "Attack", "evidence": "The Attack of opposing Pokémon burned by this move is decreased by 5%." } ],
+          "mobility": [ { "kind": "speed_buff", "evidence": "When this move hits, the user's movement speed is increased by 40% for 3s." } ] },
+        { "name": "Fire Spin", "slot": "move2",
+          "slow": [ { "percent": 25, "seconds": 1, "evidence": "decreasing their movement speed by 25% for 1s when hit" } ] },
+        { "name": "Fire Blast", "slot": "move2-upgrade",
+          "slow": [ { "percent": 30, "seconds": 1, "evidence": "decreasing their movement speed by 30% for 1s when hit" } ] },
+        { "name": "Seismic Slam", "slot": "unite",
+          "hardCC": [ { "kind": "bind", "seconds": null, "delivery": "targeted", "evidence": "grabs the designated Pokémon from the opposing team. The target is bound" } ],
+          "statDebuff": [ { "stat": "Attack", "evidence": "The Attack of opposing Pokémon burned by this move is decreased by 5%." } ],
+          "mobility": [ { "kind": "fly", "evidence": "While flying in the air, the user is able to use basic attacks as well as moves and is able to move freely over obstacles." } ],
+          "unstoppable": [
+            { "target": "self", "evidence": "The user briefly becomes unstoppable" },
+            { "target": "self", "evidence": "The user gains hindrance resistance" }
+          ],
+          "heal": [ { "target": "self", "evidence": "The user restores HP for 60% of the damage dealt with Unite Move basic attacks" } ],
+          "untargetable": [ { "kind": "invincible", "evidence": "the user and the target become invincible as the user flies up then slams them onto the ground" } ] }
+      ]
+    },
+    {
+      "id": "meowth",
+      "moves": [
+        { "name": "Pickup", "slot": "passive",
+          "mobility": [ { "kind": "speed_buff", "evidence": "Moving towards Aeos energy or gold coins increases the user's movement speed by 20%." } ] },
+        { "name": "Pay Day", "slot": "move1-upgrade",
+          "slow": [ { "percent": 30, "seconds": 1.5, "evidence": "slowing down the target by 30% for 1.5s" } ] },
+        { "name": "Fury Swipes", "slot": "move1-upgrade",
+          "hardCC": [ { "kind": "stun", "seconds": 0.8, "delivery": "conditional", "evidence": "This attack will stun opposing Pokémon that have 1/2/3+ coin mark stacks for 0.3/0.5/0.8s respectively." } ],
+          "shield": [ { "target": "self", "evidence": "granting the user a shield for 5s, and an additional shield per hit (up to 5x) for 5s" } ] },
+        { "name": "Feint", "slot": "move2",
+          "mobility": [ { "kind": "dash", "evidence": "The user dashes at the designated Pokémon, dealing damage to opponents hit." } ] },
+        { "name": "Feint Attack", "slot": "move2-upgrade",
+          "hardCC": [ { "kind": "stun", "seconds": 0.6, "delivery": "targeted", "evidence": "dealing damage and stunning the target for 0.6s" } ],
+          "mobility": [
+            { "kind": "leap", "evidence": "The user pounces at the designated Pokémon" },
+            { "kind": "dash", "evidence": "can quickly move in a chosen direction" }
+          ],
+          "shield": [ { "target": "self", "evidence": "When this move hits the user is granted a shield for 3s" } ] },
+        { "name": "Assurance", "slot": "move2-upgrade",
+          "mobility": [ { "kind": "dash", "evidence": "The user charges in the designated direction, dealing damage to opposing Pokémon hit and restoring the user's HP" } ],
+          "heal": [ { "target": "self", "evidence": "restoring the user's HP, furthermore the move will restore additional HP if the targets have a coin mark" } ] },
+        { "name": "Gold Coin Barrage", "slot": "unite",
+          "unstoppable": [ { "target": "self", "evidence": "The user becomes unstoppable and unleashes a barrage of gold coins" } ] }
+      ]
+    },
+    {
+      "id": "sirfetchd",
+      "moves": [
+        { "name": "Fury Cutter", "slot": "move1-upgrade",
+          "hardCC": [ { "kind": "stun", "seconds": 0.75, "delivery": "skillshot", "evidence": "The final hit stuns opposing Pokémon for 0.75s." } ] },
+        { "name": "Leaf Blade", "slot": "move1-upgrade",
+          "hardCC": [ { "kind": "throw", "seconds": 0.5, "delivery": "conditional", "evidence": "dash and slash in a designated direction, throwing opposing Pokémon hit for 0.5s" } ],
+          "mobility": [ { "kind": "dash", "evidence": "use this move again within 10s to dash and slash in a designated direction" } ] },
+        { "name": "Quick Attack", "slot": "move2",
+          "mobility": [ { "kind": "dash", "evidence": "The user dashes towards the designated Pokémon, dealing damage and gaining a shield for 3s." } ],
+          "shield": [ { "target": "self", "evidence": "dealing damage and gaining a shield for 3s" } ] },
+        { "name": "Brutal Swing", "slot": "move2-upgrade",
+          "slow": [ { "percent": 70, "seconds": 3, "evidence": "applying a 70% slow for 3s" } ],
+          "mobility": [ { "kind": "leap", "evidence": "causing the user to leap to where the shield is and slam it into the ground" } ],
+          "shield": [ { "target": "self", "evidence": "When the leek-leaf shield returns the user gains a shield for 4s." } ] },
+        { "name": "Detect", "slot": "move2-upgrade",
+          "slow": [ { "percent": 50, "seconds": 2.5, "evidence": "the second stage of the move will apply a 50% slow for 2.5s" } ],
+          "mobility": [ { "kind": "dash", "evidence": "When the move button is released the user dashes in the designated direction dealing damage." } ],
+          "shield": [ { "target": "self", "evidence": "and grant a shield for 4s" } ],
+          "untargetable": [ { "kind": "invincible", "evidence": "for 0.6s the user is Impervious, negating damage received" } ] },
+        { "name": "Lunging Leek Nova Blast", "slot": "unite",
+          "hardCC": [
+            { "kind": "shove", "seconds": 1, "delivery": "skillshot", "evidence": "shoving any opposing Pokémon along the way for up to 1s" },
+            { "kind": "stun", "seconds": 0.4, "delivery": "conditional", "evidence": "If this move does damage near the end of the dash an explosion occurs dealing double damage and stunning opponents in the area for 0.4s." }
+          ],
+          "mobility": [ { "kind": "dash", "evidence": "charges in the designated direction, shoving any opposing Pokémon along the way" } ],
+          "unstoppable": [ { "target": "self", "evidence": "The user becomes Unstoppable, as well as maxing out the Steadfast gauge" } ] }
+      ]
+    },
+    {
+      "id": "zapdos",
+      "moves": [
+        { "name": "Static", "slot": "passive",
+          "slow": [
+            { "percent": 30, "seconds": 2.5, "evidence": "The movement speed of opposing Pokémon paralyzed by this Ability is decreased by 30% and their basic attack speed is decreased by 10% for 2.5s." },
+            { "percent": 30, "seconds": null, "evidence": "This field will remain for 3s, dealing damage and slowing opposing Pokémon in it by 30%." }
+          ],
+          "statDebuff": [ { "stat": "basic attack speed", "evidence": "The movement speed of opposing Pokémon paralyzed by this Ability is decreased by 30% and their basic attack speed is decreased by 10% for 2.5s." } ] },
+        { "name": "Thunderbolt", "slot": "move1-upgrade",
+          "slow": [ { "percent": 30, "seconds": 2.5, "evidence": "The movement speed of opposing Pokémon paralyzed by this Ability is decreased by 30% and their basic attack speed is decreased by 10% for 2.5s." } ],
+          "statDebuff": [ { "stat": "basic attack speed", "evidence": "The movement speed of opposing Pokémon paralyzed by this Ability is decreased by 30% and their basic attack speed is decreased by 10% for 2.5s." } ] },
+        { "name": "Discharge", "slot": "move2",
+          "slow": [ { "percent": 30, "seconds": 2.5, "evidence": "The movement speed of opposing Pokémon paralyzed by this Ability is decreased by 30% and their basic attack speed is decreased by 10% for 2.5s." } ],
+          "statDebuff": [ { "stat": "basic attack speed", "evidence": "The movement speed of opposing Pokémon paralyzed by this Ability is decreased by 30% and their basic attack speed is decreased by 10% for 2.5s." } ] },
+        { "name": "Zap Cannon", "slot": "move2-upgrade",
+          "hardCC": [ { "kind": "unable_to_act", "seconds": 0.3, "plusSeconds": null, "delivery": "skillshot", "evidence": "Opposing Pokémon caught in the explosion are also left unable to act for 0.3s." } ] },
+        { "name": "High-Voltage Siege", "slot": "unite",
+          "hardCC": [ { "kind": "unable_to_act", "seconds": null, "delivery": "conditional", "evidence": "If lightning bolts hit the same Pokémon 3 consecutive times, that Pokémon will be left unable to act." } ],
+          "slow": [ { "percent": 30, "seconds": 2.5, "evidence": "The movement speed of opposing Pokémon paralyzed by this Ability is decreased by 30% and their basic attack speed is decreased by 10% for 2.5s." } ],
+          "statDebuff": [ { "stat": "basic attack speed", "evidence": "The movement speed of opposing Pokémon paralyzed by this Ability is decreased by 30% and their basic attack speed is decreased by 10% for 2.5s." } ] }
+      ]
+    },
+    {
+      "id": "moltres",
+      "moves": [
+        { "name": "Wing Attack", "slot": "move1",
+          "mobility": [ { "kind": "dash", "evidence": "The user dashes in the designated direction, dealing damage along the path." } ] },
+        { "name": "Sky Attack", "slot": "move1-upgrade",
+          "mobility": [ { "kind": "dash", "evidence": "The user dashes in the designated direction, dealing damage along the path." } ],
+          "shield": [ { "target": "self", "evidence": "Grants a shield on a successful hit for 3s." } ] },
+        { "name": "Heat Wave", "slot": "move2-upgrade",
+          "heal": [ { "target": "self", "evidence": "dealing damage and granting health regeneration" } ] },
+        { "name": "Firebird Inferno", "slot": "unite",
+          "unstoppable": [ { "target": "self", "evidence": "The user becomes Unstoppable and soars upwards" } ] }
+      ]
+    },
+    {
+      "id": "articuno",
+      "moves": [
+        { "name": "Snow Cloak", "slot": "passive",
+          "hardCC": [ { "kind": "freeze", "seconds": 1.1, "delivery": "conditional", "evidence": "Once the freeze counter reaches 5 stacks, that Pokémon gets frozen for 1.1s." } ],
+          "slow": [ { "percent": 12, "seconds": 3, "evidence": "applies a stacking 12% slow based on the amount of stacks of the freeze counter" } ] },
+        { "name": "Attack", "slot": "basic",
+          "slow": [ { "percent": 30, "seconds": 0.3, "evidence": "applying a 30% slow for 0.3s" } ] },
+        { "name": "Ice Shard", "slot": "move2",
+          "hardCC": [ { "kind": "freeze", "seconds": null, "delivery": "conditional", "evidence": "If the target has at least 1 stack of the freeze counter, they will become frozen consuming the counter." } ],
+          "slow": [ { "percent": 40, "seconds": 2.5, "evidence": "dealing damage to opposing Pokémon hit and slowing them by 40% for 2.5s" } ] },
+        { "name": "Ice Beam", "slot": "move2-upgrade",
+          "hardCC": [ { "kind": "freeze", "seconds": null, "plusSeconds": 2, "delivery": "conditional", "evidence": "If the target has at least 1 stack of the freeze counter, they will become frozen consuming the counter." } ],
+          "slow": [ { "percent": 40, "seconds": 2.5, "evidence": "dealing damage to opposing Pokémon and slowing them by 40% for 2.5s" } ] },
+        { "name": "Ice Wing Whiteout", "slot": "unite",
+          "unstoppable": [ { "target": "self", "evidence": "The user becomes Unstoppable and immobile" } ] }
+      ]
+    },
+    {
+      "id": "typhlosion",
+      "moves": [
+        { "name": "Tackle", "slot": "move2",
+          "hardCC": [ { "kind": "stun", "seconds": 0.5, "delivery": "conditional", "evidence": "At peak rage, this move instead stuns opposing Pokémon for 0.5s." } ],
+          "slow": [ { "percent": 30, "seconds": 1, "evidence": "slowing them by 30% for 1s, and granting the user a shield for 2s" } ],
+          "mobility": [ { "kind": "dash", "evidence": "The user charges in the designated direction, slamming into opposing Pokémon" } ],
+          "shield": [ { "target": "self", "evidence": "granting the user a shield for 2s" } ] },
+        { "name": "Flame Wheel", "slot": "move2-upgrade",
+          "hardCC": [
+            { "kind": "stun", "seconds": 0.45, "delivery": "skillshot", "evidence": "dealing damage to opposing Pokémon hit, stunning them for 0.45s" },
+            { "kind": "throw", "seconds": 0.5, "delivery": "conditional", "evidence": "At peak rage, this move instead throws opposing Pokémon for 0.5s when crashing down." }
+          ],
+          "slow": [ { "percent": 50, "seconds": 1, "evidence": "slowing opposing Pokémon by 50% for 1s" } ],
+          "mobility": [
+            { "kind": "dash", "evidence": "charges in the designated direction dealing damage to opposing Pokémon hit" },
+            { "kind": "leap", "evidence": "the user jumps into the air and can move around" }
+          ],
+          "unstoppable": [ { "target": "self", "evidence": "The user cloaks themselves in fire becoming Unstoppable" } ],
+          "shield": [ { "target": "self", "evidence": "granting the user a shield for 3s" } ] },
+        { "name": "Explosive Heat Haze", "slot": "unite",
+          "hardCC": [ { "kind": "shove", "seconds": null, "delivery": "area", "evidence": "shoving opposing Pokémon away to the edge of the move's range" } ],
+          "unstoppable": [ { "target": "self", "evidence": "The user momentarily becomes Unstoppable" } ],
+          "untargetable": [ { "kind": "untargetable", "evidence": "opposing Pokémon outside of the flames are unable to target the user" } ] }
+      ]
+    },
+    {
+      "id": "feraligatr",
+      "moves": [
+        { "name": "Bite", "slot": "move1",
+          "slow": [ { "percent": 35, "seconds": 1.5, "evidence": "slowing opposing Pokémon by 35% for 1.5s" } ] },
+        { "name": "Crunch", "slot": "move1-upgrade",
+          "slow": [ { "percent": 80, "seconds": 3, "evidence": "slows opposing Pokémon by 80% for 3s, decaying by 15% every 0.25s down to 20%" } ],
+          "statDebuff": [ { "stat": "Defense", "evidence": "reduces the defense of opposing Pokémon by 30% for 5s when landing the empowered basic attack" } ],
+          "heal": [ { "target": "self", "evidence": "for the next 5s basic attacks restore extra HP once per attack" } ] },
+        { "name": "Scratch", "slot": "move2",
+          "hardCC": [ { "kind": "stun", "seconds": 0.6, "delivery": "skillshot", "evidence": "raking opposing Pokémon with sharp claws dealing damage and stunning them for 0.6s" } ],
+          "mobility": [ { "kind": "dash", "evidence": "The user dashes in the designated direction, raking opposing Pokémon" } ] },
+        { "name": "Waterfall", "slot": "move2-upgrade",
+          "hardCC": [
+            { "kind": "stun", "seconds": 0.2, "delivery": "skillshot", "evidence": "At point blank range the move will stun opposing Pokémon for 0.2s." },
+            { "kind": "throw", "seconds": 1, "delivery": "conditional", "evidence": "Travelling a long distance will cause the move to throw opposing Pokémon for 1s." }
+          ],
+          "mobility": [ { "kind": "dash", "evidence": "begins storming in the designated direction for up to 3s" } ],
+          "unstoppable": [ { "target": "self", "evidence": "The user becomes Hindrance Resistant, gaining a shield for 3s" } ],
+          "shield": [ { "target": "self", "evidence": "gaining a shield for 3s, and begins storming" } ] },
+        { "name": "Big Jaw Bite", "slot": "unite",
+          "hardCC": [ { "kind": "stun", "seconds": 0.4, "delivery": "targeted", "evidence": "charges at the designated Pokémon from the opposing team and sinks their teeth into them, dealing damage and stunning them for 0.4s" } ],
+          "mobility": [ { "kind": "dash", "evidence": "the user becomes Unstoppable and charges at the designated Pokémon from the opposing team" } ],
+          "unstoppable": [ { "target": "self", "evidence": "The user becomes Unstoppable while letting out an intimidating growl" } ] }
+      ]
+    },
+    {
+      "id": "meganium",
+      "moves": [
+        { "name": "Magical Leaf", "slot": "move1",
+          "slow": [ { "percent": 40, "seconds": 2, "evidence": "dealing damage and slowing opposing Pokémon by 40% for 2s" } ] },
+        { "name": "Grass Knot", "slot": "move1-upgrade",
+          "hardCC": [ { "kind": "bind", "seconds": 1, "delivery": "skillshot", "evidence": "stopping at the first target hit, dealing damage and immobilizing opposing Pokémon for 1s" } ] },
+        { "name": "Synthesis", "slot": "move2",
+          "statDebuff": [ { "stat": "damage dealt (-15%)", "evidence": "opposing Pokémon have their damage lowered by 15% for 3s" } ],
+          "heal": [ { "target": "allies", "evidence": "Allies in the area of effect get healed" } ] },
+        { "name": "Petal Blizzard", "slot": "move2-upgrade",
+          "slow": [
+            { "percent": 30, "seconds": 2, "evidence": "dealing damage to opposing Pokémon and slowing them down by 30% for 2s" },
+            { "percent": 40, "seconds": 2, "evidence": "slowing opposing Pokémon by 40% for 2s instead" }
+          ],
+          "heal": [ { "target": "allies", "evidence": "while an area around the user heals ally Pokémon" } ],
+          "allyBuff": [ { "evidence": "walking through the lingering area grants 50% increased movement speed for 2s" } ] },
+        { "name": "Full Bloom Aroma", "slot": "unite",
+          "statDebuff": [ { "stat": "damage dealt (-10%)", "evidence": "Opposing Pokémon hit by this move have their damage reduced by 10% for 3s" } ] }
+      ]
+    },
+    {
+      "id": "skeledirge",
+      "moves": [
+        { "name": "Snarl", "slot": "move2-upgrade",
+          "statDebuff": [ { "stat": "damage dealt to the user (-20%)", "evidence": "For 2.5s opposing Pokémon hit by this move deal 20% less damage to the user." } ] },
+        { "name": "Rousing Symphony", "slot": "unite",
+          "allyBuff": [ { "evidence": "The user vitalizes nearby allies and themself, increasing their damage by 15% for 6s." } ] }
+      ]
+    },
+    {
+      "id": "quaquaval",
+      "moves": [
+        { "name": "Moxie", "slot": "passive",
+          "mobility": [ { "kind": "speed_buff", "evidence": "Each time Spinning Edge hits opposing Pokémon, the user's movement speed is increased by 15% for 3s" } ] },
+        { "name": "Attack", "slot": "basic",
+          "shield": [ { "target": "self", "evidence": "If Liquidation was used preceding Spinning Edge, then it will grant a shield on use." } ] },
+        { "name": "Pound", "slot": "move1",
+          "slow": [ { "percent": 30, "seconds": 2, "evidence": "dealing damage and slowing opposing Pokémon by 30% for 2s" } ] },
+        { "name": "Low Sweep", "slot": "move1-upgrade",
+          "slow": [ { "percent": 60, "seconds": 1, "evidence": "slowing opposing Pokémon by 60% for 1s, decaying by 15% every 0.25s" } ],
+          "mobility": [ { "kind": "dash", "evidence": "The third kick can be aimed, launching the user in that direction before unleashing the kick." } ] },
+        { "name": "Wing Attack", "slot": "move2",
+          "mobility": [ { "kind": "dash", "evidence": "The user lunges in the designated direction dealing damage" } ],
+          "shield": [ { "target": "self", "evidence": "gaining a shield for 3s on hit" } ] },
+        { "name": "Liquidation", "slot": "move2-upgrade",
+          "statDebuff": [ { "stat": "Defense", "evidence": "lowering the defense of opposing Pokémon by 30% for 3s" } ],
+          "mobility": [ { "kind": "dash", "evidence": "The user charges in the designated direction, dealing damage, lowering the defense" } ],
+          "heal": [ { "target": "self", "evidence": "and restoring the user's HP" } ] },
+        { "name": "Carnival Splash", "slot": "unite",
+          "hardCC": [
+            { "kind": "pull", "seconds": null, "delivery": "area", "evidence": "The third hit will pull in opposing Pokémon towards the user" },
+            { "kind": "stun", "seconds": 1, "delivery": "area", "evidence": "pull in opposing Pokémon towards the user, stunning them for 1s" }
+          ],
+          "unstoppable": [ { "target": "self", "evidence": "The user becomes Unstoppable while dancing in place" } ],
+          "shield": [ { "target": "self", "evidence": "gaining a shield and dealing damage to opposing Pokémon up to 3 times" } ] }
+      ]
+    },
+    {
+      "id": "yveltal",
+      "moves": [
+        { "name": "Dark Aura", "slot": "passive",
+          "execute": [ { "evidence": "if that Pokémon has 5 marks of destruction and is below 10% Max HP, Yveltal will additionally deal 40% of that Pokémon's Max HP as true damage" } ],
+          "heal": [ { "target": "self", "evidence": "Pokémon KO'd by this damage will heal Yveltal" } ],
+          "shield": [ { "target": "self", "evidence": "any healing exceeding the user's Max HP will be converted into a shield for 3s" } ] },
+        { "name": "Oblivion Wing", "slot": "move1-upgrade",
+          "heal": [ { "target": "self", "evidence": "dealing damage and healing the user for 21% of the damage dealt" } ],
+          "shield": [ { "target": "self", "evidence": "Any leftover healing from the move that exceeds the user's max HP is converted into a shield at a 50% conversion" } ] },
+        { "name": "Lash Out", "slot": "move2",
+          "hardCC": [ { "kind": "stun", "seconds": 0.6, "delivery": "conditional", "evidence": "The third hit deals increased damage and stuns opposing Pokémon for 0.6s." } ] },
+        { "name": "Dark Pulse", "slot": "move2-upgrade",
+          "hardCC": [ { "kind": "stun", "seconds": 0.6, "delivery": "skillshot", "evidence": "The explosion deals damage and stuns an opposing Pokémon for 0.6s" } ],
+          "slow": [ { "percent": 30, "seconds": 2, "evidence": "Damage from the lingering zone slows opposing Pokémon by 30% for 2s." } ] },
+        { "name": "Lumiere of Demise", "slot": "unite",
+          "unstoppable": [ { "target": "self", "evidence": "The user becomes Hindrance Resistant, and begins channeling a violent beam" } ] }
+      ]
+    },
+    {
+      "id": "palkia",
+      "moves": [
+        { "name": "Pressure", "slot": "passive",
+          "heal": [ { "target": "self", "evidence": "inflicting additional damage and healing the user per pressure stack" } ] },
+        { "name": "Attack", "slot": "basic",
+          "hardCC": [ { "kind": "stun", "seconds": 1, "delivery": "targeted", "evidence": "Becomes a boosted attack after 9s pass, dealing increased damage and stunning Pokémon on the opposing team for 1s." } ],
+          "wildBonus": [ { "evidence": "instead basic attack damage is increased by 10% when the boosted attack is available" } ] },
+        { "name": "Aqua Ring", "slot": "move1",
+          "heal": [ { "target": "self", "evidence": "activating a healing effect if the move hits" } ] },
+        { "name": "Aura Sphere", "slot": "move1-upgrade",
+          "slow": [ { "percent": 60, "seconds": 4, "evidence": "Applies a 60% slow for 4s to opposing Pokémon hit, decaying by 15% every 0.5s to a minimum of 15%." } ],
+          "heal": [ { "target": "self", "evidence": "additional damage is dealt, the user is healed, and the mark is consumed" } ] },
+        { "name": "Slash", "slot": "move2",
+          "mobility": [ { "kind": "dash", "evidence": "The user charges towards the designated area, dealing damage" } ] },
+        { "name": "Dragon Claw", "slot": "move2-upgrade",
+          "mobility": [ { "kind": "teleport", "evidence": "The user teleports to the designated area before slashing" } ] },
+        { "name": "Multi Dimensional Rend", "slot": "unite",
+          "mobility": [
+            { "kind": "speed_buff", "evidence": "able to travel freely for up to 2s with 80% increased movement speed" },
+            { "kind": "teleport", "evidence": "the user reappears in the designated area" }
+          ],
+          "untargetable": [ { "kind": "invincible", "evidence": "The user becomes Invincible for up to 3s and disappears into a spacial rift" } ] }
+      ]
+    },
+    {
+      "id": "reshiram",
+      "moves": [
+        { "name": "Dragon Breath", "slot": "move1",
+          "slow": [ { "percent": 15, "seconds": 2, "evidence": "paralyzing opposing Pokémon for 2s. This paralysis lowers movement speed by 15% and attack speed by a flat 15%." } ],
+          "statDebuff": [ { "stat": "attack speed", "evidence": "This paralysis lowers movement speed by 15% and attack speed by a flat 15%." } ] },
+        { "name": "Blue Flare", "slot": "move1-upgrade",
+          "slow": [ { "percent": 30, "seconds": 4, "evidence": "burning targets hit for 4s, lowering their movement speed by 30% and attack speed by a flat 30%" } ],
+          "statDebuff": [ { "stat": "attack speed", "evidence": "burning targets hit for 4s, lowering their movement speed by 30% and attack speed by a flat 30%" } ] },
+        { "name": "Tailwind", "slot": "move2",
+          "mobility": [ { "kind": "dash", "evidence": "The user dashes in the designated direction." } ] },
+        { "name": "Dragon Dance", "slot": "move2-upgrade",
+          "mobility": [ { "kind": "dash", "evidence": "The user gains a shield for 6s and dashes in the designated direction" } ],
+          "shield": [ { "target": "self", "evidence": "The user gains a shield for 6s and dashes in the designated direction" } ] },
+        { "name": "Flames That Bring Lightning", "slot": "unite",
+          "hardCC": [ { "kind": "stun", "seconds": 0.9, "delivery": "conditional", "evidence": "Every third use of this move will empower it, launching a more explosive flame that also stuns targets for 0.9s" } ] }
+      ]
+    },
+    {
+      "id": "solgaleo",
+      "moves": [
+        { "name": "Teleport", "slot": "move1",
+          "mobility": [ { "kind": "teleport", "evidence": "The user instantly teleports to the designated location" } ] },
+        { "name": "Iron Head", "slot": "move1-upgrade",
+          "hardCC": [
+            { "kind": "shove", "seconds": 0.5, "delivery": "skillshot", "evidence": "dealing damage and shoving opposing Pokémon for 0.5s" },
+            { "kind": "stun", "seconds": 0.8, "plusSeconds": 1, "delivery": "conditional", "evidence": "an opposing Pokémon hit by the attack is barraged with 4 attacks, each stunning for 0.2s for up to a 0.8s duration" }
+          ],
+          "mobility": [
+            { "kind": "dash", "evidence": "The user charges in the designated direction, dealing damage and shoving opposing Pokémon for 0.5s." },
+            { "kind": "leap", "evidence": "When recast; the user leaps forward" }
+          ],
+          "heal": [ { "target": "self", "evidence": "restoring the user's health by 40% of the damage dealt" } ] },
+        { "name": "Psyshock", "slot": "move2-upgrade",
+          "hardCC": [ { "kind": "throw", "seconds": 0.55, "delivery": "area", "evidence": "opposing Pokémon are thrown for 0.3/0.4/0.45/0.55s based on the charge level" } ],
+          "slow": [ { "percent": 40, "seconds": 3, "evidence": "dealing damage twice, applying a 40% slow for 3s, and healing the user" } ],
+          "mobility": [ { "kind": "speed_buff", "evidence": "the user's movement speed is increased by 18%, further increasing by 18% every 0.5s to a max of 108%" } ],
+          "unstoppable": [ { "target": "self", "evidence": "granting 30% damage reduction and becoming Hindrance Resistant for the first 2s" } ],
+          "heal": [ { "target": "self", "evidence": "applying a 40% slow for 3s, and healing the user" } ] },
+        { "name": "Shining Meteor Crush", "slot": "unite",
+          "mobility": [ { "kind": "dash", "evidence": "before charging towards the designated Pokémon and dealing damage in the area" } ],
+          "unstoppable": [ { "target": "self", "evidence": "Solgaleo becomes Unstoppable and unleashes immense power" } ] }
+      ]
+    },
+    {
+      "id": "morpeko",
+      "moves": [
+        { "name": "Hunger Switch", "slot": "passive",
+          "mobility": [ { "kind": "speed_buff", "evidence": "While in Hangry mode, the user gains 20% movement speed" } ],
+          "heal": [ { "target": "self", "evidence": "the cooldowns of Thundershock and Spark are reset, and the user restores some health" } ] },
+        { "name": "Attack", "slot": "basic",
+          "mobility": [ { "kind": "speed_buff", "evidence": "increasing the user's movement speed by 50% for 2s, decaying by 10% every 0.5s, when it lands" } ] },
+        { "name": "Thunder Shock", "slot": "move1",
+          "slow": [ { "percent": 30, "seconds": 1, "evidence": "paralyzing opponents for 1s. This paralysis lowers movement speed by 30% and attack speed by a flat 10%." } ],
+          "statDebuff": [ { "stat": "attack speed", "evidence": "paralyzing opponents for 1s. This paralysis lowers movement speed by 30% and attack speed by a flat 10%." } ] },
+        { "name": "Spark", "slot": "move1-upgrade",
+          "slow": [ { "percent": 30, "seconds": 4, "evidence": "paralyzing opponents for 4s. This paralysis lowers movement speed by 30% and attack speed by a flat 10%." } ],
+          "statDebuff": [ { "stat": "attack speed", "evidence": "paralyzing opponents for 4s. This paralysis lowers movement speed by 30% and attack speed by a flat 10%." } ],
+          "mobility": [ { "kind": "dash", "evidence": "When recast the user charges towards the marked Pokémon" } ],
+          "shield": [ { "target": "self", "evidence": "When the recast is used, the user gains a shield for 6s." } ] },
+        { "name": "Power Trip", "slot": "move2",
+          "mobility": [ { "kind": "dash", "evidence": "The user charges in the designated direction, dealing damage and readying a boosted attack." } ] },
+        { "name": "Assurance", "slot": "move2-upgrade",
+          "mobility": [ { "kind": "dash", "evidence": "The user charges in the designated direction, dealing damage. Additional damage is dealt if the target was paralyzed by the user." } ] },
+        { "name": "Hungry Supercharge Wheel", "slot": "unite",
+          "hardCC": [ { "kind": "stun", "seconds": 1, "delivery": "skillshot", "evidence": "dealing damage and stunning opposing Pokémon for 1s" } ],
+          "slow": [ { "percent": 30, "seconds": 4, "evidence": "the move also paralyzes opposing Pokémon hit for 4s. This paralysis lowers movement speed by 30% and attack speed by 10%." } ],
+          "statDebuff": [ { "stat": "attack speed", "evidence": "the move also paralyzes opposing Pokémon hit for 4s. This paralysis lowers movement speed by 30% and attack speed by 10%." } ],
+          "mobility": [ { "kind": "dash", "evidence": "attacks by charging with an electric wheel in the designated direction" } ],
+          "unstoppable": [ { "target": "self", "evidence": "The user becomes unstoppable and attacks by charging with an electric wheel" } ] }
+      ]
+    },
+    {
+      "id": "toxtricity",
+      "moves": [
+        { "name": "Punk Rock", "slot": "passive",
+          "heal": [ { "target": "self", "evidence": "Restore a small amount of health when auto attacking a target who has been slowed." } ] },
+        { "name": "Attack", "slot": "basic",
+          "slow": [ { "percent": 25, "seconds": 1, "evidence": "Becomes a boosted attack every third attack slowing the target by 25% for 1s, and restoring some health." } ],
+          "heal": [ { "target": "self", "evidence": "slowing the target by 25% for 1s, and restoring some health" } ] },
+        { "name": "Charge", "slot": "move1",
+          "slow": [ { "percent": 20, "seconds": 2, "evidence": "the next auto attack deals additional damage, and slows the target 20% for 2s" } ],
+          "mobility": [ { "kind": "speed_buff", "evidence": "The user charges up, increasing movement speed by 50% for 2s" } ] },
+        { "name": "Shift Gear", "slot": "move1-upgrade",
+          "mobility": [ { "kind": "speed_buff", "evidence": "Electric Timbre: Increases movement speed by 60% for 3s" } ] },
+        { "name": "Growl", "slot": "move2",
+          "slow": [ { "percent": 20, "seconds": 2, "evidence": "dealing damage and slowing them down by 20% for 2s" } ] },
+        { "name": "Overdrive", "slot": "move2-upgrade",
+          "hardCC": [ { "kind": "stun", "seconds": 0.5, "delivery": "conditional", "evidence": "When this move hits electrified targets they are stunned for 0.5s" } ] },
+        { "name": "Venom Distortion", "slot": "unite",
+          "slow": [ { "percent": 25, "seconds": 1, "evidence": "Electric Timbre: Slows targets by 25% for 1s." } ],
+          "unstoppable": [ { "target": "self", "evidence": "The user becomes hindrance resistant and begins performing for 5s" } ] }
+      ]
+    },
+    {
+      "id": "flareon",
+      "moves": [
+        { "name": "Fire Blast", "slot": "move1-upgrade",
+          "slow": [ { "percent": 25, "seconds": 1.5, "evidence": "Burned Pokémon are slowed by 25% and are inflicted with 30% anti-heal." } ],
+          "antiHeal": [ { "evidence": "Burned Pokémon are slowed by 25% and are inflicted with 30% anti-heal." } ],
+          "unstoppable": [ { "target": "self", "evidence": "The user becomes Unstoppable before leaping up" } ] },
+        { "name": "Tackle", "slot": "move2",
+          "mobility": [ { "kind": "dash", "evidence": "The user charges in the designated direction, dealing damage to opposing Pokémon hit." } ] },
+        { "name": "Flare Blitz", "slot": "move2-upgrade",
+          "hardCC": [ { "kind": "shove", "seconds": 0.27, "delivery": "skillshot", "evidence": "If the user hits an opposing Pokémon, they are shoved for 0.27s" } ],
+          "mobility": [
+            { "kind": "dash", "evidence": "The user charges in the designated direction while cloaked in flames." },
+            { "kind": "leap", "evidence": "the move can be recast, causing the user to backflip away from the pointed direction" }
+          ] },
+        { "name": "Garnet Ignition", "slot": "unite",
+          "slow": [ { "percent": 30, "seconds": 1, "evidence": "Each hit of this move also slows opposing Pokémon by 30% for 1s." } ],
+          "mobility": [ { "kind": "leap", "evidence": "quickly leaps towards the designated area" } ],
+          "unstoppable": [ { "target": "self", "evidence": "The user becomes Unstoppable and quickly leaps towards the designated area" } ] }
+      ]
+    },
+    {
+      "id": "jolteon",
+      "moves": [
+        { "name": "Anticipation", "slot": "passive",
+          "mobility": [ { "kind": "speed_buff", "evidence": "the user will gain 40% movement speed for 5s" } ] },
+        { "name": "Attack", "slot": "basic",
+          "hardCC": [ { "kind": "stun", "seconds": 0.4, "delivery": "conditional", "evidence": "calling down a lightning bolt dealing additional damage and stunning targets for 0.4s" } ],
+          "heal": [ { "target": "self", "evidence": "When the user sends out electricty, the user restores some health" } ] },
+        { "name": "Pin Missile", "slot": "move1-upgrade",
+          "slow": [ { "percent": 30, "seconds": 2, "evidence": "paralyzing targets for 2s. The paralysis lowers movement speed by 30% and attack speed by a flat 10%." } ],
+          "statDebuff": [ { "stat": "attack speed", "evidence": "paralyzing targets for 2s. The paralysis lowers movement speed by 30% and attack speed by a flat 10%." } ] },
+        { "name": "Quick Attack", "slot": "move2",
+          "mobility": [ { "kind": "dash", "evidence": "The user dashes in the designated direction, dealing damage to opposing Pokémon hit." } ] },
+        { "name": "Volt Switch", "slot": "move2-upgrade",
+          "mobility": [ { "kind": "dash", "evidence": "The user dashes towards the designated target, dealing damage along the way." } ] },
+        { "name": "Plasma Quintupulse", "slot": "unite",
+          "slow": [ { "percent": 30, "seconds": 2, "evidence": "Targets in the designated area are paralyzed for 2s, lowering movement speed by 30% and attack speed by a flat 10%." } ],
+          "statDebuff": [ { "stat": "attack speed", "evidence": "Targets in the designated area are paralyzed for 2s, lowering movement speed by 30% and attack speed by a flat 10%." } ],
+          "mobility": [ { "kind": "dash", "evidence": "the user winds up a dash dealing increased damage" } ],
+          "heal": [ { "target": "self", "evidence": "the user triggers the health restoration and lightning bolt caused by the Quick Feet boosted attack" } ],
+          "untargetable": [ { "kind": "invincible", "evidence": "The user is enveloped in electricity, becoming invincible" } ] }
+      ]
+    }
+  ]
+}

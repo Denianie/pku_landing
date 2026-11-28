@@ -374,6 +374,17 @@ const es = {
     sampleSize: '{n} partidas',
     accessed: 'consultado {date}',
   },
+  draft: {
+    nav: 'Draft',
+    navLabel: 'Ir al simulador de draft de torneo',
+    eyebrow: 'Aeos Crown 2027 · Clasificatorios LATAM',
+    title: 'Draft de torneo y counterpicks',
+    lead: 'Simula la fase de elección (1-2-2-2-2-1) y recibe picks, counters y negaciones basados en las mecánicas de cada moveset y en cómo draftean los equipos pro.',
+    open: 'Abrir el simulador',
+    loading: 'Cargando datos de torneo…',
+    loadError: 'No se pudieron cargar los datos del draft.',
+    retry: 'Reintentar',
+  },
   toast: {
     locked: '{name} bloqueado',
     unlocked: '{name} desbloqueado',

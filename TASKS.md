@@ -25,11 +25,24 @@ Actualizado: 27 nov 2026.
 
 ## Pendientes
 
+- [x] **Draft de torneo y counterpicks** (28 nov 2026): sección `#draft` con bans y picks
+      1-2-2-2-2-1, escenarios A y B, respuesta segura, counter directo, negación, combo de doble pick,
+      lectura del pick rival, termómetro, All-Star Draft, objetivos del mapa y revisión post-partida.
+      Kits anotados con citas (1.608 etiquetas verificadas contra el texto fuente, 0 descartadas). Backtest: top 5 del 5.º pick 42,8 %
+      frente a 18,7 % solo por popularidad.
+- [ ] Draft: confirmar en el Discord del torneo qué legendario usa la clasificatoria (la cobertura
+      dice Groudon) y si hay bans globales («por determinar» en start.gg).
+- [ ] Draft: añadir las partidas del Aeos Crown 2027 en cuanto Liquipedia las publique
+      (`npm run update:daily` ya las recoge); el parche Echoes of Aeos aún no tiene partidas pro.
+- [ ] Draft: revisar con jugadores de la escena las reglas de kit (p. ej. el umbral de movilidad
+      3,5) y los casos dudosos de `docs/research/kits/README.md`.
+
 - [x] Optimización del arte en giro (variante de 200 px, celdas ocultas al aterrizar, sombra sin filtro): giros 2–5 con 0–2 frames > 25 ms (antes 1–6).
 - [ ] Primer giro tras cargar: 7–13 frames > 25 ms en la fase de revelado (rasterizado de GPU; causa exacta sin aislar).
 - [ ] **Retirar el arte** si el titular lo solicita (procedimiento en ASSET_LICENSES.md); idealmente, normalizar el tamaño visual por Pokémon (`--art-scale`).
 - [ ] **Revisar nombre y dominio** («UNITE» es parte de una marca registrada) antes de publicar.
-- [ ] Despliegue (requiere autorización y cuenta): ver `docs/DEPLOYMENT.md`.
+- [x] **Despliegue** (27 nov 2026, autorizado por el propietario): VPS propio con nginx, puerto 8080, HTTP (`deploy/nginx/unite-spin.conf`, `scripts/deploy-vps.sh`, `docs/DEPLOYMENT.md` § VPS propio). Comprobado desde fuera: tirada completa en escritorio y móvil, sin errores de consola, gzip y caché correctos.
+- [ ] Dominio + HTTPS para el despliegue (certbot) y recuperar HSTS, `upgrade-insecure-requests` y COOP; compilar con `SITE_URL`.
 - [ ] Pruebas manuales con NVDA / VoiceOver / TalkBack.
 - [ ] Pruebas en móviles físicos de gama media; INP de campo (RUM) si se activa analítica.
 - [ ] Verificación acústica de la sincronía (micrófono + cámara rápida).
@@ -38,7 +51,7 @@ Actualizado: 27 nov 2026.
 - [ ] Proveedor de analítica con consentimiento (la capa de eventos ya está instrumentada).
 - [ ] Nuevos snapshots competitivos cuando se publiquen (UNITE API semanal; Aeos Crown 2027 desde el 5 dic 2026) — ahora automático con `npm run update:daily` una vez programado.
 - [x] **Actualización diaria programada** (26 nov 2026): tarea local de Windows «UNITE Spin - actualizacion diaria», 08:00 cada día (`scripts/daily-update.cmd`, log en `logs/daily-update.log`). Solo actualiza y compila en local.
-- [ ] Publicar los datos diarios en la web: requiere desplegar (y, si se quiere automático, el workflow de GitHub Actions); decisión pendiente del propietario.
+- [ ] Publicar los datos diarios en la web: ya hay despliegue manual (`scripts/deploy-vps.sh`); automatizarlo (p. ej., que la tarea diaria despliegue tras compilar) es decisión del propietario.
 - [ ] Las guías usadas (Game8, GameWith) son anteriores al parche del 12 nov 2026: repetir la investigación de guías cuando se actualicen (`docs/research/playstyle.research.json`).
 - [ ] Revisar a mano los Pokémon con pocas partidas profesionales (Reshiram, Solgaleo, Morpeko, Toxtricity, Flareon, Jolteon): su rol funcional depende del _prior_ (kit + guías).
 

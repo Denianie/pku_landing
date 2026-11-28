@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Settings2, Volume2, VolumeX, Languages, Minimize2 } from 'lucide-react';
+import { Settings2, Volume2, VolumeX, Languages, Minimize2, Swords } from 'lucide-react';
 import { useSettings } from '@/stores/settingsStore';
 import { useUi } from '@/stores/uiStore';
 import { useT, useLocale } from '@/hooks/useT';
@@ -66,6 +66,17 @@ export function Header({
             <Minimize2 size={16} aria-hidden="true" />
             <span className="hidden sm:inline">{t.header.streamerExit}</span>
           </button>
+        )}
+        {!streamer && (
+          <a
+            href="#draft"
+            className="ghost-btn !px-2.5 font-semibold"
+            aria-label={t.draft.navLabel}
+            title={t.draft.navLabel}
+          >
+            <Swords size={18} aria-hidden="true" />
+            <span className="hidden sm:inline">{t.draft.nav}</span>
+          </a>
         )}
         <button
           type="button"
