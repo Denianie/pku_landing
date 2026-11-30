@@ -37,6 +37,10 @@ Actualizado: 27 nov 2026.
       guía de Buzzwole (9), verificados fotograma a fotograma; cámara lenta, repetición y momentos. Texto
       largo plegado. Publicado el 30 nov 2026 (versión `20261130-175923`)
       con la CSP de nginx actualizada (`frame-src`).
+- [x] **Clips que no se abrían** (30 nov 2026): 43 de 119 daban error 150 porque la página se abría por
+      IP. Redirección al nombre del servidor en nginx, reintento automático de los arranques atascados,
+      mensajes según la causa y `npm run check:clips`. Publicado el 30 nov 2026
+      (versión `20261130-211034` y nginx): entrando por la IP, 20 de 20 transmisiones se reproducen.
 - [ ] Clips: más jugadas de top en solitario (las transmisiones casi no lo enfocan) y los 22 Pokémon
       sin clip; revisar los 17 de confianza media; añadir clips del Aeos Crown cuando se juegue.
 - [ ] Equipos: validar con jugadores el ranking de top y las misiones del entrenador.

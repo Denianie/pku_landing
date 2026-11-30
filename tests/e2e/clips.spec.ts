@@ -21,6 +21,10 @@ const PLAYER = `<!doctype html><title>player</title><script>
   setInterval(() => { if (state === 1) t += 0.25 * rate; info(); }, 250);
 </script>`;
 
+/** Embedding refused, and a player that answers but never starts (YouTube's stuck start). */
+const REFUSED = `<script>addEventListener('message', () => parent.postMessage(JSON.stringify({ event: 'onError', info: 150 }), '*'))</script>`;
+const STUCK = `<script>addEventListener('message', () => parent.postMessage(JSON.stringify({ event: 'infoDelivery', info: { playerState: -1 } }), '*'))</script>`;
+
 async function mockYouTube(page: Page, body = PLAYER) {
   const requests: string[] = [];
   await page.route(/youtube|ytimg|googlevideo/, async (route) => {
@@ -126,19 +130,65 @@ test.describe('Tournament clips', () => {
   });
 
   test('explains a blocked video and offers the match on YouTube', async ({ page }) => {
-    await mockYouTube(
-      page,
-      `<script>addEventListener('message', () => parent.postMessage(JSON.stringify({ event: 'onError', info: 150 }), '*'))</script>`,
-    );
+    await mockYouTube(page, REFUSED);
     await openGuide(page);
     const deck = page.locator('.coach-guide .clip-deck').first();
     await deck.locator('.clip-poster').click();
     const alert = deck.locator('.clip-error');
-    await expect(alert).toContainText('no se pudo abrir');
+    await expect(alert).toContainText('no permite ver esta transmisión');
     await expect(alert.locator('a')).toHaveAttribute(
       'href',
       /youtube\.com\/watch\?v=[\w-]{11}&t=\d+s/,
     );
+    await expect(alert.locator('button')).toHaveCount(0);
+  });
+
+  test('says when the numeric address is the problem', async ({ page, baseURL }) => {
+    const origin = 'http://203.0.113.10';
+    await page.route(`${origin}/**`, async (route) => {
+      const url = new URL(route.request().url());
+      await route.fulfill({
+        response: await page.request.get(`${baseURL}${url.pathname}${url.search}`),
+      });
+    });
+    await mockYouTube(page, REFUSED);
+    await page.goto(`${origin}/#equipos`);
+    await expect(page.locator('.teams-lab')).toBeVisible({ timeout: 30_000 });
+    await page.locator('.coach-tab', { hasText: 'Guía de Buzzwole' }).click();
+    const deck = page.locator('.coach-guide .clip-deck').first();
+    await deck.locator('.clip-poster').click();
+    await expect(deck.locator('.clip-error')).toContainText('dirección numérica');
+  });
+
+  test('opens the player again when YouTube gets stuck, and offers to retry', async ({ page }) => {
+    test.setTimeout(90_000);
+    let opened = 0;
+    let plays = (_n: number) => false;
+    await page.route(/youtube|ytimg|googlevideo/, async (route) => {
+      opened++;
+      await route.fulfill({ contentType: 'text/html', body: plays(opened) ? PLAYER : STUCK });
+    });
+    // The second player works: the viewer does nothing.
+    plays = (n) => n === 2;
+    await openGuide(page);
+    const deck = page.locator('.coach-guide .clip-deck').first();
+    await deck.locator('.clip-poster').click();
+    await expect(deck.locator('.clip-status')).toContainText('otra vez', { timeout: 9_000 });
+    await expect(deck.locator('.clip-btn').first()).toHaveText('Pausa', { timeout: 5_000 });
+    expect(opened).toBe(2);
+    await expect(deck.locator('.clip-error')).toHaveCount(0);
+
+    // Never works: three tries, then a button that starts over.
+    opened = 0;
+    plays = () => false;
+    await deck.locator('.clip-item').nth(2).click();
+    const alert = deck.locator('.clip-error');
+    await expect(alert).toContainText('no respondió', { timeout: 40_000 });
+    expect(opened).toBe(3);
+    plays = () => true;
+    await alert.locator('button').click();
+    await expect(deck.locator('.clip-btn').first()).toHaveText('Pausa');
+    await expect(page.locator('iframe')).toHaveCount(1);
   });
 
   test('no horizontal scroll with a clip open (320 → 1440 px)', async ({ page }) => {

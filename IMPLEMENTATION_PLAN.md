@@ -43,6 +43,19 @@
 - **Datos diarios**: `npm run update:daily` + workflow; activar la programación requiere
   autorización del propietario (publica si hay un host conectado).
 
+## Decisión 2026-11-30 — clips que mandaban a YouTube
+
+- **Síntoma**: en el sitio publicado, algunas jugadas decían «ve a YouTube».
+- **Causa 1 (43 de 119 clips, 13 de 20 transmisiones)**: YouTube responde 150 a esos videos si la página
+  se abre por IP. Ni HTTPS, ni el puerto, ni el parámetro `origin`, ni `youtube.com` lo cambian; con un
+  nombre, los 20 se abren. La verificación anterior (20/20) se hizo en `localhost` y no lo vio.
+- **Causa 2 (uno de cada ocho arranques: 12 de 92 en un Chrome sin ventana)**: el reproductor se queda esperando datos que no llegan.
+- **Decisión**: nginx envía las visitas por IP al nombre del servidor (lo da el proveedor, sin coste ni
+  cuenta; un dominio propio lo sustituirá); el reproductor se recrea solo hasta tres veces; el error dice
+  la causa; `check:clips` reproduce desde la dirección publicada.
+- **Descartado**: un reproductor intermedio en otra dirección (esconde el problema) y mover lo guardado en
+  el navegador de una dirección a otra (abre una vía para escribir datos ajenos con un enlace).
+
 ## Decisión 2026-11-30 — jugadas de torneo en video
 
 - **Petición**: añadir el clip o la parte del video donde se ve la jugada, «porque un video transmite más

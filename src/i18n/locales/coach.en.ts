@@ -273,7 +273,15 @@ const coachEn: CoachMessages = {
     speed: 'Speed',
     goTo: 'Go to {t}: {what}',
     loading: 'Opening the video…',
-    error: 'The video could not be opened here.',
+    retrying: 'YouTube is slow. Opening it again…',
+    retry: 'Try again',
+    errors: {
+      address:
+        'YouTube does not show this broadcast when the page is opened by a numeric address. Open it by its domain name and it will play here.',
+      blocked: 'YouTube does not allow this broadcast inside this page.',
+      gone: 'This video is no longer on YouTube.',
+      stuck: 'YouTube did not answer. Try again; if you see a button inside the video, press it.',
+    },
     watch: 'Watch play',
     hide: 'Hide play',
     privacy: 'Playing connects your browser to YouTube. Nothing from YouTube loads before that.',

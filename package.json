@@ -32,6 +32,7 @@
     "build:model": "tsx --tsconfig tsconfig.node.json scripts/build-competitive-model.ts",
     "build:draft": "tsx --tsconfig tsconfig.node.json scripts/build-draft-data.ts",
     "build:clips": "tsx --tsconfig tsconfig.node.json scripts/build-clips.ts",
+    "check:clips": "tsx --tsconfig tsconfig.node.json scripts/check-clip-playback.ts",
     "update:daily": "tsx --tsconfig tsconfig.node.json scripts/update-daily.ts"
   },
   "dependencies": {

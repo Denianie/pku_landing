@@ -20,9 +20,23 @@ npm run preview                                    # verificación local en :417
 - **Servidor**: Ubuntu 24.04 con nginx 1.24. En el puerto 80 ya hay otro sitio (un Next.js en
   :3000), así que UNITE Spin se sirve **en el puerto 8080** con su propio sitio de nginx y no lo
   toca.
-- **Al cambiar cabeceras** (por ejemplo la CSP): `scripts/deploy-vps.sh` solo publica `dist/`. Hay que
-  copiar también `deploy/nginx/unite-spin.conf`, validar con `nginx -t` y recargar nginx. Los clips de
-  torneo necesitan `frame-src https://www.youtube-nocookie.com`; sin eso el video no se abre.
+- **Dirección con nombre, no con números**: YouTube rechaza (error 150) muchas transmisiones si la
+  página se abre por IP. Medido el 30 nov 2026 en el sitio publicado: 7 de 20 se reproducen por IP y 20
+  de 20 con el nombre del servidor, en el mismo puerto y sin HTTPS. nginx envía a quien llega por IP a
+  `PUBLIC_ORIGIN` (302). El nombre y la IP no se guardan en el repositorio. Lo guardado en el navegador
+  (favoritos, historial, ajustes) va por dirección: no pasa de la IP al nombre.
+- **Al cambiar cabeceras o la redirección**: `scripts/deploy-vps.sh` solo publica `dist/`. La
+  configuración se instala aparte (copia de seguridad, `nginx -t` y vuelta atrás si falla):
+
+  ```bash
+  DEPLOY_HOST=root@<servidor> PUBLIC_ORIGIN=http://<nombre>:8080 bash scripts/deploy-nginx.sh
+  ```
+
+  Los clips de torneo necesitan `frame-src https://www.youtube-nocookie.com`; sin eso el video no se abre.
+
+- **Después de publicar**, reproducir los clips desde la dirección real (localhost no sirve de prueba,
+  porque YouTube decide según la dirección): `npm run check:clips -- --origin http://<nombre>:8080`
+  (`--all` para los 119).
 - **Configuración**: `deploy/nginx/unite-spin.conf`, instalada en
   `/etc/nginx/sites-available/unite-spin.conf` con enlace en `sites-enabled`. Incluye:
   - caché `immutable` para `/assets/`, 7 días para `/pokemon/` e `/icons/`, `no-cache` para

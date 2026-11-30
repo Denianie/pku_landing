@@ -287,7 +287,15 @@ const coachEs = {
     speed: 'Velocidad',
     goTo: 'Ir a {t}: {what}',
     loading: 'Abriendo el video…',
-    error: 'El video no se pudo abrir aquí.',
+    retrying: 'YouTube tarda. Abriéndolo otra vez…',
+    retry: 'Reintentar',
+    errors: {
+      address:
+        'YouTube no muestra esta transmisión si la página se abre con una dirección numérica. Ábrela con su nombre de dominio y se verá aquí.',
+      blocked: 'YouTube no permite ver esta transmisión dentro de esta página.',
+      gone: 'Este video ya no está en YouTube.',
+      stuck: 'YouTube no respondió. Reintenta; si ves un botón dentro del video, púlsalo.',
+    },
     watch: 'Ver jugada',
     hide: 'Ocultar jugada',
     privacy:

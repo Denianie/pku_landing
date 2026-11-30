@@ -39,6 +39,10 @@ YouTube (`youtube-nocookie.com`), y solo cuando alguien pulsa reproducir.
 - **Incrustación**: el oEmbed de YouTube confirma que el video sigue público e incrustable. Corre también
   en `update:daily`; si un video desaparece, sus clips salen solos.
 
+- **Reproducción real**: el oEmbed no sabe desde dónde se abre la página, y YouTube rechaza muchas
+  transmisiones en direcciones numéricas. `npm run check:clips -- --origin <dirección publicada>` las
+  reproduce como un visitante. Hay que correrlo al publicar o al añadir videos.
+
 ## Límites conocidos
 
 - Todas las partidas son anteriores al parche del 12 nov 2026 (Echoes of Aeos). La página lo avisa.

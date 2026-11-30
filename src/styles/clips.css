@@ -203,11 +203,18 @@
   pointer-events: none;
 }
 .clip-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
   padding: 10px 12px;
   border-radius: 10px;
   font-size: 14px;
   color: #fde68a;
   background: rgb(180 83 9 / 0.25);
+}
+.clip-error p {
+  flex: 1 1 100%;
 }
 .clip-error a,
 .clip-credit a {

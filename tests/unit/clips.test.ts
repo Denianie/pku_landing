@@ -3,7 +3,7 @@ import raw from '@/data/clips.json';
 import catalogRaw from '@/data/pokemon.json';
 import coachEs from '@/i18n/locales/coach.es';
 import coachEn from '@/i18n/locales/coach.en';
-import { boundary, embedUrl } from '@/components/clips/useYouTubeClip';
+import { boundary, embedUrl, errorReason, isIpHost } from '@/components/clips/useYouTubeClip';
 import { clipOfMission, clipsOf, clipsOfTopic, clock, youtubeUrl } from '@/features/clips/select';
 import {
   CLIP_EVENTS,
@@ -170,5 +170,22 @@ describe('player', () => {
     expect(u.searchParams.get('start')).toBe('100');
     expect(u.searchParams.get('mute')).toBe('1');
     expect(u.searchParams.get('origin')).toBe('http://localhost:8080');
+  });
+
+  it('tells a page opened by number from a broadcast that refuses to be embedded', () => {
+    for (const ip of ['203.0.113.10', '127.0.0.1', '[2001:db8::1]'])
+      expect(isIpHost(ip), ip).toBe(true);
+    for (const name of [
+      'localhost',
+      'vps203.example.net',
+      '203-0-113-10.example.net',
+      '1.2.3.4.example',
+    ])
+      expect(isIpHost(name), name).toBe(false);
+    expect(errorReason(150, '203.0.113.10')).toBe('address');
+    expect(errorReason(101, 'unite.example.com')).toBe('blocked');
+    expect(errorReason(100, '203.0.113.10')).toBe('gone');
+    // Anything else may be temporary: the player is opened again.
+    expect(errorReason(5, 'unite.example.com')).toBe('stuck');
   });
 });

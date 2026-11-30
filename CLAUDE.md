@@ -44,6 +44,7 @@ npm run optimize:assets
 npm run update:daily   # Liquipedia + unite-db + UNITE API → history → model → draft → clips → validate → tests
 npm run build:draft    # draft priors/synergies/kits → src/data/draft-data.json + draft-model-report.md
 npm run build:clips    # tournament clips → src/data/clips.json + clips-report.md (checks every embed)
+npm run check:clips -- --origin http://<name>:8080   # plays them from the published address (--all)
 npm run fetch:tournaments | build:tournaments | fetch:unitedb | fetch:ranked | build:model
 ```
 
@@ -130,7 +131,10 @@ Playwright uses the installed Google Chrome (`channel: 'chrome'`); run `npm run 
 - Deployed (2026-11-27) to the owner's VPS: nginx, **port 8080, plain HTTP** (port 80 belongs to
   another site of theirs — never touch it). Redeploy: `npm run build` then
   `DEPLOY_HOST=root@<server> bash scripts/deploy-vps.sh` (SSH key `~/.ssh/id_ed25519_unitespin`,
-  never passwords). Config: `deploy/nginx/unite-spin.conf`; details in `docs/DEPLOYMENT.md`.
+  never passwords). Config: `deploy/nginx/unite-spin.conf`, installed with `scripts/deploy-nginx.sh`;
+  details in `docs/DEPLOYMENT.md`. YouTube refuses many clips (error 150) on a bare IP address and plays
+  them on a name: verify clips from the published address, never from localhost. Keep the server's IP
+  and name out of the repository.
 - Aeos Crown 2027 (last UNITE championship): LATAM qualifiers online Dec 5–6 and 12–13, 2026.
   LATAM South: Dec 5 Draft Pick with 3 bans per team, Bo3; Dec 12–13 All-Star Draft ("Modo Veto
   con Descarte": each game's 10 Pokémon locked for both teams for the rest of the series). Theia Sky

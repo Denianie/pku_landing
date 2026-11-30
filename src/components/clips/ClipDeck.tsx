@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ExternalLink, Pause, Play, Repeat } from 'lucide-react';
+import { ExternalLink, Pause, Play, Repeat, RotateCcw } from 'lucide-react';
 import type { Clip } from '@/features/clips/types';
 import { clock, youtubeUrl } from '@/features/clips/select';
 import { clips as clipData } from '@/components/clips/data';
@@ -183,6 +183,7 @@ function Playing({ clip, title }: { clip: Clip; title: string }) {
     <>
       <div className="clip-frame">
         <iframe
+          key={p.frameKey}
           ref={frame}
           src={src}
           title={title}
@@ -192,17 +193,25 @@ function Playing({ clip, title }: { clip: Clip; title: string }) {
         />
         {p.state === 'loading' && (
           <p className="clip-status" role="status">
-            {c.loading}
+            {p.retrying ? c.retrying : c.loading}
           </p>
         )}
       </div>
       {p.state === 'error' ? (
-        <p className="clip-error" role="alert">
-          {c.error}{' '}
-          <a href={youtubeUrl(clip)} target="_blank" rel="noopener noreferrer">
-            {c.full}
-          </a>
-        </p>
+        <div className="clip-error" role="alert">
+          <p>{c.errors[p.error]}</p>
+          {p.error === 'stuck' && (
+            <button type="button" className="clip-btn" onClick={p.retry}>
+              <RotateCcw size={16} aria-hidden="true" />
+              {c.retry}
+            </button>
+          )}
+          {p.error !== 'gone' && (
+            <a href={youtubeUrl(clip)} target="_blank" rel="noopener noreferrer">
+              {c.full}
+            </a>
+          )}
+        </div>
       ) : (
         <>
           <div className="clip-progress" aria-hidden="true">

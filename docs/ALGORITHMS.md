@@ -278,3 +278,9 @@ nothing is downloaded or re-hosted.
   that), then a `youtube-nocookie.com` frame driven with the player's postMessage protocol, without
   loading any third-party script. It keeps playback inside the stretch (loop or stop), with 0.25× / 0.5×
   speed and jumps to each described moment. Only one clip plays at a time.
+- **Starting**: about one start in eight gets stuck on YouTube's side (12 of 92 in a windowless Chrome; the player
+  polls for media that never comes, for over a minute). A new player fixes it, so a try that has not
+  started in 6 s is opened again (then 8 s and 10 s); after three tries the page offers to retry. In the
+  six stalls studied, the first new player started five and the second the other one.
+- **Refusals**: the error says what happened: the page's address is numeric (YouTube refuses many
+  broadcasts there, error 150), the broadcast cannot be embedded, or the video is gone.
