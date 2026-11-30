@@ -44,10 +44,11 @@ export const BANS_PER_TEAM = 3;
 export const PICK_ORDER = [0, 1, 1, 0, 0, 1, 1, 0, 0, 1] as const;
 
 export const WEIGHTS = {
+  // Chosen on the validation window 2025-09 → 2026-02 only (scripts/tune-draft-weights.ts).
   role: 2,
-  syn: 0.75,
+  syn: 1,
   answer: 0.75,
-  kit: 0.9,
+  kit: 0.3,
   /** Multiplier on the pick prior after the latest balance patch. */
   buff: 1.15,
   nerf: 0.87,
@@ -55,6 +56,8 @@ export const WEIGHTS = {
   /** Weight of "contested" (ban rate) on the first pick, fading over the first five picks. */
   contest: 1,
 } as const;
+/** Kit weight inside the "direct counter" card. */
+const COUNTER_KIT = 0.9;
 /** Contest weight by overall pick number (1-based): blind/early picks secure contested Pokémon. */
 const CONTEST_BY_PICK = [1, 0.6, 0.6, 0.3, 0.3, 0, 0, 0, 0, 0];
 
@@ -205,7 +208,7 @@ export function setOf(id: string, data: DraftData, state?: DraftState): Resolved
 const dashes = (s: ResolvedSet | null) =>
   s ? s.tags.mobility.filter((m) => m.kind !== 'speed_buff').length : 0;
 
-/** Lockdown that does not depend on aiming: targeted CC, binds and traps. */
+/** Lockdown that does not depend on aiming: targeted CC only (it locks on to an enemy). */
 const reliableLock = (s: ResolvedSet | null): HardCcFact | null =>
   s?.tags.hardCC.find(
     (c) =>
@@ -213,8 +216,19 @@ const reliableLock = (s: ResolvedSet | null): HardCcFact | null =>
       c.slot !== 'unite' &&
       c.slot !== 'move1' &&
       c.slot !== 'move2' &&
-      (c.delivery === 'targeted' || c.kind === 'bind' || c.kind === 'trap') &&
+      c.delivery === 'targeted' &&
       (c.seconds ?? 0.5) >= 0.5,
+  ) ?? null;
+
+/** Strong hold that has to land: binds, traps, sleeps, freezes or ≥ 1 s CC, not targeted. */
+const aimedLock = (s: ResolvedSet | null): HardCcFact | null =>
+  s?.tags.hardCC.find(
+    (c) =>
+      c.slot !== 'unite' &&
+      c.slot !== 'move1' &&
+      c.slot !== 'move2' &&
+      c.delivery !== 'targeted' &&
+      (['bind', 'trap', 'sleep', 'freeze'].includes(c.kind) || (c.seconds ?? 0) >= 1),
   ) ?? null;
 
 const isMobile = (p: DraftPokemon, s: ResolvedSet | null) =>
@@ -231,7 +245,15 @@ const lateScaler = (p: DraftPokemon) =>
 const earlyBully = (p: DraftPokemon) => p.earlyGame === 'strong' && (p.spikeLevel ?? 9) <= 5;
 
 export type KitRule =
-  'lockdown' | 'antiHeal' | 'dive' | 'unstoppable' | 'poke' | 'laneBully' | 'peel' | 'cleanse';
+  | 'lockdown'
+  | 'aimedLock'
+  | 'antiHeal'
+  | 'dive'
+  | 'unstoppable'
+  | 'poke'
+  | 'laneBully'
+  | 'peel'
+  | 'cleanse';
 
 export interface KitReason {
   rule: KitRule;
@@ -258,6 +280,7 @@ export function kitCounter(
   if (!p) return { value: 0, reasons: [] };
   const reasons: KitReason[] = [];
   const lock = reliableLock(s);
+  const aimed = lock ? null : aimedLock(s);
   const anti = s?.tags.antiHeal[0];
   const unst = s?.tags.unstoppable.find((u) => u.slot !== 'unite' && u.target === 'self');
   const peel =
@@ -277,6 +300,16 @@ export function kitCounter(
         evidence: lock.evidence,
         seconds: lock.seconds,
         kind: lock.kind,
+      });
+    else if (aimed && isMobile(q, t))
+      reasons.push({
+        rule: 'aimedLock',
+        vs: e,
+        value: 0.3,
+        move: aimed.move,
+        evidence: aimed.evidence,
+        seconds: aimed.seconds,
+        kind: aimed.kind,
       });
     if (anti && (healsAllies(t) || sustainsSelf(t)))
       reasons.push({
@@ -509,7 +542,14 @@ export function recommend(state: DraftState, data: DraftData, side?: Side): Reco
   if (enemyPicks.length) {
     const c = pool
       .filter((x) => !taken.has(x.id))
-      .map((x) => ({ x, v: x.parts.kit + x.parts.answer + 0.35 * (x.parts.prior + x.parts.role) }))
+      // The direct counter is the mechanics-first card: the kit counts in full there.
+      .map((x) => ({
+        x,
+        v:
+          x.parts.kit * (COUNTER_KIT / WEIGHTS.kit) +
+          x.parts.answer +
+          0.35 * (x.parts.prior + x.parts.role),
+      }))
       .sort((a, b) => b.v - a.v)[0];
     push('counter', c?.x);
   } else {

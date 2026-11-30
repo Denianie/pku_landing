@@ -185,13 +185,13 @@ both teams for the rest of the series.
 | prior     | Liquipedia picks, half-life 240 d, tier weights 1 / 0.85 / 0.7 | ln(pick share among post-release pro teams, shrunk with 20 pseudo team-games towards 5/102); ×1.15 buffed / ×0.87 nerfed in the latest patch |
 | contest   | Liquipedia ban rate                                            | (1, .6, .6, .3, .3, 0…)[pick number] · ln(1 + 3·ban rate): early picks secure contested Pokémon                                              |
 | role      | competitive model (functional roles)                           | 2 · ln(membership in the best still-open role); × 0.35 for a second jungler                                                                  |
-| syn       | same-team lift, stratified by half-year, smoothed (K = 3)      | 0.75 · Σ ln lift(ally, candidate)                                                                                                            |
+| syn       | same-team lift, stratified by half-year, smoothed (K = 3)      | 1 · Σ ln lift(ally, candidate)                                                                                                               |
 | answer    | opposite-team lift ("pros field B against A")                  | 0.75 · Σ ln lift(enemy → candidate)                                                                                                          |
 | kit       | unite-db move text, annotated with quotes                      | 0.9 · Σ rule values (below)                                                                                                                  |
 | objective | thermometer axes of the chosen moveset                         | 0.15 · mean of the axes the 2:00 legendary rewards                                                                                           |
 
 Kit rules (candidate vs each opposing pick; the move and its unite-db sentence travel with the
-reason): reliable lockdown (targeted, bind or trap ≥ 0.5 s from an upgrade) vs a mobile pick;
+reason): reliable lockdown (**targeted** CC ≥ 0.5 s from an upgrade) vs a mobile pick, and a weaker rule for strong holds that must be aimed (binds, traps, sleeps, freezes or ≥ 1 s CC);
 anti-heal vs ally/self healing; dive (mobility + offense ≥ 3.5) vs an immobile ranged carry;
 self-unstoppable vs a high-CC kit; ranged poke vs an immobile melee; early-strong vs a late scaler
 (lane denial); ally shields/heals vs a mobile burst threat; ally cleanse vs heavy CC.
@@ -212,7 +212,51 @@ delivery weight × cooldown factor + slows), mobility (official mobility + dashe
 (offense + execute/wild bonus + jungle membership). A full team is read as a percentile of pro
 teams since June 2025.
 
-**Validation** (train < 2026-03-01, 382 test games): the engine ranks a pro team's hidden 5th pick
-in its top 5 42.8 % of the time vs 18.7 % for popularity alone. Matchup win rates reach 49 %
-winner accuracy (chance), so they are not used. The kit rules can't be tested against results with
-public data.
+**Validation.** Roles are re-learned from the training games only (`learnRoles`), and the weights were
+chosen on an earlier validation window (2025-09 → 2026-02, `scripts/tune-draft-weights.ts`), never on
+the test window (≥ 2026-03-01, 382 games). On the test the engine ranks a pro team's hidden 5th pick
+in its top 5 **42.8 %** of the time vs 18.7 % for popularity alone. Predicting the opponent's answer
+barely beats popularity (17.6 % vs 16.4 % per pick): the UI presents it as possibilities. Matchup win
+rates reach 49 % winner accuracy (chance), so they are not used. The kit rules can't be tested against
+results with public data. An early version of this section reported 42.8 % with roles learned from all
+games (a leak) and weights picked on the test; the clean protocol is the one above.
+
+## 8. Competitive teams and coach (`features/teams`)
+
+**Finder** (`finder.ts`, in a Web Worker). Every role-valid team is considered: for each composition
+real pro teams use (1-1-1-1-1 in 91 % of them, plus 1-1-1-0-2 and a few rare ones), every assignment of
+Pokémon to slots with membership ≥ 0.2 (locked picks: ≥ 0.02). The additive score is
+
+`2 · Σ ln role + 0.25 · Σ ln prior + 2.5 · Σ ln pair lift + ln composition share + style + objective + answers to the opponent`
+
+and an **admissible branch-and-bound** discards only subtrees that cannot beat the 3,000 best kept, so
+the result is exact for that score (unit-tested against brute force, with and without locked picks).
+Typical size: ≈ 59 million slot assignments, 12 million complete teams scored one by one in ≈ 2 s;
+with one locked pick, 0.2–1.6 s. A second pass re-ranks the best 3,000 by what is not additive:
+weak axes (percentile < 25 vs pro teams), one damage type, and the solo-top score of the top laner.
+Shown teams differ in at least two members.
+
+Weights role / prior / syn were chosen on 2025-09 → 2026-02 only. **Test (≥ 2026-03-01, 764 pro
+teams):** a real team ranks in the **58.6** percentile among 60 random role-valid teams drawn by
+popularity (50 = chance; popularity alone 52.3). Against uniformly random teams it ranks 83.4 —
+**below** popularity's 89.7. Winner accuracy of the score difference: 48.2 % (chance). So the score
+recognises pro-like teams modestly, and **does not predict who wins**. Style, objective, balance and
+solo-top nudges are not validated. The percentile of the score itself is not shown (a search maximises
+it, so every result sits at the top).
+
+**Solo top** (`top.ts`): Game8 Top stars, official endurance + self-sustain, escapes, hard CC, early
+game; two profiles (hold / pressure), scaled by tank + bruiser membership (guides warn against a lone
+carry). A transparent heuristic: no public data says which lane each pro Pokémon played, so it is not
+validated.
+
+**Coach** (`coach.ts`). Missions (engage, front, damage, peel, secure) are assigned to the five members
+by brute force over kit and role features. The fight script orders them; the playbook gives each
+member's job, lane, entry, targets, Unite, avoid and duo notes. Every note carries its origin: kit
+(the unite-db sentence), guide (pre-patch research), data (pro games) or principle (general
+reasoning, not a sourced fact). The Buzzwole guide is curated; its kit quotes are tested verbatim
+against unite-db.
+
+**Data fix found while building this**: unite-db lists the two upgrades of a build in either order;
+the builder used to require Move 1 first and silently dropped 62 of 269 builds (21 Pokémon), giving
+them generic movesets and losing their items. It now identifies each upgrade by its slot, expands
+single-upgrade builds and uses "items only" builds for every combination.

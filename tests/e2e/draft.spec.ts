@@ -25,7 +25,7 @@ test.describe('Tournament draft', () => {
 
     await page.goto('/#draft');
     await expect(page.locator('#draft-title')).toHaveText('Draft de torneo y counterpicks');
-    await expect(page.locator('.draft-lab')).toBeVisible();
+    await expect(page.locator('#draft .draft-lab')).toBeVisible();
 
     // Opponent has first pick (Scenario B).
     await page.locator('.draft-seg-row button', { hasText: 'Rival' }).click();
@@ -39,7 +39,7 @@ test.describe('Tournament draft', () => {
     await expect(cards).toHaveCount(3);
     for (const card of await cards.all()) {
       await expect(card.locator('.draft-whys li').first()).toBeVisible();
-      await expect(card.locator('.draft-alert')).toContainText('el rival probablemente responde');
+      await expect(card.locator('.draft-alert')).toContainText('posibles respuestas del rival');
     }
     await expect(page.locator('.draft-combo')).toContainText('Combo para tu doble pick');
     await expect(page.locator('.draft-reading')).toContainText('Soporte de curación');
@@ -50,8 +50,8 @@ test.describe('Tournament draft', () => {
       await own.click();
     }
     await expect(page.locator('.draft-turn')).toHaveText('Draft completo');
-    await expect(page.locator('.draft-pick[data-filled]')).toHaveCount(10);
-    await expect(page.locator('.draft-bar-val', { hasText: /^P\d+$/ })).toHaveCount(10);
+    await expect(page.locator('#draft .draft-pick[data-filled]')).toHaveCount(10);
+    await expect(page.locator('#draft .draft-bar-val', { hasText: /^P\d+$/ })).toHaveCount(10);
     expect(errors).toEqual([]);
   });
 
@@ -75,7 +75,7 @@ test.describe('Tournament draft', () => {
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto('/#draft');
-      await expect(page.locator('.draft-lab')).toBeVisible();
+      await expect(page.locator('#draft .draft-lab')).toBeVisible();
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );

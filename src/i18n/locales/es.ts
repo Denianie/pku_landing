@@ -374,6 +374,17 @@ const es = {
     sampleSize: '{n} partidas',
     accessed: 'consultado {date}',
   },
+  trainer: {
+    nav: 'Equipos',
+    navLabel: 'Ir al constructor de equipos competitivos',
+    eyebrow: 'Entrenador de torneo',
+    title: 'Equipos competitivos y qué hacer con ellos',
+    lead: 'Arma equipos que se parecen a los que usan los profesionales, revisando todas las combinaciones válidas por rol, y recibe el plan de cada Pokémon: su línea, cómo entra a la pelea y a quién busca.',
+    open: 'Abrir el entrenador',
+    loading: 'Preparando el buscador…',
+    loadError: 'No se pudo cargar el entrenador.',
+    retry: 'Reintentar',
+  },
   draft: {
     nav: 'Draft',
     navLabel: 'Ir al simulador de draft de torneo',

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Settings2, Volume2, VolumeX, Languages, Minimize2, Swords } from 'lucide-react';
+import { Settings2, Volume2, VolumeX, Languages, Minimize2, Swords, Users } from 'lucide-react';
 import { useSettings } from '@/stores/settingsStore';
 import { useUi } from '@/stores/uiStore';
 import { useT, useLocale } from '@/hooks/useT';
@@ -69,13 +69,24 @@ export function Header({
         )}
         {!streamer && (
           <a
+            href="#equipos"
+            className="ghost-btn !px-2.5 font-semibold"
+            aria-label={t.trainer.navLabel}
+            title={t.trainer.navLabel}
+          >
+            <Users size={18} aria-hidden="true" />
+            <span className="hidden lg:inline">{t.trainer.nav}</span>
+          </a>
+        )}
+        {!streamer && (
+          <a
             href="#draft"
             className="ghost-btn !px-2.5 font-semibold"
             aria-label={t.draft.navLabel}
             title={t.draft.navLabel}
           >
             <Swords size={18} aria-hidden="true" />
-            <span className="hidden sm:inline">{t.draft.nav}</span>
+            <span className="hidden lg:inline">{t.draft.nav}</span>
           </a>
         )}
         <button

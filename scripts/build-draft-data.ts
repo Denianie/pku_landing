@@ -16,6 +16,7 @@
  */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import type { CompetitiveModel, CompetitiveSnapshot, PokemonCatalog } from '@/types/domain';
 import type {
   Axis,
@@ -34,6 +35,8 @@ import type {
 } from '@/features/draft/types';
 import { AXES } from '@/features/draft/types';
 import { emptyState, rankFor, type DraftState } from '@/features/draft/engine';
+import { prepare, TEAM_WEIGHTS, teamScore, type Prepared } from '@/features/teams/finder';
+import { learnRoles } from './build-competitive-model';
 
 const DAY = 86_400_000;
 const PARAMS = {
@@ -151,7 +154,13 @@ interface UdbEntry {
   damage_type?: string;
   evolution?: { name: string; level: string }[];
   base_move_levels?: number[];
-  builds?: { name: string; lane: string; upgrade?: string[] }[];
+  builds?: {
+    name: string;
+    lane: string;
+    upgrade?: string[];
+    held_items?: string[];
+    battle_item?: string;
+  }[];
   skills: UdbSkill[];
 }
 interface AnnotatedMove {
@@ -188,6 +197,15 @@ const ranked =
   readdirSync(resolve('src/data/meta', activePeriod))
     .map((f) => readJson<CompetitiveSnapshot>(join('src/data/meta', activePeriod, f)))
     .find((s) => s.competitionType === 'ranked') ?? null;
+
+/** Game8 "Best Lanes" stars (docs/research/roster.research.json notes). */
+const LANES = new Map<string, { top: number; jungle: number; bottom: number }>();
+for (const x of readJson<{ slug: string; notes?: string }[]>(
+  'docs/research/roster.research.json',
+)) {
+  const m = (x.notes ?? '').match(/Top (\d)\/5, Jungle (\d)\/5, Bottom (\d)\/5/);
+  if (m) LANES.set(x.slug, { top: +m[1]!, jungle: +m[2]!, bottom: +m[3]! });
+}
 
 const udbById = new Map<string, UdbEntry>();
 for (const e of unitedb) {
@@ -371,17 +389,52 @@ function movesetsFor(id: string, e: UdbEntry): RawSet[] {
     names.set(norm(s.name), s.name);
     for (const u of s.upgrades ?? []) names.set(norm(u.name), u.name);
   }
-  const pairs: { name: string | null; lane: string | null; m1: string; m2: string }[] = [];
+  const pairs: {
+    name: string | null;
+    lane: string | null;
+    m1: string;
+    m2: string;
+    held: string[];
+    battle: string | null;
+  }[] = [];
+  let itemsOnly: { held: string[]; battle: string | null; lane: string | null } | null = null;
   for (const b of e.builds ?? []) {
-    const [a, c] = (b.upgrade ?? []).map((x) => (typeof x === 'string' ? norm(x) : ''));
-    if (!a || !c || meta.get(a)?.slot !== 'move1-upgrade' || meta.get(c)?.slot !== 'move2-upgrade')
+    // unite-db lists the two upgrades in either order: identify each by its move slot.
+    const named = (b.upgrade ?? []).map((x) => (typeof x === 'string' ? norm(x) : ''));
+    const a = named.find((x) => meta.get(x)?.slot === 'move1-upgrade');
+    const c = named.find((x) => meta.get(x)?.slot === 'move2-upgrade');
+    const held = (b.held_items ?? []).filter((x) => typeof x === 'string');
+    const battle = typeof b.battle_item === 'string' ? b.battle_item : null;
+    if (!a && !c) {
+      // "Items only" builds: remember the items for every combination below.
+      if (held.length && !itemsOnly) itemsOnly = { held, battle, lane: b.lane ?? null };
       continue;
-    if (pairs.some((p) => p.m1 === a && p.m2 === c)) continue;
-    pairs.push({ name: cleanBuildName(b.name), lane: b.lane ?? null, m1: a, m2: c });
+    }
+    // A build that names only one upgrade is a family: pair it with every option of the other slot.
+    for (const m1 of a ? [a] : ups('move1-upgrade'))
+      for (const m2 of c ? [c] : ups('move2-upgrade')) {
+        if (pairs.some((p) => p.m1 === m1 && p.m2 === m2)) continue;
+        pairs.push({
+          name: a && c ? cleanBuildName(b.name) : null,
+          lane: b.lane ?? null,
+          m1,
+          m2,
+          held,
+          battle,
+        });
+      }
   }
   if (!pairs.length)
     for (const a of ups('move1-upgrade'))
-      for (const c of ups('move2-upgrade')) pairs.push({ name: null, lane: null, m1: a, m2: c });
+      for (const c of ups('move2-upgrade'))
+        pairs.push({
+          name: null,
+          lane: itemsOnly?.lane ?? null,
+          m1: a,
+          m2: c,
+          held: itemsOnly?.held ?? [],
+          battle: itemsOnly?.battle ?? null,
+        });
 
   return pairs.map((p) => {
     const tags = emptyTags();
@@ -405,6 +458,8 @@ function movesetsFor(id: string, e: UdbEntry): RawSet[] {
       name: p.name || `${n1} / ${n2}`,
       lane: p.lane,
       moves: [n1, n2] as [string, string],
+      held: p.held,
+      battle: p.battle,
       unlock: [meta.get(p.m1)?.level ?? null, meta.get(p.m2)?.level ?? null] as [
         number | null,
         number | null,
@@ -494,6 +549,7 @@ interface ProStats {
   games: Record<string, number>;
   winRate: Record<string, number | null>;
   syn: Record<string, Record<string, number>>;
+  synN: Record<string, Record<string, number>>;
   ans: Record<string, Record<string, number>>;
 }
 
@@ -576,6 +632,12 @@ function proStats(games: Game[], ref: number): ProStats {
         }
   }
   const K = PARAMS.liftSmoothing;
+  const rawSame = new Map<string, number>();
+  for (const g of games)
+    for (const T of [g.a, g.b])
+      for (const x of T)
+        for (const y of T) if (x < y) rawSame.set(`${x}|${y}`, (rawSame.get(`${x}|${y}`) ?? 0) + 1);
+  const synN: ProStats['synN'] = {};
   const syn: ProStats['syn'] = {};
   const ans: ProStats['ans'] = {};
   for (const [k, s] of same) {
@@ -585,6 +647,7 @@ function proStats(games: Game[], ref: number): ProStats {
     const l = (s.o + K) / (s.e + K);
     if (Math.abs(Math.log(l)) < 0.1) continue;
     (syn[a] ??= {})[b] = Math.round(l * 100) / 100;
+    (synN[a] ??= {})[b] = rawSame.get(k) ?? 0;
   }
   for (const [k, s] of opp) {
     if (s.o < PARAMS.liftMinObs) continue;
@@ -605,6 +668,7 @@ function proStats(games: Game[], ref: number): ProStats {
     games: {},
     winRate: {},
     syn,
+    synN,
     ans,
   };
   for (const p of catalog.pokemon) {
@@ -699,6 +763,8 @@ function assemble(pro: ProStats): DraftData['pokemon'] {
         lane: s.lane,
         moves: s.moves,
         unlock: s.unlock,
+        held: s.held,
+        battle: s.battle,
         axes: Object.fromEntries(
           AXES.map((k) => [k, r3(Math.min(1.25, a[k] / p90[k]))]),
         ) as AxisValues,
@@ -714,6 +780,9 @@ function assemble(pro: ProStats): DraftData['pokemon'] {
       'shield',
       'heal',
       'cleanse',
+      'mobility',
+      'untargetable',
+      'execute',
     ]);
     const e2 = udbById.get(p.id);
     if (e2)
@@ -732,6 +801,8 @@ function assemble(pro: ProStats): DraftData['pokemon'] {
       games: pro.games[p.id] ?? 0,
       winRate: pro.winRate[p.id] ?? null,
       syn: pro.syn[p.id] ?? {},
+      synN: pro.synN[p.id] ?? {},
+      lanes: LANES.get(p.id) ?? null,
       answeredBy: pro.ans[p.id] ?? {},
       range: p.attackRange,
       damage: p.attackType,
@@ -783,13 +854,31 @@ function teamAxisQuantiles(pokemon: DraftData['pokemon']): DraftData['teamAxes']
 
 // ───────────────────────── Backtest ─────────────────────────
 
-function backtest(full: DraftData): DraftData['backtest'] {
-  const games = history.games.filter((g) => g.a.length === 5 && g.b.length === 5);
-  const train = games.filter((g) => g.d < BACKTEST_CUT);
-  const test = games.filter((g) => g.d >= BACKTEST_CUT);
-  if (test.length < 50) return null;
-  const pro = proStats(train, Date.parse(BACKTEST_CUT));
+interface TrainWindow {
+  pro: ProStats;
+  trainRoles: Record<string, number[]>;
+}
+const windowCache = new Map<string, TrainWindow>();
+function buildWindow(train: Game[], cut: string): TrainWindow {
+  const pro = proStats(train, Date.parse(cut));
   fillPriors(pro);
+  return { pro, trainRoles: learnRoles(train, Date.parse(cut)) };
+}
+
+export function backtest(
+  full: DraftData,
+  cut = BACKTEST_CUT,
+  until = '9999-12-31',
+): DraftData['backtest'] {
+  const games = history.games.filter((g) => g.a.length === 5 && g.b.length === 5);
+  const train = games.filter((g) => g.d < cut);
+  const test = games.filter((g) => g.d >= cut && g.d < until);
+  if (test.length < 50) return null;
+  // Roles and draft statistics come from the training games only (memoised: the weight search
+  // re-runs the same window many times). The shipped role model has seen the test games.
+  const cached = windowCache.get(cut) ?? buildWindow(train, cut);
+  windowCache.set(cut, cached);
+  const { pro, trainRoles } = cached;
   const data: DraftData = {
     ...full,
     patch: { ...full.patch, changes: {} },
@@ -798,6 +887,7 @@ function backtest(full: DraftData): DraftData['backtest'] {
         id,
         {
           ...p,
+          roles: trainRoles[id] ?? p.roles,
           pickShare: pro.pickShare[id]!,
           syn: pro.syn[id] ?? {},
           answeredBy: pro.ans[id] ?? {},
@@ -920,13 +1010,163 @@ function backtest(full: DraftData): DraftData['backtest'] {
   }
   const pct = (a: number, b: number) => Math.round((a / (b || 1)) * 1000) / 10;
   return {
-    cut: BACKTEST_CUT,
+    cut,
     testGames: test.length,
     completeTop5: { model: pct(m5, n), popularity: pct(p5, n) },
     completeTop1: { model: pct(m1, n), popularity: pct(p1, n) },
     response: { model: pct(respM, respN), popularity: pct(respP, respN) },
     outcome: { strength: pct(sOk, sN), synergy: pct(yOk, yN), matchups: pct(cOk, cN) },
   };
+}
+
+// ───────────────────────── Team finder: quantiles and evaluation ─────────────────────────
+
+function teamQuantiles(data: DraftData): number[] {
+  const prep = prepare(data);
+  const scores = history.games
+    .filter((g) => g.d >= TEAM_AXES_FROM && g.a.length === 5 && g.b.length === 5)
+    .flatMap((g) => [g.a, g.b])
+    .map((t) => teamScore(t, prep))
+    .filter(Number.isFinite)
+    .sort((a, b) => a - b);
+  return Array.from({ length: 21 }, (_, i) => r3(quantile(scores, i / 20)));
+}
+
+/** Deterministic PRNG so the report is reproducible. */
+function mulberry(seed: number) {
+  return () => {
+    seed |= 0;
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Data restricted to what was known before `cut`, for honest evaluation. */
+function asOf(full: DraftData, cut: string): DraftData {
+  const train = history.games.filter((g) => g.a.length === 5 && g.b.length === 5 && g.d < cut);
+  const win = windowCache.get(cut) ?? buildWindow(train, cut);
+  windowCache.set(cut, win);
+  return {
+    ...full,
+    patch: { ...full.patch, changes: {} },
+    pokemon: Object.fromEntries(
+      Object.entries(full.pokemon).map(([id, p]) => [
+        id,
+        {
+          ...p,
+          roles: win.trainRoles[id] ?? p.roles,
+          pickShare: win.pro.pickShare[id]!,
+          syn: win.pro.syn[id] ?? {},
+          synN: win.pro.synN[id] ?? {},
+          answeredBy: win.pro.ans[id] ?? {},
+        },
+      ]),
+    ),
+  };
+}
+
+/** Random role-valid team: one Pokémon per slot of a composition drawn by its share. */
+function randomTeam(prep: Prepared, rnd: () => number, byPopularity: boolean): string[] {
+  const comps = prep.compositions.filter((c) => c.share >= 0.005);
+  let u = rnd() * comps.reduce((s, c) => s + c.share, 0);
+  const comp = comps.find((c) => (u -= c.share) <= 0) ?? comps[0]!;
+  const slots = comp.counts.flatMap((c, r) => Array.from({ length: c }, () => r));
+  const team: string[] = [];
+  for (const r of slots) {
+    const pool = prep.ids
+      .map((id, i) => ({ id, m: Math.exp(prep.roleLn[r]![i]!), w: Math.exp(prep.prior[i]!) }))
+      .filter((x) => x.m >= 0.2 && !team.includes(x.id));
+    const total = pool.reduce((s, x) => s + (byPopularity ? x.w : 1), 0);
+    let v = rnd() * total;
+    const pick = pool.find((x) => (v -= byPopularity ? x.w : 1) <= 0) ?? pool[pool.length - 1]!;
+    team.push(pick.id);
+  }
+  return team;
+}
+
+/** Real pro teams of the test window vs random role-valid teams, scored with training data only. */
+export function evaluateTeams(
+  full: DraftData,
+  cut = BACKTEST_CUT,
+  until = '9999-12-31',
+): DraftData['teamEval'] {
+  const test = history.games.filter(
+    (g) => g.a.length === 5 && g.b.length === 5 && g.d >= cut && g.d < until,
+  );
+  if (test.length < 50) return null;
+  const prep = prepare(asOf(full, cut));
+  const pop = (t: readonly string[]) =>
+    t.reduce((s, id) => s + prep.prior[prep.index.get(id)!]!, 0);
+  const rnd = mulberry(20261130);
+  const NEG = 60;
+  const draw = (byPop: boolean) => Array.from({ length: 4000 }, () => randomTeam(prep, rnd, byPop));
+  const teamsOf = test
+    .flatMap((g) => [g.a, g.b])
+    .filter((t) => t.every((id) => prep.index.has(id)));
+  const measure = (negs: string[][]) => {
+    const score = negs.map((t) => teamScore(t, prep));
+    const popN = negs.map(pop);
+    let m = 0;
+    let p = 0;
+    teamsOf.forEach((t, k) => {
+      const ms = teamScore(t, prep);
+      const ps = pop(t);
+      let a = 0;
+      let b = 0;
+      for (let j = 0; j < NEG; j++) {
+        const ix = (k * 97 + j * 31) % negs.length;
+        if (ms > score[ix]!) a++;
+        if (ps > popN[ix]!) b++;
+      }
+      m += a / NEG;
+      p += b / NEG;
+    });
+    return {
+      model: Math.round((m / teamsOf.length) * 1000) / 10,
+      popularity: Math.round((p / teamsOf.length) * 1000) / 10,
+    };
+  };
+  let right = 0;
+  let decided = 0;
+  for (const g of test) {
+    if (!g.w || ![...g.a, ...g.b].every((id) => prep.index.has(id))) continue;
+    const d = teamScore(g.a, prep) - teamScore(g.b, prep);
+    if (!d) continue;
+    decided++;
+    if (d > 0 === (g.w === 1)) right++;
+  }
+  return {
+    cut,
+    teams: teamsOf.length,
+    negatives: NEG,
+    percentileByPopularity: measure(draw(true)),
+    percentileUniform: measure(draw(false)),
+    winnerAccuracy: Math.round((right / (decided || 1)) * 1000) / 10,
+  };
+}
+
+/** Team-score weights chosen on the validation window only: prints the grid. */
+export function tuneTeams(full: DraftData, from: string, to: string) {
+  const W = TEAM_WEIGHTS;
+  const keep = { ...W };
+  const rows: { role: number; prior: number; syn: number; pct: number; uni: number }[] = [];
+  for (const role of [0.5, 1, 2])
+    for (const prior of [0.5, 1])
+      for (const syn of [0.25, 0.5, 0.75, 1, 1.5]) {
+        Object.assign(W, keep, { role, prior, syn });
+        const e = evaluateTeams(full, from, to)!;
+        rows.push({
+          role,
+          prior,
+          syn,
+          pct: e.percentileByPopularity.model,
+          uni: e.percentileUniform.model,
+        });
+      }
+  Object.assign(W, keep);
+  return rows.sort((a, b) => b.pct - a.pct);
 }
 
 // ───────────────────────── Main ─────────────────────────
@@ -950,10 +1190,15 @@ function main() {
     patch: PATCH,
     teamAxes: teamAxisQuantiles(pokemon),
     unannotated,
+    compositions: model.compositions.filter((c) => c.share >= 0.005),
+    teamScoreQuantiles: [],
+    teamEval: null,
     pokemon,
   };
   console.log('Backtesting…');
   data.backtest = backtest(data);
+  data.teamScoreQuantiles = teamQuantiles(data);
+  data.teamEval = evaluateTeams(data);
   writeFileSync(resolve('src/data/draft-data.json'), `${JSON.stringify(data)}\n`);
   writeReport(data, borrowed);
   const size = (JSON.stringify(data).length / 1024).toFixed(0);
@@ -962,6 +1207,7 @@ function main() {
       `${unannotated.length} without kit annotation, ${droppedEvidence} tags dropped (evidence not found)`,
   );
   if (data.backtest) console.log('  backtest', JSON.stringify(data.backtest));
+  if (data.teamEval) console.log('  teams', JSON.stringify(data.teamEval));
 }
 
 function writeReport(data: DraftData, borrowed: string[]) {
@@ -1004,13 +1250,31 @@ function writeReport(data: DraftData, borrowed: string[]) {
       `- Matchup (A vs B) win-rate residuals: ${b.outcome.matchups} %`,
       '',
       'Matchup win rates do not predict winners with this sample, so the engine does not use them.',
+      'Roles are re-learned from the training games only and the weights were chosen on an earlier',
+      'validation window (scripts/tune-draft-weights.ts), so the numbers above are not tuned on the test.',
+      'Predicting the opponent’s answer barely beats popularity: treat it as possibilities.',
       'Counters come from kit mechanics and from how pros actually respond to a pick (association,',
       'not win rate). The kit rules cannot be validated against results with public data; they are',
       'shown with the move and the unite-db sentence that justify them.',
     );
   }
+  const te = data.teamEval;
+  if (te)
+    lines.push(
+      '',
+      '## Team finder (docs/ALGORITHMS.md § 8)',
+      '',
+      `Real pro teams ≥ ${te.cut} (${te.teams}) against ${te.negatives} random role-valid teams each; weights chosen on an earlier window.`,
+      '',
+      '| Negatives drawn | Finder percentile | Popularity percentile |',
+      '| --- | --- | --- |',
+      `| by popularity (50 = chance) | ${te.percentileByPopularity.model} | ${te.percentileByPopularity.popularity} |`,
+      `| uniformly | ${te.percentileUniform.model} | ${te.percentileUniform.popularity} |`,
+      '',
+      `Winner accuracy of the score difference: ${te.winnerAccuracy} % (50 = chance). The finder recognises pro-like teams modestly; it does not predict winners.`,
+    );
   if (dropped.length) lines.push('', '## Dropped tags', '', ...dropped.map((d) => `- ${d}`));
   writeFileSync(resolve('docs/reports/draft-model-report.md'), `${lines.join('\n')}\n`);
 }
 
-main();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

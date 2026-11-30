@@ -43,6 +43,22 @@
 - **Datos diarios**: `npm run update:daily` + workflow; activar la programación requiere
   autorización del propietario (publica si hay un host conectado).
 
+## Decisión 2026-11-30 — equipos competitivos y entrenador
+
+- **Petición**: una función que entregue equipos competitivos considerando todas las posibilidades,
+  e indicaciones de cómo debe jugar cada Pokémon en esa composición. En particular: qué elegir en
+  top para defender solo y cómo aprovechar a Buzzwole en teamfight.
+- **Decisión**:
+  - Búsqueda exacta con cota admisible en un Web Worker, no una muestra; verificada contra fuerza
+    bruta.
+  - Ranking de top transparente y declarado como heurística: no hay datos públicos de línea.
+  - Entrenador con notas etiquetadas por origen (kit con cita, guía, datos, principio).
+  - Guía de Buzzwole escrita a mano, con sus citas comprobadas por un test.
+- **Hallazgos que corrigieron el draft**: el control apuntado se trataba como fiable; las
+  mejoras de 62 builds de unite-db se descartaban por orden; el backtest filtraba información
+  (roles y pesos aprendidos con la prueba). Los números están rehechos.
+- **Descartado**: prometer que un equipo «gana». La puntuación acierta ganadores un 48 % (azar).
+
 ## Decisión 2026-11-28 — simulador de draft para torneos
 
 - **Petición**: una sección aparte de los modos personalizados para preparar el draft del Aeos

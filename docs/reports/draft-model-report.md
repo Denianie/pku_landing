@@ -1,6 +1,6 @@
 # Draft model report
 
-Generated 2026-11-28 by `npm run build:draft` (scripts/build-draft-data.ts).
+Generated 2026-11-30 by `npm run build:draft` (scripts/build-draft-data.ts).
 
 ## Data
 
@@ -18,7 +18,7 @@ Cut 2026-03-01; 382 test games.
 | Task | Engine | Popularity only |
 | --- | --- | --- |
 | Hidden 5th pick of a pro team in the top 5 | 42.8 % | 18.7 % |
-| Hidden 5th pick ranked first | 14 % | 3.8 % |
+| Hidden 5th pick ranked first | 12.1 % | 3.8 % |
 | Opposing picks predicted from one side's 5 (precision@5) | 17.6 % | 16.4 % |
 
 Winner accuracy of pro win-rate signals on the same split (50 % = chance):
@@ -28,6 +28,20 @@ Winner accuracy of pro win-rate signals on the same split (50 % = chance):
 - Matchup (A vs B) win-rate residuals: 49 %
 
 Matchup win rates do not predict winners with this sample, so the engine does not use them.
+Roles are re-learned from the training games only and the weights were chosen on an earlier
+validation window (scripts/tune-draft-weights.ts), so the numbers above are not tuned on the test.
+Predicting the opponent’s answer barely beats popularity: treat it as possibilities.
 Counters come from kit mechanics and from how pros actually respond to a pick (association,
 not win rate). The kit rules cannot be validated against results with public data; they are
 shown with the move and the unite-db sentence that justify them.
+
+## Team finder (docs/ALGORITHMS.md § 8)
+
+Real pro teams ≥ 2026-03-01 (764) against 60 random role-valid teams each; weights chosen on an earlier window.
+
+| Negatives drawn | Finder percentile | Popularity percentile |
+| --- | --- | --- |
+| by popularity (50 = chance) | 58.6 | 52.3 |
+| uniformly | 83.4 | 89.7 |
+
+Winner accuracy of the score difference: 48.2 % (50 = chance). The finder recognises pro-like teams modestly; it does not predict winners.

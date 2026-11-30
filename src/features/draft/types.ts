@@ -65,6 +65,9 @@ export interface Moveset {
   unlock: [number | null, number | null];
   /** Per-Pokémon contribution to the composition thermometer (0–1 roster-normalised). */
   axes: AxisValues;
+  /** unite-db's suggested held items and battle item (English names), when listed. */
+  held: string[];
+  battle: string | null;
 }
 
 export interface DraftPokemon {
@@ -81,6 +84,10 @@ export interface DraftPokemon {
   winRate: number | null;
   /** Same-team association lift with partners (pros draft them together), sparse. */
   syn: Record<string, number>;
+  /** Raw pro games behind each same-team lift (same keys as `syn`). */
+  synN: Record<string, number>;
+  /** Game8 "Best Lanes" stars (community guide, 1–5), or null. */
+  lanes: { top: number; jungle: number; bottom: number } | null;
   /** How much more often pros field Y against this Pokémon than chance, sparse (Y → lift). */
   answeredBy: Record<string, number>;
   range: 'Melee' | 'Ranged' | null;
@@ -122,6 +129,19 @@ export interface DraftBacktest {
   outcome: { strength: number; synergy: number; matchups: number };
 }
 
+/** Out-of-sample check of the team score (real pro teams against random role-valid teams). */
+export interface TeamEval {
+  cut: string;
+  teams: number;
+  negatives: number;
+  /** Mean percentile (0–100) of a real team among random teams drawn by popularity. */
+  percentileByPopularity: { model: number; popularity: number };
+  /** Same, against uniformly random role-valid teams. */
+  percentileUniform: { model: number; popularity: number };
+  /** Winner accuracy of the score difference on decided test games (50 = chance). */
+  winnerAccuracy: number;
+}
+
 export interface DraftData {
   version: string;
   generatedAt: string;
@@ -131,6 +151,11 @@ export interface DraftData {
   patch: { name: string; date: string; source: string; changes: Record<string, PatchChange> };
   /** Quantiles (0..1 step 0.1) of pro team totals per axis, to read a team's bar as a percentile. */
   teamAxes: Record<Axis, number[]>;
+  /** Role compositions of pro teams (share ≥ 0.5 %), from the competitive model. */
+  compositions: { counts: number[]; share: number }[];
+  /** Quantiles (0..1 step 0.05) of the team-finder additive score over pro teams since 2025-06. */
+  teamScoreQuantiles: number[];
+  teamEval: TeamEval | null;
   /** Pokémon whose kit annotation is missing (the UI says so). */
   unannotated: string[];
   pokemon: Record<string, DraftPokemon>;

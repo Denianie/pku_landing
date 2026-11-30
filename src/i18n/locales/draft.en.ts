@@ -75,7 +75,7 @@ const draftEn: DraftMessages = {
     denyHint: 'What the opponent wants most that also works for you.',
     combo: 'Combo for your double pick',
     answersAlert:
-      'If you pick {name}, the opponent will likely answer with {a} and {b}: plan your next pick (or next game’s bans) against that.',
+      'If you pick {name}, possible answers from the opponent: {a} and {b}. Plan your next pick (or next game’s bans) against that.',
     enemyTurn: 'Opponent’s turn: most likely',
     enemyTurnHint: 'Enter their pick when they make it to prepare your answer.',
     banTitle: 'Suggested bans',
@@ -96,6 +96,8 @@ const draftEn: DraftMessages = {
     syn: 'Pros pair it with {name} (×{lift}).',
     answer: 'Pros pick it against {name} (×{lift}).',
     lockdown: '{move}: reliable control ({kind}{secs}) against {name}, which is very mobile.',
+    aimedLock:
+      '{move}: strong control ({kind}{secs}) against {name}, which is very mobile, but it must land.',
     antiHeal: '{move} reduces {name}’s healing.',
     dive: 'Mobility and damage to reach {name} (a low-mobility ranged carry).',
     unstoppable: '{move} makes it unstoppable against {name}’s control.',
@@ -214,7 +216,9 @@ const draftEn: DraftMessages = {
       'Counters: mechanics read move by move from unite-db’s text (each with its quote) and what pros pick against each Pokémon.',
     ],
     backtest:
-      'Out-of-sample test ({n} games since {cut}): a pro team’s real 5th pick is in the engine’s top 5 {model} of the time (popularity alone: {pop}).',
+      'Out-of-sample test ({n} games since {cut}): a pro team’s real 5th pick is in the engine’s top 5 (roles and weights learned without seeing those games) {model} of the time (popularity alone: {pop}).',
+    response:
+      'Predicting the opponent’s answer barely beats popularity ({model} hit rate per pick against {pop}): read it as possibilities, not a forecast.',
     noWinrate:
       'Matchup win rates do not predict winners with this sample ({acc} accuracy, like chance), so they are not used.',
     limits:

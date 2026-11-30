@@ -82,7 +82,16 @@ salvajes. Cada etiqueta lleva una cita literal que `npm run build:draft` vuelve 
 el texto vigente (las que no aparecen se descartan y se listan en
 `docs/reports/draft-model-report.md`). Criterios y correcciones: `docs/research/kits/README.md`.
 
-## 3 ter ter. Reglas y mapa del Aeos Crown 2027
+## 3 ter ter. Guías de Buzzwole y de top (30 nov 2026)
+
+Leídas para la guía de Buzzwole (`src/i18n/locales/coach.*.ts`): unite-guide.com/pokemon/buzzwole
+(avisa de que ya no se mantiene; sin fecha), hotspawn.com (28 feb 2026) y la nota oficial de
+lanzamiento (unite.pokemon.com, sin fecha visible). Sobre el top en solitario no se encontró una
+fuente actual: la de Stadium Gaming es de la era de Rotom y Zapdos (≈ 2021) y las de 2026 no
+cubren el tema; por eso el ranking es una heurística declarada. Game8 no se usó aquí (rechaza la
+lectura automática).
+
+## 3 ter ter bis. Reglas y mapa del Aeos Crown 2027
 
 - Reglas LATAM Sur (consultado 28 nov 2026):
   https://www.start.gg/tournament/pok-mon-unite-aeos-crown-2027-regional-qualifier-latin-america-south/details

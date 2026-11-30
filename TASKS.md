@@ -30,6 +30,11 @@ Actualizado: 27 nov 2026.
       lectura del pick rival, termómetro, All-Star Draft, objetivos del mapa y revisión post-partida.
       Kits anotados con citas (1.608 etiquetas verificadas contra el texto fuente, 0 descartadas). Backtest: top 5 del 5.º pick 42,8 %
       frente a 18,7 % solo por popularidad.
+- [x] **Equipos competitivos y entrenador** (30 nov 2026): sección `#equipos`. Buscador exacto en un
+      Worker (≈ 12 M de equipos en ≈ 2 s; 0,2–1,6 s con un pick fijo), ranking de top en solitario, guion
+      de teamfight, plan por Pokémon y guía de Buzzwole con citas. No predice ganadores (48 %).
+- [ ] Equipos: validar con jugadores el ranking de top y las misiones del entrenador.
+- [ ] Equipos: curar guías como la de Buzzwole para los Pokémon más usados en top.
 - [ ] Draft: confirmar en el Discord del torneo qué legendario usa la clasificatoria (la cobertura
       dice Groudon) y si hay bans globales («por determinar» en start.gg).
 - [ ] Draft: añadir las partidas del Aeos Crown 2027 en cuanto Liquipedia las publique

@@ -74,7 +74,7 @@ const draftEs = {
     denyHint: 'Lo que más quiere el rival y también te sirve.',
     combo: 'Combo para tu doble pick',
     answersAlert:
-      'Si eliges {name}, el rival probablemente responde con {a} y {b}: prepara tu siguiente pick (o los bans de la próxima partida) contra eso.',
+      'Si eliges {name}, posibles respuestas del rival: {a} y {b}. Prepara tu siguiente pick (o los bans de la próxima partida) contra eso.',
     enemyTurn: 'Turno del rival: lo más probable',
     enemyTurnHint: 'Introduce su pick cuando lo haga para preparar tu respuesta.',
     banTitle: 'Bans sugeridos',
@@ -95,6 +95,8 @@ const draftEs = {
     syn: 'Los pros lo combinan con {name} (×{lift}).',
     answer: 'Los pros lo eligen contra {name} (×{lift}).',
     lockdown: '{move}: control fiable ({kind}{secs}) contra {name}, que es muy móvil.',
+    aimedLock:
+      '{move}: control fuerte ({kind}{secs}) contra {name}, que es muy móvil, pero hay que acertarlo.',
     antiHeal: '{move} reduce la curación de {name}.',
     dive: 'Movilidad y daño para alcanzar a {name} (tirador con poca movilidad).',
     unstoppable: '{move} lo vuelve imparable ante el control de {name}.',
@@ -215,7 +217,9 @@ const draftEs = {
       'Counters: mecánicas leídas movimiento a movimiento del texto de unite-db (cada una con su cita) y lo que los pros eligen contra cada Pokémon.',
     ],
     backtest:
-      'Prueba fuera de muestra ({n} partidas desde {cut}): el 5.º pick real de un equipo pro aparece en el top 5 del motor el {model} de las veces (con solo popularidad, el {pop}).',
+      'Prueba fuera de muestra ({n} partidas desde {cut}): el 5.º pick real de un equipo pro aparece en el top 5 del motor (roles y pesos aprendidos sin ver esas partidas) el {model} de las veces (con solo popularidad, el {pop}).',
+    response:
+      'La predicción de la respuesta del rival apenas mejora a la popularidad ({model} de acierto por pick frente a {pop}): tómala como posibilidades, no como pronóstico.',
     noWinrate:
       'El % de victoria por emparejamiento no predice ganadores con esta muestra ({acc} de acierto, como el azar), así que no se usa.',
     limits:

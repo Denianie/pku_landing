@@ -365,6 +365,17 @@ const en: Messages = {
     sampleSize: '{n} games',
     accessed: 'accessed {date}',
   },
+  trainer: {
+    nav: 'Teams',
+    navLabel: 'Go to the competitive team builder',
+    eyebrow: 'Tournament coach',
+    title: 'Competitive teams and what to do with them',
+    lead: 'Build teams that look like the ones pros use, checking every role-valid combination, and get each Pokémon’s plan: its lane, how it goes into fights and whom it targets.',
+    open: 'Open the coach',
+    loading: 'Preparing the finder…',
+    loadError: 'The coach could not be loaded.',
+    retry: 'Retry',
+  },
   draft: {
     nav: 'Draft',
     navLabel: 'Go to the tournament draft simulator',

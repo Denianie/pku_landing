@@ -101,7 +101,13 @@ if (existsSync(swPath)) {
   const precache = [
     '/',
     ...assets
-      .filter((f) => /\.(js|css|woff2)$/.test(f) && !/(cyrillic|greek|vietnamese)/.test(f))
+      .filter(
+        (f) =>
+          /\.(js|css|woff2)$/.test(f) &&
+          !/(cyrillic|greek|vietnamese)/.test(f) &&
+          // Heavy optional tools (draft, teams) are cached when used, not downloaded up front.
+          !/^(DraftLab|TeamsLab|useDraftT|finder\.worker)-/.test(f),
+      )
       .map((f) => `/assets/${f}`),
   ];
   const buildId = createHash('sha256')

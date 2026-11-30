@@ -80,6 +80,11 @@ Playwright uses the installed Google Chrome (`channel: 'chrome'`); run `npm run 
   with verbatim quotes (`docs/research/kits/`, re-checked every build). The section shell is in the
   main bundle; the simulator, its data and its strings (`i18n/locales/draft.{es,en}.ts`) load
   lazily. Method and backtest: `docs/ALGORITHMS.md` § 7, `docs/reports/draft-model-report.md`.
+- `src/features/teams` + `src/components/teams/{TeamsLab,TopRanking,BuzzwoleGuide,Playbook}.tsx` —
+  competitive teams and coach (section `#equipos`): exact exhaustive team finder in a Web Worker
+  (`finder.ts` + `finder.worker.ts`), solo-top ranking (`top.ts`), missions / fight script /
+  playbooks (`coach.ts`). Strings: `i18n/locales/coach.{es,en}.ts` (lazy). Every note carries its
+  source (kit quote / guide / data / principle); never blur them. `docs/ALGORITHMS.md` § 8.
 - Light page: `.surface-light` flips the ink tokens to dark ink on the pastel `--page`; the machine,
   dialogs and toasts keep the dark tokens. Small text on pastel is always ink (≥ 4.5:1); white is
   only for the decorative giant word.
@@ -125,6 +130,10 @@ Playwright uses the installed Google Chrome (`channel: 'chrome'`); run `npm run 
   Ruins final objective at 2:00 can be Rayquaza, Groudon or Kyogre (Regis 7:00, Regidrago 8:00).
   Latest balance patch: Echoes of Aeos (2026-11-12), after every pro game in the history.
 - Pro win rates per matchup do not predict winners (backtest ≈ 49 %): never use them as "counters".
+- The team finder does not predict winners either (48 %); it recognises pro-like teams modestly
+  (58.6 percentile, 50 = chance). Don't claim otherwise in the UI.
+- Backtests must not leak: roles re-learned from training games (`learnRoles`), weights tuned on an
+  earlier validation window only (`scripts/tune-draft-weights.ts`).
 - Roster: 102 licenses, final — official end of service **2027-03-23** (announced 2026-10-26).
 - No exact October-2026 ranked capture exists; period `2026-10` uses UniteAPI Nov 2–9 (same patch
   as Oct 13–31) + Worlds 2026. Explained in UI and `DATA_SOURCES.md`.

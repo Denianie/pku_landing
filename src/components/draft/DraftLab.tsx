@@ -606,6 +606,14 @@ function Method() {
             })}
           </li>
         )}
+        {b && (
+          <li>
+            {format(m.response, {
+              model: pc(b.response.model),
+              pop: pc(b.response.popularity),
+            })}
+          </li>
+        )}
         {b && <li>{format(m.noWinrate, { acc: pc(b.outcome.matchups) })}</li>}
         <li>{m.limits}</li>
       </ul>

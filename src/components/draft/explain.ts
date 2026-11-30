@@ -37,6 +37,13 @@ function kitText(r: KitReason, t: DraftT, locale: UiLocale) {
         secs: r.seconds ? format(t.draft.secs, { s: times(r.seconds, locale) }) : '',
         name,
       });
+    case 'aimedLock':
+      return format(w.aimedLock, {
+        move: r.move ?? '',
+        kind: r.kind ? t.draft.cc[r.kind] : '',
+        secs: r.seconds ? format(t.draft.secs, { s: times(r.seconds, locale) }) : '',
+        name,
+      });
     case 'antiHeal':
       return format(w.antiHeal, { move: r.move ?? '', name });
     case 'dive':

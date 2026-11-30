@@ -17,6 +17,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import type {
   CompetitiveModel,
   CompetitiveSnapshot,
@@ -427,6 +428,35 @@ function pairLift(games: HistoryGame[], label: (id: string) => string) {
   return { same: oSame / (eSame || 1), different: oDiff / (eDiff || 1) };
 }
 
+// ───────────────────────── Reusable role learner ─────────────────────────
+
+/**
+ * Functional-role memberships learned ONLY from the given games (as of `ref`). Used by the draft
+ * and team backtests so test games never leak into the roles.
+ */
+export function learnRoles(games: HistoryGame[], ref: number): Record<string, number[]> {
+  const inp = loadInputs();
+  const udbById = new Map<string, UniteDbEntry>();
+  for (const e of inp.unitedb) {
+    const k = norm(e.name);
+    const id = UDB_ALIAS[k] ?? inp.catalog.pokemon.find((p) => norm(p.id) === k)?.id;
+    if (id) udbById.set(id, e);
+  }
+  const teams = weighted(games, ref, PARAMS.roleHalfLifeDays);
+  const ev: Record<string, number> = {};
+  for (const t of teams) for (const id of t.m) ev[id] = (ev[id] ?? 0) + t.w;
+  const priors: Record<string, number[]> = {};
+  for (const p of inp.catalog.pokemon)
+    priors[p.id] = prior(
+      p,
+      kitFor(udbById.get(p.id), p.attackRange === 'Ranged'),
+      inp.lanes[p.id],
+      inp.research[p.id],
+      ev[p.id] ?? 0,
+    );
+  return runEm(teams, priors, { iterations: PARAMS.emIterations, learnTheta: true }).theta;
+}
+
 // ───────────────────────── Main ─────────────────────────
 
 function main() {
@@ -718,4 +748,5 @@ function writePlaystyle(model: CompetitiveModel, inp: Inputs) {
   console.log('✓ docs/research/pokemon-playstyle.md');
 }
 
-main();
+// Importable (learnRoles) without rebuilding the model.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

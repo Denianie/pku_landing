@@ -46,3 +46,9 @@ Contrastadas con el texto fuente:
   primer rival).
 - Snorlax Block cuenta como `trap`: los rivales no pueden atravesar el muro desde detrás.
 - Los «impervious» o «invincible» se registran como `untargetable`/`invincible`.
+
+## Builds de unite-db (30 nov 2026)
+
+unite-db escribe las dos mejoras de un build en cualquier orden. Se identifican por el movimiento al
+que pertenecen; los builds con una sola mejora se expanden a todas las combinaciones y los de «solo
+objetos» se aplican a cada combinación. Antes se perdían 62 de 269 builds (21 Pokémon).

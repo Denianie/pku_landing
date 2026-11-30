@@ -8,6 +8,7 @@ import { RouletteMachine } from '@/components/roulette/RouletteMachine';
 import { GenerateButton } from '@/components/roulette/GenerateButton';
 import { DockedCta } from '@/components/roulette/DockedCta';
 import { DraftSection } from '@/components/draft/DraftSection';
+import { TeamsSection } from '@/components/teams/TeamsSection';
 import { ResultActions } from '@/components/feedback/ResultActions';
 import { ErrorBanner } from '@/components/feedback/ErrorBanner';
 import { Toaster } from '@/components/feedback/Toaster';
@@ -100,7 +101,12 @@ export function App() {
               {!streamer && <ResultActions />}
             </div>
           </section>
-          {!streamer && <DraftSection />}
+          {!streamer && (
+            <>
+              <TeamsSection />
+              <DraftSection />
+            </>
+          )}
         </main>
         {!streamer && <Footer />}
       </div>
