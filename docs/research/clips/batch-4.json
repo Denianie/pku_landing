@@ -1,0 +1,878 @@
+[
+  {
+    "pokemon": "eldegoss",
+    "kind": "damage",
+    "video": "pOsGMaeuKco",
+    "start": 21068,
+    "end": 21081,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "quarterfinal",
+    "teams": [
+      "ZETA Division",
+      "Evil Geniuses"
+    ],
+    "game": 2,
+    "team": "Evil Geniuses",
+    "color": "orange",
+    "replay": false,
+    "moments": [
+      {
+        "t": 21073,
+        "es": "Eldegoss sigue a Snorlax, que empuja a Blaziken contra el muro",
+        "en": "Eldegoss follows Snorlax, who pushes Blaziken against the wall"
+      },
+      {
+        "t": 21077,
+        "es": "Blaziken escapa al otro lado casi sin vida",
+        "en": "Blaziken escapes to the other side almost dead"
+      },
+      {
+        "t": 21079,
+        "es": "El Pollen Puff que le dejó pegado explota: KO para Eldegoss",
+        "en": "The Pollen Puff stuck on it explodes: KO for Eldegoss"
+      }
+    ],
+    "see": {
+      "es": "Pollen Puff también remata: pegado al rival que huye, explota cuando ya se creía a salvo.",
+      "en": "Pollen Puff also finishes: stuck on the rival who flees, it explodes when it thought it was safe."
+    },
+    "evidence": "Frames 21068-21090 (1.2 s zoom): orange bar \"Rollinitdown\" (3) with the small green Eldegoss model next to Snorlax (13) at 21071-21076; Blaziken (bar 5, Vitoppo) crosses the wall at 21077; KO banner at 21079 with the Eldegoss icon over Blaziken, level up on the orange side. Casters: Blaziken trapped against the wall by the Snorlax, eject button, and the Pollen Puff delayed damage takes it out just when you thought it was in the clear. Line-up: EG urshifu, snorlax, buzzwole, eldegoss, cinderace.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "eldegoss",
+    "kind": "peel",
+    "video": "8-39exxuHJg",
+    "start": 12475,
+    "end": 12497,
+    "lang": "en",
+    "event": "euic26",
+    "stage": "bracket",
+    "teams": [
+      "Los Caducados",
+      "Tuzzy E-Sports"
+    ],
+    "game": 2,
+    "team": "Tuzzy E-Sports",
+    "color": "orange",
+    "replay": false,
+    "moments": [
+      {
+        "t": 12478,
+        "es": "Eldegoss acompaña a Gyarados hasta el gol y lo protege",
+        "en": "Eldegoss goes with Gyarados to the goal and protects it"
+      },
+      {
+        "t": 12483,
+        "es": "Siempre un paso detrás de su compañero",
+        "en": "Always one step behind its teammate"
+      },
+      {
+        "t": 12495,
+        "es": "Gyarados termina con racha de tres y vida de sobra",
+        "en": "Gyarados ends with a three-KO streak and HP to spare"
+      }
+    ],
+    "see": {
+      "es": "Pegado al que más pega: lo cura mientras pelea y por eso Gyarados saca tres KO seguidos.",
+      "en": "Glued to the hardest hitter: it heals it while it fights, so Gyarados gets three KOs in a row."
+    },
+    "evidence": "Frames 12462-12498 and 1.2 s zoom: white puff Eldegoss model at 12476, 12479, 12481, 12484, 12494-12496, always near Gyarados; 2-KO and 3-KO streak banners of Gyarados at 12492-12494. Casters: the Eldegoss Unite move empowered that whole situation, doing damage and healing Tuzzy enough to continue the fight (the exact cast is not clear in the frames). Line-up: Tuzzy mewtwo-y, eldegoss, meowth, gyarados, crustle.",
+    "confidence": "medium"
+  },
+  {
+    "pokemon": "umbreon",
+    "kind": "peel",
+    "video": "pOsGMaeuKco",
+    "start": 22297,
+    "end": 22309,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "quarterfinal",
+    "teams": [
+      "ZETA Division",
+      "Evil Geniuses"
+    ],
+    "game": 3,
+    "team": "ZETA Division",
+    "color": "purple",
+    "replay": false,
+    "moments": [
+      {
+        "t": 22302,
+        "es": "Machamp busca agarrar a uno; Umbreon lo frena con su zona morada",
+        "en": "Machamp looks for a grab; Umbreon stops it with its purple zone"
+      },
+      {
+        "t": 22304,
+        "es": "La zona lo deja encerrado lejos de sus compañeros",
+        "en": "The zone keeps it locked away from its team"
+      },
+      {
+        "t": 22306,
+        "es": "Machamp cae: ZETA pelea con uno más por Groudon",
+        "en": "Machamp is down: ZETA fights for Groudon with one more"
+      }
+    ],
+    "see": {
+      "es": "Umbreon encierra al que quería iniciar: sin salida y sin su equipo, cae en cuatro segundos.",
+      "en": "Umbreon locks the one who wanted to engage: no way out and no team, it falls in four seconds."
+    },
+    "evidence": "Frames 22294-22320, 1 s zoom and 900 px zoom 22301-22307: blue bar \"ResTA\" (Umbreon, 12) at the center of the purple ring at 22301-22306, Umbreon silhouette at 22303.7; orange bar \"kynaos\" (28, Machamp, Unstoppable) inside the ring with its HP falling at 22304.6-22306.2; KO banner at 22306-22307 over the Machamp icon (list timer 24-25). Casters: the Unite move of Umbreon dodges the submission, then Curios is down; in the interview (22767) the team says Umbreon’s Unite was used to counter Machamp. Line-up: ZETA umbreon, mew, trevenant, mega-lucario, dodrio vs EG espeon, blastoise, blaziken, psyduck, machamp.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "urshifu",
+    "kind": "damage",
+    "video": "fc57r3NnL1Q",
+    "start": 1132,
+    "end": 1152,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "final",
+    "teams": [
+      "Komaï",
+      "ZETA Division"
+    ],
+    "game": 2,
+    "team": "ZETA Division",
+    "color": "orange",
+    "replay": false,
+    "moments": [
+      {
+        "t": 1137,
+        "es": "Urshifu entra a la jungla rival con Comfey encima y no suelta",
+        "en": "Urshifu goes into the enemy jungle with Comfey on it and does not let go"
+      },
+      {
+        "t": 1143,
+        "es": "Racha de dos: cae Charizard",
+        "en": "Two-KO streak: Charizard is down"
+      },
+      {
+        "t": 1149,
+        "es": "Tercer KO al lado del gol rival",
+        "en": "Third KO next to the enemy goal"
+      }
+    ],
+    "see": {
+      "es": "Con Comfey encima, Urshifu encadena golpes en el grupo rival: de la jungla al gol, tres KO.",
+      "en": "With Comfey on it, Urshifu chains hits into the enemy group: from jungle to goal, three KOs."
+    },
+    "evidence": "Frames 1130-1156 (1 s zoom 1133-1149): orange bar \"Vitoppo\" (39-40, with the green Comfey mark), hit counter over the bar, KO banners: 1136, 1140 (others), 2-KO streak with the Urshifu icon over Mega Charizard X at 1143, dark Urshifu model on the orange ring at 1147, 3-KO streak banner at 1149.6; score 55-74 to 55-128. Casters: Unite for 11 hits, he is right there, KO streak of three; recap: 18 knockouts for this Urshifu. Line-up: ZETA suicune, lucario, comfey, tsareena, urshifu vs Komaï espeon, psyduck, snorlax, machamp, mega-charizard-x.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "urshifu",
+    "kind": "damage",
+    "video": "fc57r3NnL1Q",
+    "start": 3183,
+    "end": 3199,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "final",
+    "teams": [
+      "Komaï",
+      "ZETA Division"
+    ],
+    "game": 4,
+    "team": "ZETA Division",
+    "color": "orange",
+    "replay": false,
+    "moments": [
+      {
+        "t": 3185,
+        "es": "Le saltan encima y aguanta con Trevenant al lado",
+        "en": "They jump on it and it holds with Trevenant next to it"
+      },
+      {
+        "t": 3190,
+        "es": "Urshifu responde con su Unite: primer KO",
+        "en": "Urshifu answers with its Unite: first KO"
+      },
+      {
+        "t": 3196,
+        "es": "Racha de tres: la pelea termina a favor de ZETA",
+        "en": "Three-KO streak: the fight ends in favor of ZETA"
+      }
+    ],
+    "see": {
+      "es": "Deja que el rival gaste su Unite primero y contesta con la suya pegado a su tanque: tres KO.",
+      "en": "It lets the rival spend its Unite first and answers with its own next to its tank: three KOs."
+    },
+    "evidence": "Frames 3182-3204 and 1 s zoom: orange bar \"Vitoppo\" low at 3184-3187 next to the Trevenant ring, with the blue Blastoise spin (bar 19) and Quaquaval (37) on it; KO banner at 3190.5 with the Urshifu icon, 2-KO streak at 3193, 3-KO streak at 3195.6; big black/blue Urshifu model at 3196.8-3198 next to Trevenant. Casters: big Unite of Quaquaval, they go in, Vitoppo on the backside right into the Trevenant, big Unite move picking up a bunch, 31 hits, Komaï is falling. Line-up: ZETA trevenant, zacian, umbreon, mew, urshifu vs Komaï blastoise, quaquaval, psyduck, espeon, talonflame.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "blaziken",
+    "kind": "damage",
+    "video": "pOsGMaeuKco",
+    "start": 11585,
+    "end": 11600,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "top16",
+    "teams": [
+      "Evil Geniuses",
+      "Volticons Unite"
+    ],
+    "game": 1,
+    "team": "Evil Geniuses",
+    "color": "purple",
+    "replay": false,
+    "moments": [
+      {
+        "t": 11589,
+        "es": "Blaziken, con el escudo de Groudon, abre fuego desde el borde",
+        "en": "Blaziken, with the Groudon shield, opens fire from the edge"
+      },
+      {
+        "t": 11593,
+        "es": "Primer KO de la pelea: cae Mamoswine",
+        "en": "First KO of the fight: Mamoswine is down"
+      },
+      {
+        "t": 11596,
+        "es": "Entra al lado del gol mientras su equipo remata",
+        "en": "It goes in next to the goal while its team finishes"
+      }
+    ],
+    "see": {
+      "es": "Pega primero desde lejos, espera a que el rival gaste lo suyo y recién entonces entra.",
+      "en": "It hits first from range, waits for the rivals to spend their moves and only then goes in."
+    },
+    "evidence": "Frames 11584-11602 and 660 px zoom 11589-11599: bar \"chrismyth\" (50), Blaziken model inside the Groudon bubble at 11588-11590; KO banner at 11593 with the Blaziken icon over Mamoswine (list: Volticons player with 21 points greyed); 11595-11597 Blaziken model next to the pad, level up to 14. Casters: Talonflame brings in a few targets but it is actually Chris who gets the first knockout. Line-up: EG umbreon, blastoise, alolan-raichu, blaziken, mew vs feraligatr, hoopa, mamoswine, talonflame, zapdos.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "sirfetchd",
+    "kind": "damage",
+    "video": "pOsGMaeuKco",
+    "start": 39875,
+    "end": 39893,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "semifinal",
+    "teams": [
+      "Komaï",
+      "Grêmio Esports"
+    ],
+    "game": 1,
+    "team": "Komaï",
+    "color": "purple",
+    "replay": true,
+    "moments": [
+      {
+        "t": 39876,
+        "es": "Sirfetch’d se lanza con el puerro sobre los rivales controlados",
+        "en": "Sirfetch’d lunges with the leek at the controlled rivals"
+      },
+      {
+        "t": 39880,
+        "es": "Primer KO y sube de nivel",
+        "en": "First KO and it levels up"
+      },
+      {
+        "t": 39889,
+        "es": "Entra al foso de Groudon y suma el segundo KO",
+        "en": "It goes into the Groudon pit and adds the second KO"
+      }
+    ],
+    "see": {
+      "es": "Espera el control de sus compañeros y ensarta a varios de una: dos KO junto a Groudon.",
+      "en": "It waits for the crowd control of its team and skewers several at once: two KOs next to Groudon."
+    },
+    "evidence": "REPLAY tag. Frames 39876-39903 (1 s zoom): blue slash of bar \"Ghatlue\" (49) at 39876; KO banner at 39880 with the Sirfetch’d icon (purple) over a Grêmio icon, level up in the list; \"2-KO Streak\" banner at 39889 with the same icon; white Sirfetch’d body next to Groudon at 39891-39892. Casters: power nap knocks up two and Gatloo immediately hits that big Sirfetch’d lunge and skewers a couple of players. Line-up: Komaï sirfetchd, mimikyu, snorlax, psyduck, mewtwo-y vs Grêmio blastoise, mega-lucario, skeledirge, meganium, typhlosion.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "alcremie",
+    "kind": "peel",
+    "video": "7ussKM6qFKM",
+    "start": 2346,
+    "end": 2368,
+    "lang": "en",
+    "event": "euic26",
+    "stage": "final",
+    "teams": [
+      "Evil Geniuses",
+      "Team Peps"
+    ],
+    "game": 2,
+    "team": "Evil Geniuses",
+    "color": "purple",
+    "replay": true,
+    "moments": [
+      {
+        "t": 2351,
+        "es": "Alcremie usa su Unite: sale el pastel sobre sus compañeros heridos",
+        "en": "Alcremie uses its Unite: the cake appears over its hurt teammates"
+      },
+      {
+        "t": 2355,
+        "es": "Se curan y retroceden; el rival ya gastó sus Unite",
+        "en": "They heal and step back; the rivals already spent their Unites"
+      },
+      {
+        "t": 2364,
+        "es": "Con la vida llena vuelven a entrar y ganan Groudon",
+        "en": "With full HP they go back in and win Groudon"
+      }
+    ],
+    "see": {
+      "es": "El pastel se usa cuando el rival ya gastó todo: cura a varios y su equipo puede pelear otra vez.",
+      "en": "The cake comes when the rivals have spent everything: it heals several and the team can fight again."
+    },
+    "evidence": "Replay tag. Frames 2345-2373: the big cake (Alcremie Unite) is on screen at 2351-2354 around the Evil Geniuses bars at the left wall; they go back over the wall at 2355-2361; Psyduck-ring/Groudon fight at 2362-2367, player card at 2369. Casters: they get to use this Alcremie Unite, top off multiple members, then go back over the wall; big Solar Beam and the Mew secures. Line-up: EG mega-lucario, mamoswine, mimikyu, alcremie, mew.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "mega-charizard-y",
+    "kind": "engage",
+    "video": "J_gi9eLSbAk",
+    "start": 20747,
+    "end": 20762,
+    "lang": "en",
+    "event": "naic26",
+    "stage": "quarterfinal",
+    "teams": [
+      "Evil Geniuses",
+      "Fulcrum"
+    ],
+    "game": 1,
+    "team": "Evil Geniuses",
+    "color": "purple",
+    "replay": false,
+    "moments": [
+      {
+        "t": 20750,
+        "es": "Mega Charizard Y espera atrás, fuera de la pelea corta",
+        "en": "Mega Charizard Y waits behind, outside the close fight"
+      },
+      {
+        "t": 20752,
+        "es": "Cae con Seismic Slam sobre los que se juntaron",
+        "en": "It drops Seismic Slam on the ones who grouped up"
+      },
+      {
+        "t": 20757,
+        "es": "Dos KO antes de que aparezca Rayquaza",
+        "en": "Two KOs before Rayquaza appears"
+      }
+    ],
+    "see": {
+      "es": "Seismic Slam abre la pelea cuando el rival se junta; su equipo entra al toque y pelean 5 contra 3.",
+      "en": "Seismic Slam opens the fight when rivals group up; its team follows at once and it is 5 v 3."
+    },
+    "evidence": "Frames 20743-20767 (1 s zoom): orange Mega Charizard Y at the bottom at 20744-20745 and 20750, fire circle with a rival lifted in it at 20751-20752, blue Blastoise Unite inside the Trick Room at 20753, KO banners (purple) at 20754 and 20757, Charizard Y flying at 20756-20760. Casters: Finn decides to start the fight with that Seismic Slam, Mimikyu jumps in, 5 v 3 advantage before Rayquaza. Line-up: EG mega-charizard-y, alcremie, espeon, mimikyu, mamoswine vs Fulcrum mega-lucario, darkrai, miraidon, comfey, blastoise.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "dodrio",
+    "kind": "damage",
+    "video": "fc57r3NnL1Q",
+    "start": 279,
+    "end": 297,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "final",
+    "teams": [
+      "Komaï",
+      "ZETA Division"
+    ],
+    "game": 1,
+    "team": "ZETA Division",
+    "color": "orange",
+    "replay": false,
+    "moments": [
+      {
+        "t": 282,
+        "es": "Dodrio entra solo a la jungla rival y se lleva el Pokémon salvaje",
+        "en": "Dodrio enters the enemy jungle alone and takes the wild Pokémon"
+      },
+      {
+        "t": 287,
+        "es": "Deja KO a Scizor, que venía a defender su zona",
+        "en": "It knocks out Scizor, who came to defend its own area"
+      },
+      {
+        "t": 291,
+        "es": "Rodeado por tres, sale corriendo con media vida",
+        "en": "With three rivals around it, it runs out with half its HP"
+      }
+    ],
+    "see": {
+      "es": "Invade, roba experiencia, saca un KO y se va antes de que lo encierren: la velocidad es su defensa.",
+      "en": "It invades, steals experience, gets a KO and leaves before being trapped: speed is its defense."
+    },
+    "evidence": "Frames 279-298 (1 s steps): orange bar \"Vitoppo\" enters at 282 (brown bird model), takes the camp at the pool (Aeos 4 to 11), KO banner at 287 with the Dodrio icon (orange) over the green Scizor/Scyther icon; purple Psyduck ring, Quaquaval and Espeon close in at 288-290; Dodrio leaves upwards at 289-296 with about half HP. Casters: big KO and gets out, running away from the central area, that is the power of Dodrio. Line-up (Liquipedia): ZETA latias, crustle, mega-lucario, dodrio, latios vs Komaï espeon, quaquaval, snorlax, psyduck, scizor.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "dodrio",
+    "kind": "secure",
+    "video": "pOsGMaeuKco",
+    "start": 22322,
+    "end": 22338,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "quarterfinal",
+    "teams": [
+      "ZETA Division",
+      "Evil Geniuses"
+    ],
+    "game": 3,
+    "team": "ZETA Division",
+    "color": "purple",
+    "replay": false,
+    "moments": [
+      {
+        "t": 22327,
+        "es": "Dodrio vuelve corriendo al foso con Groudon a media vida",
+        "en": "Dodrio runs back to the pit with Groudon at half HP"
+      },
+      {
+        "t": 22330,
+        "es": "Se mete debajo de Groudon y lo remata con todo",
+        "en": "It goes under Groudon and hits it with everything"
+      },
+      {
+        "t": 22333,
+        "es": "ZETA se lleva Groudon y empieza la subida",
+        "en": "ZETA takes Groudon and starts its push"
+      }
+    ],
+    "see": {
+      "es": "El más rápido vuelve primero al objetivo: llega, remata a Groudon y cambia la partida.",
+      "en": "The fastest one is back at the objective first: it arrives, finishes Groudon and turns the game."
+    },
+    "evidence": "Frames 22321-22338: purple bar \"Vitoppo\" (50) reaches the Groudon pit at 22326-22327, brown Dodrio model visible under the boss at 22329-22330, banner \"left team gained an increase...\" at 22333 (ZETA is the left team). Casters: Vitoppo is returning, it is the Dodrio secure on top of the Groudon; their recap (22436): Groudon secure between a Dodrio and a Blaziken. Line-up: ZETA umbreon, mew, trevenant, mega-lucario, dodrio.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "gyarados",
+    "kind": "engage",
+    "video": "8-39exxuHJg",
+    "start": 12662,
+    "end": 12682,
+    "lang": "en",
+    "event": "euic26",
+    "stage": "bracket",
+    "teams": [
+      "Los Caducados",
+      "Tuzzy E-Sports"
+    ],
+    "game": 2,
+    "team": "Tuzzy E-Sports",
+    "color": "orange",
+    "replay": false,
+    "moments": [
+      {
+        "t": 12664,
+        "es": "Gyarados espera a un lado con su Unite mientras pegan a Groudon",
+        "en": "Gyarados waits on the side with its Unite while they hit Groudon"
+      },
+      {
+        "t": 12669,
+        "es": "Entra con la Unite y separa a los rivales del foso",
+        "en": "It dives in with the Unite and splits the rivals from the pit"
+      },
+      {
+        "t": 12674,
+        "es": "Su equipo se queda con Groudon",
+        "en": "Its team takes Groudon"
+      },
+      {
+        "t": 12679,
+        "es": "Gyarados persigue y caen dos rivales más",
+        "en": "Gyarados chases and two more rivals go down"
+      }
+    ],
+    "see": {
+      "es": "No pelea el remate: usa la Unite sobre los rivales y deja que Crustle asegure a Groudon.",
+      "en": "It does not race for the last hit: it uses the Unite on the rivals and lets Crustle secure Groudon."
+    },
+    "evidence": "Frames 12654-12684: long Gyarados model (red/teal holowear) right of Groudon at 12664-12666, water burst at 12669, model again at 12670-12672 and 12678-12684; banner \"right team gained...\" at 12674 (Tuzzy is the right team); orange KO banners at 12676-12682. Casters: two members of Tuzzy remain, one with a Unite, the Gyarados; Mazo could dive and actually goes for the KOs; Crustle secure; Gyarados was trying to isolate Mew from the secure. Line-up: Tuzzy mewtwo-y, eldegoss, meowth, gyarados, crustle.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "gyarados",
+    "kind": "damage",
+    "video": "8-39exxuHJg",
+    "start": 12483,
+    "end": 12497,
+    "lang": "en",
+    "event": "euic26",
+    "stage": "bracket",
+    "teams": [
+      "Los Caducados",
+      "Tuzzy E-Sports"
+    ],
+    "game": 2,
+    "team": "Tuzzy E-Sports",
+    "color": "orange",
+    "replay": false,
+    "moments": [
+      {
+        "t": 12486,
+        "es": "Gyarados entra al combate con la vida alta",
+        "en": "Gyarados enters the fight with high HP"
+      },
+      {
+        "t": 12487,
+        "es": "Primer KO y sigue pegando",
+        "en": "First KO and it keeps hitting"
+      },
+      {
+        "t": 12492,
+        "es": "Segundo KO encima de los que quedan",
+        "en": "Second KO on top of the ones left"
+      },
+      {
+        "t": 12494,
+        "es": "Racha de tres",
+        "en": "Three-KO streak"
+      }
+    ],
+    "see": {
+      "es": "Entra cuando los rivales ya gastaron todo y, con Eldegoss al lado, encadena tres KO.",
+      "en": "It enters when the rivals have spent everything and, with Eldegoss next to it, chains three KOs."
+    },
+    "evidence": "Frames 12476-12497 (1.2 s zoom): Gyarados model clearly visible at 12481-12483 and 12495-12496; banners KO 12487, 2-KO streak 12492, 3-KO streak 12494 with the Gyarados icon (orange). Casters: Mazo with tons of HP ready to go to work, gets the knockout, make it three. Same line-up.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "latias",
+    "kind": "peel",
+    "video": "pOsGMaeuKco",
+    "start": 35289,
+    "end": 35308,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "semifinal",
+    "teams": [
+      "IGZIST",
+      "ZETA Division"
+    ],
+    "game": 3,
+    "team": "ZETA Division",
+    "color": "orange",
+    "replay": false,
+    "moments": [
+      {
+        "t": 35291,
+        "es": "Latias anota 40 puntos en el gol rival",
+        "en": "Latias scores 40 points in the enemy goal"
+      },
+      {
+        "t": 35294,
+        "es": "Se pega a Latios, muy bajo de vida, y lo acompaña en la huida",
+        "en": "It sticks to Latios, very low on HP, and escorts the escape"
+      },
+      {
+        "t": 35303,
+        "es": "Vuelve con él: entre los dos dejan KO a Blastoise",
+        "en": "It comes back with Latios: together they knock out Blastoise"
+      },
+      {
+        "t": 35305,
+        "es": "Se queda frente al perseguidor mientras Latios se aleja",
+        "en": "It stays in front of the chaser while Latios gets away"
+      }
+    ],
+    "see": {
+      "es": "Latias nunca deja solo a Latios: se pone en medio y su compañero sale vivo con la racha.",
+      "en": "Latias never leaves Latios alone: it gets in the way and its partner survives with the streak."
+    },
+    "evidence": "Frames 35284-35310 (1 s zoom): red Latias model and bar \"RestA\" (40 to 13 after the +40 banner at 35290), glued to bar \"Rom\" (Latios, 50, almost no HP) at 35294-35298 while Espeon (49) shoots; 35300-35304 Blastoise (12) surfs on Latios, Latias follows, KO banner at 35305 with the Latios icon over Blastoise; 35305-35306 Latias is next to Zacian (45) while Latios flies away. Casters: three-KO streak for Latios, dangerous spot with Resta right beside, what an escape, the duo is working so well. Line-up: ZETA snorlax, buzzwole, zoroark, latias, latios.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "quaquaval",
+    "kind": "engage",
+    "video": "fc57r3NnL1Q",
+    "start": 2395,
+    "end": 2411,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "final",
+    "teams": [
+      "Komaï",
+      "ZETA Division"
+    ],
+    "game": 3,
+    "team": "Komaï",
+    "color": "purple",
+    "replay": false,
+    "moments": [
+      {
+        "t": 2396,
+        "es": "Quaquaval espera escondido en el arbusto al lado de Rayquaza",
+        "en": "Quaquaval waits hidden in the bush next to Rayquaza"
+      },
+      {
+        "t": 2400,
+        "es": "Salta en medio de tres rivales",
+        "en": "It jumps into the middle of three rivals"
+      },
+      {
+        "t": 2405,
+        "es": "Su Unite y la de Blastoise caen juntas: empiezan los KO",
+        "en": "Its Unite and Blastoise’s land together: the KOs begin"
+      }
+    ],
+    "see": {
+      "es": "Espera a que los rivales se junten por Rayquaza, entra él primero y su equipo cae encima.",
+      "en": "It waits for the rivals to group up for Rayquaza, goes in first and its team lands on top."
+    },
+    "evidence": "Frames 2395-2420 (1 s zoom 2395-2409): purple bar \"Ghatlue\" (50) and dark blue Quaquaval shape in the bush at 2395-2397, next to Crustle/Dodrio/Latios bars at 2398-2400, blue Unite swirl at 2403-2407, purple KO banners from 2406 (Dodrio and Latios timers in the ZETA list at 2407-2409). Casters: here comes Gatloo, Unite move right in the middle, Mewtwo Unite to stun, Hydro Typhoon hits a bunch; he sacrifices himself and the team converges on Rayquaza. Line-up: Komaï blastoise, quaquaval, psyduck, mewtwo-y, talonflame vs ZETA crustle, latias, galarian-rapidash, dodrio, latios.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "metagross",
+    "kind": "front",
+    "video": "pOsGMaeuKco",
+    "start": 4657,
+    "end": 4676,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "top16",
+    "teams": [
+      "Reject",
+      "Peru Unite"
+    ],
+    "game": 2,
+    "team": "Peru Unite",
+    "color": "orange",
+    "replay": true,
+    "moments": [
+      {
+        "t": 4661,
+        "es": "Metagross aguanta el choque pegado a Groudon",
+        "en": "Metagross holds the clash next to Groudon"
+      },
+      {
+        "t": 4664,
+        "es": "Gira con Gyro Ball y sale con escudo",
+        "en": "It spins with Gyro Ball and comes out with a shield"
+      },
+      {
+        "t": 4670,
+        "es": "Vuelve a girar contra el grupo rival y sigue en pie",
+        "en": "It spins again into the enemy group and is still standing"
+      }
+    ],
+    "see": {
+      "es": "Gyro Ball le da escudo al golpear a varios: aguanta adelante mientras su equipo pega desde atrás.",
+      "en": "Gyro Ball gives it a shield when it hits several: it holds the front while its team hits from behind."
+    },
+    "evidence": "REPLAY tag. Frames 4656-4677 (two 1 s zooms): orange bar \"Anemo\" (26), blue Metagross model at 4664-4670 next to Groudon; white ring around it at 4663-4664; blue-white spin at 4670-4672 against the group of Reject; still alive with a shield at 4674.7. Casters on this replay: look at this gyro ball, two targets, shield explodes up, no way to get that Metagross without committing everything. Line-up: Peru snorlax, sirfetchd, clefable, mewtwo-y, metagross.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "latios",
+    "kind": "damage",
+    "video": "fc57r3NnL1Q",
+    "start": 479,
+    "end": 492,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "final",
+    "teams": [
+      "Komaï",
+      "ZETA Division"
+    ],
+    "game": 1,
+    "team": "ZETA Division",
+    "color": "orange",
+    "replay": false,
+    "moments": [
+      {
+        "t": 482,
+        "es": "Latios espera detrás del arbusto y del muro, lejos del choque",
+        "en": "Latios waits behind the bush and the wall, away from the clash"
+      },
+      {
+        "t": 486,
+        "es": "Quaquaval salta adentro y lo reciben los rayos de Latios",
+        "en": "Quaquaval jumps in and is met by the beams of Latios"
+      },
+      {
+        "t": 488,
+        "es": "Quaquaval cae: ZETA pelea 5 contra 4 por Groudon",
+        "en": "Quaquaval is down: ZETA fights 5 v 4 for Groudon"
+      }
+    ],
+    "see": {
+      "es": "Latios dispara desde atrás del tanque: el rival que salta adentro desaparece antes de pegar.",
+      "en": "Latios fires from behind the tank: the rival who jumps in is gone before it can hit."
+    },
+    "evidence": "Frames 478-492: Latios model and bar \"Rom\" (50) behind the wall at 481-482; Quaquaval (bar 21, Unstoppable) lands at 483; two long beams cross the screen at 486-487; at 487.7 the Komaï list shows Quaquaval with a respawn timer and a KO banner is up. Casters: straight in, they get hit with everything, the Latios, it is a huge KO. Same line-up as the Dodrio clip of this game.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "latios",
+    "kind": "damage",
+    "video": "fc57r3NnL1Q",
+    "start": 574,
+    "end": 591,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "final",
+    "teams": [
+      "Komaï",
+      "ZETA Division"
+    ],
+    "game": 1,
+    "team": "ZETA Division",
+    "color": "orange",
+    "replay": false,
+    "moments": [
+      {
+        "t": 580,
+        "es": "Latios remata a Snorlax, atrapado en medio de ZETA",
+        "en": "Latios finishes Snorlax, trapped in the middle of ZETA"
+      },
+      {
+        "t": 583,
+        "es": "Otro rayo barre a los que quedan juntos",
+        "en": "Another beam sweeps the ones still grouped"
+      },
+      {
+        "t": 587,
+        "es": "Persigue a Scizor y también lo deja KO",
+        "en": "It chases Scizor and that one goes down too"
+      }
+    ],
+    "see": {
+      "es": "Al final de la partida, con sus cargas al máximo, Latios limpia la pelea a distancia.",
+      "en": "Late in the game, with its stacks maxed, Latios cleans up the fight from range."
+    },
+    "evidence": "Frames 562-589 and zoom 576-588: bar \"Rom\" with the Groudon ring; KO banner at 580 with the Latios icon and Snorlax greyed in the list; laser from Rom to the pile at 583.1; 586-588 Rom with a blue blade-like effect on Toast (Scizor), whose bar disappears; 2-KO streak banner at 589. The picture-in-picture at 573-579 shows Dodrio scoring. Casters: the Unite move of Rom pinches them in the middle, they are getting eviscerated; recap: the Latios Unite move deleted the target.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "aegislash",
+    "kind": "front",
+    "video": "pOsGMaeuKco",
+    "start": 33012,
+    "end": 33032,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "semifinal",
+    "teams": [
+      "ZETA Division",
+      "IGZIST"
+    ],
+    "game": 1,
+    "team": "IGZIST",
+    "color": "orange",
+    "replay": false,
+    "moments": [
+      {
+        "t": 33015,
+        "es": "Van todos por Aegislash, que se cubre con su escudo",
+        "en": "Everyone goes for Aegislash, which covers itself with its shield"
+      },
+      {
+        "t": 33018,
+        "es": "Retrocede en forma escudo sin caer y junta a los rivales",
+        "en": "It retreats in shield form without falling and drags the rivals along"
+      },
+      {
+        "t": 33027,
+        "es": "Se da vuelta con su equipo: cae Umbreon",
+        "en": "It turns around with its team: Umbreon is down"
+      }
+    ],
+    "see": {
+      "es": "Aegislash es el cebo: aguanta con el escudo a cuatro rivales y después su equipo gana la vuelta.",
+      "en": "Aegislash is the bait: it holds four rivals with its shield and then its team wins the turnaround."
+    },
+    "evidence": "Frames 33009-33034 (660 px and 500 px zooms): orange bar \"IGZ_Kap1o\" (0 points) inside the Groudon bubble, round dark-gold shield form at 33013-33019, triangle flash at 33015.5, Snorlax and Zacian on it at 33016; 33027 KO banner with the first IGZIST icon over Umbreon, Kap1o points 4 to 9 at 33027-33028; next KO banners at 33033. Casters: jumped on first, right use of the King’s Shield, gets out of there; the chase becomes the chased, full wipe. Line-up: IGZIST mewtwo-y, mr-mime, urshifu, aegislash, mewtwo-x vs ZETA zacian, umbreon, snorlax, latios, leafeon.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "wigglytuff",
+    "kind": "peel",
+    "video": "RvA0QckQ5a8",
+    "start": 11299,
+    "end": 11318,
+    "lang": "en",
+    "event": "puacl26",
+    "stage": "bracket",
+    "teams": [
+      "Reject",
+      "Dignitas"
+    ],
+    "game": 2,
+    "team": "Dignitas",
+    "color": "orange",
+    "replay": false,
+    "moments": [
+      {
+        "t": 11303,
+        "es": "Reject suelta sus Unite; Wigglytuff aparece al lado de los suyos",
+        "en": "Reject uses its Unites; Wigglytuff shows up next to its team"
+      },
+      {
+        "t": 11305,
+        "es": "Su onda rosada cubre a los compañeros en medio de la pelea",
+        "en": "Its pink wave covers the teammates in the middle of the fight"
+      },
+      {
+        "t": 11312,
+        "es": "Su equipo sigue entero y encadena los KO junto a Groudon",
+        "en": "Its team is still whole and chains the KOs next to Groudon"
+      }
+    ],
+    "see": {
+      "es": "Guarda la Unite para responder: limpia las marcas rivales y su equipo sale caminando.",
+      "en": "It keeps its Unite to answer: it cleans the enemy marks and its team walks out of it."
+    },
+    "evidence": "Frames 11291-11320, 1 s zoom 11299-11313 and 660 px zoom 11299-11306: white/blue sailor Wigglytuff (holowear) with an orange bar on the right at 11301.7-11303.4, next to Greninja; pink/purple pulsing ring and music notes over the group at 11303.4-11305.6; orange KO banners 11311-11315, Dignitas gets Groudon at 11318. Casters afterwards: Wigglytuff Unite moves cleansed Trevenant marks, Mega Charizard X marks and the Espeon Unite, they walked out of all of it. The same ring is around a clearly visible Wigglytuff at 11406. Line-up: Dignitas umbreon, cramorant, wigglytuff, mega-gyarados, greninja vs Reject zacian, mega-charizard-x, snorlax, trevenant, espeon.",
+    "confidence": "medium"
+  },
+  {
+    "pokemon": "duraludon",
+    "kind": "damage",
+    "video": "J_gi9eLSbAk",
+    "start": 29688,
+    "end": 29702,
+    "lang": "en",
+    "event": "naic26",
+    "stage": "semifinal",
+    "teams": [
+      "ROOT Dignitas",
+      "LuneX Gaming"
+    ],
+    "game": 4,
+    "team": "ROOT Dignitas",
+    "color": "purple",
+    "replay": false,
+    "moments": [
+      {
+        "t": 29692,
+        "es": "Le saltan encima y sus compañeros lo protegen",
+        "en": "The rivals jump on it and its teammates protect it"
+      },
+      {
+        "t": 29696,
+        "es": "Duraludon dispara su rayo blanco de lejos: segundo KO",
+        "en": "Duraludon fires its white beam from afar: second KO"
+      },
+      {
+        "t": 29699,
+        "es": "Racha de tres KO y el equipo avanza al gol",
+        "en": "Three-KO streak and the team moves to the goal"
+      }
+    ],
+    "see": {
+      "es": "Pegado a Blissey y Snorlax, Duraludon dispara desde su rango largo y saca tres KO sin moverse.",
+      "en": "Next to Blissey and Snorlax, Duraludon fires from its long range and gets three KOs without moving."
+    },
+    "evidence": "Frames 29675-29704 (660 px zoom): white Duraludon model with a hat (holowear) at 29678, 29699-29701; white beam (Flash Cannon according to the casters) from its position at 29696.6; banners KO 29694, 2-KO streak 29696, 3-KO streak 29699 with the Duraludon icon (purple). Casters: flash cannon doing so much, safeguards of the Blissey deny the flame sweep and allow the three-KO streak on the Duraludon. Line-up: Dignitas duraludon, zacian, mewtwo-y, blissey, snorlax vs LuneX espeon, umbreon, talonflame, mr-mime, moltres.",
+    "confidence": "high"
+  }
+]

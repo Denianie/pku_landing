@@ -91,7 +91,15 @@ fuente actual: la de Stadium Gaming es de la era de Rotom y Zapdos (≈ 2021) y 
 cubren el tema; por eso el ranking es una heurística declarada. Game8 no se usó aquí (rechaza la
 lectura automática).
 
-## 3 ter ter bis. Reglas y mapa del Aeos Crown 2027
+## 3 ter ter bis. Jugadas de torneo en video (30 nov 2026)
+
+Transmisiones oficiales de la temporada 2026 en los canales de YouTube Pokémon UNITE y Play Pokémon
+(Mundial, NAIC, EUIC, PUACL, LAIC, playoffs y ligas regionales). Se enlazan por identificador y
+segundos, y se reproducen con el reproductor incrustado de YouTube; no se copia ningún video ni
+fotograma. Las alineaciones se contrastan con Liquipedia. Lista de videos y cobertura:
+`docs/reports/clips-report.md`; método: `docs/research/clips/README.md`.
+
+## 3 ter ter ter. Reglas y mapa del Aeos Crown 2027
 
 - Reglas LATAM Sur (consultado 28 nov 2026):
   https://www.start.gg/tournament/pok-mon-unite-aeos-crown-2027-regional-qualifier-latin-america-south/details

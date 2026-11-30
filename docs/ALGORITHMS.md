@@ -260,3 +260,21 @@ against unite-db.
 the builder used to require Move 1 first and silently dropped 62 of 269 builds (21 Pokémon), giving
 them generic movesets and losing their items. It now identifies each upgrade by its slot, expands
 single-upgrade builds and uses "items only" builds for every combination.
+
+## 9. Tournament clips (`features/clips`)
+
+The coach shows real plays instead of long text. A clip is a video id, two marks and our own description
+of a stretch of an official 2026 broadcast (`docs/research/clips`, method and limits in its README);
+nothing is downloaded or re-hosted.
+
+- **Build** (`scripts/build-clips.ts`): validates the format, checks the line-up of each game against
+  Liquipedia (a contradiction drops the clip; a game that is not listed is kept as "seen in the
+  broadcast") and asks YouTube's oEmbed whether each video is still public and embeddable.
+- **Selection** (`select.ts`, pure): the clips of a Pokémon ordered by closeness to the wanted mission,
+  then confidence, then event level (Worlds first); mistakes always last. For the lone top, lane clips
+  come right after the mission. A Pokémon without clips shows somebody else doing the same mission,
+  labelled as such.
+- **Player** (`components/clips`): a still poster until it is pressed (no third-party request before
+  that), then a `youtube-nocookie.com` frame driven with the player's postMessage protocol, without
+  loading any third-party script. It keeps playback inside the stretch (loop or stop), with 0.25× / 0.5×
+  speed and jumps to each described moment. Only one clip plays at a time.

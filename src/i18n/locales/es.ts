@@ -370,7 +370,7 @@ const es = {
     legalTitle: 'Aviso legal',
     privacyTitle: 'Privacidad',
     privacyBody:
-      'UNITE Spin no usa cuentas, cookies de seguimiento ni huellas digitales. Tus preferencias, historial y favoritos se guardan solo en este navegador y puedes borrarlos desde Ajustes.',
+      'UNITE Spin no usa cuentas, cookies de seguimiento ni huellas digitales. Tus preferencias, historial y favoritos se guardan solo en este navegador y puedes borrarlos desde Ajustes. Las jugadas de torneo se ven en YouTube: tu navegador solo se conecta con youtube-nocookie.com cuando reproduces una, y ahí se aplican las condiciones de YouTube.',
     sampleSize: '{n} partidas',
     accessed: 'consultado {date}',
   },

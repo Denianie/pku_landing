@@ -3,6 +3,7 @@
 @import './machine.css';
 @import './stage.css';
 @import './draft.css';
+@import './clips.css';
 
 @theme {
   --font-display: 'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;

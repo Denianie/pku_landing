@@ -41,8 +41,9 @@ npm run lint           npm run typecheck      npm run validate:catalog   npm run
 npm run update:catalog -- --from <roster.json> --version YYYY.MM.DD
 npm run update:stats   -- --from <competitive.json> --period YYYY-MM
 npm run optimize:assets
-npm run update:daily   # Liquipedia + unite-db + UNITE API → history → model → draft → validate → tests
+npm run update:daily   # Liquipedia + unite-db + UNITE API → history → model → draft → clips → validate → tests
 npm run build:draft    # draft priors/synergies/kits → src/data/draft-data.json + draft-model-report.md
+npm run build:clips    # tournament clips → src/data/clips.json + clips-report.md (checks every embed)
 npm run fetch:tournaments | build:tournaments | fetch:unitedb | fetch:ranked | build:model
 ```
 
@@ -85,6 +86,12 @@ Playwright uses the installed Google Chrome (`channel: 'chrome'`); run `npm run 
   (`finder.ts` + `finder.worker.ts`), solo-top ranking (`top.ts`), missions / fight script /
   playbooks (`coach.ts`). Strings: `i18n/locales/coach.{es,en}.ts` (lazy). Every note carries its
   source (kit quote / guide / data / principle); never blur them. `docs/ALGORITHMS.md` § 8.
+- `src/features/clips` + `src/components/clips` — tournament clips inside the coach (playbooks, top
+  ranking, Buzzwole guide): stretches of official 2026 broadcasts embedded from youtube-nocookie on
+  click. Source: `docs/research/clips/*.json` → `npm run build:clips` → `src/data/clips.json`. The
+  owner wants **competitive tournament plays only** (no spotlights, ranked or streamer clips), each
+  checked frame by frame: never add a timestamp nobody watched, never download video. Clip texts
+  live in the data (es + en). Video first, long text collapsed. `docs/ALGORITHMS.md` § 9.
 - Light page: `.surface-light` flips the ink tokens to dark ink on the pastel `--page`; the machine,
   dialogs and toasts keep the dark tokens. Small text on pastel is always ink (≥ 4.5:1); white is
   only for the decorative giant word.

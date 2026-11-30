@@ -1,0 +1,983 @@
+[
+  {
+    "pokemon": "blastoise",
+    "kind": "front",
+    "video": "pOsGMaeuKco",
+    "start": 3707,
+    "end": 3725,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "top16",
+    "teams": [
+      "REJECT",
+      "Peru Unite"
+    ],
+    "game": 1,
+    "team": "REJECT",
+    "color": "purple",
+    "replay": true,
+    "moments": [
+      {
+        "t": 3711,
+        "es": "Blastoise se mete girando en medio del rival",
+        "en": "Blastoise spins into the middle of the rivals"
+      },
+      {
+        "t": 3713,
+        "es": "Hydro Typhoon: el agua golpea a varios a la vez",
+        "en": "Hydro Typhoon: the water hits several at once"
+      },
+      {
+        "t": 3716,
+        "es": "El equipo rival queda partido en dos",
+        "en": "The rival team is split in two"
+      },
+      {
+        "t": 3723,
+        "es": "KO mientras siguen separados",
+        "en": "KO while they are still split"
+      }
+    ],
+    "see": {
+      "es": "Blastoise entra primero, parte en dos al equipo rival con su Unite y sus aliados rematan.",
+      "en": "Blastoise goes in first, splits the rival team with its Unite move and its allies finish."
+    },
+    "evidence": "Sheets 3706-3728 (1.5 s) and 3707-3725 (1 s), REPLAY tag. Purple player with 5 points, \"Unstoppable\", spinning in its shell at 3711-3712; big blue and white water rings on it at 3713-3715; rivals end up on both sides at 3716-3720; KO banner for the purple team at 3722.8. Casters: the Hydro Typhoon with eject button hits four members of Peru and they take out Espeon. Line-up checked: REJECT game 1 blastoise, espeon, machamp, feraligatr, eldegoss (REJECT ended up losing that game).",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "blastoise",
+    "kind": "secure",
+    "video": "pOsGMaeuKco",
+    "start": 28266,
+    "end": 28282,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "quarterfinal",
+    "teams": [
+      "Grêmio Esports",
+      "T1"
+    ],
+    "game": 1,
+    "team": "Grêmio Esports",
+    "color": "purple",
+    "moments": [
+      {
+        "t": 28269,
+        "es": "Blastoise se queda pegado a Groudon",
+        "en": "Blastoise stays glued to Groudon"
+      },
+      {
+        "t": 28273,
+        "es": "Con un rival al acecho, empieza a soltar agua",
+        "en": "With a rival lurking, it starts firing water"
+      },
+      {
+        "t": 28276,
+        "es": "Chorro de agua final y Groudon es suyo",
+        "en": "Final water jet and Groudon is theirs"
+      }
+    ],
+    "see": {
+      "es": "Ganada la pelea, Blastoise no persigue: protege Groudon y lo asegura con su chorro de agua.",
+      "en": "With the fight won, Blastoise does not chase: it guards Groudon and secures it with its water jet."
+    },
+    "evidence": "Sheets 28244-28284 (1.5 s) and 28268-28282 (1 s, 640 px). Blastoise (brown shell, purple bar, 50 points) on top of Groudon 28268-28275; blue water jets at 28273.4 and 28275.5-28277.5; gold banner at 28278.3 with the Blastoise icon against Groudon; Blastoise clearly visible walking away at 28281. Casters: the Mew cannot steal it and Blastoise secures it. Line-up checked: Grêmio game 1 mega-lucario, miraidon, blastoise, clefable, urshifu.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "zacian",
+    "kind": "secure",
+    "video": "fc57r3NnL1Q",
+    "start": 3219,
+    "end": 3231,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "final",
+    "teams": [
+      "Komaï",
+      "ZETA Division"
+    ],
+    "game": 4,
+    "team": "ZETA Division",
+    "color": "orange",
+    "moments": [
+      {
+        "t": 3221,
+        "es": "Zacian llega solo a Regidrago",
+        "en": "Zacian reaches Regidrago alone"
+      },
+      {
+        "t": 3224,
+        "es": "Lo baja a golpes mientras su equipo distrae",
+        "en": "It beats it down while its team distracts the rivals"
+      },
+      {
+        "t": 3229,
+        "es": "Regidrago asegurado",
+        "en": "Regidrago secured"
+      }
+    ],
+    "see": {
+      "es": "Mientras sus aliados entretienen al rival en otro lado, Zacian baja Regidrago sin ayuda en 8 segundos.",
+      "en": "While its allies keep the rivals busy elsewhere, Zacian takes Regidrago alone in about 8 seconds."
+    },
+    "evidence": "Sheet 3212-3232 (1.2 s). Zacian (long body, sword, orange bar, 35 to 40 points) next to Regidrago at 3220.7-3229 with no other player on screen; gold banner with the Zacian icon against Regidrago at 3229. At 3230 the camera shows the rest of the teams at another goal zone. Casters: with Metal Claw and the extra attack speed Zacian takes it with no problem, its teammates are buying time. Line-up checked: ZETA game 4 trevenant, zacian, umbreon, mew, urshifu (series score 1-2).",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "zacian",
+    "kind": "secure",
+    "video": "A_0NIASJ6fw",
+    "start": 10226,
+    "end": 10241,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "group",
+    "teams": [
+      "Grêmio Esports",
+      "Dark Peach"
+    ],
+    "game": 2,
+    "team": "Grêmio Esports",
+    "color": "purple",
+    "moments": [
+      {
+        "t": 10230,
+        "es": "Aparece Groudon y Zacian ya está encima",
+        "en": "Groudon spawns and Zacian is already on top of it"
+      },
+      {
+        "t": 10236,
+        "es": "Golpe final: Groudon cae en unos 6 segundos",
+        "en": "Final hit: Groudon falls in about 6 seconds"
+      },
+      {
+        "t": 10239,
+        "es": "El aviso de KO muestra a Zacian",
+        "en": "The KO banner shows Zacian"
+      }
+    ],
+    "see": {
+      "es": "Con su equipo cerrando la entrada, Zacian se queda pegado a Groudon y lo asegura apenas sale.",
+      "en": "With its team closing the entrance, Zacian stays on Groudon and secures it as soon as it spawns."
+    },
+    "evidence": "Sheets 10226-10242 (1.5 s) and 10228-10240 (0.8 s). Purple team waits in the pit at 10226-10229, Groudon appears at 10230, light-blue and golden slashes on it at 10234-10236, \"Level Up!\" for the purple team and the yellow banner at 10236.9; enlarged banner at 10239.3 shows the Zacian icon against Groudon. Casters: easy take for Zacian with Sovereign Sword. Line-up checked: Grêmio game 2 zacian, miraidon, blissey, galarian-rapidash, mamoswine. Zacian itself is small and covered by effects.",
+    "confidence": "medium"
+  },
+  {
+    "pokemon": "miraidon",
+    "kind": "damage",
+    "video": "P5odImI5j-o",
+    "start": 10664,
+    "end": 10676,
+    "lang": "en",
+    "event": "europe26",
+    "stage": "league",
+    "teams": [
+      "Los Caducados",
+      "inGage"
+    ],
+    "game": 2,
+    "team": "Los Caducados",
+    "color": "purple",
+    "replay": true,
+    "moments": [
+      {
+        "t": 10666,
+        "es": "Miraidon se prepara junto al muro",
+        "en": "Miraidon gets ready next to the wall"
+      },
+      {
+        "t": 10667,
+        "es": "Rayo largo (Charge Beam) y primer KO",
+        "en": "Long beam (Charge Beam) and first KO"
+      },
+      {
+        "t": 10672,
+        "es": "Vuelve al foso y dispara a Kyogre desde lejos",
+        "en": "Back at the pit, it fires at Kyogre from far away"
+      }
+    ],
+    "see": {
+      "es": "Miraidon no se mete en la pelea: limpia con rayos desde lejos y luego ayuda a bajar a Kyogre.",
+      "en": "Miraidon does not walk into the fight: it cleans up with beams from far away, then helps with Kyogre."
+    },
+    "evidence": "Sheet 10656-10676 (1.2 s, REPLAY tag). Miraidon (violet and white, long tail) at the left of the screen 10664.7-10670.4 with the blue beam area at 10666-10669; KO banners with the Miraidon icon at 10667-10670; Miraidon again at the bottom-right of the Kyogre pit at 10672-10675 firing into it. Casters: Charge Beam wraps up the Talonflame and the team takes Kyogre. Europe league match (not in the Liquipedia file used): teams and series score 0-1 read from the overlay. The replay has two cuts (57 to 51 s and 47 to 36 s of game clock).",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "miraidon",
+    "kind": "secure",
+    "video": "A_0NIASJ6fw",
+    "start": 10226,
+    "end": 10241,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "group",
+    "teams": [
+      "Grêmio Esports",
+      "Dark Peach"
+    ],
+    "game": 2,
+    "team": "Grêmio Esports",
+    "color": "purple",
+    "moments": [
+      {
+        "t": 10229,
+        "es": "Miraidon se para a la izquierda del foso",
+        "en": "Miraidon stands at the left of the pit"
+      },
+      {
+        "t": 10232,
+        "es": "Descarga el rayo sobre Groudon sin acercarse",
+        "en": "It unloads the beam on Groudon without getting close"
+      },
+      {
+        "t": 10236,
+        "es": "Groudon cae antes de que entre el rival",
+        "en": "Groudon falls before the rivals get in"
+      }
+    ],
+    "see": {
+      "es": "Desde el borde del foso, Miraidon suma todo su daño a distancia mientras sus aliados bloquean la entrada.",
+      "en": "From the edge of the pit, Miraidon adds all its ranged damage while its allies block the entrance."
+    },
+    "evidence": "Sheets 10226-10242 (1.5 s) and 10228-10240 (0.8 s). Miraidon (blue-violet with orange tail, green-turquoise beam) stands at the left side 10228-10236 and keeps firing at Groudon; secured at 10236. Earlier in the same game the casters name the Charge Beam build. Line-up checked: Grêmio game 2.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "mimikyu",
+    "kind": "secure",
+    "video": "pOsGMaeuKco",
+    "start": 39900,
+    "end": 39922,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "semifinal",
+    "teams": [
+      "Komaï",
+      "Grêmio Esports"
+    ],
+    "game": 1,
+    "team": "Komaï",
+    "color": "purple",
+    "replay": true,
+    "moments": [
+      {
+        "t": 39905,
+        "es": "Mimikyu golpea a Groudon desde su Trick Room",
+        "en": "Mimikyu hits Groudon from inside its Trick Room"
+      },
+      {
+        "t": 39915,
+        "es": "El Unite de Skeledirge cruza el foso y Mimikyu sobrevive",
+        "en": "Skeledirge's Unite rips through the pit and Mimikyu survives"
+      },
+      {
+        "t": 39918,
+        "es": "Cae Groudon y lo asegura Komaï",
+        "en": "Groudon falls and Komaï secures it"
+      }
+    ],
+    "see": {
+      "es": "Mimikyu aguanta el golpe final gracias a su disfraz y por eso su equipo se queda con Groudon.",
+      "en": "Mimikyu survives the last blow thanks to its disguise, and that is why its team takes Groudon."
+    },
+    "evidence": "Sheet 39884-39924 and 1 s sheet 39904-39921 (REPLAY tag). Mimikyu (small yellow-grey, purple bar, 40 points) stands in the blue Trick Room grid at 39904-39912, walks next to Groudon 39912-39914, the fire beam crosses the pit at 39914-39915 with a purple burst around the Komaï players, Mimikyu is still alive at 39916-39917 and the banner \"the left team gained an increase in goal-scoring speed\" appears at 39918. Casters: the Skeledirge Unite comes in and the Mimikyu disguise passive saves the game. Line-up checked: Komaï with Mimikyu, Grêmio with Skeledirge, game 1 (series score 0-0).",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "scizor",
+    "kind": "damage",
+    "video": "3lydU8KZ0J0",
+    "start": 3044,
+    "end": 3057,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "semifinal",
+    "teams": [
+      "Grêmio Esports",
+      "Komaï"
+    ],
+    "game": 3,
+    "team": "Komaï",
+    "color": "orange",
+    "replay": true,
+    "moments": [
+      {
+        "t": 3047,
+        "es": "Scyther sale de la zona de fuego y espera al lado",
+        "en": "Scyther leaves the fire area and waits on the side"
+      },
+      {
+        "t": 3051,
+        "es": "Vuelve a entrar cuando Sirfetch’d saca el primer KO",
+        "en": "It goes back in as Sirfetch’d gets the first KO"
+      },
+      {
+        "t": 3054,
+        "es": "Se lanza sobre el soporte aislado: KO",
+        "en": "It jumps on the isolated support: KO"
+      }
+    ],
+    "see": {
+      "es": "Scyther no abre la pelea: espera fuera, entra cuando el rival ya está ocupado y caza al soporte.",
+      "en": "Scyther does not open the fight: it waits outside, goes in when the rivals are busy and hunts the support."
+    },
+    "evidence": "Sheets 3042-3072 (1.5 s) and 3036-3056 (1.2 s), REPLAY tag; live version seen in pOsGMaeuKco 41735-41748. Scizor license played as Scyther: green, orange bar with 46 then 50 points, on the left of the fight at 3047, back inside 3049-3052, fighting Eldegoss on the left at 3053, green streak on it at 3054.4 and KO banner with the green Scyther icon at 3055.6. Casters (live): it goes in and cuts down the next one. Line-up checked: Komaï game 3 crustle, sirfetchd, espeon, clefable, scizor; Grêmio with eldegoss.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "ceruledge",
+    "kind": "engage",
+    "video": "7ussKM6qFKM",
+    "start": 1986,
+    "end": 2001,
+    "lang": "en",
+    "event": "euic26",
+    "stage": "final",
+    "teams": [
+      "Evil Geniuses",
+      "Team Peps"
+    ],
+    "game": 1,
+    "team": "Team Peps",
+    "color": "orange",
+    "moments": [
+      {
+        "t": 1990,
+        "es": "Ceruledge entra cortando con su espada morada",
+        "en": "Ceruledge goes in slashing with its purple blade"
+      },
+      {
+        "t": 1992,
+        "es": "Mega Gyarados y Ceruledge entran juntos: primer KO",
+        "en": "Mega Gyarados and Ceruledge go in together: first KO"
+      },
+      {
+        "t": 1995,
+        "es": "Doble KO de Ceruledge",
+        "en": "Double KO for Ceruledge"
+      },
+      {
+        "t": 1998,
+        "es": "Su equipo se lleva Regieleki",
+        "en": "Its team takes Regieleki"
+      }
+    ],
+    "see": {
+      "es": "Ceruledge entra al mismo tiempo que Mega Gyarados: dos KO en segundos y Regieleki para su equipo.",
+      "en": "Ceruledge goes in at the same time as Mega Gyarados: two KOs in seconds and Regieleki for its team."
+    },
+    "evidence": "Sheet 1986-2004 (1.2 s). Purple slash arc at 1990; dark wave and Mega Gyarados at 1991-1993; KO banner (1992) and \"2-KO Streak\" banner with the dark-blue Ceruledge icon (1994-1997); Regieleki secured at 1998; Ceruledge (dark blue, small) visible at 1999-2001 by the goal. Casters: double KO for Ceruledge, great follow-up to the Gyarados Unite. Line-up checked: Team Peps game 1 blastoise, psyduck, mewtwo-y, mega-gyarados, ceruledge (orange side).",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "alolan-raichu",
+    "kind": "damage",
+    "video": "pOsGMaeuKco",
+    "start": 5476,
+    "end": 5490,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "top16",
+    "teams": [
+      "REJECT",
+      "Peru Unite"
+    ],
+    "game": 3,
+    "team": "REJECT",
+    "color": "purple",
+    "moments": [
+      {
+        "t": 5480,
+        "es": "Raichu espera atrás, cargado con estrellas rosadas",
+        "en": "Raichu waits in the back, loaded with pink stars"
+      },
+      {
+        "t": 5484,
+        "es": "Entra a la zona de gol y suelta su Unite",
+        "en": "It steps into the goal zone and uses its Unite move"
+      },
+      {
+        "t": 5488,
+        "es": "Segundo KO seguido y los rivales huyen",
+        "en": "Second KO in a row and the rivals run"
+      }
+    ],
+    "see": {
+      "es": "Carga su poder detrás de los aliados y entra cuando los rivales ya gastaron sus movimientos: dos KO.",
+      "en": "It stores power behind its allies and goes in once the rivals have spent their moves: two KOs."
+    },
+    "evidence": "Sheets 5474-5496 (1.5 s) and 5477-5491 (1 s). Purple player with 40-48 points and pink stars orbiting it (Alolan Raichu) at 5480-5484 and 5488-5489; big white and purple burst on it at 5484; KO banner 5484-5486 and \"2-KO Streak\" banner with the yellow Raichu icon at 5487-5490, level 11 to 12. Casters: the Raichu player uses the Unite move with Stored Power. After 5490 it over-chases and is knocked out (left out of the clip). Line-up checked: REJECT game 3 has Alolan Raichu.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "trevenant",
+    "kind": "engage",
+    "video": "8yhXep-Zzy4",
+    "start": 32133,
+    "end": 32147,
+    "lang": "en",
+    "event": "regional26",
+    "stage": "league",
+    "teams": [
+      "IX Gaming",
+      "Citadel Gaming"
+    ],
+    "game": 1,
+    "team": "IX Gaming",
+    "color": "purple",
+    "replay": true,
+    "moments": [
+      {
+        "t": 32137,
+        "es": "Wood Hammer: estallido verde sobre varios rivales",
+        "en": "Wood Hammer: green burst on several rivals"
+      },
+      {
+        "t": 32140,
+        "es": "Los empuja hacia el Hydro Typhoon de Blastoise",
+        "en": "It pushes them into Blastoise's Hydro Typhoon"
+      },
+      {
+        "t": 32142,
+        "es": "Unite de Trevenant: ramas oscuras sobre el grupo",
+        "en": "Trevenant's Unite: dark branches over the group"
+      }
+    ],
+    "see": {
+      "es": "Trevenant encadena golpes que mueven al rival justo donde cae el Unite de Blastoise: pelea ganada.",
+      "en": "Trevenant chains hits that move the rivals right where Blastoise drops its Unite move: the fight is won."
+    },
+    "evidence": "Sheets 32124-32146 (1.2 s) and 32133-32147 (0.9 s, 640 px), REPLAY tag, enlarged crops. Green wood impact with a purple bar at 32137.3; Trevenant (brown, spiky) with purple bar at 32138.5; second green impact at 32139.7; Hydro Typhoon water and KO banner at 32141 whose assist icons include Trevenant; dark branches and pink dome of the Trevenant Unite at 32142. Casters: Wood Hammer, Horn Leech, Hydro Typhoon and the Trevenant Unite one after the other. North America regional league: teams and 0-0 series score read from the overlay (not in the Liquipedia file used).",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "cramorant",
+    "kind": "damage",
+    "video": "RvA0QckQ5a8",
+    "start": 24577,
+    "end": 24590,
+    "lang": "en",
+    "event": "puacl26",
+    "stage": "bracket",
+    "teams": [
+      "FULL SENSE",
+      "CACM Esports"
+    ],
+    "game": 2,
+    "team": "CACM Esports",
+    "color": "orange",
+    "moments": [
+      {
+        "t": 24580,
+        "es": "Aparece el círculo rojo del Unite de Cramorant",
+        "en": "The red circle of Cramorant's Unite move appears"
+      },
+      {
+        "t": 24583,
+        "es": "KO de Cramorant",
+        "en": "KO for Cramorant"
+      },
+      {
+        "t": 24587,
+        "es": "Se va volando hacia el centro",
+        "en": "It flies off to the middle"
+      }
+    ],
+    "see": {
+      "es": "Cramorant pelea a distancia con su Unite activo, saca un KO y se va volando antes de que lo alcancen.",
+      "en": "Cramorant fights from range with its Unite move active, gets a KO and flies off before being caught."
+    },
+    "evidence": "Sheets 24572-24590 (1.5 s) and 24577-24591 (1 s). Wide red ring from 24580 to 24585; water bursts and a blue bird with orange bar at 24583-24584; KO banner with the white-blue Cramorant icon 24583-24585; the blue bird moves away alone to the Groudon pit at 24586-24590. Casters: Cramorant uses its Unite move, they take a KO and CACM keeps the pressure. Line-up checked: CACM game 2 snorlax, cramorant, hoopa, mega-charizard-x, scizor.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "dhelmise",
+    "kind": "engage",
+    "video": "3TqhhSB8it4",
+    "start": 28467,
+    "end": 28482,
+    "lang": "en",
+    "event": "naic26",
+    "stage": "group",
+    "teams": [
+      "LuneX Gaming",
+      "Outrage"
+    ],
+    "game": 1,
+    "team": "LuneX Gaming",
+    "color": "purple",
+    "replay": true,
+    "moments": [
+      {
+        "t": 28469,
+        "es": "Ancla (Anchor Shot) sobre Blissey: KO antes de su Unite",
+        "en": "Anchor Shot on Blissey: KO before its Unite move"
+      },
+      {
+        "t": 28472,
+        "es": "Dhelmise aguanta en medio con escudo",
+        "en": "Dhelmise holds the middle with a shield"
+      },
+      {
+        "t": 28474,
+        "es": "Racha de 2 KO de Dhelmise",
+        "en": "2-KO streak for Dhelmise"
+      }
+    ],
+    "see": {
+      "es": "Dhelmise engancha al soporte rival con el ancla: sin su curación, la pelea por Rayquaza se define sola.",
+      "en": "Dhelmise hooks the rival support with the anchor: without its healing, the Rayquaza fight is decided."
+    },
+    "evidence": "Sheets 28458-28484 (1.5 s) and 28466-28483 (1 s), Replay tag, enlarged crops. Dhelmise (golden ship wheel with green seaweed) inside a round shield at 28469 and later 28472-28476; KO banner with the Dhelmise icon against Blissey 28468-28471; \"2-KO Streak\" banner with the same icon at 28474-28476. Casters: the Anchor Shot on Blissey eliminates it before its Unite move. The draft was named by the casters (Dhelmise for LuneX); this match is not in Liquipedia. The stretch starts right after the previous highlight ends.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "dhelmise",
+    "kind": "engage",
+    "video": "NHo4I-RZI78",
+    "start": 10278,
+    "end": 10298,
+    "lang": "en",
+    "event": "puacl26",
+    "stage": "bracket",
+    "teams": [
+      "Force Gaming",
+      "REJECT"
+    ],
+    "game": 1,
+    "team": "REJECT",
+    "color": "orange",
+    "moments": [
+      {
+        "t": 10281,
+        "es": "La pelea arranca en la zona de gol naranja",
+        "en": "The fight starts on the orange goal zone"
+      },
+      {
+        "t": 10289,
+        "es": "KO de Dhelmise sobre Mega Mewtwo Y",
+        "en": "Dhelmise knocks out Mega Mewtwo Y"
+      },
+      {
+        "t": 10295,
+        "es": "Dhelmise persigue junto a sus aliados",
+        "en": "Dhelmise chases with its allies"
+      }
+    ],
+    "see": {
+      "es": "Dhelmise va directo por el atacante más peligroso del rival y, una vez caído, la pelea es limpia.",
+      "en": "Dhelmise goes straight for the rivals' most dangerous attacker and, once it is down, the fight is clean."
+    },
+    "evidence": "Sheets 10276-10300 (1.5 s) and 10283-10297 (1 s), enlarged crops. Yellow-orange burst on the goal at 10282; KO banner at 10289.6 with the Dhelmise icon against the grey-white Mega Mewtwo Y icon; Dhelmise (golden ship wheel, seaweed, orange circle) at 10291-10292 on the spot where Mewtwo fell and clearly visible again at 10294-10297. Casters: big pull going after Mega Mewtwo Y with Anchor Shot; the hook itself is not clear in the frames. Line-up checked: REJECT game 1 blastoise, espeon, machamp, eldegoss, dhelmise.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "glaceon",
+    "kind": "damage",
+    "video": "NJhLx-WzxiE",
+    "start": 3586,
+    "end": 3602,
+    "lang": "en",
+    "event": "euic26",
+    "stage": "semifinal",
+    "teams": [
+      "Evil Geniuses",
+      "Tuzzy E-Sports"
+    ],
+    "game": 4,
+    "team": "Evil Geniuses",
+    "color": "purple",
+    "moments": [
+      {
+        "t": 3590,
+        "es": "Glaceon pone el suelo de hielo (Glacial Stage)",
+        "en": "Glaceon lays down the ice floor (Glacial Stage)"
+      },
+      {
+        "t": 3591,
+        "es": "Primer KO sobre el hielo, junto al golpe de Machamp",
+        "en": "First KO on the ice, together with Machamp's hit"
+      },
+      {
+        "t": 3600,
+        "es": "Segundo KO: racha de 2 para Glaceon",
+        "en": "Second KO: 2-KO streak for Glaceon"
+      }
+    ],
+    "see": {
+      "es": "Glaceon pone el hielo justo cuando entra su compañero cuerpo a cuerpo y remata a distancia.",
+      "en": "Glaceon sets the ice just as its melee teammate goes in, then finishes from range."
+    },
+    "evidence": "Sheets 3583-3602 (1.5 s) and 3586-3602 (1.2 s). The blue Glacial Stage with the snowflake emblem appears at 3589.8; KO banner at 3591; Glaceon (white-blue, floating ice crystals) at 3594-3596 and 3600-3602; banner \"2-KO Streak\" with the Glaceon icon at 3600.6. Casters: the Machamp submission and Cross Chop land right into the Glacial Stage. Line-up checked: Evil Geniuses game 4 glaceon, machamp, eldegoss, zacian, blastoise.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "glaceon",
+    "kind": "damage",
+    "video": "NJhLx-WzxiE",
+    "start": 3838,
+    "end": 3856,
+    "lang": "en",
+    "event": "euic26",
+    "stage": "semifinal",
+    "teams": [
+      "Evil Geniuses",
+      "Tuzzy E-Sports"
+    ],
+    "game": 4,
+    "team": "Evil Geniuses",
+    "color": "purple",
+    "moments": [
+      {
+        "t": 3840,
+        "es": "Suelo de hielo listo a la entrada de Kyogre",
+        "en": "Ice floor ready at the Kyogre entrance"
+      },
+      {
+        "t": 3850,
+        "es": "Racha de 2 KO de Glaceon",
+        "en": "2-KO streak for Glaceon"
+      },
+      {
+        "t": 3852,
+        "es": "Tercer KO: Kyogre queda libre para su equipo",
+        "en": "Third KO: Kyogre is left free for its team"
+      }
+    ],
+    "see": {
+      "es": "Glaceon pelea pegado a sus aliados, sin adelantarse, y encadena tres KO que regalan Kyogre.",
+      "en": "Glaceon fights next to its allies, never ahead of them, and chains three KOs that hand over Kyogre."
+    },
+    "evidence": "Sheets 3838-3862 (1.5 s) and 3840-3855 (1.2 s). Glacial Stage at the bottom-left at 3840-3843; Glaceon (white-blue with floating ice crystals) at 3843.8 and 3848-3851; banners \"2-KO Streak\" (3849.8) and \"3-KO Streak\" (3852.2) with the Glaceon icon. Casters: three Tuzzy players down, one left; after the game the Glaceon player is named MVP. Line-up checked (game 4).",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "comfey",
+    "kind": "engage",
+    "video": "pOsGMaeuKco",
+    "start": 36066,
+    "end": 36081,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "semifinal",
+    "teams": [
+      "IGZIST",
+      "ZETA Division"
+    ],
+    "game": 4,
+    "team": "IGZIST",
+    "color": "purple",
+    "moments": [
+      {
+        "t": 36066,
+        "es": "Círculo rosado de Comfey montada en Zeraora",
+        "en": "Pink circle from Comfey riding on Zeraora"
+      },
+      {
+        "t": 36068,
+        "es": "KO: racha de 2 para Zeraora",
+        "en": "KO: 2-KO streak for Zeraora"
+      },
+      {
+        "t": 36076,
+        "es": "Otro Sweet Kiss antes de volver a entrar",
+        "en": "Another Sweet Kiss before going back in"
+      },
+      {
+        "t": 36078,
+        "es": "Descarga eléctrica y retirada sin caer",
+        "en": "Electric discharge and retreat without falling"
+      }
+    ],
+    "see": {
+      "es": "Comfey va pegada al asesino: su Sweet Kiss frena a la presa y Zeraora entra, golpea y sale viva.",
+      "en": "Comfey rides the assassin: its Sweet Kiss stops the target and Zeraora goes in, hits and gets out alive."
+    },
+    "evidence": "Sheet 36066-36092 (1 s) and enlarged crops. Player bar with a second green-yellow number (Comfey attached) on Zeraora; pink ring around it at 36066 and 36076; pink Comfey next to the yellow Zeraora at 36069.9; banner \"2-KO Streak\" with the Zeraora icon at 36069-36071; yellow electric burst at 36078.8. Casters: Sweet Kiss pull with Discharge, a perfect support. Line-up checked: IGZIST game 4 zacian, mamoswine, yveltal, zeraora, comfey.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "comfey",
+    "kind": "peel",
+    "video": "fc57r3NnL1Q",
+    "start": 1306,
+    "end": 1321,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "final",
+    "teams": [
+      "Komaï",
+      "ZETA Division"
+    ],
+    "game": 2,
+    "team": "ZETA Division",
+    "color": "orange",
+    "moments": [
+      {
+        "t": 1309,
+        "es": "Urshifu entra con Comfey encima (segundo número en su barra)",
+        "en": "Urshifu goes in with Comfey on it (second number on its bar)"
+      },
+      {
+        "t": 1315,
+        "es": "Cae el primer rival y Urshifu sigue con vida",
+        "en": "The first rival falls and Urshifu is still alive"
+      },
+      {
+        "t": 1320,
+        "es": "Racha de 3 KO en la zona enemiga",
+        "en": "3-KO streak on the enemy goal zone"
+      }
+    ],
+    "see": {
+      "es": "Comfey va montada en Urshifu: lo mantiene vivo entre cuatro rivales mientras encadena 3 KO.",
+      "en": "Comfey rides Urshifu: it keeps it alive among four rivals while it chains 3 KOs."
+    },
+    "evidence": "Sheets 1302-1317 (1.5 s) and 1304-1321 (1 s). Orange player with 50 points plus a second green number (Comfey attached) from 1308; KO banner 1314-1316, \"2-KO Streak\" 1317-1319 and \"3-KO Streak\" 1320-1321 with the Urshifu icon, combo counter up to 60. Comfey itself is tiny: it is identified by the second number on the bar. Casters: Comfey is one of the most banned Pokemon because it is so hard to shut down the player who carries it. Line-up checked: ZETA game 2 suicune, lucario, comfey, tsareena, urshifu.",
+    "confidence": "medium"
+  },
+  {
+    "pokemon": "empoleon",
+    "kind": "damage",
+    "video": "RsdYvfDs97Y",
+    "start": 3953,
+    "end": 3968,
+    "lang": "en",
+    "event": "laic26",
+    "stage": "top16",
+    "teams": [
+      "Force Gaming",
+      "Spinal"
+    ],
+    "game": 2,
+    "team": "Force Gaming",
+    "color": "purple",
+    "moments": [
+      {
+        "t": 3955,
+        "es": "Empoleon sale del Unite de Delphox y salta atrás",
+        "en": "Empoleon leaves Delphox's Unite area and dives the back"
+      },
+      {
+        "t": 3959,
+        "es": "Pelea dentro de su remolino: racha de 2 KO",
+        "en": "It fights inside its whirlpool: 2-KO streak"
+      },
+      {
+        "t": 3962,
+        "es": "Tercer KO",
+        "en": "Third KO"
+      }
+    ],
+    "see": {
+      "es": "Empoleon pelea siempre dentro de su remolino: esquiva el Unite rival, entra por detrás y saca 3 KO.",
+      "en": "Empoleon always fights inside its whirlpool: it dodges the rival Unite move, dives the back and gets 3 KOs."
+    },
+    "evidence": "Sheets 3948-3972 (1.5 s) and 3952-3968 (1 s). Empoleon (blue, purple bar) inside a blue water circle at 3955-3956 while the pink Delphox Unite covers the purple goal; moves into the rivals at 3957-3959 with a second circle; banners KO (3956), \"2-KO Streak\" (3959-3961) and \"3-KO Streak\" (3962-3964) with the dark-blue Empoleon icon; whirlpool again at 3963. Casters: streak of three, it dives the backline. Line-up checked: Force Gaming game 2 suicune, clefable, blastoise, empoleon, leafeon.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "venusaur",
+    "kind": "damage",
+    "video": "RvA0QckQ5a8",
+    "start": 37808,
+    "end": 37829,
+    "lang": "en",
+    "event": "puacl26",
+    "stage": "bracket",
+    "teams": [
+      "Reckoning Esports",
+      "REJECT"
+    ],
+    "game": 1,
+    "team": "REJECT",
+    "color": "orange",
+    "moments": [
+      {
+        "t": 37813,
+        "es": "Solar Beam cruza todo el costado del foso",
+        "en": "Solar Beam crosses the whole side of the pit"
+      },
+      {
+        "t": 37821,
+        "es": "Otro rayo a los que huyen: racha de 2 KO",
+        "en": "Another beam on the ones running away: 2-KO streak"
+      },
+      {
+        "t": 37827,
+        "es": "Racha de 4 KO y Groudon libre",
+        "en": "4-KO streak and Groudon left open"
+      }
+    ],
+    "see": {
+      "es": "Venusaur se queda detrás de sus aliados y castiga con rayos a todo el que se acerca a Groudon.",
+      "en": "Venusaur stays behind its allies and punishes with beams anyone who gets close to Groudon."
+    },
+    "evidence": "Sheet 37806-37830 (1.5 s) and enlarged crops. Venusaur (big pink flower, orange bar) at 37809, 37812, 37815, 37818, 37825-37830; yellow Solar Beam starting on its position at 37813.8 and another beam at 37821.4; banners \"2-KO Streak\" (37821) and \"4-KO Streak\" (37827) with the green Venusaur icon. Casters: the beams never stop, the Venusaur Unite takes down Cramorant and Solar Beam chases Vaporeon. The team also has Mew with beams. Line-up checked: REJECT game 1 blastoise, mew, hoopa, venusaur, mega-lucario.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "venusaur",
+    "kind": "front",
+    "video": "FwF0_np5G5A",
+    "start": 9583,
+    "end": 9598,
+    "lang": "en",
+    "event": "regional26",
+    "stage": "bracket",
+    "teams": [
+      "Volticons Unite",
+      "Team Peps"
+    ],
+    "game": 3,
+    "team": "Volticons Unite",
+    "color": "purple",
+    "moments": [
+      {
+        "t": 9585,
+        "es": "Venusaur se planta detrás de Snorlax",
+        "en": "Venusaur sets up behind Snorlax"
+      },
+      {
+        "t": 9589,
+        "es": "Apunta al foso desde lejos",
+        "en": "It aims at the pit from far away"
+      },
+      {
+        "t": 9594,
+        "es": "Rayo de aviso (Solar Beam) sobre el foso",
+        "en": "Warning beam (Solar Beam) over the pit"
+      }
+    ],
+    "see": {
+      "es": "Con Snorlax delante, Venusaur controla Groudon desde lejos: el rival mira y no se atreve a entrar.",
+      "en": "With Snorlax in front, Venusaur controls Groudon from range: the rivals watch and dare not enter."
+    },
+    "evidence": "Sheet 9576-9600 (1.5 s). Venusaur (big pink flower, purple bar) in a bubble at 9585-9586, walking behind Snorlax at 9588-9592, yellow Solar Beam from it at 9594.1 and still there at 9595.7; no orange player steps into the pit in those frames. Casters: level 13 Venusaur with very powerful beams, it was healed so it does not have to go home. Line-up checked: Volticons game 3 venusaur, talonflame, mega-lucario, hoopa, snorlax (they won the game).",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "zeraora",
+    "kind": "secure",
+    "video": "pOsGMaeuKco",
+    "start": 36407,
+    "end": 36423,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "semifinal",
+    "teams": [
+      "IGZIST",
+      "ZETA Division"
+    ],
+    "game": 4,
+    "team": "IGZIST",
+    "color": "purple",
+    "moments": [
+      {
+        "t": 36410,
+        "es": "Racha de 2 KO junto a Groudon",
+        "en": "2-KO streak next to Groudon"
+      },
+      {
+        "t": 36414,
+        "es": "Zeraora rodea el foso mientras su equipo pega",
+        "en": "Zeraora circles the pit while its team attacks"
+      },
+      {
+        "t": 36417,
+        "es": "Cae Groudon: el aviso de KO muestra a Zeraora",
+        "en": "Groudon falls: the KO banner shows Zeraora"
+      }
+    ],
+    "see": {
+      "es": "Con Comfey encima, Zeraora limpia la pelea, espera cerca del foso y da el último golpe a Groudon.",
+      "en": "With Comfey on it, Zeraora cleans up the fight, waits near the pit and lands the last hit on Groudon."
+    },
+    "evidence": "Sheets 36395-36425 (1.5 s) and 36409-36423 (1 s). \"2-KO Streak\" banner with the yellow Zeraora icon 36410-36413; Zeraora (yellow and grey, 50 points plus the Comfey counter) at 36412-36415 left of Groudon; gold banner at 36417.3 with the Zeraora icon against Groudon. Casters: Zeraora secures Groudon and three members of Zeta are down. Line-up checked: IGZIST game 4 zacian, mamoswine, yveltal, zeraora, comfey.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "zeraora",
+    "kind": "damage",
+    "video": "pOsGMaeuKco",
+    "start": 36066,
+    "end": 36081,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "semifinal",
+    "teams": [
+      "IGZIST",
+      "ZETA Division"
+    ],
+    "game": 4,
+    "team": "IGZIST",
+    "color": "purple",
+    "moments": [
+      {
+        "t": 36068,
+        "es": "Zeraora remata en el arbusto: racha de 2 KO",
+        "en": "Zeraora finishes in the bush: 2-KO streak"
+      },
+      {
+        "t": 36076,
+        "es": "Espera con Comfey encima y vuelve a entrar",
+        "en": "It waits with Comfey on it and goes back in"
+      },
+      {
+        "t": 36079,
+        "es": "Descarga amarilla y sale hacia sus aliados",
+        "en": "Yellow discharge and out towards its allies"
+      }
+    ],
+    "see": {
+      "es": "Zeraora entra rápido, saca el KO y se aleja; repite en cuanto Comfey vuelve a tener su movimiento.",
+      "en": "Zeraora goes in fast, gets the KO and backs off; it repeats as soon as Comfey has its move again."
+    },
+    "evidence": "Sheet 36066-36092 (1 s) and enlarged crops. Zeraora (yellow, black and white) fighting in the bush at 36067.9, alone at 36069.1, with Comfey at 36069.9; banner \"2-KO Streak\" with the Zeraora icon against Zoroark 36069-36071; pink ring at 36076, next to Buzzwole and Snorlax at 36078, big yellow burst at 36078.8, retreating at 36080. Casters: constant damage from Discharge. Line-up checked.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "absol",
+    "kind": "damage",
+    "video": "ps2q5KfQwWE",
+    "start": 11056,
+    "end": 11069,
+    "lang": "en",
+    "event": "latam26",
+    "stage": "league",
+    "teams": [
+      "DreamMax",
+      "Stamina Esports"
+    ],
+    "game": 1,
+    "team": "Stamina Esports",
+    "color": "orange",
+    "moments": [
+      {
+        "t": 11058,
+        "es": "Absol aparece en su zona de gol y corta",
+        "en": "Absol shows up on its goal zone and slashes"
+      },
+      {
+        "t": 11062,
+        "es": "Racha de 2 KO",
+        "en": "2-KO streak"
+      },
+      {
+        "t": 11066,
+        "es": "Ráfaga de cortes azules: tercer KO",
+        "en": "Burst of blue slashes: third KO"
+      }
+    ],
+    "see": {
+      "es": "Absol deja que sus aliados choquen primero, aparece por el costado y encadena 3 KO.",
+      "en": "Absol lets its allies clash first, comes from the side and chains 3 KOs."
+    },
+    "evidence": "Sheets 11050-11068 (1.5 s) and 11055-11069 (1 s), enlarged crops. Absol (white with dark blue horn, orange bar) with a white slash on the orange goal at 11058; \"2-KO Streak\" banner with the Absol icon at 11062-11064; blue slashes at 11066; Absol clearly visible next to its team at 11067 with the \"3-KO Streak\" banner. Casters: another KO from Absol, going for the triple. Line-up checked: Stamina game 1 blastoise, umbreon, miraidon, machamp, absol.",
+    "confidence": "high"
+  }
+]

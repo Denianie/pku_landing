@@ -1,0 +1,475 @@
+/* ───────────────────────── Tournament clips (coach) ───────────────────────── */
+.clip-section,
+.coach-top-clips {
+  container-type: inline-size;
+}
+.clip-section,
+.clip-deck,
+.clip {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.clip-lead {
+  font-size: 13px;
+  color: var(--color-ink-2);
+}
+/* Phones: a row of cards to swipe. Wide screens: a list next to the video. */
+.clip-list {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 2px 2px 6px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+}
+.clip-list li {
+  flex: 0 0 min(230px, 78%);
+  scroll-snap-align: start;
+}
+.clip-item {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  text-align: left;
+  color: var(--color-ink-2);
+  background: #131b2c;
+  border: 1px solid #263247;
+  cursor: pointer;
+}
+.clip-item[aria-pressed='true'] {
+  color: #fff;
+  background: #2e1065;
+  border-color: #8b5cf6;
+}
+.clip-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.clip-item-event {
+  font-size: 12px;
+  color: var(--color-ink-3);
+}
+.clip-item[aria-pressed='true'] .clip-item-event {
+  color: #ddd6fe;
+}
+.clip-item-see {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.clip {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.clip-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.clip-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink-2);
+  background: #131b2c;
+  border: 1px solid #263247;
+}
+.clip-chip[aria-pressed='true'] {
+  color: #fff;
+  background: #6d28d9;
+  border-color: #6d28d9;
+}
+.clip-chip-event {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.8;
+}
+.clip {
+  width: 100%;
+  max-width: 720px;
+  margin: 0;
+  padding: 10px;
+  border-radius: 16px;
+  background: #0f1626;
+  border: 1px solid #2c3a55;
+}
+.clip[data-kind='mistake'] {
+  border-color: #b45309;
+}
+.clip-poster,
+.clip-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.clip-poster {
+  color: #fff;
+  background: radial-gradient(120% 140% at 80% 0%, #6d28d9 0%, #312e81 45%, #0b0f19 100%);
+  cursor: pointer;
+}
+.clip[data-kind='mistake'] .clip-poster {
+  background: radial-gradient(120% 140% at 80% 0%, #b45309 0%, #4a1d0a 50%, #0b0f19 100%);
+}
+.clip-poster-art {
+  position: absolute;
+  right: 4%;
+  bottom: 4%;
+  opacity: 0.95;
+}
+.clip-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-radius: 50%;
+  color: #1e1b4b;
+  background: #fff;
+  box-shadow: 0 8px 30px rgb(0 0 0 / 0.45);
+}
+.clip-poster:hover .clip-play,
+.clip-poster:focus-visible .clip-play {
+  background: #ede9fe;
+}
+.clip-poster-text {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  right: 14px;
+  display: grid;
+  gap: 2px;
+  text-align: left;
+}
+.clip-event {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+}
+.clip-match {
+  font-size: 13px;
+  color: #e2e8f0;
+}
+.clip-len {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgb(0 0 0 / 0.6);
+}
+.clip-frame {
+  background: #000;
+}
+.clip-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.clip-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  color: #e2e8f0;
+  pointer-events: none;
+}
+.clip-error {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #fde68a;
+  background: rgb(180 83 9 / 0.25);
+}
+.clip-error a,
+.clip-credit a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.clip-progress {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  background: #263247;
+}
+.clip-progress span {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #a78bfa;
+  transform-origin: left;
+}
+.clip-progress i {
+  position: absolute;
+  top: -2px;
+  width: 3px;
+  height: 10px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: #fff;
+}
+.clip-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.clip-rates {
+  display: flex;
+  gap: 6px;
+}
+.clip-btn,
+.clip-watch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+  background: #1c2639;
+  border: 1px solid #2c3a55;
+  cursor: pointer;
+}
+.clip-btn[aria-pressed='true'] {
+  color: #fff;
+  background: #6d28d9;
+  border-color: #6d28d9;
+}
+.clip-watch {
+  min-height: 40px;
+  margin-top: 8px;
+  color: #ddd6fe;
+  background: rgb(109 40 217 / 0.22);
+  border-color: #6d28d9;
+}
+.coach-steps li {
+  flex-wrap: wrap;
+}
+.coach-steps .clip-watch {
+  align-self: center;
+  margin: 0 0 0 auto;
+}
+.clip-moments {
+  display: grid;
+  gap: 4px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.clip-moments li,
+.clip-moments button {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: left;
+}
+.clip-moments li {
+  padding: 8px 10px;
+  border-radius: 10px;
+  color: var(--color-ink-2);
+  background: rgb(255 255 255 / 0.04);
+}
+.clip-moments li:has(button) {
+  padding: 0;
+}
+.clip-moments button {
+  min-height: 44px;
+  padding: 10px;
+  border-radius: 10px;
+  color: inherit;
+  cursor: pointer;
+}
+.clip-moments li[data-now] {
+  color: #fff;
+  background: rgb(109 40 217 / 0.35);
+}
+.clip-time {
+  flex: none;
+  min-width: 36px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #c4b5fd;
+}
+.clip-caption {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.clip-caption strong {
+  font-size: 15px;
+  color: var(--color-ink);
+}
+.clip-kind {
+  width: fit-content;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ede9fe;
+  background: #5b21b6;
+}
+.clip-kind[data-kind='mistake'] {
+  color: #fff7ed;
+  background: #9a3412;
+}
+.clip-find {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--color-ink-2);
+}
+.clip-find::before {
+  content: '';
+  flex: none;
+  width: 22px;
+  height: 8px;
+  border-radius: 4px;
+  background: #8b5cf6;
+}
+.clip-find[data-color='orange']::before {
+  background: #f97316;
+}
+.clip-credit,
+.clip-foot {
+  font-size: 12px;
+  color: var(--color-ink-3);
+}
+.coach-lead {
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--color-ink);
+}
+.coach-full > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #c4b5fd;
+  cursor: pointer;
+}
+.coach-full > summary::before {
+  content: '▸';
+  margin-right: 8px;
+}
+.coach-full[open] > summary::before {
+  content: '▾';
+}
+.coach-guide .coach-sections > section {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+}
+.coach-top-clips {
+  flex-basis: 100%;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+@container (min-width: 860px) {
+  .clip-deck[data-many] {
+    grid-template-columns: minmax(0, 720px) minmax(220px, 1fr);
+    align-items: start;
+  }
+  .clip-deck[data-many] .clip-lead {
+    grid-column: 1 / -1;
+  }
+  .clip-deck[data-many] .clip-list {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    flex-direction: column;
+    max-height: 640px;
+    overflow: hidden auto;
+  }
+  .clip-deck[data-many]:has(.clip-lead) .clip-list {
+    grid-row: 2;
+  }
+  .clip-deck[data-many] .clip-list li {
+    flex: none;
+  }
+  .clip-deck[data-many] .clip {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .clip-deck[data-many]:has(.clip-lead) .clip {
+    grid-row: 2;
+  }
+}
+@media (max-width: 639px) {
+  .clip {
+    padding: 8px;
+  }
+  .clip-poster-art {
+    right: 2%;
+    bottom: 0;
+    transform: scale(0.72);
+    transform-origin: bottom right;
+  }
+  .coach-steps li > div {
+    flex-basis: calc(100% - 92px);
+  }
+  .coach-steps .clip-watch {
+    margin: 0 0 0 82px;
+  }
+  .clip-play {
+    width: 54px;
+    height: 54px;
+    margin: -27px 0 0 -27px;
+  }
+  .clip-event {
+    font-size: 14px;
+  }
+  .clip-match {
+    font-size: 12px;
+  }
+}
+/* The poster shows the Pokémon alone, without the list card around it. */
+.clip-poster-art .reel-window {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none;
+}
+.clip-poster-art .reel-window::before,
+.clip-poster-art .reel-window::after,
+.clip-poster-art .emblem[data-mode='art'] {
+  display: none;
+}

@@ -1,0 +1,867 @@
+[
+  {
+    "pokemon": "snorlax",
+    "kind": "engage",
+    "video": "pOsGMaeuKco",
+    "start": 35268,
+    "end": 35290,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "semifinal",
+    "teams": [
+      "IGZIST",
+      "ZETA Division"
+    ],
+    "game": 3,
+    "team": "ZETA Division",
+    "color": "orange",
+    "replay": false,
+    "moments": [
+      {
+        "t": 35270,
+        "es": "Camina por abajo, fuera de la línea, sin pelear todavía",
+        "en": "Walks below the path, out of the lane, not fighting yet"
+      },
+      {
+        "t": 35277,
+        "es": "Ya está detrás de la zona de gol, a espaldas del rival",
+        "en": "Already behind the goal zone, at the back of the rivals"
+      },
+      {
+        "t": 35279,
+        "es": "Cae dentro de la zona mientras su equipo entra de frente",
+        "en": "Drops into the zone while the team comes in from the front"
+      },
+      {
+        "t": 35283,
+        "es": "Primer KO; enseguida anotan 36 en la zona",
+        "en": "First KO; right after they dunk 36 in the zone"
+      }
+    ],
+    "see": {
+      "es": "Snorlax abre la pelea por la espalda: el rival queda entre él y su equipo.",
+      "en": "Snorlax opens the fight from behind: the rivals end up between it and its team."
+    },
+    "evidence": "Dark-blue holowear Snorlax, orange bar 26, seen walking under the top path 35268-35275, on the path behind the purple goal at 35277, inside the goal zone at 35279; KO banner 35283, score 260 -> 276 -> 312 (+36) by 35288. Casters describe a Snorlax flank that opens the fight. Score overlay 2-0 = game 3; Snorlax is in the ZETA line-up of game 3.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "snorlax",
+    "kind": "peel",
+    "video": "pOsGMaeuKco",
+    "start": 33134,
+    "end": 33146,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "semifinal",
+    "teams": [
+      "ZETA Division",
+      "IGZIST"
+    ],
+    "game": 1,
+    "team": "ZETA Division",
+    "color": "purple",
+    "replay": true,
+    "moments": [
+      {
+        "t": 33136,
+        "es": "Snorlax se cruza delante de Mega Mewtwo X y lo empuja con su muro",
+        "en": "Snorlax steps in front of Mega Mewtwo X and pushes it back with its wall"
+      },
+      {
+        "t": 33140,
+        "es": "Lo aleja del foso de Groudon varios segundos",
+        "en": "Keeps it away from the Groudon pit for several seconds"
+      },
+      {
+        "t": 33144,
+        "es": "Lo suelta y vuelve al foso antes que él",
+        "en": "Lets go and walks back to the pit ahead of it"
+      }
+    ],
+    "see": {
+      "es": "Aquí no hace daño: saca a un rival del foso y lo deja lejos mientras se pelea el jefe.",
+      "en": "No damage here: it takes one rival out of the pit and keeps it away while the boss is fought."
+    },
+    "evidence": "Slow REPLAY segment. Purple bar 5 \"Unstoppable\" (Snorlax, dark holowear, plainly visible once the push ends at 33142-33146) holds orange bar 7 (Mega Mewtwo X, white body) and drags it down the screen at 33136-33141. Zeta later loses the Groudon, but the push itself works. Casters speak of Snorlax and Umbreon playing defensively. Line-up checked (game 1).",
+    "confidence": "medium"
+  },
+  {
+    "pokemon": "hoopa",
+    "kind": "secure",
+    "video": "DM-BgZhIXR0",
+    "start": 703,
+    "end": 718,
+    "lang": "en",
+    "event": "laic26",
+    "stage": "final",
+    "teams": [
+      "Dignitas",
+      "CACM Esports"
+    ],
+    "game": 1,
+    "team": "Dignitas",
+    "color": "purple",
+    "replay": false,
+    "moments": [
+      {
+        "t": 706,
+        "es": "Hoopa llega a Regieleki con un solo aliado cerca",
+        "en": "Hoopa reaches Regieleki with only one teammate nearby"
+      },
+      {
+        "t": 709,
+        "es": "Usa su Unite: se abre el aro por donde entra su equipo",
+        "en": "Uses its Unite: the ring opens and the team comes through"
+      },
+      {
+        "t": 711,
+        "es": "KO sobre Mega Lucario",
+        "en": "KO on Mega Lucario"
+      },
+      {
+        "t": 716,
+        "es": "Regieleki es de Dignitas, ya con cuatro en el lugar",
+        "en": "Regieleki goes to Dignitas, four of them already there"
+      }
+    ],
+    "see": {
+      "es": "De dos a cuatro en segundos: el Unite de Hoopa trae al equipo justo donde está el objetivo.",
+      "en": "From two to four in seconds: the Hoopa Unite brings the team right to the objective."
+    },
+    "evidence": "Purple team row 2 is Hoopa (icon turns to the Unbound form at 709). Small Hoopa purple bar 8 at 706-707, ring open above a larger pink Hoopa at 709-711, teammates (bars 23, 18, 40, 24) appear around it at 711-716, KO banner Hoopa row icon -> Mega Lucario at 711, yellow Regieleki banner (advancing to the right goal zone) at 716. Casters call Rings Unbound pulling all Dignitas to the bottom. Match played Nov 2025 (LAIC 2026 of the 2026 season). Line-up game 1 checked.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "inteleon",
+    "kind": "damage",
+    "video": "DM-BgZhIXR0",
+    "start": 843,
+    "end": 856,
+    "lang": "en",
+    "event": "laic26",
+    "stage": "final",
+    "teams": [
+      "Dignitas",
+      "CACM Esports"
+    ],
+    "game": 1,
+    "team": "CACM Esports",
+    "color": "orange",
+    "replay": false,
+    "moments": [
+      {
+        "t": 844,
+        "es": "Inteleon arriba a la derecha, lejos, con su equipo delante",
+        "en": "Inteleon up on the right, far away, team in front of it"
+      },
+      {
+        "t": 846,
+        "es": "KO sobre Crustle",
+        "en": "KO on Crustle"
+      },
+      {
+        "t": 850,
+        "es": "Segundo KO: Blastoise. El rival se queda sin defensores",
+        "en": "Second KO: Blastoise. The rivals are left without defenders"
+      }
+    ],
+    "see": {
+      "es": "Dispara desde fuera de la pelea y borra a los dos defensores antes de tocar a Groudon.",
+      "en": "It shoots from outside the fight and deletes both defenders before anyone takes Groudon."
+    },
+    "evidence": "Small white/blue Inteleon (orange bar 50 -> 22) at the far right 844-846 with the red aiming line of the snipe visible at 845; KO banner Inteleon icon -> Crustle (row 5 greys) at 846-849, 2-KO Streak Inteleon -> Blastoise (row 4 greys) at 850-854. Casters: KO streak of two for Inteleon, hitting everybody. It is small on screen. Match played Nov 2025 (LAIC 2026). Line-up game 1 checked.",
+    "confidence": "medium"
+  },
+  {
+    "pokemon": "mamoswine",
+    "kind": "engage",
+    "video": "J_gi9eLSbAk",
+    "start": 36163,
+    "end": 36179,
+    "lang": "en",
+    "event": "naic26",
+    "stage": "semifinal",
+    "teams": [
+      "Deep Cross Gaming",
+      "Evil Geniuses"
+    ],
+    "game": 5,
+    "team": "Evil Geniuses",
+    "color": "orange",
+    "replay": true,
+    "moments": [
+      {
+        "t": 36167,
+        "es": "Mamoswine carga hacia el foso apenas sale Groudon",
+        "en": "Mamoswine charges into the pit as soon as Groudon appears"
+      },
+      {
+        "t": 36169,
+        "es": "Cae Psyduck: el rival pierde su control",
+        "en": "Psyduck goes down: the rivals lose their crowd control"
+      },
+      {
+        "t": 36175,
+        "es": "Mamoswine remata a Groudon",
+        "en": "Mamoswine lands the last hit on Groudon"
+      }
+    ],
+    "see": {
+      "es": "Mamoswine entra primero, su equipo borra al que quedó atrapado y Groudon es de ellos.",
+      "en": "Mamoswine goes in first, the team deletes whoever got caught and Groudon is theirs."
+    },
+    "evidence": "REPLAY tag. Mamoswine (brown fur, tusks, armour holowear) right of the pit 36163-36165, charging 36167, in front of the Psyduck group 36168, beside Groudon 36170-36171; KO banner -> Psyduck at 36170; banner Mamoswine -> Groudon at 36175 with +30 on the Mamoswine row. Casters: Mamoswine engage with Ice Fang followed by the Espeon Unite, and Mamoswine takes Groudon. Decider of the series (2-2), line-up matches game 5 (listed June 13 on Liquipedia, shown on the Day 2 stream).",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "garchomp",
+    "kind": "engage",
+    "video": "EuhXx6yiSt0",
+    "start": 2208,
+    "end": 2220,
+    "lang": "en",
+    "event": "euic26",
+    "stage": "semifinal",
+    "teams": [
+      "Team Peps",
+      "CACM Esports"
+    ],
+    "game": 2,
+    "team": "Team Peps",
+    "color": "purple",
+    "replay": true,
+    "moments": [
+      {
+        "t": 2209,
+        "es": "Gengar espera en el foso; Garchomp lo tiene a la vista",
+        "en": "Gengar waits in the pit; Garchomp has it in sight"
+      },
+      {
+        "t": 2210,
+        "es": "Garchomp se lanza, lo agarra y lo arrastra hacia su equipo",
+        "en": "Garchomp dives, grabs it and drags it towards its team"
+      },
+      {
+        "t": 2212,
+        "es": "Mewtwo y Mamoswine ya lo están esperando",
+        "en": "Mewtwo and Mamoswine are already waiting for it"
+      },
+      {
+        "t": 2216,
+        "es": "Gengar queda fuera justo cuando sale Groudon",
+        "en": "Gengar is out right as Groudon appears"
+      }
+    ],
+    "see": {
+      "es": "Garchomp agarra al rival más peligroso y lo entrega a su equipo un segundo antes del jefe.",
+      "en": "Garchomp grabs the most dangerous rival and hands it to its team a second before the boss."
+    },
+    "evidence": "REPLAY. Dark Garchomp at the left wall facing Gengar (orange row 1, Lv14) at 2209, both together at 2210, Gengar inside a purple stun at 2211.6 next to the Mewtwo orb and Mamoswine; row 1 of CACM is grey from 2215. Casters: Garchomp pulls, then the Mewtwo Unite and Mamoswine Ice Fang, triple combo. Score 220-212, line-up of game 2 checked.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "slowbro",
+    "kind": "secure",
+    "video": "hTV4LHtfDoI",
+    "start": 8276,
+    "end": 8288,
+    "lang": "en",
+    "event": "regional26",
+    "stage": "final",
+    "teams": [
+      "Komaï",
+      "BH3"
+    ],
+    "game": 2,
+    "team": "Komaï",
+    "color": "purple",
+    "replay": false,
+    "moments": [
+      {
+        "t": 8278,
+        "es": "BH3 domina el foso de Kyogre; Slowbro espera fuera, abajo a la izquierda",
+        "en": "BH3 owns the Kyogre pit; Slowbro waits outside, bottom left"
+      },
+      {
+        "t": 8281,
+        "es": "Moltres y Mega Lucario entran y el rival se amontona",
+        "en": "Moltres and Mega Lucario go in and the rivals bunch up"
+      },
+      {
+        "t": 8283,
+        "es": "Surf desde fuera del foso: Slowbro se queda con Kyogre",
+        "en": "Surf from outside the pit: Slowbro takes Kyogre"
+      }
+    ],
+    "see": {
+      "es": "Slowbro roba a Kyogre sin entrar: Surf atraviesa la pared del foso.",
+      "en": "Slowbro steals Kyogre without going in: Surf passes through the pit wall."
+    },
+    "evidence": "Pink Slowbro (purple bar 40) outside the pit, bottom left, at 8281-8282, then at the left coral with Level Up at 8283; gold banner with the pink Slowbro icon -> Kyogre and \"the left team gained continual HP recovery\" at 8284-8286. Casters: secured with the Slowbro Surf through the wall. Overlay EU Regional Finals, series 0-1 = game 2; line-up checked.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "mega-charizard-x",
+    "kind": "damage",
+    "video": "J_gi9eLSbAk",
+    "start": 3053,
+    "end": 3066,
+    "lang": "en",
+    "event": "naic26",
+    "stage": "top16",
+    "teams": [
+      "DreamMax Aftermath",
+      "nonparametric statistics"
+    ],
+    "game": 1,
+    "team": "DreamMax Aftermath",
+    "color": "purple",
+    "replay": false,
+    "moments": [
+      {
+        "t": 3055,
+        "es": "Charizard entra detrás de Mamoswine y Moltres",
+        "en": "Charizard goes in behind Mamoswine and Moltres"
+      },
+      {
+        "t": 3058,
+        "es": "Su Unite: atrapa y estrella a un rival en llamas",
+        "en": "Its Unite: grabs a rival and slams it in flames"
+      },
+      {
+        "t": 3061,
+        "es": "Sale en forma mega y sigue persiguiendo",
+        "en": "Comes out in mega form and keeps chasing"
+      },
+      {
+        "t": 3063,
+        "es": "Tres rivales caídos",
+        "en": "Three rivals down"
+      }
+    ],
+    "see": {
+      "es": "No abre: entra cuando el rival ya está aturdido, usa el Unite y limpia en forma mega.",
+      "en": "It does not open: it goes in once the rivals are stunned, uses the Unite and cleans up in mega form."
+    },
+    "evidence": "Orange Charizard bottom right at 3050-3055, fire slam at 3058, row 1 icon of the purple team turns blue (mega) at 3059, blue/black Mega Charizard X flying next to Moltres at 3061-3064; orange rows 1, 2 and 3 grey by 3063. Casters: earthquake engage, two down, seismic slam, Mega Charizard X looking for more. Overlay \"Top 8 Decider B\"; Liquipedia lists the game (June 13) and the line-up matches.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "mega-charizard-x",
+    "kind": "damage",
+    "video": "fc57r3NnL1Q",
+    "start": 1303,
+    "end": 1312,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "final",
+    "teams": [
+      "Komaï",
+      "ZETA Division"
+    ],
+    "game": 2,
+    "team": "Komaï",
+    "color": "purple",
+    "replay": false,
+    "moments": [
+      {
+        "t": 1306,
+        "es": "Charizard usa su Unite sobre Suicune",
+        "en": "Charizard uses its Unite on Suicune"
+      },
+      {
+        "t": 1309,
+        "es": "KO sobre Suicune; Charizard ya está en forma mega",
+        "en": "KO on Suicune; Charizard is now in mega form"
+      }
+    ],
+    "see": {
+      "es": "Elige un solo objetivo, el que congela a su equipo, y lo saca. Después queda solo y cae.",
+      "en": "It picks one target, the one freezing its team, and removes it. Then it is left alone and goes down."
+    },
+    "evidence": "Orange Charizard jumps from the goal zone at 1303-1305, fire burst on Suicune (orange bar 24) at 1306, Unstoppable bar 32 on top of it, row 1 icon of Komai turns blue at 1308, KO banner Mega Charizard X -> Suicune at 1309.6, Suicune row greys. At 1313-1314 Urshifu knocks Charizard out (clip ends before). Casters: the Charizard Unite locks down Suicune. Overlay 0-1 = game 2.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "suicune",
+    "kind": "engage",
+    "video": "fc57r3NnL1Q",
+    "start": 1160,
+    "end": 1173,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "final",
+    "teams": [
+      "Komaï",
+      "ZETA Division"
+    ],
+    "game": 2,
+    "team": "ZETA Division",
+    "color": "orange",
+    "replay": false,
+    "moments": [
+      {
+        "t": 1162,
+        "es": "Suicune sale de la zona y va de frente contra tres rivales",
+        "en": "Suicune leaves the zone and runs straight at three rivals"
+      },
+      {
+        "t": 1164,
+        "es": "Los cristales de su Unite congelan a los rivales juntos",
+        "en": "The crystals of its Unite freeze the grouped rivals"
+      },
+      {
+        "t": 1165,
+        "es": "KO de Suicune",
+        "en": "Suicune gets a KO"
+      },
+      {
+        "t": 1170,
+        "es": "Segundo KO, sobre Psyduck",
+        "en": "Second KO, on Psyduck"
+      }
+    ],
+    "see": {
+      "es": "Con el rival congelado, ZETA puede perseguir: dos KO de Suicune defendiendo lo ganado.",
+      "en": "With the rivals frozen ZETA can chase: two Suicune KOs while holding the ground they won."
+    },
+    "evidence": "Suicune (orange bar, violet/white body with ribbons) in the goal zone at 1160, running at the group 1162.8, large blue ice crystals over bars 11/5/11 at 1164, KO banner with Suicune icon at 1165, 2-KO Streak Suicune -> Psyduck at 1170. Casters describe the ice freezing Komai and the KO streak of two. Overlay 0-1 = game 2; Suicune in the ZETA line-up.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "lucario",
+    "kind": "secure",
+    "video": "A_0NIASJ6fw",
+    "start": 6940,
+    "end": 6958,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "group",
+    "teams": [
+      "Dignitas",
+      "REJECT"
+    ],
+    "game": 3,
+    "team": "REJECT",
+    "color": "orange",
+    "replay": true,
+    "moments": [
+      {
+        "t": 6941,
+        "es": "Lucario pelea por el borde del foso de Kyogre",
+        "en": "Lucario fights on the edge of the Kyogre pit"
+      },
+      {
+        "t": 6951,
+        "es": "Kyogre se va con Dignitas",
+        "en": "Kyogre goes to Dignitas"
+      },
+      {
+        "t": 6953,
+        "es": "Lucario responde con su Unite dentro del foso",
+        "en": "Lucario answers with its Unite inside the pit"
+      },
+      {
+        "t": 6954,
+        "es": "KO sobre Mew, que llevaba el efecto de Kyogre",
+        "en": "KO on Mew, who was carrying the Kyogre buff"
+      }
+    ],
+    "see": {
+      "es": "Pierden a Kyogre, pero Lucario tumba a Mew al instante y se queda con el efecto.",
+      "en": "They lose Kyogre, but Lucario drops Mew at once and takes the buff for itself."
+    },
+    "evidence": "REPLAY. Orange bar 50 (row 4 of REJECT, blue Lucario icon) around the pit; Kyogre banner for the left team at 6951; purple/pink burst with Unstoppable bar at 6953; KO banner Lucario icon -> Mew at 6954, Lucario row goes Lv13 -> Lv14. Casters: the Lucario Unite at the end takes Mew down and steals the buff, the moment of the game; they identify the Power-Up Punch / Bone Rush set. Pokemon is small on screen. Series 1-1, line-up game 3 checked.",
+    "confidence": "medium"
+  },
+  {
+    "pokemon": "mr-mime",
+    "kind": "peel",
+    "video": "pOsGMaeuKco",
+    "start": 25087,
+    "end": 25106,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "quarterfinal",
+    "teams": [
+      "Komaï",
+      "c.c."
+    ],
+    "game": 2,
+    "team": "c.c.",
+    "color": "orange",
+    "replay": false,
+    "moments": [
+      {
+        "t": 25094,
+        "es": "El triángulo de su Unite encierra a tres rivales junto a la zona",
+        "en": "The triangle of its Unite locks three rivals in next to the zone"
+      },
+      {
+        "t": 25098,
+        "es": "Siguen atrapados mientras llega el resto de c.c.",
+        "en": "They are still stuck while the rest of c.c. arrives"
+      },
+      {
+        "t": 25104,
+        "es": "KO de c.c. sobre Mimikyu",
+        "en": "c.c. knocks Mimikyu out"
+      }
+    ],
+    "see": {
+      "es": "Mr. Mime no remata: encierra a los que atacan la zona y su equipo los castiga.",
+      "en": "Mr. Mime does not finish: it locks in the rivals attacking the zone and its team punishes them."
+    },
+    "evidence": "Pink Mr. Mime (orange bar 0) performing in a purple circle at 25087; big glass triangle around purple bars 4, 40 and 25 at 25094-25098; its pink barrier on the grass at 25098-25101; KO banner at 25104 (purple level row 1, Mimikyu, turns grey). Casters call the Mr. Mime Unite and say the rivals are stuck in the triangle. Overlay 0-1 = game 2; Mr. Mime in the c.c. line-up.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "mr-mime",
+    "kind": "secure",
+    "video": "pOsGMaeuKco",
+    "start": 33144,
+    "end": 33162,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "semifinal",
+    "teams": [
+      "ZETA Division",
+      "IGZIST"
+    ],
+    "game": 1,
+    "team": "IGZIST",
+    "color": "orange",
+    "replay": true,
+    "moments": [
+      {
+        "t": 33147,
+        "es": "Levanta una barrera al costado del foso de Groudon",
+        "en": "Puts up a barrier on the side of the Groudon pit"
+      },
+      {
+        "t": 33151,
+        "es": "Se queda dentro, con su equipo, y la barrera cierra ese lado",
+        "en": "Stays inside with its team; the barrier closes that side"
+      },
+      {
+        "t": 33158,
+        "es": "Groudon cae para IGZIST",
+        "en": "Groudon falls to IGZIST"
+      }
+    ],
+    "see": {
+      "es": "La barrera cierra un costado del foso: un rival queda fuera y dentro sobra gente.",
+      "en": "The barrier closes one side of the pit: one rival stays out and the team has the numbers inside."
+    },
+    "evidence": "Slow REPLAY segment. Small pink Mr. Mime (orange bar 1) at the right edge of the pit, its blue-violet glass wall appears at 33147 and stays until the end; purple bar 50 remains on the other side of the wall; Level Up for IGZIST and +30 at 33158. Casters narrate the Groudon secure that wins the game. Line-up checked (game 1).",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "zapdos",
+    "kind": "damage",
+    "video": "J_gi9eLSbAk",
+    "start": 8084,
+    "end": 8105,
+    "lang": "en",
+    "event": "naic26",
+    "stage": "top16",
+    "teams": [
+      "Evil Geniuses",
+      "Tuzzy E-Sports"
+    ],
+    "game": 3,
+    "team": "Evil Geniuses",
+    "color": "purple",
+    "replay": false,
+    "moments": [
+      {
+        "t": 8086,
+        "es": "Zapdos avanza pegado a Umbreon, que va delante",
+        "en": "Zapdos moves up next to Umbreon, who leads"
+      },
+      {
+        "t": 8088,
+        "es": "Sus tanques atrapan al rival; Zapdos pega desde la izquierda",
+        "en": "Its tanks trap the rivals; Zapdos hits from the left"
+      },
+      {
+        "t": 8091,
+        "es": "KO de Zapdos sobre Leafeon, el de más nivel",
+        "en": "Zapdos KO on Leafeon, the highest level rival"
+      },
+      {
+        "t": 8100,
+        "es": "Sigue disparando detrás de sus tanques hasta borrar al rival",
+        "en": "Keeps shooting behind its tanks until the rivals are wiped"
+      }
+    ],
+    "see": {
+      "es": "Zapdos nunca va primero: camina detrás de Umbreon y pega a quien queda atrapado.",
+      "en": "Zapdos never goes first: it walks behind Umbreon and hits whoever gets trapped."
+    },
+    "evidence": "Black/yellow Zapdos plainly visible next to Umbreon at 8085-8087, at the left edge firing at 8088-8092, KO banner Zapdos -> Leafeon (Lv14 row greys) at 8091, flying over the water shooting at 8100; by 8104 the orange rows are grey and Kyogre appears. Casters: mean look, Leafeon down, full team wipe. Overlay \"Top 8 Decider C\"; line-up game 3 checked (Zapdos was the player of the game).",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "zapdos",
+    "kind": "secure",
+    "video": "hTV4LHtfDoI",
+    "start": 9094,
+    "end": 9107,
+    "lang": "en",
+    "event": "regional26",
+    "stage": "final",
+    "teams": [
+      "Komaï",
+      "BH3"
+    ],
+    "game": 3,
+    "team": "Komaï",
+    "color": "purple",
+    "replay": false,
+    "moments": [
+      {
+        "t": 9097,
+        "es": "Charizard y Snorlax ocupan la zona rival; Zapdos queda atrás",
+        "en": "Charizard and Snorlax hold the enemy zone; Zapdos stays back"
+      },
+      {
+        "t": 9100,
+        "es": "KO de Zapdos desde la distancia",
+        "en": "Zapdos gets a KO from range"
+      },
+      {
+        "t": 9103,
+        "es": "Con su Unite ataca la zona de gol desde lejos",
+        "en": "With its Unite it attacks the goal zone from afar"
+      },
+      {
+        "t": 9104,
+        "es": "Charizard anota 48 y la zona cae",
+        "en": "Charizard dunks 48 and the zone goes down"
+      }
+    ],
+    "see": {
+      "es": "El Unite de Zapdos castiga la zona misma: la deja lista para que otro la rompa.",
+      "en": "The Zapdos Unite hits the goal zone itself: it leaves it ready for a teammate to break."
+    },
+    "evidence": "Black/yellow Zapdos at 9092-9094 and again at the bottom left at 9102-9106, dotted yellow line from Zapdos to the orange goal zone at 9103, KO banner with the yellow Zapdos icon at 9100-9102, +48 and zone destroyed at 9104 (score 202 -> 250). Casters: great use of the siege Unite of Zapdos, the zone was left at one point. EU Regional Finals, series 1-1 = game 3; line-up checked.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "mewtwo-x",
+    "kind": "front",
+    "video": "pOsGMaeuKco",
+    "start": 33145,
+    "end": 33161,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "semifinal",
+    "teams": [
+      "ZETA Division",
+      "IGZIST"
+    ],
+    "game": 1,
+    "team": "IGZIST",
+    "color": "orange",
+    "replay": true,
+    "moments": [
+      {
+        "t": 33148,
+        "es": "Mega Mewtwo X (abajo a la derecha) camina hacia el foso",
+        "en": "Mega Mewtwo X (bottom right) walks to the pit"
+      },
+      {
+        "t": 33154,
+        "es": "Entra por el frente, al lado de Mr. Mime",
+        "en": "Goes in through the front, next to Mr. Mime"
+      },
+      {
+        "t": 33156,
+        "es": "Pelea encima de Groudon con sus compañeros",
+        "en": "Fights on top of Groudon with its teammates"
+      },
+      {
+        "t": 33158,
+        "es": "Groudon cae para IGZIST",
+        "en": "Groudon falls to IGZIST"
+      }
+    ],
+    "see": {
+      "es": "No persigue a la retaguardia: se mete al foso con su equipo y aguanta en medio hasta el remate.",
+      "en": "It does not chase the backline: it joins its team in the pit and holds the middle until the last hit."
+    },
+    "evidence": "Slow REPLAY. White Mega Mewtwo X (orange bar 7, row 5 of IGZIST) clearly visible outside the pit 33146-33153, stepping in at 33154, glowing in the middle at 33156-33157; Level Up for IGZIST at 33158. Casters mention Mega Mewtwo X and say two Mega Mewtwo Unites were spent for this Groudon (the exact instant of its Unite is inferred). Line-up game 1 checked.",
+    "confidence": "medium"
+  },
+  {
+    "pokemon": "decidueye",
+    "kind": "damage",
+    "video": "J_gi9eLSbAk",
+    "start": 3344,
+    "end": 3353,
+    "lang": "en",
+    "event": "naic26",
+    "stage": "top16",
+    "teams": [
+      "DreamMax Aftermath",
+      "nonparametric statistics"
+    ],
+    "game": 1,
+    "team": "DreamMax Aftermath",
+    "color": "purple",
+    "replay": false,
+    "moments": [
+      {
+        "t": 3346,
+        "es": "Decidueye se queda a la izquierda del foso, lejos de todos",
+        "en": "Decidueye stays on the left of the pit, far from everyone"
+      },
+      {
+        "t": 3348,
+        "es": "Su lluvia de flechas verdes cruza el foso",
+        "en": "Its volley of green arrows crosses the pit"
+      },
+      {
+        "t": 3350,
+        "es": "KO sobre Greninja sin acercarse",
+        "en": "KO on Greninja without getting close"
+      }
+    ],
+    "see": {
+      "es": "Moltres y Charizard distraen delante; Decidueye remata desde el otro lado del foso.",
+      "en": "Moltres and Charizard distract in front; Decidueye finishes from across the pit."
+    },
+    "evidence": "Green Decidueye at the left of the Rayquaza pit at 3346-3348 (Unstoppable tag while shooting), several long green arrows up-right at 3348-3350, KO banner with the green Decidueye icon -> Greninja at 3350-3351 (row 2 greys). Casters: big Spirit Shackle, then the arrow Unite, two rivals eliminated. Line-up game 1 checked.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "gengar",
+    "kind": "damage",
+    "video": "EuhXx6yiSt0",
+    "start": 714,
+    "end": 728,
+    "lang": "en",
+    "event": "euic26",
+    "stage": "semifinal",
+    "teams": [
+      "Team Peps",
+      "CACM Esports"
+    ],
+    "game": 1,
+    "team": "CACM Esports",
+    "color": "orange",
+    "replay": false,
+    "moments": [
+      {
+        "t": 718,
+        "es": "Gengar se queda con Regieleki en medio de la pelea",
+        "en": "Gengar takes Regieleki in the middle of the fight"
+      },
+      {
+        "t": 722,
+        "es": "Primer KO: cae Trevenant",
+        "en": "First KO: Trevenant goes down"
+      },
+      {
+        "t": 725,
+        "es": "Segundo KO seguido",
+        "en": "Second KO in a row"
+      }
+    ],
+    "see": {
+      "es": "Gengar entra cuando los demás ya gastaron lo suyo: objetivo y dos KO en ocho segundos.",
+      "en": "Gengar goes in once the others have spent their moves: objective and two KOs in eight seconds."
+    },
+    "evidence": "Gengar icon (purple) on the KO banners: Regieleki at 718 (\"advancing toward a goal zone on the left\"), KO at 722, 2-KO Streak at 725; big dark Gengar silhouette over the target at 718 and Gengar model at 716-717. Casters credit Gengar with Trevenant and a second KO. Scoreboard 194-0, 0-0 in series = game 1; Gengar in the CACM line-up.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "meganium",
+    "kind": "peel",
+    "video": "A_0NIASJ6fw",
+    "start": 25089,
+    "end": 25113,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "group",
+    "teams": [
+      "SideQuest SG",
+      "Team Peps"
+    ],
+    "game": 2,
+    "team": "Team Peps",
+    "color": "orange",
+    "replay": false,
+    "moments": [
+      {
+        "t": 25091,
+        "es": "Meganium camina entre Typhlosion y Metagross, los que hacen daño",
+        "en": "Meganium walks between Typhlosion and Metagross, the damage dealers"
+      },
+      {
+        "t": 25094,
+        "es": "Segundo KO seguido de Typhlosion con Meganium al lado",
+        "en": "Second KO in a row for Typhlosion with Meganium next to it"
+      },
+      {
+        "t": 25104,
+        "es": "Sigue pegado a ellos mientras bajan a Groudon",
+        "en": "Still glued to them while they take Groudon down"
+      },
+      {
+        "t": 25111,
+        "es": "Groudon para Team Peps",
+        "en": "Groudon goes to Team Peps"
+      }
+    ],
+    "see": {
+      "es": "Meganium nunca se separa de sus dos atacantes: ganan la pelea y tienen vida para el jefe.",
+      "en": "Meganium never leaves its two attackers: they win the fight and still have HP for the boss."
+    },
+    "evidence": "Green Meganium (orange bar 40, row 5 of Peps) plainly visible between Typhlosion and Metagross at 25089-25093 and beside Groudon at 25101-25107; KO banners of Typhlosion at 25092 and 2-KO Streak at 25094; Groudon banner for the right team at 25111. Casters: Peps standing tall, then the Groudon secure by Mew; afterwards they praise the healing of the Meganium. The heals themselves are inferred. Series 0-1 = game 2, line-up checked.",
+    "confidence": "medium"
+  },
+  {
+    "pokemon": "armarouge",
+    "kind": "front",
+    "video": "NHo4I-RZI78",
+    "start": 15955,
+    "end": 15967,
+    "lang": "en",
+    "event": "puacl26",
+    "stage": "semifinal",
+    "teams": [
+      "Rival Esports",
+      "Fennel"
+    ],
+    "game": 1,
+    "team": "Rival Esports",
+    "color": "purple",
+    "replay": false,
+    "moments": [
+      {
+        "t": 15958,
+        "es": "KO de Rival encima de la zona del otro equipo",
+        "en": "Rival gets a KO on top of the enemy goal zone"
+      },
+      {
+        "t": 15961,
+        "es": "El círculo rojo de Fire Spin cubre la zona de gol",
+        "en": "The red Fire Spin circle covers the goal zone"
+      },
+      {
+        "t": 15962,
+        "es": "Con la zona tomada, su equipo anota 11",
+        "en": "With the zone taken, its team scores 11"
+      }
+    ],
+    "see": {
+      "es": "Armarouge se planta en la zona rival: con Fire Spin cuesta quedarse dentro a defenderla.",
+      "en": "Armarouge plants itself on the enemy zone: with Fire Spin it is hard to stay inside and defend it."
+    },
+    "evidence": "Red/yellow Armarouge in the upper part of the orange goal zone at 15956-15966, red Fire Spin ring around the zone at 15960-15964 and 15969; KO banner at 15958-15961 (orange row 2 greys), +11 and score 75 -> 86 at 15962. Casters: Fire Spin, trying to win the fight on the path. Overlay \"Upper Semi Final Game 1\" with the Armarouge portrait; line-up checked.",
+    "confidence": "high"
+  }
+]

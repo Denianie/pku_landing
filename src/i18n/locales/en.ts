@@ -361,7 +361,7 @@ const en: Messages = {
     legalTitle: 'Legal notice',
     privacyTitle: 'Privacy',
     privacyBody:
-      'UNITE Spin uses no accounts, tracking cookies or fingerprinting. Your preferences, history and favorites stay in this browser and you can delete them from Settings.',
+      'UNITE Spin uses no accounts, tracking cookies or fingerprinting. Your preferences, history and favorites stay in this browser and you can delete them from Settings. Tournament plays run on YouTube: your browser only connects to youtube-nocookie.com when you play one, under the terms of YouTube.',
     sampleSize: '{n} games',
     accessed: 'accessed {date}',
   },

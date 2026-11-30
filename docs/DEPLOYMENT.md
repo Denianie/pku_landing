@@ -20,6 +20,9 @@ npm run preview                                    # verificación local en :417
 - **Servidor**: Ubuntu 24.04 con nginx 1.24. En el puerto 80 ya hay otro sitio (un Next.js en
   :3000), así que UNITE Spin se sirve **en el puerto 8080** con su propio sitio de nginx y no lo
   toca.
+- **Al cambiar cabeceras** (por ejemplo la CSP): `scripts/deploy-vps.sh` solo publica `dist/`. Hay que
+  copiar también `deploy/nginx/unite-spin.conf`, validar con `nginx -t` y recargar nginx. Los clips de
+  torneo necesitan `frame-src https://www.youtube-nocookie.com`; sin eso el video no se abre.
 - **Configuración**: `deploy/nginx/unite-spin.conf`, instalada en
   `/etc/nginx/sites-available/unite-spin.conf` con enlace en `sites-enabled`. Incluye:
   - caché `immutable` para `/assets/`, 7 días para `/pokemon/` e `/icons/`, `no-cache` para

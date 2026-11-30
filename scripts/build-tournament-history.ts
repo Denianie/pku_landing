@@ -13,6 +13,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import type { PokemonCatalog } from '../src/types/domain';
 
 const cacheDir = resolve('assets-src/liquipedia/pages');
@@ -50,7 +51,7 @@ export interface HistoryGame {
   w: 0 | 1 | 2;
 }
 
-const ALIASES: Record<string, string> = {
+export const ALIASES: Record<string, string> = {
   mime: 'mr-mime',
   mrmime: 'mr-mime',
   hooh: 'ho-oh',
@@ -319,4 +320,4 @@ function main() {
   if (unknown.size) console.warn('! unknown names:', Object.fromEntries(unknown));
 }
 
-main();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

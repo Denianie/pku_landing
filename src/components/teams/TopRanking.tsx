@@ -1,9 +1,13 @@
 import { useMemo, useState } from 'react';
+import { PlayCircle } from 'lucide-react';
 import type { DraftData } from '@/features/draft/types';
 import { rankTop, type TopProfile } from '@/features/teams/top';
+import { clipsOf } from '@/features/clips/select';
 import { useLocale } from '@/hooks/useT';
 import { format } from '@/i18n';
 import { catalog } from '@/services/data';
+import { ClipDeck } from '@/components/clips/ClipDeck';
+import { clips } from '@/components/clips/data';
 import { PokemonArtwork } from '@/components/pokemon/PokemonArtwork';
 import { nameOf, useCoachT } from './useCoachT';
 
@@ -14,6 +18,7 @@ export function TopRanking({ data, onUse }: { data: DraftData; onUse: (id: strin
   const c = t.coach.top;
   const [profile, setProfile] = useState<TopProfile>('hold');
   const [jungle, setJungle] = useState(false);
+  const [shown, setShown] = useState<string | null>(null);
   const list = useMemo(
     () => rankTop(data, profile, { includeJungle: jungle }).slice(0, 15),
     [data, profile, jungle],
@@ -52,6 +57,7 @@ export function TopRanking({ data, onUse }: { data: DraftData; onUse: (id: strin
         {list.map((r, i) => {
           const p = data.pokemon[r.id]!;
           const set = p.sets[r.set];
+          const videos = clipsOf(clips, r.id, 'lane');
           return (
             <li key={r.id} className="coach-top-row">
               <span className="coach-rank">{i + 1}</span>
@@ -91,7 +97,31 @@ export function TopRanking({ data, onUse }: { data: DraftData; onUse: (id: strin
                 <button type="button" className="draft-pick-btn" onClick={() => onUse(r.id)}>
                   {c.use}
                 </button>
+                {videos.length > 0 && (
+                  <button
+                    type="button"
+                    className="clip-watch"
+                    aria-expanded={shown === r.id}
+                    onClick={() => setShown(shown === r.id ? null : r.id)}
+                  >
+                    <PlayCircle size={16} aria-hidden="true" />
+                    {shown === r.id ? t.coach.clips.hide : t.coach.clips.watch}
+                  </button>
+                )}
               </div>
+              {shown === r.id && (
+                <div className="coach-top-clips">
+                  <ClipDeck
+                    clips={videos}
+                    deck={`top-${r.id}`}
+                    lead={videos.some((x) => x.kind === 'lane') ? undefined : t.coach.clips.noLane}
+                    autoOpen={1}
+                  />
+                  <p className="clip-foot">
+                    {t.coach.clips.patch} {t.coach.clips.privacy}
+                  </p>
+                </div>
+              )}
             </li>
           );
         })}

@@ -1,0 +1,872 @@
+[
+  {
+    "pokemon": "psyduck",
+    "kind": "peel",
+    "video": "pOsGMaeuKco",
+    "start": 26462,
+    "end": 26476,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "quarterfinal",
+    "teams": [
+      "Komaï",
+      "C.C."
+    ],
+    "game": 3,
+    "team": "Komaï",
+    "color": "purple",
+    "replay": true,
+    "moments": [
+      {
+        "t": 26468,
+        "es": "Con C.C. lanzado encima, Psyduck queda un paso detrás de su frente",
+        "en": "With C.C. all over them, Psyduck stays one step behind its front line"
+      },
+      {
+        "t": 26470,
+        "es": "Psyduck se lleva el primer KO del grupo",
+        "en": "Psyduck gets the first KO on the group"
+      },
+      {
+        "t": 26472,
+        "es": "Su Unite (aro morado) atrapa a los que quedan",
+        "en": "Its Unite (purple ring) catches the ones left"
+      }
+    ],
+    "see": {
+      "es": "Guarda su Unite hasta que el rival se lanza: sus compañeros reciben menos daño y giran la pelea.",
+      "en": "It holds its Unite until the rival goes all-in: its team takes less damage and turns the fight."
+    },
+    "evidence": "Sheets 26446-26480 (1.5 s), 26462-26475 (1.2 s) and 26464-26474 (0.9 s, large). Psyduck (its player label, 22 energy, purple bar, small pink-yellow figure) seen at 26468.0-26469.6 at the left edge of the brawl; 26470.4 KO banner with the yellow Psyduck icon and four assists, energy 22 to 45; 26471.6-26472.5 large purple ring with a light-blue edge. The same ring appears for Psyduck in a game without Mewtwo Y (A_0NIASJ6fw 36122), so it is its Unite. Desk replay: casters credit the Psyduck Unite with catching four players when C.C. went all-in and reducing their damage. Psyduck itself is small on screen. Line-up checked with picks.mjs (Komaï: Mimikyu, Sirfetch’d, Snorlax, Psyduck, Mewtwo Y).",
+    "confidence": "medium"
+  },
+  {
+    "pokemon": "psyduck",
+    "kind": "engage",
+    "video": "fc57r3NnL1Q",
+    "start": 2174,
+    "end": 2191,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "final",
+    "teams": [
+      "Komaï",
+      "ZETA Division"
+    ],
+    "game": 3,
+    "team": "Komaï",
+    "color": "purple",
+    "replay": false,
+    "moments": [
+      {
+        "t": 2177,
+        "es": "Psyduck se acerca a la zona donde está parado Crustle",
+        "en": "Psyduck closes in on the zone where Crustle is standing"
+      },
+      {
+        "t": 2183,
+        "es": "Talonflame saca a Crustle: KO",
+        "en": "Talonflame drags Crustle out: KO"
+      },
+      {
+        "t": 2185,
+        "es": "Ahora sí: Unite de Psyduck (aro morado) sobre los que llegan",
+        "en": "Now: Psyduck Unite (purple ring) on the ones arriving"
+      },
+      {
+        "t": 2190,
+        "es": "Psyduck se lleva otro KO",
+        "en": "Psyduck gets another KO"
+      }
+    ],
+    "see": {
+      "es": "Psyduck no entra primero: espera a que caiga el tanque y gira la pelea con su Unite.",
+      "en": "Psyduck does not go in first: it waits for the tank to fall and turns the fight with its Unite."
+    },
+    "evidence": "Sheets 2168-2192 (1.5 s) and 2171-2190 (1 s). Psyduck (yellow head inside a glowing bubble, 4 energy, purple bar) clearly visible next to the orange goal from 2176 to 2184; 2178.7 a blue-white beam from its position reaches Crustle; 2181.2 Talonflame drags Crustle out, KO banner 2182.8; 2184.7-2186.3 large purple ring with a light-blue edge (its Unite, same ring as in A_0NIASJ6fw 36122), the triangle effects are the Mewtwo Y; 2190.8 KO banner with the yellow Psyduck icon on Galarian Rapidash. Line-up checked with picks.mjs.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "psyduck",
+    "kind": "peel",
+    "video": "A_0NIASJ6fw",
+    "start": 36117,
+    "end": 36128,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "group",
+    "teams": [
+      "Team Nemesis",
+      "Fennel"
+    ],
+    "game": 3,
+    "team": "Team Nemesis",
+    "color": "purple",
+    "replay": false,
+    "moments": [
+      {
+        "t": 36120,
+        "es": "Psyduck, al lado de sus carries y lejos de Blaziken",
+        "en": "Psyduck stays next to its carries, away from Blaziken"
+      },
+      {
+        "t": 36122,
+        "es": "Su Unite (aro morado) cubre a todo el equipo: cae un rival",
+        "en": "Its Unite (purple ring) covers the whole team: a rival falls"
+      },
+      {
+        "t": 36126,
+        "es": "Sigue detrás de Miraidon mientras el equipo avanza",
+        "en": "It stays behind Miraidon while the team moves up"
+      }
+    ],
+    "see": {
+      "es": "Se queda en el centro de su equipo y usa el Unite cuando el rival entra, no antes.",
+      "en": "It stays in the middle of its team and uses the Unite when the rival comes in, not before."
+    },
+    "evidence": "Sheets 36115-36136 (1 s) and 36116-36132 (0.8 s, large). Psyduck (yellow, 17 energy, purple bar, player label) visible at 36120.1, 36120.9 (in the bubble next to the purple orb), 36122.5 and 36125.7-36128.9; 36121.2-36123.3 large purple ring with a light-blue edge centred on Team Nemesis (no Mewtwo Y in this game); 36122.4 KO banner Sirfetch’d with Psyduck among the assists. Casters had just pointed out how much damage Psyduck reduces for its team. Line-up checked with picks.mjs (Mamoswine, Miraidon, Darkrai, Psyduck, Sirfetch’d; win).",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "crustle",
+    "kind": "engage",
+    "video": "3lydU8KZ0J0",
+    "start": 2691,
+    "end": 2703,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "semifinal",
+    "teams": [
+      "Grêmio Esports",
+      "Komaï"
+    ],
+    "game": 3,
+    "team": "Komaï",
+    "color": "orange",
+    "replay": false,
+    "moments": [
+      {
+        "t": 2694,
+        "es": "Sirfetch'd empuja a Mega Lucario hacia Crustle",
+        "en": "Sirfetch'd pushes Mega Lucario towards Crustle"
+      },
+      {
+        "t": 2698,
+        "es": "Crustle levanta Rock Tomb y lo deja encerrado contra el muro",
+        "en": "Crustle raises Rock Tomb and locks it in against the wall"
+      },
+      {
+        "t": 2699,
+        "es": "Mega Lucario cae sin poder salir",
+        "en": "Mega Lucario goes down without a way out"
+      }
+    ],
+    "see": {
+      "es": "Rock Tomb no es para pegar: corta la salida del carry que tu equipo ya agarró.",
+      "en": "Rock Tomb is not for damage: it cuts off the carry your team has already caught."
+    },
+    "evidence": "Sheets 2690-2706 (1.5 s) and 2692-2703 (1 s). Crustle (cake holowear, 23 energy, orange bar) visible from 2692 to 2703; 2693-2696 Sirfetch'd Unite leap on Mega Lucario (21 energy), 2697 both reach Crustle, 2698.3 brown Rock Tomb wall, 2699.1 KO banner Sirfetch'd on Lucario with Crustle among the assists. Casters: Unite move tries to pin the Mega Lucario, X-Scissor combination puts them against the wall. Line-up checked with picks.mjs.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "vaporeon",
+    "kind": "secure",
+    "video": "pOsGMaeuKco",
+    "start": 15372,
+    "end": 15386,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "top16",
+    "teams": [
+      "Komaï",
+      "Stamina Esports"
+    ],
+    "game": 2,
+    "team": "Komaï",
+    "color": "purple",
+    "replay": false,
+    "moments": [
+      {
+        "t": 15375,
+        "es": "Vaporeon en medio del foso, con sus compañeros alrededor",
+        "en": "Vaporeon in the middle of the pit, its teammates around it"
+      },
+      {
+        "t": 15380,
+        "es": "Sigue pegado a Groudon; ya casi no quedan rivales",
+        "en": "It stays on Groudon; almost no rivals are left"
+      },
+      {
+        "t": 15383,
+        "es": "Vaporeon da el último golpe: Groudon para Komaï",
+        "en": "Vaporeon lands the last hit: Groudon for Komaï"
+      }
+    ],
+    "see": {
+      "es": "El curador también asegura: pelea dentro del foso y remata Groudon cuando ya no hay quien lo robe.",
+      "en": "The healer also secures: it fights inside the pit and finishes Groudon when nobody can steal it."
+    },
+    "evidence": "Sheets 15370-15390 (1.5 s) and 15373-15386 (0.9 s, large). Vaporeon (blue, player label, 50 energy, water ring) seen at 15375.2 and 15378.3-15381.5 beside Groudon; 15383.5 yellow KO banner with the blue Vaporeon icon on Groudon (left team gained goal-scoring speed and damage). Casters: the Vaporeon player takes it down; its healing kept the team topped off (77k healed). Line-up checked with picks.mjs.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "mega-lucario",
+    "kind": "secure",
+    "video": "pOsGMaeuKco",
+    "start": 29295,
+    "end": 29309,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "quarterfinal",
+    "teams": [
+      "T1",
+      "Grêmio Esports"
+    ],
+    "game": 2,
+    "team": "Grêmio Esports",
+    "color": "orange",
+    "replay": false,
+    "moments": [
+      {
+        "t": 29300,
+        "es": "Mega Lucario (48 de energía) rodea el foso por la derecha",
+        "en": "Mega Lucario (48 energy) circles the pit on the right side"
+      },
+      {
+        "t": 29303,
+        "es": "Carga su golpe desde fuera de la pelea",
+        "en": "It charges its punch from outside the fight"
+      },
+      {
+        "t": 29304,
+        "es": "Embiste y le roba Kyogre a T1",
+        "en": "It dashes in and steals Kyogre from T1"
+      }
+    ],
+    "see": {
+      "es": "No pelea el foso: guarda el puñetazo cargado para robar el objetivo.",
+      "en": "It does not brawl in the pit: it saves the charged punch to steal the objective."
+    },
+    "evidence": "Sheets 29284-29306 (1.5 s) and 29296-29307 (1 s). Mega Lucario (blue/black, orange bar, 48 energy) at 29300-29303 to the right of Kyogre, 29303.1 charging with a red dash indicator, 29304.2 yellow KO banner Lucario on Kyogre (right team gained HP recovery). Casters: the Lucario locks it in for Gremio and steals it from T1. Line-up checked with picks.mjs.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "mega-gyarados",
+    "kind": "damage",
+    "video": "7ussKM6qFKM",
+    "start": 1244,
+    "end": 1263,
+    "lang": "en",
+    "event": "euic26",
+    "stage": "final",
+    "teams": [
+      "Evil Geniuses",
+      "Team Peps"
+    ],
+    "game": 1,
+    "team": "Team Peps",
+    "color": "orange",
+    "replay": false,
+    "moments": [
+      {
+        "t": 1246,
+        "es": "Team Peps responde dentro del foso de Kyogre",
+        "en": "Team Peps answers inside the Kyogre pit"
+      },
+      {
+        "t": 1249,
+        "es": "Racha de 2 KO de Mega Gyarados",
+        "en": "2-KO streak for Mega Gyarados"
+      },
+      {
+        "t": 1258,
+        "es": "Aleja al último defensor mientras su equipo hace Kyogre",
+        "en": "It keeps the last defender away while its team hits Kyogre"
+      },
+      {
+        "t": 1262,
+        "es": "Kyogre para Team Peps",
+        "en": "Kyogre for Team Peps"
+      }
+    ],
+    "see": {
+      "es": "Ataca la parte trasera del rival: dos KO y luego mantiene lejos al tanque.",
+      "en": "It attacks the enemy backline: two KOs, then it keeps the tank away."
+    },
+    "evidence": "Sheet 1240-1264 (0.9 s) plus the replay of the same fight 1409-1430. Orange-side banners with the Mega Gyarados icon: KO 1246-1247, 2-KO Streak 1249.3-1250.9; dark swirl over the pit at 1250.9; Mega Gyarados (long red-black body, orange bar) clearly visible at 1258.3-1261 between Blastoise (purple) and the pit; 1261.9 banner Kyogre for the right team. Casters: Mega Gyarados on the backside gets a KO streak of two, only the defender is left; after the game: six KOs and 80k damage. Line-up checked with picks.mjs (final game 1).",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "leafeon",
+    "kind": "damage",
+    "video": "pOsGMaeuKco",
+    "start": 32661,
+    "end": 32678,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "semifinal",
+    "teams": [
+      "ZETA Division",
+      "IGZIST"
+    ],
+    "game": 1,
+    "team": "ZETA Division",
+    "color": "purple",
+    "replay": false,
+    "moments": [
+      {
+        "t": 32662,
+        "es": "Leafeon pelea dentro de la jungla rival",
+        "en": "Leafeon fights inside the enemy jungle"
+      },
+      {
+        "t": 32666,
+        "es": "Racha de 2 KO: cae Urshifu",
+        "en": "2-KO streak: Urshifu goes down"
+      },
+      {
+        "t": 32673,
+        "es": "Sube a nivel 9 en territorio rival",
+        "en": "It reaches level 9 in enemy territory"
+      },
+      {
+        "t": 32676,
+        "es": "La persiguen, cruza la pared y escapa",
+        "en": "Chased, it crosses the wall and escapes"
+      }
+    ],
+    "see": {
+      "es": "Leafeon gana temprano: invade con ventaja de nivel, roba y se va antes de que la atrapen.",
+      "en": "Leafeon wins early: it invades with a level lead, steals and leaves before getting caught."
+    },
+    "evidence": "Sheets 32660-32680 (1.2 s) and 32660-32675 (0.9 s, large). Leafeon (player label, 30 energy, level 8) in the IGZIST jungle; banners with the Leafeon icon: KO at 32660-32661, 2-KO Streak on Urshifu 32666.3; 32672.9 level 9 and 36 energy; 32673.8-32678 its bar (36) moves away to the upper left over the wall. Casters: the Leafeon player takes down the Urshifu player and then barely escapes over the wall to the jump pad. The model is small: identified by label and banner. Line-up checked with picks.mjs.",
+    "confidence": "medium"
+  },
+  {
+    "pokemon": "talonflame",
+    "kind": "engage",
+    "video": "fc57r3NnL1Q",
+    "start": 2174,
+    "end": 2190,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "final",
+    "teams": [
+      "Komaï",
+      "ZETA Division"
+    ],
+    "game": 3,
+    "team": "Komaï",
+    "color": "purple",
+    "replay": false,
+    "moments": [
+      {
+        "t": 2180,
+        "es": "Talonflame entra en llamas por detrás de la zona rival (Flame Sweep)",
+        "en": "Talonflame sweeps in from behind the enemy goal zone (Flame Sweep)"
+      },
+      {
+        "t": 2181,
+        "es": "Arrastra a Crustle fuera de su zona, hacia sus compañeros",
+        "en": "It drags Crustle out of its goal zone, towards its own team"
+      },
+      {
+        "t": 2183,
+        "es": "Crustle cae rodeado y Komaï se queda con la pelea",
+        "en": "Crustle goes down surrounded and Komaï takes over the fight"
+      }
+    ],
+    "see": {
+      "es": "El Unite no es solo daño: saca al tanque de su zona y lo entrega a tu equipo.",
+      "en": "The Unite is not just damage: it pulls the tank off its zone and hands it to your team."
+    },
+    "evidence": "Sheets 2168-2192 (1.5 s) and 2171-2190 (1 s). Crustle (cake holowear, 17 energy) stands on the orange goal at 2174-2178; at 2179.9 a flaming bird shape appears at the right edge; at 2181.2 Crustle is in flames left of the goal and at 2182.8 the KO banner shows a purple KO on Crustle; Talonflame (40 energy) is next to it. Casters: Talonflame in the air, big Flame Sweep gets the Crustle player, knockout. Line-up checked with picks.mjs (final game 3).",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "talonflame",
+    "kind": "secure",
+    "video": "fc57r3NnL1Q",
+    "start": 2484,
+    "end": 2498,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "final",
+    "teams": [
+      "Komaï",
+      "ZETA Division"
+    ],
+    "game": 3,
+    "team": "Komaï",
+    "color": "purple",
+    "replay": false,
+    "moments": [
+      {
+        "t": 2486,
+        "es": "Con tres compañeros caídos, atrapa a un rival con su ataque en llamas",
+        "en": "With three teammates down, it grabs a rival with its flaming attack"
+      },
+      {
+        "t": 2488,
+        "es": "KO, y vuelve a cuidar la zona de base",
+        "en": "KO, then it goes back to guard the home zone"
+      },
+      {
+        "t": 2494,
+        "es": "Sale del arbusto sobre Latias, que venía a anotar 50",
+        "en": "Comes out of the grass onto Latias, who was coming to score 50"
+      },
+      {
+        "t": 2496,
+        "es": "Racha de 2 KO: nadie anota y Komaï gana el juego",
+        "en": "2-KO streak: nobody scores and Komaï wins the game"
+      }
+    ],
+    "see": {
+      "es": "Último defensor: espera escondido y elimina uno por uno a los que vienen a anotar.",
+      "en": "Last defender: it waits hidden and removes the scorers one by one."
+    },
+    "evidence": "Sheets 2480-2500 (1.5 s) and 2483-2497 (1 s). 2486.2: Talonflame (3 energy) inside a ring of fire holding an orange-bar rival (20 energy); 2487.4 KO banner with Talonflame icon; 2491-2493 Talonflame visible by the purple base goal, hides in grass; 2494.3 it hits the red-white Latias (50 energy); 2495.5 banner 2-KO Streak. Score 403-169, clock 0:21 to 0:11. Casters: double KO from Talonflame. Line-up checked with picks.mjs.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "darkrai",
+    "kind": "damage",
+    "video": "A_0NIASJ6fw",
+    "start": 36117,
+    "end": 36132,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "group",
+    "teams": [
+      "Team Nemesis",
+      "Fennel"
+    ],
+    "game": 3,
+    "team": "Team Nemesis",
+    "color": "purple",
+    "replay": false,
+    "moments": [
+      {
+        "t": 36118,
+        "es": "Darkrai pelea escondido en su pozo oscuro junto a Psyduck",
+        "en": "Darkrai fights hidden in its dark pit next to Psyduck"
+      },
+      {
+        "t": 36127,
+        "es": "Usa su Unite: todo se oscurece y encierra a un rival",
+        "en": "It uses its Unite: everything goes dark and a rival is trapped"
+      },
+      {
+        "t": 36129,
+        "es": "El rival cae sin sus compañeros",
+        "en": "The rival falls without its team"
+      },
+      {
+        "t": 36131,
+        "es": "Darkrai reaparece y empuja la zona con los suyos",
+        "en": "Darkrai reappears and pushes the zone with its team"
+      }
+    ],
+    "see": {
+      "es": "Saca a un rival de la pelea: lo encierra en la oscuridad y el resto queda en 5 contra 4.",
+      "en": "It takes one rival out of the fight: trapped in the dark, the rest is a 5 v 4."
+    },
+    "evidence": "Sheets 36115-36136 (1 s) and 36116-36132 (0.8 s, large). Darkrai (player label, 32 energy, purple bar, level 11) inside dark-purple columns and an orb at 36116-36121; 36126.5-36128.1 the ground goes dark with big purple shadows and the 32-energy bar reads Invincible; 36128.9 KO banner (Miraidon icon, Darkrai among the assists); 36129.7-36131.3 Darkrai visible again next to the orange goal, 37 energy. Casters: a Fennel player is in the dark nightmare, trapped in a 1 v 1 against Darkrai until they re-emerge, with Shadow Claw damage. Line-up checked with picks.mjs.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "greninja",
+    "kind": "damage",
+    "video": "3TqhhSB8it4",
+    "start": 16633,
+    "end": 16646,
+    "lang": "en",
+    "event": "naic26",
+    "stage": "group",
+    "teams": [
+      "DreamMax Aftermath",
+      "Citadel Gaming"
+    ],
+    "game": null,
+    "team": "Citadel Gaming",
+    "color": "orange",
+    "replay": false,
+    "moments": [
+      {
+        "t": 16635,
+        "es": "Umbreon atrapa a un rival con Mean Look",
+        "en": "Umbreon traps a rival with Mean Look"
+      },
+      {
+        "t": 16637,
+        "es": "Greninja le cae encima con su Unite",
+        "en": "Greninja lands on top with its Unite"
+      },
+      {
+        "t": 16639,
+        "es": "KO a Zapdos",
+        "en": "Zapdos is knocked out"
+      },
+      {
+        "t": 16642,
+        "es": "Cae también Moltres y la zona queda libre",
+        "en": "Moltres falls too and the goal zone is open"
+      }
+    ],
+    "see": {
+      "es": "Greninja no abre: espera el control de Umbreon y suelta todo sobre el rival atrapado.",
+      "en": "Greninja does not open: it waits for Umbreon to trap someone and unloads on them."
+    },
+    "evidence": "Sheets 16632-16650 (1.5 s) and 16633-16645 (1 s). 16634.4 Zapdos lands on Umbreon at the purple goal; 16635-16638 red Mean Look circle; 16637-16638 blue figure of Greninja (orange bar, level 10 to 11, 40 energy) and blue-white burst inside the circle; banners with the Greninja icon: KO 16638.4, 2-KO Streak 16642.4 (Moltres). Casters: big mean look, then the Greninja Unite, double KO for the Greninja and the goal is broken. Line-up from the casters draft (Greninja, Umbreon, Machamp, Miraidon, Clefable); Liquipedia lists a similar match under another team name.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "moltres",
+    "kind": "secure",
+    "video": "3TqhhSB8it4",
+    "start": 4483,
+    "end": 4497,
+    "lang": "en",
+    "event": "naic26",
+    "stage": "group",
+    "teams": [
+      "ROOT Dignitas",
+      "All In"
+    ],
+    "game": null,
+    "team": "ROOT Dignitas",
+    "color": "purple",
+    "replay": false,
+    "moments": [
+      {
+        "t": 4486,
+        "es": "Moltres consigue el primer KO junto a Registeel",
+        "en": "Moltres gets the first KO next to Registeel"
+      },
+      {
+        "t": 4491,
+        "es": "También se queda con Registeel",
+        "en": "It also takes Registeel"
+      },
+      {
+        "t": 4493,
+        "es": "Racha de 2 KO persiguiendo hacia el carril",
+        "en": "2-KO streak while chasing into the lane"
+      }
+    ],
+    "see": {
+      "es": "Entra después de Articuno: remata, asegura el objetivo y persigue.",
+      "en": "It goes in after Articuno: finishes, secures the objective and chases."
+    },
+    "evidence": "Sheets 4476-4498 (1.5 s) and 4475-4491 (1 s). Moltres (orange bird, purple bar, 50 energy) at 4483.1-4484.3 to the left of Registeel, 4487-4490 over the pit, 4492.7-4495.9 flying over the lane; banners with the Moltres icon: KO 4486.3, Registeel 4491.1, 2-KO Streak 4492.7. Casters: double KO from the Moltres, they also secure the objective. This match is not in the Liquipedia list: line-up from the casters draft and the frames.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "moltres",
+    "kind": "damage",
+    "video": "3TqhhSB8it4",
+    "start": 33885,
+    "end": 33897,
+    "lang": "en",
+    "event": "naic26",
+    "stage": "group",
+    "teams": [
+      "Deep Cross Gaming",
+      "Extinction"
+    ],
+    "game": 3,
+    "team": "Extinction",
+    "color": "orange",
+    "replay": false,
+    "moments": [
+      {
+        "t": 33888,
+        "es": "Moltres quema a los rivales y consigue el primer KO",
+        "en": "Moltres burns the rivals and gets the first KO"
+      },
+      {
+        "t": 33890,
+        "es": "Se aleja volando hacia el arbusto",
+        "en": "It flies away to the grass"
+      },
+      {
+        "t": 33893,
+        "es": "Llegan dos KO más: racha de 3",
+        "en": "Two more KOs come in: 3-KO streak"
+      }
+    ],
+    "see": {
+      "es": "Pega y se va: los rivales quemados caen cuando Moltres ya está a salvo.",
+      "en": "Hit and leave: the burned rivals fall when Moltres is already safe."
+    },
+    "evidence": "Sheet 33884-33902 (1.5 s). Moltres (orange bird, orange bar) in the lane at 33888.0-33895.3, burning ground at 33888.0; banners with the Moltres icon: KO 33888-33890, 2-KO Streak 33892.5, 3-KO Streak 33893.7 (level 12 to 13). Casters: the Moltres escapes and takes them down with the burn, three KOs for Extinction. This match is not in the Liquipedia list: team and Pokemon confirmed in the frames.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "cinderace",
+    "kind": "secure",
+    "video": "pOsGMaeuKco",
+    "start": 21343,
+    "end": 21363,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "quarterfinal",
+    "teams": [
+      "ZETA Division",
+      "Evil Geniuses"
+    ],
+    "game": 2,
+    "team": "Evil Geniuses",
+    "color": "orange",
+    "replay": false,
+    "moments": [
+      {
+        "t": 21348,
+        "es": "Con todos peleando, Cinderace se lleva Groudon con su Unite",
+        "en": "With everyone fighting, Cinderace takes Groudon with its Unite"
+      },
+      {
+        "t": 21354,
+        "es": "Racha de 2 KO, siempre desde atrás de su equipo",
+        "en": "2-KO streak, always from behind its team"
+      },
+      {
+        "t": 21358,
+        "es": "Tercer KO dentro del foso",
+        "en": "Third KO inside the pit"
+      },
+      {
+        "t": 21361,
+        "es": "Racha de 4: remontada en un solo combate",
+        "en": "4-KO streak: a comeback in one fight"
+      }
+    ],
+    "see": {
+      "es": "Espera lejos a que gasten todo; entra para el golpe final a Groudon y limpia la pelea.",
+      "en": "It waits far away until everything is spent, takes Groudon and then cleans up the fight."
+    },
+    "evidence": "Sheets 21338-21364 (1.5 s) and 21346-21362 (1 s). Groudon taken at 21348-21349 (banner: right team gained increased damage). KO banners with the Cinderace icon: KO 21351, 2-KO Streak 21354, 3-KO Streak 21357, 4-KO Streak 21360. Cinderace (50 energy, level 13-14, white/orange) seen among its team 21350-21361. Casters: they forgot about the Cinderace in the corner, Blazing Bicycle Kick secure, 4-KO streak. Line-up checked with picks.mjs.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "yveltal",
+    "kind": "damage",
+    "video": "pOsGMaeuKco",
+    "start": 12584,
+    "end": 12598,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "top16",
+    "teams": [
+      "Volticons Unite",
+      "Evil Geniuses"
+    ],
+    "game": 2,
+    "team": "Evil Geniuses",
+    "color": "orange",
+    "replay": false,
+    "moments": [
+      {
+        "t": 12585,
+        "es": "Yveltal pega desde el borde, detrás de su frente",
+        "en": "Yveltal attacks from the edge, behind its front line"
+      },
+      {
+        "t": 12588,
+        "es": "Rayo rojo sobre Crustle sin entrar en la pelea",
+        "en": "Red beam on Crustle without walking into the brawl"
+      },
+      {
+        "t": 12593,
+        "es": "Persigue a Crustle hasta su base y lo sigue golpeando",
+        "en": "It chases Crustle to its base and keeps hitting it"
+      }
+    ],
+    "see": {
+      "es": "Daño constante desde atrás: castiga al tanque que retrocede y nadie llega a tocarlo.",
+      "en": "Constant damage from behind: it punishes the retreating tank and nobody reaches it."
+    },
+    "evidence": "Sheets 12564-12590, 12578-12593 (1 s) and 12582-12597 (1.2 s). Yveltal (large black-red bird with a light ring under it, 50 energy, orange bar) visible in almost every frame on the right side; 12585.4 dark slash, 12587-12590 red circle and red beam on Crustle (green-roof holowear, 35 energy), 12591-12596 it follows Crustle to the purple base goal with more red beams. Several KO banners for Evil Geniuses appear meanwhile (other icons). Casters: great Yveltal game, shredding even the Crustle. Line-up checked with picks.mjs.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "meowth",
+    "kind": "damage",
+    "video": "8-39exxuHJg",
+    "start": 12373,
+    "end": 12388,
+    "lang": "en",
+    "event": "euic26",
+    "stage": "bracket",
+    "teams": [
+      "Los Caducados",
+      "Tuzzy E-Sports"
+    ],
+    "game": 2,
+    "team": "Tuzzy E-Sports",
+    "color": "orange",
+    "replay": false,
+    "moments": [
+      {
+        "t": 12376,
+        "es": "Meowth remata al rival de mayor nivel: racha de 2 KO",
+        "en": "Meowth finishes the highest-level rival: 2-KO streak"
+      },
+      {
+        "t": 12380,
+        "es": "Alcanza a Mega Lucario, que huía hacia arriba",
+        "en": "It catches Mega Lucario, who was running up"
+      },
+      {
+        "t": 12381,
+        "es": "Racha de 3 KO",
+        "en": "3-KO streak"
+      },
+      {
+        "t": 12387,
+        "es": "Su equipo anota 35 sin oposición",
+        "en": "Its team scores 35 unopposed"
+      }
+    ],
+    "see": {
+      "es": "Entra cuando ya están golpeados, encadena los KO y deja la zona libre para anotar.",
+      "en": "It goes in once they are hurt, chains KOs and leaves the zone open to score."
+    },
+    "evidence": "Sheets 12366-12388 (1.5 s) and 12374-12389 (1 s). Meowth (small tan cat with an orange ring, level 10 to 11, energy 30 to 40) at 12375.4-12379.4 and 12381-12384; banners with the Meowth icon: 2-KO Streak 12377.4, 3-KO Streak 12381.4 on the blue Lucario icon; score 111 to 146 at 12387.4. Casters: triple KO for the Meowth, still the highest level in the game. Line-up checked with picks.mjs.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "zoroark",
+    "kind": "secure",
+    "video": "pOsGMaeuKco",
+    "start": 37902,
+    "end": 37922,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "semifinal",
+    "teams": [
+      "IGZIST",
+      "ZETA Division"
+    ],
+    "game": 5,
+    "team": "ZETA Division",
+    "color": "orange",
+    "replay": true,
+    "moments": [
+      {
+        "t": 37906,
+        "es": "Los dos equipos gastan todo sobre Groudon",
+        "en": "Both teams spend everything on Groudon"
+      },
+      {
+        "t": 37908,
+        "es": "Zoroark da el último golpe",
+        "en": "Zoroark lands the last hit"
+      },
+      {
+        "t": 37915,
+        "es": "Sigue en la pelea: KO",
+        "en": "It stays in the fight: KO"
+      },
+      {
+        "t": 37920,
+        "es": "Racha de 2 KO y la pelea es de ZETA",
+        "en": "2-KO streak and ZETA wins the fight"
+      }
+    ],
+    "see": {
+      "es": "Un solo golpe decide Groudon: Zoroark lo remata y luego limpia la pelea.",
+      "en": "One hit decides Groudon: Zoroark finishes it and then cleans up the fight."
+    },
+    "evidence": "Sheet 37900-37926 (0.9 s). Crowded Groudon pit; 37908.3 yellow KO banner with the Zoroark icon on Groudon (right team gained damage), 37915.6 KO banner with the Zoroark icon, 37920.0 2-KO Streak with the Zoroark icon. The Zoroark model is hard to make out in the crowd: identified by the banners, the player-of-the-game card right after the replay (Zoroark, 10 KOs) and the casters (last-hit secure by the Zoroark). Line-up checked with picks.mjs.",
+    "confidence": "medium"
+  },
+  {
+    "pokemon": "meowscarada",
+    "kind": "damage",
+    "video": "Zb7UkrQUxw0",
+    "start": 1610,
+    "end": 1621,
+    "lang": "en",
+    "event": "laic26",
+    "stage": "semifinal",
+    "teams": [
+      "DreamMax",
+      "CACM Esports"
+    ],
+    "game": 2,
+    "team": "CACM Esports",
+    "color": "orange",
+    "replay": false,
+    "moments": [
+      {
+        "t": 1612,
+        "es": "Meowscarada llega sola por arriba, lejos de su equipo",
+        "en": "Meowscarada arrives alone from above, away from its team"
+      },
+      {
+        "t": 1615,
+        "es": "Entra al grupo y cae Darkrai",
+        "en": "It goes into the group and Darkrai falls"
+      },
+      {
+        "t": 1619,
+        "es": "Sale viva y el rival deja Groudon",
+        "en": "It gets out alive and the rival leaves Groudon"
+      }
+    ],
+    "see": {
+      "es": "Flanco de asesina: aparece por donde nadie mira, elimina al carry y se va.",
+      "en": "An assassin flank: it shows up where nobody looks, removes the carry and leaves."
+    },
+    "evidence": "Sheets 1606-1626 (1.2 s) and 1610-1620 (0.8 s, large). Its player label (50 energy, orange bar, level 13) comes in from the top at 1612.5-1614.1, reaches the purple group at 1614.9, banner 1615.7 with the Meowscarada icon on Darkrai, level 14 at 1616.9, moves back to the right of Groudon 1618.5-1620.1. Casters: top path flank for the Meowscarada, Darkrai goes down, DreamMax relents on Groudon. The model is small on screen: identified by label and banner. LAIC was played in November 2025 (2026 season). Line-up checked with picks.mjs.",
+    "confidence": "medium"
+  },
+  {
+    "pokemon": "articuno",
+    "kind": "engage",
+    "video": "3TqhhSB8it4",
+    "start": 4475,
+    "end": 4492,
+    "lang": "en",
+    "event": "naic26",
+    "stage": "group",
+    "teams": [
+      "ROOT Dignitas",
+      "All In"
+    ],
+    "game": null,
+    "team": "ROOT Dignitas",
+    "color": "purple",
+    "replay": false,
+    "moments": [
+      {
+        "t": 4478,
+        "es": "Articuno se mete entre los rivales y abre su zona de hielo",
+        "en": "Articuno flies into the rivals and opens its ice area"
+      },
+      {
+        "t": 4481,
+        "es": "El hielo separa al rival de Registeel",
+        "en": "The ice keeps the rivals away from Registeel"
+      },
+      {
+        "t": 4486,
+        "es": "Su equipo entra detrás: primer KO",
+        "en": "Its team comes in behind: first KO"
+      },
+      {
+        "t": 4491,
+        "es": "Registeel para su equipo",
+        "en": "Registeel for its team"
+      }
+    ],
+    "see": {
+      "es": "Va primero, aguanta a varios y congela la zona para que los demás hagan el objetivo.",
+      "en": "It goes first, holds off several rivals and freezes the area so the others take the objective."
+    },
+    "evidence": "Sheets 4476-4498 (1.5 s) and 4475-4491 (1 s). Articuno (blue bird with a long tail, purple bar, 24 energy) at 4475.1 and 4477.1 flying in, 4478.3-4482.3 inside a blue circle with snow crystals and an ice burst, 4483-4485 over the fight, 4486.3-4491.1 above the bushes with another ice circle; 4486.3 KO banner Moltres (Articuno among the assists); 4491.1 banner for Registeel (left team Attack and Sp. Atk). Casters: nice Articuno Unite in the face of four players while the rest of Dignitas goes into the objective. This match is not in the Liquipedia list: line-up (Articuno, Moltres, Greninja, Blissey...) from the casters draft and the frames.",
+    "confidence": "high"
+  }
+]

@@ -43,6 +43,18 @@
 - **Datos diarios**: `npm run update:daily` + workflow; activar la programación requiere
   autorización del propietario (publica si hay un host conectado).
 
+## Decisión 2026-11-30 — jugadas de torneo en video
+
+- **Petición**: añadir el clip o la parte del video donde se ve la jugada, «porque un video transmite más
+  que un texto muy complejo»; y que sean **jugadas de torneos a nivel competitivo**.
+- **Decisión**: incrustar tramos de las transmisiones oficiales de 2026 (no descargar ni realojar), con
+  cada tramo revisado fotograma a fotograma y la alineación contrastada con Liquipedia. El video va
+  primero; el texto largo queda plegado y cada sección muestra una línea.
+- **Privacidad**: nada de YouTube se carga hasta pulsar reproducir (dominio sin cookies, sin scripts de
+  terceros). La CSP añade solo `frame-src https://www.youtube-nocookie.com`.
+- **Descartado**: los videos «Character Spotlight» oficiales (no son de torneo), descargar clips (derechos
+  y peso) y la API de JavaScript de YouTube (script de terceros).
+
 ## Decisión 2026-11-30 — equipos competitivos y entrenador
 
 - **Petición**: una función que entregue equipos competitivos considerando todas las posibilidades,

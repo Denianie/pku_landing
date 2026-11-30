@@ -33,6 +33,12 @@ Actualizado: 27 nov 2026.
 - [x] **Equipos competitivos y entrenador** (30 nov 2026): sección `#equipos`. Buscador exacto en un
       Worker (≈ 12 M de equipos en ≈ 2 s; 0,2–1,6 s con un pick fijo), ranking de top en solitario, guion
       de teamfight, plan por Pokémon y guía de Buzzwole con citas. No predice ganadores (48 %).
+- [x] **Jugadas de torneo en video** (30 nov 2026): 119 clips de 80 Pokémon en el entrenador, el top y la
+      guía de Buzzwole (9), verificados fotograma a fotograma; cámara lenta, repetición y momentos. Texto
+      largo plegado. Publicado el 30 nov 2026 (versión `20261130-175923`)
+      con la CSP de nginx actualizada (`frame-src`).
+- [ ] Clips: más jugadas de top en solitario (las transmisiones casi no lo enfocan) y los 22 Pokémon
+      sin clip; revisar los 17 de confianza media; añadir clips del Aeos Crown cuando se juegue.
 - [ ] Equipos: validar con jugadores el ranking de top y las misiones del entrenador.
 - [ ] Equipos: curar guías como la de Buzzwole para los Pokémon más usados en top.
 - [ ] Draft: confirmar en el Discord del torneo qué legendario usa la clasificatoria (la cobertura

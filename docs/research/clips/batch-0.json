@@ -1,0 +1,551 @@
+[
+  {
+    "pokemon": "buzzwole",
+    "kind": "lane",
+    "video": "3TqhhSB8it4",
+    "start": 25984,
+    "end": 26001,
+    "lang": "en",
+    "event": "naic26",
+    "stage": "group",
+    "teams": [
+      "IX Gaming",
+      "Tuzzy E-Sports"
+    ],
+    "game": 2,
+    "team": "Tuzzy E-Sports",
+    "color": "orange",
+    "replay": false,
+    "moments": [
+      {
+        "t": 25986,
+        "es": "Agarra a Clefable, que quedó fuera de su zona",
+        "en": "Grabs Clefable, caught outside its goal"
+      },
+      {
+        "t": 25988,
+        "es": "Primer KO",
+        "en": "First KO"
+      },
+      {
+        "t": 25991,
+        "es": "Con ventaja, entra a la zona junto a su equipo",
+        "en": "With the advantage, goes into the goal with the team"
+      },
+      {
+        "t": 25994,
+        "es": "Segundo KO seguido",
+        "en": "Second KO in a row"
+      },
+      {
+        "t": 25997,
+        "es": "Su equipo anota sin defensores",
+        "en": "The team scores undefended"
+      }
+    ],
+    "see": {
+      "es": "Primero tumba al que quedó separado; recién con ventaja entra a la zona rival.",
+      "en": "First drops the one caught alone; only with the advantage goes into the rival goal."
+    },
+    "topics": [
+      "top",
+      "fight"
+    ],
+    "evidence": "Frames every 0.9 s (25980-25996) and 1.5 s (25985-26012). Buzzwole (caped skin, orange bar, row 4 of Tuzzy) on Clefable at 25985.8, KO banner with its icon at 25988, orange ring and slam in the goal at 25992, '2-KO Streak' with its icon at 25994, score 77 to 94 at 25998. Casters credit the second KO to Tuzzy's Buzzwole and mention the top path. Clock 7:41-7:26. Match not on Liquipedia; teams and colours from the overlay. Second game of the series (first one at 24815-25400).",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "buzzwole",
+    "kind": "damage",
+    "video": "3TqhhSB8it4",
+    "start": 25086,
+    "end": 25106,
+    "lang": "en",
+    "event": "naic26",
+    "stage": "group",
+    "teams": [
+      "IX Gaming",
+      "Tuzzy E-Sports"
+    ],
+    "game": 1,
+    "team": "Tuzzy E-Sports",
+    "color": "orange",
+    "replay": false,
+    "moments": [
+      {
+        "t": 25089,
+        "es": "Espera a un lado mientras los demás chocan",
+        "en": "Waits on one side while the others clash"
+      },
+      {
+        "t": 25092,
+        "es": "Se acerca por detrás del Regi",
+        "en": "Moves in from behind the Regi"
+      },
+      {
+        "t": 25094,
+        "es": "Entra cuando el rival ya está peleando",
+        "en": "Goes in once the rivals are already fighting"
+      },
+      {
+        "t": 25100,
+        "es": "KO y pasa al siguiente",
+        "en": "KO and on to the next one"
+      },
+      {
+        "t": 25103,
+        "es": "Racha de 2 KO: pelea ganada",
+        "en": "2-KO streak: fight won"
+      }
+    ],
+    "see": {
+      "es": "No abre: espera junto al Regi y entra segundo, cuando el rival ya está ocupado.",
+      "en": "Does not open: waits by the Regi and goes in second, once the rivals are busy."
+    },
+    "topics": [
+      "before",
+      "fight"
+    ],
+    "evidence": "Frames every 0.9 s (25086-25102) and 1.5 s (25078-25110). Caped Buzzwole, orange bar: right bush at 25088.8, behind Regirock at 25091.6, slam at 25094, KO banner with its icon at 25100.6, '2-KO Streak' at 25103.7. Casters: Snorlax Block splits the fight, Tuzzy's Buzzwole lands a full combo and wins it. Clock 4:43-4:26. Match not on Liquipedia.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "buzzwole",
+    "kind": "damage",
+    "video": "J_gi9eLSbAk",
+    "start": 4022,
+    "end": 4037,
+    "lang": "en",
+    "event": "naic26",
+    "stage": "bracket",
+    "teams": [
+      "DreamMax Aftermath",
+      "nonparametric stratstics"
+    ],
+    "game": 2,
+    "team": "DreamMax Aftermath",
+    "color": "purple",
+    "replay": false,
+    "moments": [
+      {
+        "t": 4025,
+        "es": "Pelea en top con aliados llegando",
+        "en": "Top fight with allies arriving"
+      },
+      {
+        "t": 4028,
+        "es": "Primer KO",
+        "en": "First KO"
+      },
+      {
+        "t": 4030,
+        "es": "Sigue hasta la zona rival: su equipo va con él",
+        "en": "Follows to the rival goal: the team goes along"
+      },
+      {
+        "t": 4032,
+        "es": "Salta, agarra y estampa al defensor",
+        "en": "Jumps, grabs and slams the defender"
+      },
+      {
+        "t": 4035,
+        "es": "Racha de 3 KO",
+        "en": "3-KO streak"
+      }
+    ],
+    "see": {
+      "es": "Encadena KO uno tras otro: agarra, golpea y pasa al siguiente con su equipo cerca.",
+      "en": "Chains KOs one by one: grab, hit and move to the next with the team close."
+    },
+    "topics": [
+      "fight",
+      "top"
+    ],
+    "evidence": "Frames every 1.2 s (4018-4040). Purple team; explosion and KO banner at 4028, caped Buzzwole next to the orange goal at 4030.4, on the defender at 4031.6 with '2-KO Streak', slam at 4032.4, '3-KO Streak' at 4034.8. Casters: streak of three for the Buzzwole. Clock 7:13-7:00. Line-up on Liquipedia (game 2, win).",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "buzzwole",
+    "kind": "damage",
+    "video": "A_0NIASJ6fw",
+    "start": 12092,
+    "end": 12103,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "group",
+    "teams": [
+      "REJECT",
+      "Stamina Esports"
+    ],
+    "game": 1,
+    "team": "REJECT",
+    "color": "purple",
+    "replay": false,
+    "moments": [
+      {
+        "t": 12094,
+        "es": "REJECT defiende su zona: todos juntos",
+        "en": "REJECT defends its goal, all together"
+      },
+      {
+        "t": 12096,
+        "es": "Atrapan a un rival adelantado",
+        "en": "They catch a rival too far forward"
+      },
+      {
+        "t": 12097,
+        "es": "Buzzwole cae sobre el atrapado",
+        "en": "Buzzwole lands on the one caught"
+      },
+      {
+        "t": 12100,
+        "es": "KO de Buzzwole en 3 segundos",
+        "en": "Buzzwole KO in 3 seconds"
+      }
+    ],
+    "see": {
+      "es": "Un aliado atrapa y Buzzwole remata: con Smack Down + Superpower nadie escapa.",
+      "en": "An ally catches and Buzzwole finishes: with Smack Down + Superpower nobody escapes."
+    },
+    "topics": [
+      "enterSuper",
+      "matchups"
+    ],
+    "evidence": "Frames every 0.7 s (12093-12102). Buzzwole (purple bar, row 4) beside the goal at 12096.8, red/white slam at 12097.5-12098.4, KO banner with its icon at 12100.0 on the fourth orange player (Blastoise by the line-up and the casters). Casters: pulled out by Psychic and Buzzwole cracks the shell; later they list Smack Down and Superpower as the moves used. Line-up on Liquipedia (game 1, win).",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "buzzwole",
+    "kind": "peel",
+    "video": "pOsGMaeuKco",
+    "start": 21502,
+    "end": 21520,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "quarterfinal",
+    "teams": [
+      "ZETA Division",
+      "Evil Geniuses"
+    ],
+    "game": 2,
+    "team": "Evil Geniuses",
+    "color": "orange",
+    "replay": true,
+    "moments": [
+      {
+        "t": 21504,
+        "es": "Buzzwole está en el foso, al lado de Groudon",
+        "en": "Buzzwole is in the pit, next to Groudon"
+      },
+      {
+        "t": 21506,
+        "es": "Saca a Blaziken del foso (arriba a la izquierda)",
+        "en": "Takes Blaziken out of the pit (top left)"
+      },
+      {
+        "t": 21509,
+        "es": "Se queda encima de Blaziken, lejos del jefe",
+        "en": "Stays on Blaziken, away from the boss"
+      },
+      {
+        "t": 21516,
+        "es": "Groudon para su equipo",
+        "en": "Groudon for the team"
+      }
+    ],
+    "see": {
+      "es": "No pega al jefe: aleja al rival que podía robarlo y su equipo asegura Groudon.",
+      "en": "Does not hit the boss: drags away the rival who could steal it and the team secures it."
+    },
+    "topics": [
+      "fight",
+      "enterSuper"
+    ],
+    "evidence": "Frames every 0.8 s (21503-21513) and 0.9 s (21501-21520), REPLAY tag. The name bar of the Buzzwole player stays glued to the Blaziken player's bar outside the pit (top) from 21506.6 to 21513 while the rest fight at Groudon; Groudon KO banner for the right team at 21515.7. Casters: Smack Down used to separate Blaziken from Groudon, Buzzwole creates the space. Line-up on Liquipedia (game 2, win).",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "buzzwole",
+    "kind": "lane",
+    "video": "NHo4I-RZI78",
+    "start": 36704,
+    "end": 36720,
+    "lang": "en",
+    "event": "puacl26",
+    "stage": "bracket",
+    "teams": [
+      "DIGNITAS",
+      "REJECT"
+    ],
+    "game": 2,
+    "team": "REJECT",
+    "color": "orange",
+    "replay": false,
+    "moments": [
+      {
+        "t": 36705,
+        "es": "Buzzwole espera a que lleguen sus dos aliados",
+        "en": "Buzzwole waits for two allies to arrive"
+      },
+      {
+        "t": 36708,
+        "es": "Entran los tres a la vez",
+        "en": "All three go in at once"
+      },
+      {
+        "t": 36711,
+        "es": "El rival se encierra en su zona",
+        "en": "The rivals fall back to their goal"
+      },
+      {
+        "t": 36715,
+        "es": "REJECT anota 18 y luego 30",
+        "en": "REJECT scores 18, then 30"
+      }
+    ],
+    "see": {
+      "es": "Empujar top: espera a sus aliados, entran a la vez y el gol llega después de la pelea.",
+      "en": "Pushing top: waits for allies, they go in together and the goal comes after the fight."
+    },
+    "topics": [
+      "top"
+    ],
+    "evidence": "Frames every 1.3 s (36700-36721). Buzzwole (red, orange bar) at the right of the top path at 36704-36707, joint engage at 36708, rivals back at the purple goal at 36711, score 11 to 29 at 36714 and 59 at 36717. The overlay shows the Buzzwole player on camera. Clock 7:25-7:07. Line-up on Liquipedia (game 2; REJECT lost the game later).",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "buzzwole",
+    "kind": "secure",
+    "video": "NHo4I-RZI78",
+    "start": 2620,
+    "end": 2634,
+    "lang": "en",
+    "event": "puacl26",
+    "stage": "bracket",
+    "teams": [
+      "GMU",
+      "REJECT"
+    ],
+    "game": 1,
+    "team": "REJECT",
+    "color": "orange",
+    "replay": false,
+    "moments": [
+      {
+        "t": 2623,
+        "es": "Pelea en la zona rival, último minuto",
+        "en": "Fight at the rival goal, last minute"
+      },
+      {
+        "t": 2627,
+        "es": "Ganada la pelea, Buzzwole sigue adelante",
+        "en": "Fight won, Buzzwole moves on"
+      },
+      {
+        "t": 2632,
+        "es": "100 puntos para REJECT",
+        "en": "100 points for REJECT"
+      }
+    ],
+    "see": {
+      "es": "Ganada la pelea no persigue bajas: convierte la ventaja en puntos.",
+      "en": "Once the fight is won it does not chase KOs: it turns the advantage into points."
+    },
+    "topics": [
+      "fight"
+    ],
+    "evidence": "Frames every 1.3 s (2606-2640). Buzzwole (red, orange ring) at the goal at 2626, on the path at 2628-2629; score 267, 287 (2629) and 387 (2632). Casters credit 100-point goals to Buzzwole during this push; which 100 is whose is inferred. Final stretch, clock 0:47-0:33. Line-up on Liquipedia (game 1, win).",
+    "confidence": "medium"
+  },
+  {
+    "pokemon": "buzzwole",
+    "kind": "damage",
+    "video": "hTV4LHtfDoI",
+    "start": 27484,
+    "end": 27499,
+    "lang": "en",
+    "event": "regional26",
+    "stage": "bracket",
+    "teams": [
+      "EXTINCTION",
+      "EVIL GENIUSES"
+    ],
+    "game": null,
+    "team": "EXTINCTION",
+    "color": "purple",
+    "replay": false,
+    "moments": [
+      {
+        "t": 27487,
+        "es": "Entra por abajo hacia la pelea",
+        "en": "Comes into the fight from below"
+      },
+      {
+        "t": 27488,
+        "es": "Unite sobre el rival de adelante",
+        "en": "Unite on the rival in front"
+      },
+      {
+        "t": 27490,
+        "es": "KO: primer golpe de la pelea",
+        "en": "KO: first blood of the fight"
+      },
+      {
+        "t": 27497,
+        "es": "Queda solo y cae",
+        "en": "Left alone, goes down"
+      }
+    ],
+    "see": {
+      "es": "El Unite abre con un KO, pero queda adelantado y cae: mejor guardarlo para cerrar.",
+      "en": "The Unite opens with a KO, but it ends too far forward and falls: better kept to close."
+    },
+    "topics": [
+      "unite"
+    ],
+    "evidence": "Frames every 1 s (27482-27499). Caped Buzzwole with purple bar at the bottom left at 27487, big orange effect and slam at 27488-27489, KO banner for the left team at 27490, KO banner on it at 27497. Casters: Unite from Buzzwole, takes down Moltres as first pick, then they trade the Buzzwole. NA playoffs match 3, not found on Liquipedia.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "buzzwole",
+    "kind": "mistake",
+    "video": "pOsGMaeuKco",
+    "start": 18205,
+    "end": 18224,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "quarterfinal",
+    "teams": [
+      "IGZIST",
+      "REJECT"
+    ],
+    "game": 2,
+    "team": "REJECT",
+    "color": "orange",
+    "replay": false,
+    "moments": [
+      {
+        "t": 18207,
+        "es": "Bien: espera en el pasto con su soporte",
+        "en": "Good: waits in the grass with the support"
+      },
+      {
+        "t": 18213,
+        "es": "Sale solo hacia el grupo rival",
+        "en": "Walks out alone into the rival group"
+      },
+      {
+        "t": 18216,
+        "es": "Usa el Unite para abrir la pelea",
+        "en": "Uses the Unite to open the fight"
+      },
+      {
+        "t": 18222,
+        "es": "KO: REJECT queda 4 contra 5",
+        "en": "KO: REJECT is 4 against 5"
+      }
+    ],
+    "see": {
+      "es": "Buena espera, mala entrada: va primero, gasta el Unite y su equipo no llega.",
+      "en": "Good wait, bad entry: goes first, spends the Unite and the team does not follow."
+    },
+    "topics": [
+      "mistakes",
+      "unite"
+    ],
+    "evidence": "Frames every 0.9 s (18206-18226). Buzzwole with orange bar in the bush with Psyduck at 18206-18212, forward at 18213, orange ring slam at 18216, row 4 of REJECT KO at 18221-18222. Casters: caught out, first one to go in with the Unite, REJECT down to four. Line-up on Liquipedia (game 2, loss).",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "mega-lucario",
+    "kind": "lane",
+    "video": "8yhXep-Zzy4",
+    "start": 2999,
+    "end": 3011,
+    "lang": "en",
+    "event": "europe26",
+    "stage": "league",
+    "teams": [
+      "Los Caducados",
+      "Volticons Unite"
+    ],
+    "game": 2,
+    "team": "Los Caducados",
+    "color": "purple",
+    "replay": false,
+    "moments": [
+      {
+        "t": 3001,
+        "es": "Solo en top: Gyarados entra a quitarle los salvajes",
+        "en": "Alone top: Gyarados comes to take the wild Pokémon"
+      },
+      {
+        "t": 3004,
+        "es": "Disputa el último golpe y sube a nivel 11",
+        "en": "Contests the last hit and reaches level 11"
+      },
+      {
+        "t": 3006,
+        "es": "Llegan dos rivales más",
+        "en": "Two more rivals arrive"
+      },
+      {
+        "t": 3008,
+        "es": "Vuelve a su zona, con un aliado al lado",
+        "en": "Goes back to the goal, with an ally next to it"
+      }
+    ],
+    "see": {
+      "es": "Solo en top: disputa los salvajes y, cuando llegan más rivales, vuelve a su zona sin caer.",
+      "en": "Alone top: contests the wild Pokémon and, when more rivals come, returns to the goal alive."
+    },
+    "evidence": "Frames every 0.9 s (3000-3010) and 1.6 s (2990-3016). Lucario (purple bar, row 2, level 10 to 11 at 3004.9) trades with Gyarados next to the wild Pokémon, two more orange bars at 3005.7-3006.5, back on the purple goal with Talonflame at 3007.3-3008.5, level 11. Casters: Los Caducados left Lucario alone in the top path and it is level 11; later in the game they call it Mega Lucario. Game 2 of the match (1-1 bar in the overlay). Europe league page has no line-up for it.",
+    "confidence": "high"
+  },
+  {
+    "pokemon": "quaquaval",
+    "kind": "mistake",
+    "video": "fc57r3NnL1Q",
+    "start": 3105,
+    "end": 3115,
+    "lang": "en",
+    "event": "worlds26",
+    "stage": "final",
+    "teams": [
+      "Komaï",
+      "ZETA Division"
+    ],
+    "game": 4,
+    "team": "Komaï",
+    "color": "purple",
+    "replay": false,
+    "moments": [
+      {
+        "t": 3107,
+        "es": "Quaquaval solo en top, en un duelo 1 contra 1",
+        "en": "Quaquaval alone top, in a 1v1"
+      },
+      {
+        "t": 3109,
+        "es": "Llega el segundo rival desde el centro",
+        "en": "The second rival arrives from the middle"
+      },
+      {
+        "t": 3111,
+        "es": "Llega el tercero: ya no hay salida",
+        "en": "The third one arrives: no way out"
+      },
+      {
+        "t": 3112,
+        "es": "KO a un paso de su zona",
+        "en": "KO one step from its own goal"
+      }
+    ],
+    "see": {
+      "es": "Solo en top, sigue el 1 contra 1 mientras llegan dos rivales más: cae a un paso de su zona.",
+      "en": "Alone top, it keeps the 1v1 going while two more rivals arrive: falls one step from its goal."
+    },
+    "evidence": "Frames every 0.8 s (3104-3114) and 1.5 s (3094-3126). Blue Quaquaval (purple bar, row 4, level 10) in the top path duel at 3107-3109, second orange bar at 3108.9, third at 3110.6-3111.3, KO banner with its icon at 3112.2 next to the purple goal. Casters: it is all alone and several ZETA members collapse on it. Line-up on Liquipedia (game 4).",
+    "confidence": "high"
+  }
+]

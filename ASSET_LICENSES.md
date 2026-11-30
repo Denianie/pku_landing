@@ -46,3 +46,10 @@ vuelve sola a los emblemas originales: el contrato de arte es el mismo.
 
 «Pokémon», «Pokémon UNITE» y los nombres de Pokémon son marcas de sus titulares; se usan de forma
 nominativa. Proyecto no oficial, sin afiliación ni monetización.
+
+## Videos de torneos
+
+Los clips del entrenador son transmisiones oficiales de Pokémon UNITE y Play! Pokémon reproducidas con el
+reproductor incrustado de YouTube. No se copia ningún video, fotograma ni miniatura: solo se guardan el
+identificador, los segundos y un texto propio. Cada clip muestra el canal y enlaza a la partida completa. Si
+el titular retira el video o desactiva la incrustación, `npm run build:clips` quita sus clips.

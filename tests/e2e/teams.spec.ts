@@ -47,15 +47,25 @@ test.describe('Competitive teams and coach', () => {
     await page.locator('.coach-tab', { hasText: 'Top en solitario' }).click();
     await expect(page.locator('.coach-top-row')).toHaveCount(15);
     await expect(page.locator('.coach-top')).toContainText('no está validada con resultados');
-    await page.locator('.coach-top-row').nth(2).getByRole('button').click();
+    await page
+      .locator('.coach-top-row')
+      .nth(2)
+      .getByRole('button', { name: 'Usar en mi equipo' })
+      .click();
     await expect(page.locator('.teams-card')).toHaveCount(5, { timeout: 60_000 });
 
     await page.locator('.coach-tab', { hasText: 'Guía de Buzzwole' }).click();
     await expect(page.locator('.coach-guide')).toContainText('Máximo 6 cargas');
     const sources = page.locator('.coach-guide .coach-src');
     expect(await sources.count()).toBeGreaterThan(25);
-    await page.locator('.coach-guide summary').first().click();
-    await expect(page.locator('.coach-guide details q').first()).toBeVisible();
+    // Text stays one tap away: open a section, then one of its sentences.
+    const section = page.locator('.coach-guide .coach-sections > section').first();
+    await expect(section.locator('.coach-lead')).toBeVisible();
+    await expect(section.locator('.coach-note').first()).toBeHidden();
+    await section.locator('.coach-full > summary').click();
+    await expect(section.locator('.coach-note').first()).toBeVisible();
+    await section.locator('.coach-note summary').first().click();
+    await expect(section.locator('details q').first()).toBeVisible();
     expect(errors).toEqual([]);
   });
 
