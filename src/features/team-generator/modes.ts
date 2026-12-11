@@ -1,5 +1,5 @@
 import type { FunctionalRole, Pokemon, PokemonRole } from '@/types/domain';
-import { POKEMON_ROLES, TEAM_SIZE } from '@/types/domain';
+import { FUNCTIONAL_ROLES, POKEMON_ROLES, TEAM_SIZE } from '@/types/domain';
 import type { PokemonCatalogService } from '@/features/pokemon-catalog/PokemonCatalogService';
 import type { CompetitiveDataService } from '@/features/competitive-data/CompetitiveDataService';
 import type { CompositionModel } from '@/features/team-balancer/CompositionModel';
@@ -161,8 +161,28 @@ function byRole(pool: Pokemon[], roles: PokemonRole[]): Pokemon[] {
   return pool.filter((p) => roles.includes(p.role));
 }
 
+/** Meta takes the most-played ranked Pokémon of each functional role (5 × 4 = the same 20). */
+export const META_PER_ROLE = PRESENCE_POOL_SIZE / FUNCTIONAL_ROLES.length;
+
+/**
+ * The 20 most present in ranked are mostly carries and junglers (8 carries, 2 supports and 1
+ * bruiser in 2026-10), so a team drawn from them was usually 3 carries and no support. With the
+ * competitive model the pool is the top 4 of each role instead: specialists first (their primary
+ * role), then anyone who also plays it.
+ */
 export function metaPool(env: ModeEnv): { pool: Pokemon[]; weight: (p: Pokemon) => number } {
-  const ranking = env.competitive.rankedRanking(env.pool).slice(0, PRESENCE_POOL_SIZE);
+  const all = env.competitive.rankedRanking(env.pool);
+  const model = env.composition;
+  let ranking = all.slice(0, PRESENCE_POOL_SIZE);
+  if (model) {
+    const ids = new Set<string>();
+    for (const role of FUNCTIONAL_ROLES) {
+      const main = all.filter((r) => model.profile(r.pokemonId)?.primary === role);
+      const also = all.filter((r) => !main.includes(r) && model.plays(r.pokemonId, role));
+      for (const r of [...main, ...also].slice(0, META_PER_ROLE)) ids.add(r.pokemonId);
+    }
+    ranking = all.filter((r) => ids.has(r.pokemonId));
+  }
   const presence = new Map(ranking.map((r) => [r.pokemonId, r.presence]));
   return {
     pool: env.pool.filter((p) => presence.has(p.id)),
@@ -361,10 +381,11 @@ export const STRATEGIES: Record<ModeId, ModeStrategy> = {
     id: 'meta',
     plan: (env) => {
       const { pool, weight } = metaPool(env);
+      // One per functional role, like Balanced: the ranked favourites of each role.
       return {
-        ...symmetric(pool, anySlots(), weight),
+        ...symmetric(pool, env.composition ? FUNCTIONAL_TEMPLATE : anySlots(), weight),
         ...BALANCE,
-        ...PREFER,
+        ...(env.composition ? ENFORCE : PREFER),
         context: { period: env.competitive.period },
       };
     },

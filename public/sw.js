@@ -31,14 +31,19 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   if (request.mode === 'navigate') {
+    // Each page keeps its own copy (keyed by its path, without the query), so an offline visit to
+    // /draft/ never gets the generator's HTML, nor the other way round.
+    const page = url.pathname.endsWith('/') ? url.pathname : `${url.pathname}/`;
     event.respondWith(
       fetch(request)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put('/', copy));
+          if (res.ok && !res.redirected) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(page, copy));
+          }
           return res;
         })
-        .catch(() => caches.match('/')),
+        .catch(() => caches.match(page).then((hit) => hit || caches.match('/'))),
     );
     return;
   }

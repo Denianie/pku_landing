@@ -22,7 +22,8 @@ user filters) and context (e.g. drawn Draft rule, carry slot).
 | Solo <rol>                    | that role                                                                                                                          | any                                                        | random                         |
 | Fuerza ofensiva / Fortaleza   | 2 roles                                                                                                                            | alternating pairs + flex                                   | balance                        |
 | Velocidad extrema             | official Mobility ≥ 70th percentile                                                                                                | any                                                        | balance                        |
-| Meta / Tournament Picks       | top-20 presence                                                                                                                    | any, weight √presence + 0.5                                | balance                        |
+| Meta                          | top 4 ranked presence of each functional role (20; top-20 overall without the model)                                               | **functional**, weight √presence + 0.5                     | balance · enforce              |
+| Tournament Picks              | top-20 presence                                                                                                                    | any, weight √presence + 0.5                                | balance                        |
 | Anti-Meta / Forgotten Legends | bottom-20 presence (eligible only)                                                                                                 | any                                                        | balance                        |
 | Meta vs Anti-Meta             | purple = meta pool, orange = anti pool                                                                                             | any                                                        | balance (asymmetric by design) |
 | Mirror                        | all                                                                                                                                | functional template; orange = purple                       | random · enforce               |
@@ -35,8 +36,8 @@ Availability: data requirements (≥ 30 ranked rows, ≥ 40 tournament games, �
 stats/attributes/release dates) and pool feasibility (≥ 10 distinct, or ≥ 5 per team with
 cross-team duplicates).
 
-Composition rule per mode: **enforce** — Equilibrado, Mirror, the daily challenge's balanced rule,
-Custom «estricto»; **prefer** — Meta, Anti-Meta, Tournament Picks, Forgotten Legends, Meta vs
+Composition rule per mode: **enforce** — Equilibrado, Meta, Mirror, the daily challenge's balanced
+rule, Custom «estricto»; **prefer** — Anti-Meta, Tournament Picks, Forgotten Legends, Meta vs
 Anti-Meta, Custom «normal»; **none** (themed on purpose) — Caos, Solo <rol>, Fuerza ofensiva,
 Fortaleza, Velocidad extrema (its pool is mostly junglers), Protege al Carry, Draft Challenge rules.
 Without the competitive model (unit-test fixtures) Equilibrado falls back to the official

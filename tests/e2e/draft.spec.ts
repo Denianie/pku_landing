@@ -23,7 +23,7 @@ test.describe('Tournament draft', () => {
     await page.waitForLoadState('networkidle');
     expect(chunks).toEqual([]);
 
-    await page.goto('/#draft');
+    await page.goto('/draft/');
     await expect(page.locator('#draft-title')).toHaveText('Draft de torneo y counterpicks');
     await expect(page.locator('#draft .draft-lab')).toBeVisible();
 
@@ -56,7 +56,7 @@ test.describe('Tournament draft', () => {
   });
 
   test('All-Star Draft discards the 10 Pokémon of the previous game', async ({ page }) => {
-    await page.goto('/#draft');
+    await page.goto('/draft/');
     await page.locator('.draft-seg-row button', { hasText: 'All-Star' }).click();
     await page.getByRole('button', { name: 'Ir a los picks' }).click();
     for (let i = 0; i < 10; i++)
@@ -74,7 +74,7 @@ test.describe('Tournament draft', () => {
   test('no horizontal scroll with the simulator open (320 → 1440 px)', async ({ page }) => {
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto('/#draft');
+      await page.goto('/draft/');
       await expect(page.locator('#draft .draft-lab')).toBeVisible();
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

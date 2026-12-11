@@ -163,6 +163,10 @@ export class AudioEngine {
           else
             voices.reveal(vc, when, ev.order ?? 0, ev.team as TeamId, timeline.reels.length || 10);
           break;
+        case 'pokemon:accent':
+          if (timeline.style === 'none') scheduled = false;
+          else voices.accent(vc, when);
+          break;
         case 'team:complete':
           if (
             timeline.style === 'none' ||

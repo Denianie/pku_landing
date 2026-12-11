@@ -115,6 +115,13 @@ function noiseBurst(
 }
 
 export const voices = {
+  /** The strongest pick of the spin: a soft low hit under its reveal, plus a short glassy ring. */
+  accent(vc: VoiceContext, when: number) {
+    tone(vc, when, 92, { peak: 0.26, attack: 0.004, decay: 0.32, glideTo: 46, glide: 0.22 });
+    noiseBurst(vc, when, { filter: 'lowpass', freq: 900, freqTo: 180, peak: 0.12, decay: 0.16 });
+    tone(vc, when + 0.03, note(9, 1), { peak: 0.035, attack: 0.002, decay: 0.42 });
+    tone(vc, when + 0.03, note(11, 1), { peak: 0.02, attack: 0.002, decay: 0.36, detune: 7 });
+  },
   /** 0.0–0.3 s: rising energy charge. */
   activation(vc: VoiceContext, when: number, scale = 1) {
     const dur = 0.3 * scale;

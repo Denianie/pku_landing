@@ -56,7 +56,8 @@ Virtual infinite strip: cell _i_ at `y = (position − i) × H`. Three DOM cells
 
 ## Rendering strategy
 
-- `scripts/prerender.ts` SSR-renders the idle landing (Spanish, default settings) into `dist/index.html`; the client **hydrates** it (`hydrateRoot`, only when real markup exists) and applies saved state/language in effects. The stage's entrance is pure CSS, so it plays on the prerendered HTML before JS.
+- Pages: `/` (generator: mode stage + machine), `/equipos/` and `/draft/`, one HTML + entry each (`vite.config.ts` inputs; `src/pages/routes.ts`; shared frame `components/layout/SubPage.tsx`, shared effects `hooks/usePageEffects.ts`). The service worker keeps one cached copy per page.
+- `scripts/prerender.ts` SSR-renders each page as it first looks (Spanish, default settings) into its HTML; the client **hydrates** it (`hydrateRoot`, only when real markup exists) and applies saved state/language in effects. The stage's entrance is pure CSS, so it plays on the prerendered HTML before JS.
 - Dialogs are code-split (`components/Panels.tsx`) and load on idle or first open; Motion features load lazily (`LazyMotion`).
 
 ## Extensibility

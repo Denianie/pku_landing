@@ -12,7 +12,7 @@ test.describe('Competitive teams and coach', () => {
     await page.waitForLoadState('networkidle');
     expect(chunks).toEqual([]); // loads on demand only
 
-    await page.goto('/#equipos');
+    await page.goto('/equipos/');
     await expect(page.locator('#teams-title')).toContainText('Equipos competitivos');
     await expect(page.locator('.teams-card')).toHaveCount(5, { timeout: 60_000 });
     await expect(page.getByRole('status')).toContainText('equipos evaluados uno a uno');
@@ -42,7 +42,7 @@ test.describe('Competitive teams and coach', () => {
 
   test('ranks the solo top, uses it in the team and opens the Buzzwole guide', async ({ page }) => {
     const errors = collectConsoleErrors(page);
-    await page.goto('/#equipos');
+    await page.goto('/equipos/');
     await expect(page.locator('.teams-lab')).toBeVisible({ timeout: 30_000 });
     await page.locator('.coach-tab', { hasText: 'Top en solitario' }).click();
     await expect(page.locator('.coach-top-row')).toHaveCount(15);
@@ -74,7 +74,7 @@ test.describe('Competitive teams and coach', () => {
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       // A different URL each time: same-hash navigation would keep the previous tab.
-      await page.goto(`/?w=${width}#equipos`);
+      await page.goto(`/equipos/?w=${width}`);
       await expect(page.locator('.teams-card').first()).toBeVisible({ timeout: 60_000 });
       for (const tab of ['Crear equipo', 'Top en solitario', 'Guía de Buzzwole']) {
         await page.locator('.coach-tab', { hasText: tab }).first().click();

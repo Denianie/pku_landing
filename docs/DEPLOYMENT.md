@@ -48,6 +48,8 @@ npm run preview                                    # verificación local en :417
   Web Share solo funcionan en contextos seguros, así que en HTTP la app usa sus alternativas.
   Con dominio: crear un `server_name`, usar `certbot --nginx`, volver a poner esas tres cabeceras
   y compilar con `SITE_URL`.
+- **Páginas**: `dist/` trae `index.html`, `equipos/index.html` y `draft/index.html`; el `try_files` de
+  nginx ya sirve `/equipos/` y `/draft/` (y redirige `/equipos` a `/equipos/`).
 - **Estructura**: `/var/www/unite-spin/releases/<fecha>`, con `current` como enlace simbólico. El
   cambio es atómico y se conservan las 5 últimas publicaciones.
 - **Acceso**: solo por clave SSH dedicada (`~/.ssh/id_ed25519_unitespin`, comentario

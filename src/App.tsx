@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { Suspense, useEffect } from 'react';
 import { Header } from '@/components/layout/Header';
 import { HeroStage } from '@/components/hero/HeroStage';
 import { ModeBar } from '@/components/modes/ModeBar';
@@ -7,55 +7,20 @@ import { GameModeSelector } from '@/components/modes/GameModeSelector';
 import { RouletteMachine } from '@/components/roulette/RouletteMachine';
 import { GenerateButton } from '@/components/roulette/GenerateButton';
 import { DockedCta } from '@/components/roulette/DockedCta';
-import { DraftSection } from '@/components/draft/DraftSection';
-import { TeamsSection } from '@/components/teams/TeamsSection';
 import { ResultActions } from '@/components/feedback/ResultActions';
 import { ErrorBanner } from '@/components/feedback/ErrorBanner';
 import { Toaster } from '@/components/feedback/Toaster';
 import { RoleSprite } from '@/components/ui/RoleSprite';
 import { useSettings } from '@/stores/settingsStore';
-import { useUi } from '@/stores/uiStore';
 import { useAppEffects } from '@/hooks/useAppEffects';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useT } from '@/hooks/useT';
-
-const loadPanels = () => import('@/components/Panels');
-const Panels = lazy(loadPanels);
+import { Panels, usePanelsReady } from '@/hooks/usePanelsReady';
 
 /**
- * Dialogs mount on first request (and stay mounted for exit animations). Their module is only
- * downloaded on idle, never evaluated/rendered during load or in the middle of a spin.
+ * The generator: the mode stage and the machine, nothing else, so it is usable the moment the page
+ * opens. Competitive teams (/equipos/) and the tournament draft (/draft/) are pages of their own.
  */
-function usePanelsReady(): boolean {
-  const [mounted, setMounted] = useState(false);
-  const wanted = useUi((s) => s.panel !== null || s.cardActions !== null);
-  useEffect(() => {
-    if (wanted && !mounted) {
-      const id = window.setTimeout(() => setMounted(true), 0);
-      return () => window.clearTimeout(id);
-    }
-  }, [wanted, mounted]);
-  // Prefetch the dialog chunk once the visitor engages (first pointer/key), during idle time.
-  useEffect(() => {
-    const prefetch = () => {
-      window.removeEventListener('pointerdown', prefetch, true);
-      window.removeEventListener('keydown', prefetch, true);
-      const run = () => void loadPanels();
-      const w: Window = window;
-      if (typeof w.requestIdleCallback === 'function')
-        w.requestIdleCallback(run, { timeout: 3000 });
-      else setTimeout(run, 1200);
-    };
-    window.addEventListener('pointerdown', prefetch, true);
-    window.addEventListener('keydown', prefetch, true);
-    return () => {
-      window.removeEventListener('pointerdown', prefetch, true);
-      window.removeEventListener('keydown', prefetch, true);
-    };
-  }, []);
-  return mounted || wanted;
-}
-
 export function App() {
   const t = useT();
   const streamer = useSettings((s) => s.streamer);
@@ -101,12 +66,6 @@ export function App() {
               {!streamer && <ResultActions />}
             </div>
           </section>
-          {!streamer && (
-            <>
-              <TeamsSection />
-              <DraftSection />
-            </>
-          )}
         </main>
         {!streamer && <Footer />}
       </div>

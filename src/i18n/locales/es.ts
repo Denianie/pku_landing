@@ -11,6 +11,22 @@ const es = {
     language: 'Idioma',
     settings: 'Ajustes',
     streamerExit: 'Salir del modo streamer',
+    generator: 'Generador',
+    generatorLabel: 'Ir al generador de equipos',
+    skip: 'Ir al contenido',
+    pages: 'Páginas',
+  },
+  pages: {
+    teams: {
+      title: 'Equipos competitivos y entrenador — UNITE Spin',
+      description:
+        'Arma equipos de Pokémon UNITE como los de los profesionales y recibe el plan de cada Pokémon, con jugadas reales de torneos. Herramienta no oficial.',
+    },
+    draft: {
+      title: 'Draft de torneo y counterpicks — UNITE Spin',
+      description:
+        'Simulador de draft para el Aeos Crown 2027: bans, picks seguros, counters y lectura de cada pick rival. Herramienta no oficial.',
+    },
   },
   hero: {
     line1: 'Equipos al azar, roles reales.',
@@ -52,7 +68,7 @@ const es = {
         short: 'Una jungla, un tanque, un apoyo, un tirador/mago y un luchador reales por equipo.',
       },
       chaos: { name: 'Caos total', short: 'Diez Pokémon completamente al azar.' },
-      meta: { name: 'Meta', short: 'Los Pokémon con más presencia en clasificatorias.' },
+      meta: { name: 'Meta', short: 'Los más jugados en clasificatoria de cada rol, uno por rol.' },
       'anti-meta': {
         name: 'Anti-Meta',
         short: 'Los Pokémon con menos presencia en clasificatorias.',
@@ -140,6 +156,9 @@ const es = {
     emptySlot: 'Posición {n} libre',
     rename: 'Renombrar equipo',
     carry: 'Carry',
+    strength: 'Fuerza',
+    strengthOf: 'Fuerza de {team}: {n} de {max}',
+    rule: 'Regla',
   },
   functional: {
     jungle: { label: 'Jungla', plain: 'jungla' },

@@ -37,7 +37,7 @@ async function mockYouTube(page: Page, body = PLAYER) {
 }
 
 async function openGuide(page: Page) {
-  await page.goto('/#equipos');
+  await page.goto('/equipos/');
   await expect(page.locator('.teams-lab')).toBeVisible({ timeout: 30_000 });
   await page.locator('.coach-tab', { hasText: 'Guía de Buzzwole' }).click();
 }
@@ -112,7 +112,7 @@ test.describe('Tournament clips', () => {
 
   test('the script of a team opens the play of each member', async ({ page }) => {
     await mockYouTube(page);
-    await page.goto('/#equipos');
+    await page.goto('/equipos/');
     await expect(page.locator('.teams-card')).toHaveCount(5, { timeout: 60_000 });
     const open = page.locator('.teams-card[data-open]');
     const watch = open.locator('.coach-steps .clip-watch');
@@ -152,7 +152,7 @@ test.describe('Tournament clips', () => {
       });
     });
     await mockYouTube(page, REFUSED);
-    await page.goto(`${origin}/#equipos`);
+    await page.goto(`${origin}/equipos/`);
     await expect(page.locator('.teams-lab')).toBeVisible({ timeout: 30_000 });
     await page.locator('.coach-tab', { hasText: 'Guía de Buzzwole' }).click();
     const deck = page.locator('.coach-guide .clip-deck').first();
@@ -196,7 +196,7 @@ test.describe('Tournament clips', () => {
     await mockYouTube(page);
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto(`/?c=${width}#equipos`);
+      await page.goto(`/equipos/?c=${width}`);
       await expect(page.locator('.teams-lab')).toBeVisible({ timeout: 30_000 });
       await page.locator('.coach-tab', { hasText: 'Top en solitario' }).click();
       await page.locator('.coach-top-row .clip-watch').first().click();

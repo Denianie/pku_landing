@@ -43,6 +43,53 @@
 - **Datos diarios**: `npm run update:daily` + workflow; activar la programación requiere
   autorización del propietario (publica si hay un host conectado).
 
+## Decisión 2026-12-11 — de landing a páginas
+
+- **Petición**: «ya no será una landing»: la página principal se queda con los modos y la máquina para
+  usarla nada más entrar; lo demás, en páginas.
+- **Decisión**: tres páginas HTML independientes (`/`, `/equipos/`, `/draft/`), cada una prerenderizada
+  y con su propio punto de entrada, en vez de un enrutador en el cliente: cada página carga solo lo
+  suyo, se indexa por separado y funciona con el `try_files` de nginx sin cambios. La cabecera enlaza
+  las tres y marca la actual; en móvil los enlaces van en una segunda fila.
+- **Compatibilidad**: los enlaces antiguos `/#equipos` y `/#draft` redirigen a su página. El service
+  worker guarda una copia por página (antes guardaba toda navegación como `/`).
+- **Sin cambios**: la portada conserva el escenario de modos y la máquina; Equipos y Draft no dependían
+  de la máquina.
+
+## Decisión 2026-12-10 — Meta equilibrado por rol
+
+- **Síntoma** (propietario): el modo de clasificatoria (Meta) no estaba equilibrado.
+- **Causa**: los 20 más jugados en clasificatoria eran 8 tiradores, 5 junglas, 4 tanques, 2 soportes y 1
+  luchador, y Meta no exigía un Pokémon por rol: el 47 % de los equipos tenía tres del mismo rol y el más
+  común era jungla + tanque + 3 tiradores, sin soporte.
+- **Decisión**: Meta toma los 4 más jugados de **cada** rol funcional (especialistas primero) y usa la
+  plantilla de Equilibrado (un rol cada uno, `enforce`). Medido con 2.000 tiradas: equilibrio 83 → 86
+  (como Equilibrado), equipos «muy parejos» 31 % → 65 %, Attacker 56 % → 25 %, Supporter 7 % → 18 %.
+- **Pendiente**: Meta vs Anti-Meta y Tournament Picks siguen sin plantilla por rol (el 30 % y el 13 % de
+  sus equipos tienen tres del mismo rol).
+
+## Decisión 2026-12-10 — animaciones de ruleta de vasos en la máquina
+
+- **Petición**: llevar a los modos de la landing las animaciones de la ruleta rusa de _Drunken Goddess
+  Reflux_ (no un modo nuevo).
+- **Fuentes**: no se pudo ver el juego (la ficha de Steam tiene contenido adulto y el navegador de
+  pruebas no la abre). Las guías de fans describen los elementos, no el movimiento: vasos iguales con
+  «?», marcador «actual/límite» que se llena, cartel de cambio de regla y un brillo blanco en los bordes
+  tras un trago fuerte. El movimiento es propio; no se usa nombre, personaje ni arte del juego, ni
+  alcohol.
+- **Qué se hizo**: cada carta es un vaso boca abajo con «?» (en reposo); al pulsar, los vasos bajan,
+  se levantan cuando arranca cada rodillo y vuelven a bajar 0,23 s antes de que pare, así que la frenada
+  se ve y el Pokémon no; en la revelación se levantan en cascada mientras el marcador de **Fuerza**
+  (0–10 por Pokémon, el mismo poder del equilibrio) suma por equipo. Cada tirada completa abre con el
+  cartel «Regla» del modo (o la regla sorteada del Reto de draft) en su color, y el Pokémon más fuerte
+  se revela con un anillo blanco, brillo en los bordes y un golpe grave (evento `pokemon:accent` de la
+  línea de tiempo, así que suena y se ve a la vez). Movimiento reducido: sin cartel, vasos que se
+  desvanecen.
+- **Rendimiento** (A/B alternando versiones, 4 rondas): giros siguientes a la par (300 fotogramas y 2
+  lentos en ambas); el primer giro, algo peor (tirón máximo típico 133 ms frente a 83 ms).
+- **Descartado**: cubrir los rodillos todo el giro (se perdía la máquina) y sombras difuminadas animadas
+  (costaban fotogramas).
+
 ## Decisión 2026-11-30 — clips que mandaban a YouTube
 
 - **Síntoma**: en el sitio publicado, algunas jugadas decían «ve a YouTube».

@@ -22,3 +22,9 @@
 
 /index.html
   Cache-Control: no-cache
+
+/equipos/index.html
+  Cache-Control: no-cache
+
+/draft/index.html
+  Cache-Control: no-cache

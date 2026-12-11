@@ -5,8 +5,15 @@ Persistent instructions for future sessions. Read this first, then `TASKS.md`.
 ## What this is
 
 UNITE Spin: an unofficial, community-made web app that generates two 5-Pokémon teams for
-Pokémon UNITE custom matches through a 10-reel vertical slot machine. Tool-first: the tool IS the
-landing page. No accounts, no backend, no forms. Spanish (default prerender) + English.
+Pokémon UNITE custom matches through a 10-reel vertical slot machine. No accounts, no backend, no
+forms. Spanish (default prerender) + English.
+
+**Pages (2026-12-11, owner's request: "no longer a landing")**: `/` holds only the mode stage and the
+machine, usable the moment it opens; `/equipos/` (competitive teams + coach + clips) and `/draft/`
+(tournament draft) are pages of their own. Each is its own HTML + entry (`index.html`,
+`equipos/index.html`, `draft/index.html` → `src/main.tsx`, `src/pages/*-main.tsx`), prerendered by
+`scripts/prerender.ts`. Routes: `src/pages/routes.ts`; old `/#equipos` and `/#draft` links redirect.
+Don't add sections below the machine: new tools get their own page (`SubPage` frame).
 
 ## Priorities (in order)
 
@@ -69,6 +76,11 @@ Playwright uses the installed Google Chrome (`channel: 'chrome'`); run `npm run 
 - `src/components/roulette/PokemonReel.tsx` — imperative reel view: 3 recycled DOM cells,
   transforms only, never React state per frame. `reelEffects.ts` — blur levels + idle GPU
   pre-warm (desktop only; fixes first-spin shader-compile hitches — see performance report).
+  Shot-glass layer (2026-12-10, `machine.css`): each card has a face-down glass (`.reel-cap`) that
+  PokemonReel lifts when the reel starts and drops just before it lands (imperative, no React
+  state); it lifts at the reveal. `RuleBanner` stamps the mode's rule at each full spin; the team
+  header shows a strength scoreboard (model power, 0–10 each); the strongest pick fires the
+  timeline event `pokemon:accent` (edge glow + low hit). Animate transform/opacity only.
 - `src/components/hero/HeroStage.tsx` — the landing's first screen: full-screen pastel "mode
   stage" (one flat colour per mode, giant white word behind a real Pokémon, data-chosen cast from
   `features/hero/cast.ts`), measured 970 ms panel wipe + parallax (`features/hero/stage.ts`),

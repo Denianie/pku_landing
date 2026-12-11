@@ -19,6 +19,14 @@ export default defineConfig({
     sourcemap: false,
     reportCompressedSize: true,
     assetsInlineLimit: 2048,
+    // One HTML per page (src/pages/routes.ts): the generator loads only the generator.
+    rolldownOptions: {
+      input: {
+        index: fileURLToPath(new URL('./index.html', import.meta.url)),
+        equipos: fileURLToPath(new URL('./equipos/index.html', import.meta.url)),
+        draft: fileURLToPath(new URL('./draft/index.html', import.meta.url)),
+      },
+    },
   },
   test: {
     include: ['tests/unit/**/*.test.ts', 'tests/unit/**/*.test.tsx'],

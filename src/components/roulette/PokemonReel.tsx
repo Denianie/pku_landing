@@ -1,5 +1,5 @@
 import { memo, useEffect, useLayoutEffect, useRef } from 'react';
-import type { ReelPlan, Timeline } from '@/features/animation-engine/timeline';
+import { reelPosition, type ReelPlan, type Timeline } from '@/features/animation-engine/timeline';
 import type { ReelView } from '@/features/animation-engine/AnimationEngine';
 import {
   createCell,
@@ -15,6 +15,13 @@ import { BLUR_LEVELS, lowPower } from './reelEffects';
 import type { TeamId } from '@/types/domain';
 
 const CELLS = 3;
+/**
+ * The glass comes down over the reel shortly before it lands (at most 0.32 s, or 40 % of the
+ * slow-down), so the slow-down stays visible and the landing itself stays hidden.
+ */
+const CAP_LEAD = 0.32;
+const capDropAt = (p: ReelPlan) =>
+  reelPosition(p, p.stopAt - Math.min(CAP_LEAD, 0.4 * (p.stopAt - p.decelStart)));
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 interface Props {
@@ -38,6 +45,8 @@ export const PokemonReel = memo(function PokemonReel({ reel, team, displayId, em
   const plan = useRef<ReelPlan | null>(null);
   const spinning = useRef(false);
   const landed = useRef(false);
+  const capped = useRef(false);
+  const dropAt = useRef(Infinity);
   const blurLevel = useRef(0);
   const height = useRef(0);
   const displayRef = useRef(displayId);
@@ -55,6 +64,14 @@ export const PokemonReel = memo(function PokemonReel({ reel, team, displayId, em
           })
         : null;
     ro?.observe(strip);
+    // Sibling inside the reel window (rendered by ReelSlot); driven here, without React state.
+    const cap = strip.parentElement?.querySelector<HTMLElement>('.reel-cap') ?? null;
+    const setCap = (phase: 'lift' | 'drop' | null, delay = 0) => {
+      if (!cap) return;
+      if (phase) cap.dataset.phase = phase;
+      else delete cap.dataset.phase;
+      cap.style.setProperty('--cap-delay', `${delay.toFixed(3)}s`);
+    };
 
     const contentAt = (i: number): string | null => {
       const p = plan.current;
@@ -120,10 +137,15 @@ export const PokemonReel = memo(function PokemonReel({ reel, team, displayId, em
         plan.current = p;
         if (!p || style !== 'motion') {
           spinning.current = false;
+          setCap(null);
           return;
         }
         spinning.current = true;
         landed.current = false;
+        capped.current = false;
+        dropAt.current = capDropAt(p);
+        // The glasses go up as each reel starts (the cascade of the timeline).
+        setCap('lift', p.startAt);
         if (!height.current) height.current = stripRef.current!.clientHeight;
         for (const el of cellRefs.current) el!.hidden = false;
         indexOf.current = Array(CELLS).fill(Number.NaN);
@@ -134,6 +156,10 @@ export const PokemonReel = memo(function PokemonReel({ reel, team, displayId, em
         place(position);
         setBlur(velocity);
         const p = plan.current;
+        if (p && !capped.current && position >= dropAt.current) {
+          capped.current = true;
+          setCap('drop');
+        }
         if (p && !landed.current && position === p.distance) {
           // The reel has stopped on its target: swap to the crisp artwork ("recover sharpness").
           landed.current = true;
@@ -148,11 +174,13 @@ export const PokemonReel = memo(function PokemonReel({ reel, team, displayId, em
       settle() {
         spinning.current = false;
         plan.current = null;
+        setCap(null);
         showStatic(reelContent.targets[reel] ?? displayRef.current);
       },
       reset() {
         spinning.current = false;
         plan.current = null;
+        setCap(null);
         showStatic(displayRef.current);
       },
       warm() {

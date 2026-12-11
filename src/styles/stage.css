@@ -43,6 +43,18 @@
   background: rgb(27 21 48 / 0.08);
   border-color: rgb(27 21 48 / 0.14);
 }
+/* The page you are on, in the links between pages. */
+.surface-light .ghost-btn[aria-current='page'] {
+  color: var(--ink);
+  background: rgb(255 255 255 / 0.42);
+  border-color: rgb(27 21 48 / 0.16);
+}
+/* Very narrow phones: the logo keeps only its mark so the controls share its row. */
+@media (max-width: 359px) {
+  .bar-brand .brand-word {
+    display: none;
+  }
+}
 .surface-light .chip {
   background: rgb(255 255 255 / 0.42);
   border-color: rgb(27 21 48 / 0.16);

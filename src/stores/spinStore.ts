@@ -1,9 +1,10 @@
 import { create } from 'zustand';
-import type { GenerationResult, LockedSlot, SlotRef, TeamId } from '@/types/domain';
+import type { GenerationResult, LockedSlot, SlotRef, TeamId, TeamResult } from '@/types/domain';
 import { SLOT_COUNT, TEAM_SIZE } from '@/types/domain';
 import type { SpinPhase } from '@/features/animation-engine/AnimationEngine';
 import {
   buildTimeline,
+  FULL_SPIN,
   reelPosition as reelPositionForWarmup,
 } from '@/features/animation-engine/timeline';
 import { SeededRandom, createSeed } from '@/features/team-generator/SeededRandomGenerator';
@@ -18,7 +19,7 @@ import { SETTLED_VARIANT, loadArt, preload } from '@/features/asset-manager/Asse
 import { analytics } from '@/features/analytics/AnalyticsService';
 import type { SharePayload } from '@/features/sharing/ShareService';
 import type { SavedResult } from '@/features/storage/schemas';
-import { catalog, generator } from '@/services/data';
+import { catalog, compositionModel, generator } from '@/services/data';
 import { animationEngine, audioEngine, reelContent } from '@/services/engines';
 import { cancelGpuPrewarm, lowPower, prewarmGpu } from '@/components/roulette/reelEffects';
 import { useSettings } from './settingsStore';
@@ -54,6 +55,8 @@ interface SpinState {
   linkNotice: 'loaded' | 'invalid' | 'missing' | null;
   linkTeamNames: { purple?: string; orange?: string } | null;
   spins: number;
+  /** Reel of the strongest pick once it has been revealed in this spin (edge glow). */
+  accent: number | null;
   /** Skip pressed before the reels started (while preparing): resolve the spin instantly. */
   skipRequested: boolean;
 
@@ -171,6 +174,7 @@ export const useSpin = create<SpinState>()((set, get) => ({
   linkNotice: null,
   linkTeamNames: null,
   spins: 0,
+  accent: null,
   skipRequested: false,
 
   displayId: (slot) => {
@@ -222,6 +226,7 @@ export const useSpin = create<SpinState>()((set, get) => ({
 
     set({
       pending: result,
+      accent: null,
       revealed: Array.from({ length: SLOT_COUNT }, (_, i) => lockedSlots.has(i)),
       fresh: fill(false),
       spinning: Array.from({ length: SLOT_COUNT }, (_, i) => !lockedSlots.has(i)),
@@ -251,6 +256,7 @@ export const useSpin = create<SpinState>()((set, get) => ({
       speed: get().skipRequested ? 'instant' : settings.speed,
       reducedMotion: isReducedMotion(),
       reels,
+      accent: strongestReel(result, reels),
     });
     const t0 = performance.now() + 40;
     if (settings.soundEnabled) audioEngine.scheduleTimeline(timeline, t0);
@@ -434,6 +440,8 @@ animationEngine.setHooks({
       f[ev.reel] = !ev.skipped;
       s[ev.reel] = false;
       useSpin.setState({ revealed: r, fresh: f, spinning: s });
+    } else if (ev.type === 'pokemon:accent' && ev.reel !== undefined && !ev.skipped) {
+      useSpin.setState({ accent: ev.reel });
     } else if (ev.type === 'spin:skip') {
       audioEngine.skipSpin();
     } else if (ev.type === 'spin:cancel') {
@@ -441,6 +449,31 @@ animationEngine.setHooks({
     }
   },
 });
+
+/**
+ * Strength of one Pokémon on a 0–10 scale: the model's power percentile (ranked win rate, pro win
+ * rate and pro presence), the same number behind the balance's "strength". Null without the model.
+ */
+export function strengthOf(id: string): number | null {
+  const power = compositionModel?.profile(id)?.power;
+  return typeof power === 'number' ? Math.round(power * 10) : null;
+}
+
+/** The reel holding the strongest Pokémon among the ones that spin (full spins only). */
+export function strongestReel(result: TeamResult, reels: readonly number[]): number | null {
+  if (reels.length < FULL_SPIN) return null;
+  let best: number | null = null;
+  let top = -1;
+  for (const reel of reels) {
+    const ref = slotRef(reel);
+    const power = compositionModel?.profile(result[ref.team][ref.index] ?? '')?.power ?? -1;
+    if (power > top) {
+      top = power;
+      best = reel;
+    }
+  }
+  return top >= 0 ? best : null;
+}
 
 export function teamOf(slot: number): TeamId {
   return slotRef(slot).team;

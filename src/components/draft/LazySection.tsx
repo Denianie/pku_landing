@@ -11,7 +11,8 @@ import {
 
 /**
  * A prerendered section header whose heavy body (a lazy chunk) loads when the section nears the
- * viewport, when its hash is opened, or on the button. Failed downloads offer a retry.
+ * viewport, when its hash is opened, or on the button. On its own page (`page`) it is the page's
+ * h1 and starts loading right away. Failed downloads offer a retry.
  */
 export function LazySection({
   id,
@@ -19,6 +20,7 @@ export function LazySection({
   labels,
   icon,
   load,
+  page = false,
 }: {
   id: string;
   titleId: string;
@@ -33,16 +35,20 @@ export function LazySection({
   };
   icon: ReactNode;
   load: () => Promise<{ default: ComponentType }>;
+  page?: boolean;
 }) {
+  // Closed on the server even on its own page: a lazy body cannot be prerendered (React would
+  // switch that boundary to client rendering and report it). The page opens it on hydration.
   const [open, setOpen] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const ref = useRef<HTMLElement>(null);
+  const Title = page ? 'h1' : 'h2';
   // A rejected lazy() stays rejected, so every retry gets a fresh one.
   const [Body, setBody] = useState(() => lazy(load));
 
   useEffect(() => {
     const fromHash = () => {
-      if (window.location.hash === `#${id}`) setOpen(true);
+      if (page || window.location.hash === `#${id}`) setOpen(true);
     };
     fromHash();
     window.addEventListener('hashchange', fromHash);
@@ -64,18 +70,24 @@ export function LazySection({
       window.removeEventListener('hashchange', fromHash);
       io?.disconnect();
     };
-  }, [id]);
+  }, [id, page]);
 
   return (
-    <section id={id} ref={ref} className="draft-section scroll-mt-4" aria-labelledby={titleId}>
+    <section
+      id={id}
+      ref={ref}
+      className="draft-section scroll-mt-4"
+      data-page={page || undefined}
+      aria-labelledby={titleId}
+    >
       <header className="draft-head">
         <p className="draft-eyebrow">
           {icon}
           {labels.eyebrow}
         </p>
-        <h2 id={titleId} className="draft-title">
+        <Title id={titleId} className="draft-title">
           {labels.title}
-        </h2>
+        </Title>
         <p className="draft-lead">{labels.lead}</p>
       </header>
       {open ? (
@@ -92,6 +104,8 @@ export function LazySection({
             <Body />
           </Suspense>
         </LoadBoundary>
+      ) : page ? (
+        <p className="draft-loading">{labels.loading}</p>
       ) : (
         <button type="button" className="draft-open" onClick={() => setOpen(true)}>
           {labels.openLabel}

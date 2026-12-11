@@ -13,6 +13,22 @@ const en: Messages = {
     language: 'Language',
     settings: 'Settings',
     streamerExit: 'Exit streamer mode',
+    generator: 'Generator',
+    generatorLabel: 'Go to the team generator',
+    skip: 'Skip to content',
+    pages: 'Pages',
+  },
+  pages: {
+    teams: {
+      title: 'Competitive teams and coach — UNITE Spin',
+      description:
+        'Build Pokémon UNITE teams like the pros do and get the plan for each Pokémon, with real tournament plays. Unofficial fan tool.',
+    },
+    draft: {
+      title: 'Tournament draft and counterpicks — UNITE Spin',
+      description:
+        'Draft simulator for Aeos Crown 2027: bans, safe picks, counters and a read of every enemy pick. Unofficial fan tool.',
+    },
   },
   hero: {
     line1: 'Random teams, real roles.',
@@ -54,7 +70,7 @@ const en: Messages = {
         short: 'One real jungler, tank, support, carry/mage and bruiser per team.',
       },
       chaos: { name: 'Total chaos', short: 'Ten Pokémon, completely random.' },
-      meta: { name: 'Meta', short: 'The Pokémon with the most ranked presence.' },
+      meta: { name: 'Meta', short: 'The most-played ranked Pokémon of each role, one per role.' },
       'anti-meta': { name: 'Anti-Meta', short: 'The Pokémon with the least ranked presence.' },
       'tournament-picks': {
         name: 'Tournament Picks',
@@ -139,6 +155,9 @@ const en: Messages = {
     emptySlot: 'Slot {n} empty',
     rename: 'Rename team',
     carry: 'Carry',
+    strength: 'Strength',
+    strengthOf: '{team} strength: {n} of {max}',
+    rule: 'Rule',
   },
   functional: {
     jungle: { label: 'Jungler', plain: 'jungler' },

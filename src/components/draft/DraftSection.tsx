@@ -9,7 +9,7 @@ const loadLab = () => import('./DraftLab');
  * simulator, its engine and its data load when the section nears the viewport, when #draft is
  * opened, or on the button.
  */
-export function DraftSection() {
+export function DraftSection({ page = false }: { page?: boolean }) {
   const t = useT();
   return (
     <LazySection
@@ -18,6 +18,7 @@ export function DraftSection() {
       load={loadLab}
       labels={{ ...t.draft, openLabel: t.draft.open }}
       icon={<Swords size={16} aria-hidden="true" />}
+      page={page}
     />
   );
 }

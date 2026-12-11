@@ -1,49 +1,29 @@
 import { useEffect, useRef } from 'react';
 import { useSettings, resolveLocale } from '@/stores/settingsStore';
-import { useLibrary } from '@/stores/libraryStore';
 import { prefetchSpinArt, useSpin, warmUpSpinPath } from '@/stores/spinStore';
 import { useUi } from '@/stores/uiStore';
 import { decodeShare } from '@/features/sharing/ShareService';
-import { analytics } from '@/features/analytics/AnalyticsService';
 import { audioEngine } from '@/services/engines';
 import { catalog } from '@/services/data';
 import { getMessages, format } from '@/i18n';
+import { usePageEffects } from './usePageEffects';
 
-/** App-level side effects: hydration, share links, <html lang>, shortcuts, audio prefs, a11y announcements. */
+/**
+ * The generator page's side effects (on top of the shared page ones): share links, shortcuts,
+ * a11y announcements, spin warm-up and audio warm-up.
+ */
 export function useAppEffects() {
-  const hydratedOnce = useRef(false);
+  usePageEffects('home');
 
+  // A shared result in the URL (after the saved settings, which usePageEffects loads first).
+  const restoredOnce = useRef(false);
   useEffect(() => {
-    if (hydratedOnce.current) return;
-    hydratedOnce.current = true;
-    useSettings.getState().hydrate();
-    useLibrary.getState().hydrate();
-    const s = useSettings.getState();
-    audioEngine.setVolume(s.volume);
-    audioEngine.setMuted(!s.soundEnabled);
-    const t = getMessages(resolveLocale(s.locale));
-    if (s.storageCorrupted || useLibrary.getState().corrupted)
-      useUi.getState().toast(t.errors.storageReset, 'error');
-
-    analytics.track('page_view', { locale: resolveLocale(s.locale) });
-    if (useLibrary.getState().returning) analytics.track('session_returned');
-
+    if (restoredOnce.current) return;
+    restoredOnce.current = true;
     const decoded = decodeShare(window.location.search);
     if (decoded.ok) useSpin.getState().restore(decoded.payload, 'link');
     else if (decoded.reason === 'invalid') useSpin.setState({ linkNotice: 'invalid' });
   }, []);
-
-  // <html lang> and <title> follow the UI language.
-  const locale = useSettings((s) => s.locale);
-  const hydrated = useSettings((s) => s.hydrated);
-  useEffect(() => {
-    if (!hydrated) return;
-    const l = resolveLocale(locale);
-    const t = getMessages(l);
-    document.documentElement.lang = l;
-    document.title = t.meta.title;
-    document.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.description);
-  }, [locale, hydrated]);
 
   // Keyboard: Space/Enter generate (when nothing else has focus), Esc skips.
   useEffect(() => {
@@ -114,17 +94,4 @@ export function useAppEffects() {
       window.removeEventListener('keydown', warm, true);
     };
   }, []);
-
-  // Optional hover sound (off by default): one delegated listener, rate-limited in the engine.
-  const hoverSound = useSettings((s) => s.hoverSound);
-  useEffect(() => {
-    if (!hoverSound) return;
-    const onOver = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return;
-      const el = (e.target as HTMLElement | null)?.closest('button, a');
-      if (el && !(el as HTMLButtonElement).disabled) audioEngine.play('hover');
-    };
-    document.addEventListener('pointerover', onOver);
-    return () => document.removeEventListener('pointerover', onOver);
-  }, [hoverSound]);
 }

@@ -16,6 +16,8 @@ export type TimelineEventType =
   | 'reel:decelerate'
   | 'reel:stop'
   | 'pokemon:reveal'
+  /** The strongest Pokémon of a full spin is revealed (edge glow + low hit), at its reveal time. */
+  | 'pokemon:accent'
   | 'team:complete'
   | 'spin:complete'
   | 'spin:skip'
@@ -140,9 +142,25 @@ export interface TimelineOptions {
   reducedMotion: boolean;
   /** Only these reels spin (single-slot reroll); others are static. Defaults to all 10. */
   reels?: number[];
+  /** Reel of the strongest Pokémon (full spins only): its reveal also fires 'pokemon:accent'. */
+  accent?: number | null;
 }
 
-export function buildTimeline({ speed, reducedMotion, reels }: TimelineOptions): Timeline {
+/** A spin of at least this many reels counts as a full spin (not a reroll). */
+export const FULL_SPIN = 6;
+
+function pushAccent(
+  events: TimelineEvent[],
+  plans: readonly ReelPlan[],
+  accent: number | null | undefined,
+) {
+  if (accent === null || accent === undefined || plans.length < FULL_SPIN) return;
+  const plan = plans.find((p) => p.reel === accent);
+  if (plan)
+    events.push({ type: 'pokemon:accent', at: plan.revealAt, reel: accent, team: plan.team });
+}
+
+export function buildTimeline({ speed, reducedMotion, reels, accent }: TimelineOptions): Timeline {
   const active = reels ?? Array.from({ length: SLOT_COUNT }, (_, i) => i);
 
   if (speed === 'instant') {
@@ -155,7 +173,7 @@ export function buildTimeline({ speed, reducedMotion, reels }: TimelineOptions):
     return { speed, style: 'none', duration: 0, completeAt: 0, reels: [], events };
   }
 
-  if (reducedMotion) return buildFadeTimeline(speed, active);
+  if (reducedMotion) return buildFadeTimeline(speed, active, accent);
 
   const p = PROFILES[speed];
   const single = active.length === 1;
@@ -210,6 +228,7 @@ export function buildTimeline({ speed, reducedMotion, reels }: TimelineOptions):
   for (const tick of computeTicks(reference, 0.055)) events.push(tick);
 
   const lastReveal = Math.max(...plans.map((r) => r.revealAt));
+  pushAccent(events, plans, accent);
   pushTeamComplete(events, active, 0, plans);
   const completeAt = single ? lastReveal + 0.08 : Math.max(p.complete, lastReveal + 0.05);
   events.push({ type: 'spin:complete', at: completeAt });
@@ -224,7 +243,7 @@ export function buildTimeline({ speed, reducedMotion, reels }: TimelineOptions):
   };
 }
 
-function buildFadeTimeline(speed: SpinSpeed, active: number[]): Timeline {
+function buildFadeTimeline(speed: SpinSpeed, active: number[], accent?: number | null): Timeline {
   const step = speed === 'fast' ? 0.03 : 0.07;
   const start = speed === 'fast' ? 0.15 : 0.45;
   const events: TimelineEvent[] = [{ type: 'spin:start', at: 0 }];
@@ -246,6 +265,7 @@ function buildFadeTimeline(speed: SpinSpeed, active: number[]): Timeline {
     });
   });
   const last = start + (active.length - 1) * step;
+  pushAccent(events, plans, accent);
   pushTeamComplete(events, active, 0, plans);
   const completeAt = last + 0.2;
   events.push({ type: 'spin:complete', at: completeAt });

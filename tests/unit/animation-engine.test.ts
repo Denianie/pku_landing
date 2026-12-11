@@ -89,6 +89,35 @@ describe('Timeline', () => {
     expect(one.reels).toHaveLength(1);
     expect(one.duration).toBeLessThan(1.3);
   });
+
+  it('the strongest pick lights up exactly at its own reveal, only in full spins', () => {
+    for (const [speed, reducedMotion] of [
+      ['cinematic', false],
+      ['fast', false],
+      ['cinematic', true],
+    ] as const) {
+      const tl = buildTimeline({ speed, reducedMotion, accent: 6 });
+      const accents = tl.events.filter((e) => e.type === 'pokemon:accent');
+      const reveal = tl.events.find((e) => e.type === 'pokemon:reveal' && e.reel === 6)!;
+      expect(accents).toEqual([{ type: 'pokemon:accent', at: reveal.at, reel: 6, team: 'orange' }]);
+      expect(accents[0]!.at).toBeLessThan(tl.completeAt);
+    }
+    // A reroll, a locked reel or an instant spin has no accent.
+    expect(
+      buildTimeline({ speed: 'fast', reducedMotion: false, reels: [6], accent: 6 }).events,
+    ).not.toContainEqual(expect.objectContaining({ type: 'pokemon:accent' }));
+    expect(
+      buildTimeline({
+        speed: 'cinematic',
+        reducedMotion: false,
+        reels: [0, 1, 2, 3, 4, 5, 7],
+        accent: 6,
+      }).events,
+    ).not.toContainEqual(expect.objectContaining({ type: 'pokemon:accent' }));
+    expect(
+      buildTimeline({ speed: 'instant', reducedMotion: false, accent: 6 }).events,
+    ).not.toContainEqual(expect.objectContaining({ type: 'pokemon:accent' }));
+  });
 });
 
 describe('AnimationEngine', () => {

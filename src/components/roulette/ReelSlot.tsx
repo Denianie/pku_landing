@@ -29,6 +29,7 @@ export const ReelSlot = memo(function ReelSlot({ slot }: { slot: number }) {
     const r = s.pending ?? s.result;
     return r?.context.carrySlot === String(ref.index);
   });
+  const strong = useSpin((s) => s.accent === slot);
   const toggleLock = useSpin((s) => s.toggleLock);
   const reroll = useSpin((s) => s.reroll);
   const openCard = useUi((s) => s.openCard);
@@ -57,9 +58,14 @@ export const ReelSlot = memo(function ReelSlot({ slot }: { slot: number }) {
         data-interactive={interactive}
         data-locked={locked}
         data-pokemon={revealed ? (displayId ?? '') : ''}
+        data-strong={strong || undefined}
       >
         <div className="reel-window">
           <PokemonReel reel={slot} team={ref.team} displayId={displayId} emptyGlyph="?" />
+          {/* Face-down glass: covers the reel before it lands, lifts at the reveal. */}
+          <div className="reel-cap" aria-hidden="true">
+            <span className="reel-cap-q">?</span>
+          </div>
           <div className="reel-light" />
           <div className="reel-flash" />
           {locked && (

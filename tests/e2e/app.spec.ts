@@ -33,7 +33,18 @@ test.describe('Core flow', () => {
     await expect(page.locator('#machine .reel[data-state="revealed"]')).toHaveCount(10);
     const names = await page.locator('#machine .reel-name').allTextContents();
     expect(new Set(names).size).toBe(10);
-    await expect(page.locator('#machine .team-count[data-full="true"]')).toHaveCount(2);
+    // Each team's strength scoreboard is complete and its fill matches its number.
+    const meters = page.locator('#machine .team-meter[data-full="true"]');
+    await expect(meters).toHaveCount(2);
+    for (const meter of await meters.all()) {
+      const now = Number(await meter.getAttribute('aria-valuenow'));
+      expect(now).toBeGreaterThan(0);
+      await expect(meter.locator('.team-meter-value')).toHaveText(`${now}/50`);
+    }
+    // Every glass has been lifted.
+    await expect(page.locator('#machine .reel-cap')).toHaveCount(10);
+    for (const cap of await page.locator('#machine .reel-cap').all())
+      await expect(cap).toBeHidden();
     await expect(cta(page)).toHaveText(/generar de nuevo/i);
     expect(errors).toEqual([]);
   });

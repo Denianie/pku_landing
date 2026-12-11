@@ -37,6 +37,21 @@ Actualizado: 27 nov 2026.
       guía de Buzzwole (9), verificados fotograma a fotograma; cámara lenta, repetición y momentos. Texto
       largo plegado. Publicado el 30 nov 2026 (versión `20261130-175923`)
       con la CSP de nginx actualizada (`frame-src`).
+- [x] **Páginas separadas** (11 dic 2026): `/` solo con los modos y la máquina; `/equipos/` y `/draft/`
+      son páginas propias, prerenderizadas, con enlaces entre ellas y redirección de `/#equipos` y
+      `/#draft`. Publicado el 11 dic 2026 (versión `20261211-152054`).
+- [ ] Al publicar con dominio (`SITE_URL`): comprobar el sitemap con las tres páginas.
+- [ ] `npm run check:clips` desde esta máquina: desde el 11 dic 2026 YouTube no arranca ningún video en el
+      Chrome automático (también en localhost); en un navegador normal la página publicada los reproduce.
+      Repetir más adelante o desde otra red.
+- [x] **Meta equilibrado por rol** (10 dic 2026): los 4 más jugados en clasificatoria de cada rol y un
+      Pokémon por rol. Antes el 47 % de los equipos tenía tres del mismo rol (sobre todo tiradores).
+- [x] **Animaciones de ruleta de vasos** (10 dic 2026): vasos con «?» que tapan cada carta, cartel de
+      regla por modo, marcador de fuerza por equipo y brillo para el más fuerte. Publicado el 11 dic 2026 (versión `20261211-152054`).
+- [ ] Ruleta: que el propietario la vea con movimiento completo y sonido (la máquina de desarrollo tiene
+      el movimiento reducido del sistema); bajar el coste del primer giro (133 ms frente a 83 ms).
+- [ ] Meta vs Anti-Meta y Tournament Picks: plantilla por rol (aún 30 % y 13 % de equipos con tres del
+      mismo rol).
 - [x] **Clips que no se abrían** (30 nov 2026): 43 de 119 daban error 150 porque la página se abría por
       IP. Redirección al nombre del servidor en nginx, reintento automático de los arranques atascados,
       mensajes según la causa y `npm run check:clips`. Publicado el 30 nov 2026

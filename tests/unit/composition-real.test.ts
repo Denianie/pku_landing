@@ -59,6 +59,29 @@ describe('reported case: Urshifu + Talonflame', () => {
     }
   }, 30_000);
 
+  it('Meta takes the ranked favourites of each role and fields one per role', () => {
+    // Reported 2026-12-10: Meta teams were usually 3 carries and no support (the top 20 of ranked
+    // held 8 carries, 2 supports and 1 bruiser).
+    const ranking = competitive.rankedRanking(catalog.enabled()).map((r) => r.pokemonId);
+    for (let s = 0; s < 120; s++) {
+      const r = generator.generate({ modeId: 'meta', seed: `m${s}`, options: DEFAULT_OPTIONS });
+      for (const team of ['purple', 'orange'] as const) {
+        const comp = r.balance.composition![team];
+        const label = `${team} ${r[team].join(',')}`;
+        expect([...comp.assignment].sort(), label).toEqual([...FUNCTIONAL_ROLES].sort());
+        expect(
+          comp.issues.filter((i) => i.critical),
+          label,
+        ).toEqual([]);
+        const primary = r[team].map((id) => model.profile(id)!.primary);
+        for (const role of FUNCTIONAL_ROLES)
+          expect(primary.filter((x) => x === role).length, label).toBeLessThan(3);
+        // Still ranked favourites: everyone is in the top half of ranked presence.
+        for (const id of r[team]) expect(ranking.indexOf(id), id).toBeLessThan(ranking.length / 2);
+      }
+    }
+  }, 30_000);
+
   it('a reroll in Balanced mode does not create a jungle conflict', () => {
     const r = generator.generate({
       modeId: 'balanced',

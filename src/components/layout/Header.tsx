@@ -1,11 +1,21 @@
 import type { ReactNode } from 'react';
-import { Settings2, Volume2, VolumeX, Languages, Minimize2, Swords, Users } from 'lucide-react';
+import {
+  Settings2,
+  Volume2,
+  VolumeX,
+  Languages,
+  Minimize2,
+  Shuffle,
+  Swords,
+  Users,
+} from 'lucide-react';
 import { useSettings } from '@/stores/settingsStore';
 import { useUi } from '@/stores/uiStore';
 import { useT, useLocale } from '@/hooks/useT';
 import { SUPPORTED_LOCALES, LOCALE_LABELS } from '@/i18n';
 import { audioEngine } from '@/services/engines';
 import { analytics } from '@/features/analytics/AnalyticsService';
+import { PAGE_PATH, type PageId } from '@/pages/routes';
 import { BrandLogo } from './BrandLogo';
 
 /**
@@ -15,7 +25,8 @@ import { BrandLogo } from './BrandLogo';
 export function Header({
   variant = 'bar',
   center,
-}: { variant?: 'bar' | 'stage'; center?: ReactNode } = {}) {
+  page = 'home',
+}: { variant?: 'bar' | 'stage'; center?: ReactNode; page?: PageId } = {}) {
   const t = useT();
   const locale = useLocale();
   const soundEnabled = useSettings((s) => s.soundEnabled);
@@ -33,17 +44,57 @@ export function Header({
   const nextLocale =
     SUPPORTED_LOCALES[(SUPPORTED_LOCALES.indexOf(locale) + 1) % SUPPORTED_LOCALES.length]!;
 
+  const onHome = page === 'home';
+  const bar = variant === 'bar';
+  // In the slim bar of the other pages the labels fit from 360 px; on the stage they wait for lg.
+  const label = bar ? 'hidden min-[360px]:inline' : 'hidden lg:inline';
+  const pageLinks = (onHome ? !streamer : true) && (
+    <>
+      {!onHome && (
+        <a
+          href={PAGE_PATH.home}
+          className="ghost-btn !px-2.5 font-semibold"
+          aria-label={t.header.generatorLabel}
+          title={t.header.generatorLabel}
+        >
+          <Shuffle size={18} aria-hidden="true" />
+          <span className={label}>{t.header.generator}</span>
+        </a>
+      )}
+      <a
+        href={PAGE_PATH.teams}
+        className="ghost-btn !px-2.5 font-semibold"
+        aria-label={t.trainer.navLabel}
+        aria-current={page === 'teams' ? 'page' : undefined}
+        title={t.trainer.navLabel}
+      >
+        <Users size={18} aria-hidden="true" />
+        <span className={label}>{t.trainer.nav}</span>
+      </a>
+      <a
+        href={PAGE_PATH.draft}
+        className="ghost-btn !px-2.5 font-semibold"
+        aria-label={t.draft.navLabel}
+        aria-current={page === 'draft' ? 'page' : undefined}
+        title={t.draft.navLabel}
+      >
+        <Swords size={18} aria-hidden="true" />
+        <span className={label}>{t.draft.nav}</span>
+      </a>
+    </>
+  );
+
   return (
     <header
       className={
         variant === 'stage'
           ? 'stage-header'
-          : 'mx-auto flex w-full max-w-[1100px] items-center justify-between gap-3 px-4 pt-3 sm:px-6 sm:pt-4'
+          : 'mx-auto flex w-full max-w-[1100px] flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 pt-3 sm:px-6 sm:pt-4'
       }
     >
       <a
-        href="./"
-        className="-ml-1 rounded-[10px] p-1"
+        href={PAGE_PATH.home}
+        className={`-ml-1 rounded-[10px] p-1${bar ? ' bar-brand' : ''}`}
         aria-label={t.header.brandLabel}
         data-rise=""
         style={{ ['--rise' as string]: 0 }}
@@ -55,40 +106,28 @@ export function Header({
           {center}
         </div>
       )}
+      {bar && !onHome && (
+        // Links between pages: their own row on phones, between the logo and the controls above.
+        <nav
+          className="order-last flex w-full items-center justify-center gap-1 sm:order-none sm:w-auto"
+          aria-label={t.header.pages}
+        >
+          {pageLinks}
+        </nav>
+      )}
       <nav
         className="flex items-center gap-1"
         aria-label={t.settings.title}
         data-rise=""
         style={{ ['--rise' as string]: 160 }}
       >
-        {streamer && (
+        {streamer && onHome && (
           <button type="button" className="ghost-btn" onClick={() => set('streamer', false)}>
             <Minimize2 size={16} aria-hidden="true" />
             <span className="hidden sm:inline">{t.header.streamerExit}</span>
           </button>
         )}
-        {!streamer && (
-          <a
-            href="#equipos"
-            className="ghost-btn !px-2.5 font-semibold"
-            aria-label={t.trainer.navLabel}
-            title={t.trainer.navLabel}
-          >
-            <Users size={18} aria-hidden="true" />
-            <span className="hidden lg:inline">{t.trainer.nav}</span>
-          </a>
-        )}
-        {!streamer && (
-          <a
-            href="#draft"
-            className="ghost-btn !px-2.5 font-semibold"
-            aria-label={t.draft.navLabel}
-            title={t.draft.navLabel}
-          >
-            <Swords size={18} aria-hidden="true" />
-            <span className="hidden lg:inline">{t.draft.nav}</span>
-          </a>
-        )}
+        {(!bar || onHome) && pageLinks}
         <button
           type="button"
           className="icon-btn"
