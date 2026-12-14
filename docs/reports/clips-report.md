@@ -1,6 +1,6 @@
 # Tournament clips
 
-Generated 2026-12-11 by `npm run build:clips`. Embeds last checked: 2026-12-11.
+Generated 2026-12-14 by `npm run build:clips`. Embeds last checked: 2026-12-14.
 
 119 clips of 80 of 102 Pokémon, from 20 broadcasts.
 
