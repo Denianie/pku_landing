@@ -1,4 +1,7 @@
+import { useEffect, useRef } from 'react';
 import { useSpin } from '@/stores/spinStore';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { rigAllowed } from '@/features/character-rig/flags';
 import { useSettings } from '@/stores/settingsStore';
 import { useT } from '@/hooks/useT';
 import { FULL_SPIN } from '@/features/animation-engine/timeline';
@@ -22,8 +25,25 @@ export function RouletteMachine() {
 
   const accent = useSpin((s) => s.accent);
   const spins = useSpin((s) => s.spins);
+  const machineRef = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  // The characters on the reels (procedural rig). Off with reduced motion, or with ?rig=0 (A/B).
+  useEffect(() => {
+    const el = machineRef.current;
+    if (!el || reduced || !rigAllowed()) return;
+    let stop: (() => void) | null = null;
+    let cancelled = false;
+    void import('./reelRig').then(({ startReelRig }) => {
+      if (!cancelled) stop = startReelRig(el);
+    });
+    return () => {
+      cancelled = true;
+      stop?.();
+    };
+  }, [reduced]);
   return (
     <div
+      ref={machineRef}
       className="machine"
       data-energized={energized}
       data-accent={accent !== null || undefined}

@@ -14,6 +14,8 @@ machine, usable the moment it opens; `/equipos/` (competitive teams + coach + cl
 `equipos/index.html`, `draft/index.html` → `src/main.tsx`, `src/pages/*-main.tsx`), prerendered by
 `scripts/prerender.ts`. Routes: `src/pages/routes.ts`; old `/#equipos` and `/#draft` links redirect.
 Don't add sections below the machine: new tools get their own page (`SubPage` frame).
+`/laboratorio/` is a developer test bench (character rig), built but never linked, noindex, not
+prerendered.
 
 ## Priorities (in order)
 
@@ -81,6 +83,18 @@ Playwright uses the installed Google Chrome (`channel: 'chrome'`); run `npm run 
   state); it lifts at the reveal. `RuleBanner` stamps the mode's rule at each full spin; the team
   header shows a strength scoreboard (model power, 0–10 each); the strongest pick fires the
   timeline event `pokemon:accent` (edge glow + low hit). Animate transform/opacity only.
+- `src/features/character-rig` — **character rig** (2026-12-14, `docs/design/CHARACTER-RIG.md`):
+  the Pokémon on the reels and the stage's centre Pokémon breathe, look around, follow the pointer
+  and react to the machine's real timeline events (pop out from under the glass, tipsy wobble,
+  neighbours flinch, the strongest jumps, team cheers in a wave). One flat image per Pokémon, so it is
+  a warp deformer: the image cut into a lattice of tiles, each mapped with one `matrix3d` (transform
+  only, no WebGL). `rig.ts` (layers + second-order springs), `moves.ts` (key-pose reactions),
+  `states.ts`, `choreography.ts` (events → behaviour, no DOM), `director.ts` (one rAF for all,
+  sleeps after 14 s without the visitor, budget governor that steps aside on slow devices),
+  `MeshActor.ts` (DOM). Wiring: `components/roulette/reelRig.ts` (via `spinStore.onSpinEvent`) and
+  `components/hero/heroRig.ts`. Off with reduced motion or `?rig=0`. Tune in `/laboratorio/`;
+  re-measure with the A/B in `docs/reports/character-rig-report.md` before adding cost. Reference
+  analysis: `docs/research/drunken-goddess-motion.md` (principles only, no assets of that game).
 - `src/components/hero/HeroStage.tsx` — the landing's first screen: full-screen pastel "mode
   stage" (one flat colour per mode, giant white word behind a real Pokémon, data-chosen cast from
   `features/hero/cast.ts`), measured 970 ms panel wipe + parallax (`features/hero/stage.ts`),

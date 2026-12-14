@@ -1080,3 +1080,54 @@
 [data-motion='reduce'] .rule-banner {
   display: none;
 }
+
+/* ───────── Character rig (2026-12-14, components/roulette/reelRig.ts) ─────────
+   A mesh-deformed copy of the settled artwork lies over the static image while the reel shows a
+   Pokémon; the static image hides underneath (emblem badges and floor shadow stay). Tiles are
+   transform-only layers that exist only while a character is on the reel. */
+.reel-actor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.reel-window:not([data-actor]) .reel-actor {
+  display: none;
+}
+.reel-window[data-actor]:not([data-actor-warm]) .reel-cell .art-img {
+  visibility: hidden;
+}
+/* idle warm-up (reelRig.ts): drawn once, practically invisible */
+.reel-window[data-actor-warm] .reel-actor {
+  opacity: 0.004;
+}
+.rig-art {
+  position: absolute;
+  left: 6%;
+  top: 14%;
+  width: 88%;
+  height: 80%;
+  transform-origin: center bottom;
+  transition: scale var(--dur-hover) var(--ease-out);
+}
+.rig-tile {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  transform-origin: 0 0;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.rig-tile img {
+  position: absolute;
+  max-width: none;
+  object-fit: contain;
+  object-position: center bottom;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .reel[data-interactive='true']:hover .rig-art {
+    scale: 1.04;
+  }
+}

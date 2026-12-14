@@ -39,6 +39,7 @@ import {
   type StageLayer,
 } from '@/features/hero/stage';
 import { stageCast, type StageCast } from '@/features/hero/cast';
+import { rigAllowed } from '@/features/character-rig/flags';
 import { Header } from '@/components/layout/Header';
 
 /* ───────────────────────── data ───────────────────────── */
@@ -520,6 +521,39 @@ export function HeroStage() {
       el.style.removeProperty('--my');
     };
   }, [reduced]);
+
+  /* the centre Pokémon comes alive (character rig, heroRig.ts). The first time only after the page
+     has gone idle, so it never competes with the LCP image; later modes drop in with a landing. */
+  const rigStarted = useRef(false);
+  useEffect(() => {
+    const stage = stageRef.current;
+    const bob = slideEls.current
+      .get(state.shown)
+      ?.querySelector<HTMLElement>('.stage-piece[data-kind="center"] .stage-bob');
+    if (reduced || !stage || !bob || !rigAllowed()) return;
+    const entrance = rigStarted.current;
+    let stop: (() => void) | null = null;
+    let cancelled = false;
+    const go = () => {
+      rigStarted.current = true;
+      void import('./heroRig').then(({ startHeroRig }) => {
+        if (!cancelled) stop = startHeroRig(bob, stage, { entrance });
+      });
+    };
+    const w: Window = window;
+    let idle = 0;
+    let timer = 0;
+    if (entrance) go();
+    else if (typeof w.requestIdleCallback === 'function')
+      idle = w.requestIdleCallback(go, { timeout: 2500 });
+    else timer = window.setTimeout(go, 1200);
+    return () => {
+      cancelled = true;
+      if (idle) w.cancelIdleCallback(idle);
+      window.clearTimeout(timer);
+      stop?.();
+    };
+  }, [state.shown, reduced]);
 
   /* idle shuffle: one floating Pokémon at a time is swapped for another from the same pool —
      the randomness the tool is about. Calm cadence, only while visible and idle. */

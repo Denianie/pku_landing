@@ -1,6 +1,6 @@
 # Tareas
 
-Actualizado: 27 nov 2026.
+Actualizado: 14 dic 2026.
 
 ## Completadas
 
@@ -50,6 +50,16 @@ Actualizado: 27 nov 2026.
       regla por modo, marcador de fuerza por equipo y brillo para el más fuerte. Publicado el 11 dic 2026 (versión `20261211-152054`).
 - [ ] Ruleta: que el propietario la vea con movimiento completo y sonido (la máquina de desarrollo tiene
       el movimiento reducido del sistema); bajar el coste del primer giro (133 ms frente a 83 ms).
+- [x] **Personajes con vida propia** (14 dic 2026, referencia _Drunken Goddess Reflux_): rig de malla
+      deformable sobre el arte de cada Pokémon (respiración, deriva de postura, mirada que sigue al
+      puntero y a la máquina, pestañeo sustituto, inercia), sincronizado con los eventos reales de la
+      máquina (sale de debajo del vaso, mareo, los vecinos reaccionan, el más fuerte salta, ola del
+      equipo) y en el Pokémon del escenario. Laboratorio en `/laboratorio/`. A/B en
+      `docs/reports/character-rig-report.md`. **Sin publicar.**
+- [ ] Rig: probarlo en un móvil real y que el propietario lo vea con movimiento completo y sonido
+      (la máquina de desarrollo tiene el movimiento reducido del sistema).
+- [ ] Rig: caras (párpados, bocas) requerirían capas por Pokémon a partir del arte oficial: decisión del
+      propietario.
 - [ ] Meta vs Anti-Meta y Tournament Picks: plantilla por rol (aún 30 % y 13 % de equipos con tres del
       mismo rol).
 - [x] **Clips que no se abrían** (30 nov 2026): 43 de 119 daban error 150 porque la página se abría por

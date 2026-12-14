@@ -25,6 +25,8 @@ export default defineConfig({
         index: fileURLToPath(new URL('./index.html', import.meta.url)),
         equipos: fileURLToPath(new URL('./equipos/index.html', import.meta.url)),
         draft: fileURLToPath(new URL('./draft/index.html', import.meta.url)),
+        // Developer test bench of the character rig: built, never linked, noindex (not prerendered).
+        laboratorio: fileURLToPath(new URL('./laboratorio/index.html', import.meta.url)),
       },
     },
   },

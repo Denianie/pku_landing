@@ -43,6 +43,40 @@
 - **Datos diarios**: `npm run update:daily` + workflow; activar la programación requiere
   autorización del propietario (publica si hay un host conectado).
 
+## Decisión 2026-12-14 — personajes con vida propia (rig de malla)
+
+- **Petición**: estudiar cómo se mueven los personajes de _Drunken Goddess Reflux_ y aplicar esas
+  técnicas a los personajes del proyecto, sincronizadas con la máquina.
+- **Investigación**: el juego anima a mano, pose a pose:
+  - Mantiene cada pose y pasa a la siguiente en 2–3 cuadros.
+  - Usa _squash & stretch_ extremo.
+  - La mirada sigue al vaso.
+  - Pierde el equilibrio de forma cómica.
+  - El pelo tiene inercia.
+
+  Detalle y fuentes en `docs/research/drunken-goddess-motion.md`. La página de Steam tiene
+  verificación de edad: no se eludió. No se usa ningún recurso del juego.
+
+- **Decisión**: los Pokémon tienen una sola ilustración, así que no hay huesos ni cuadros. Se usa un
+  **deformador de malla**: el arte se corta en teselas y cada una lleva un `matrix3d`, solo con
+  `transform`. Lo mueven capas procedurales, muelles de segundo orden, una máquina de estados y
+  reacciones pose a pose. Los eventos reales de la máquina las disparan a través de un canal de solo
+  lectura (`spinStore.onSpinEvent`).
+- **Descartado**:
+  - WebGL: contexto nuevo y compilación de shaders en el primer uso.
+  - Recortar el arte oficial en partes.
+  - Sacudidas de pantalla y glitch: molestan y son la identidad del juego.
+- **Garantías**:
+  - El resultado no cambia: el rig solo lee.
+  - Con movimiento reducido el rig no arranca; `?rig=0` lo apaga.
+  - Un regulador aparta el rig si la página no llega a ~38 fps.
+  - Los personajes duermen a los 14 s sin el visitante.
+  - Bajo el vaso no se calcula nada.
+- **Medido** (A/B en producción, `docs/reports/character-rig-report.md`): sin freno de CPU, a la par
+  con la versión sin rig en el primer giro y en los siguientes.
+- **Pendiente**: móvil real; que el propietario lo vea con movimiento completo. Las caras (párpados,
+  bocas) necesitarían capas por Pokémon.
+
 ## Decisión 2026-12-11 — de landing a páginas
 
 - **Petición**: «ya no será una landing»: la página principal se queda con los modos y la máquina para

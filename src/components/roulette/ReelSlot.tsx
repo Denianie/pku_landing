@@ -62,6 +62,8 @@ export const ReelSlot = memo(function ReelSlot({ slot }: { slot: number }) {
       >
         <div className="reel-window">
           <PokemonReel reel={slot} team={ref.team} displayId={displayId} emptyGlyph="?" />
+          {/* The living character: filled imperatively by reelRig.ts (empty without motion). */}
+          <div className="reel-actor" data-slot={slot} aria-hidden="true" />
           {/* Face-down glass: covers the reel before it lands, lifts at the reveal. */}
           <div className="reel-cap" aria-hidden="true">
             <span className="reel-cap-q">?</span>

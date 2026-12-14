@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import type { GenerationResult, LockedSlot, SlotRef, TeamId, TeamResult } from '@/types/domain';
 import { SLOT_COUNT, TEAM_SIZE } from '@/types/domain';
-import type { SpinPhase } from '@/features/animation-engine/AnimationEngine';
+import type { DispatchedEvent, SpinPhase } from '@/features/animation-engine/AnimationEngine';
 import {
   buildTimeline,
   FULL_SPIN,
@@ -428,27 +428,50 @@ export const useSpin = create<SpinState>()((set, get) => ({
   setAnnounce: (text) => set({ announce: text }),
 }));
 
+/**
+ * Listeners of the machine's timeline events (the characters on the reels, components/roulette/
+ * reelRig.ts). Called after the store has applied the event, in timeline order, on the frame the
+ * engine dispatches it — the same clock as the reels and the sound.
+ */
+type SpinListener = (ev: DispatchedEvent) => void;
+const spinListeners = new Set<SpinListener>();
+export function onSpinEvent(cb: SpinListener): () => void {
+  spinListeners.add(cb);
+  return () => spinListeners.delete(cb);
+}
+
 animationEngine.setHooks({
   onPhase: (phase) => useSpin.setState({ phase }),
   onEvent: (ev) => {
-    if (ev.type === 'pokemon:reveal' && ev.reel !== undefined) {
-      const { revealed, fresh, spinning } = useSpin.getState();
-      const r = revealed.slice();
-      const f = fresh.slice();
-      const s = spinning.slice();
-      r[ev.reel] = true;
-      f[ev.reel] = !ev.skipped;
-      s[ev.reel] = false;
-      useSpin.setState({ revealed: r, fresh: f, spinning: s });
-    } else if (ev.type === 'pokemon:accent' && ev.reel !== undefined && !ev.skipped) {
-      useSpin.setState({ accent: ev.reel });
-    } else if (ev.type === 'spin:skip') {
-      audioEngine.skipSpin();
-    } else if (ev.type === 'spin:cancel') {
-      audioEngine.cancelSpin();
+    handleEvent(ev);
+    for (const cb of spinListeners) {
+      try {
+        cb(ev);
+      } catch {
+        /* a listener must never break the spin */
+      }
     }
   },
 });
+
+function handleEvent(ev: DispatchedEvent) {
+  if (ev.type === 'pokemon:reveal' && ev.reel !== undefined) {
+    const { revealed, fresh, spinning } = useSpin.getState();
+    const r = revealed.slice();
+    const f = fresh.slice();
+    const s = spinning.slice();
+    r[ev.reel] = true;
+    f[ev.reel] = !ev.skipped;
+    s[ev.reel] = false;
+    useSpin.setState({ revealed: r, fresh: f, spinning: s });
+  } else if (ev.type === 'pokemon:accent' && ev.reel !== undefined && !ev.skipped) {
+    useSpin.setState({ accent: ev.reel });
+  } else if (ev.type === 'spin:skip') {
+    audioEngine.skipSpin();
+  } else if (ev.type === 'spin:cancel') {
+    audioEngine.cancelSpin();
+  }
+}
 
 /**
  * Strength of one Pokémon on a 0–10 scale: the model's power percentile (ranked win rate, pro win
