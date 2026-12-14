@@ -55,7 +55,8 @@ Actualizado: 14 dic 2026.
       puntero y a la máquina, pestañeo sustituto, inercia), sincronizado con los eventos reales de la
       máquina (sale de debajo del vaso, mareo, los vecinos reaccionan, el más fuerte salta, ola del
       equipo) y en el Pokémon del escenario. Laboratorio en `/laboratorio/`. A/B en
-      `docs/reports/character-rig-report.md`. **Sin publicar.**
+      `docs/reports/character-rig-report.md`. Publicado el 14 dic 2026 (versión `20261214-224329`):
+      en vivo, 10 personajes tras un giro en escritorio y en móvil, sin errores de consola.
 - [ ] Rig: probarlo en un móvil real y que el propietario lo vea con movimiento completo y sonido
       (la máquina de desarrollo tiene el movimiento reducido del sistema).
 - [ ] Rig: caras (párpados, bocas) requerirían capas por Pokémon a partir del arte oficial: decisión del
