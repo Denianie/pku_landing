@@ -24,7 +24,6 @@ export function CardActionsSheet() {
   const name = pokemon ? catalog.displayName(pokemon.id, locale) : (id ?? '');
   const locked = !!slot && locks.some((l) => l.team === slot.team && l.index === slot.index);
   const otherLocked = !!slot && locks.some((l) => l.index === slot.index && l.team !== slot.team);
-  const mirror = result?.modeId === 'mirror';
   const index = slot ? slotIndex(slot) : 0;
 
   const row =
@@ -94,7 +93,7 @@ export function CardActionsSheet() {
         <button
           type="button"
           className={row}
-          disabled={locked || otherLocked || mirror}
+          disabled={locked || otherLocked}
           onClick={() => {
             if (!slot) return;
             swap(slot.index);

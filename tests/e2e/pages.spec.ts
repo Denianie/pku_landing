@@ -7,7 +7,7 @@ test.describe('Pages', () => {
     const errors = collectConsoleErrors(page);
     await page.goto('/');
     await expect(page.locator('#machine .machine')).toBeVisible();
-    await expect(page.getByRole('group', { name: 'Modalidad' })).toBeVisible();
+    await expect(page.getByRole('group', { name: 'Modalidad', exact: true })).toBeVisible();
     await expect(page.locator('#equipos, #draft')).toHaveCount(0);
     // The header links to the other pages.
     await expect(page.locator('a[href="/equipos/"]').first()).toBeVisible();

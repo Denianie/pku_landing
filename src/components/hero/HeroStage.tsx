@@ -7,15 +7,15 @@ import {
   useState,
   type CSSProperties,
 } from 'react';
-import { ArrowLeft, ArrowRight, Plus, Shuffle } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Shuffle } from 'lucide-react';
 import { useSettings } from '@/stores/settingsStore';
 import { useSpin } from '@/stores/spinStore';
 import { useUi } from '@/stores/uiStore';
 import { useT } from '@/hooks/useT';
+import { useCtaLabel } from '@/hooks/useCtaLabel';
 import { useReducedMotion, isReducedMotion } from '@/hooks/useReducedMotion';
 import { selectMode, useModeAvailability } from '@/hooks/useModeAvailability';
 import { FEATURED_MODES, type ModeId } from '@/features/team-generator/modes';
-import { catalog, compositionModel, generator } from '@/services/data';
 import { audioEngine } from '@/services/engines';
 import { format } from '@/i18n';
 import {
@@ -38,22 +38,15 @@ import {
   type PieceSpot,
   type StageLayer,
 } from '@/features/hero/stage';
-import { stageCast, type StageCast } from '@/features/hero/cast';
+import type { StageCast } from '@/features/hero/cast';
+import { castOf } from '@/features/hero/castCache';
 import { rigAllowed } from '@/features/character-rig/flags';
+import { lowPower } from '@/components/roulette/reelEffects';
 import { Header } from '@/components/layout/Header';
 
 /* ───────────────────────── data ───────────────────────── */
 
 const ART_BASE = (import.meta.env?.BASE_URL ?? '/') + 'pokemon/';
-const casts = new Map<ModeId, StageCast>();
-function castOf(id: ModeId): StageCast {
-  let c = casts.get(id);
-  if (!c) {
-    c = stageCast(id, { catalog, model: compositionModel, generator });
-    casts.set(id, c);
-  }
-  return c;
-}
 
 function srcSet(id: string): string {
   return `${ART_BASE}${id}-spin.webp 200w, ${ART_BASE}${id}-thumb.webp 384w, ${ART_BASE}${id}.webp 640w`;
@@ -261,11 +254,10 @@ function Slide({
  */
 export function HeroStage() {
   const t = useT();
+  const ctaLabel = useCtaLabel();
   const modeId = useSettings((s) => s.modeId);
   const busy = useSpin((s) => s.busy);
-  const hasResult = useSpin((s) => !!s.result);
   const spin = useSpin((s) => s.spin);
-  const open = useUi((s) => s.open);
   const reduced = useReducedMotion();
   const availability = useModeAvailability();
 
@@ -544,9 +536,10 @@ export function HeroStage() {
     let idle = 0;
     let timer = 0;
     if (entrance) go();
+    // phones / low-core machines: later, so it does not compete with an early first spin
     else if (typeof w.requestIdleCallback === 'function')
-      idle = w.requestIdleCallback(go, { timeout: 2500 });
-    else timer = window.setTimeout(go, 1200);
+      idle = w.requestIdleCallback(go, { timeout: lowPower ? 6000 : 2500 });
+    else timer = window.setTimeout(go, lowPower ? 4000 : 1200);
     return () => {
       cancelled = true;
       if (idle) w.cancelIdleCallback(idle);
@@ -689,10 +682,6 @@ export function HeroStage() {
               const list = slides;
               choose(id, list.indexOf(id) >= list.indexOf(state.shown) ? 1 : -1);
             }}
-            onMore={() => {
-              audioEngine.play('open');
-              open('modes');
-            }}
           />
         }
       />
@@ -724,7 +713,7 @@ export function HeroStage() {
             onClick={generate}
           >
             <Shuffle className="cta-icon" aria-hidden="true" />
-            <span>{busy ? t.cta.generating : hasResult ? t.cta.again : t.cta.generate}</span>
+            <span>{ctaLabel}</span>
           </button>
         </div>
         <div className="stage-nav" data-rise="" style={{ '--rise': 570 } as CSSProperties}>
@@ -767,13 +756,11 @@ function ModeTabs({
   modeId,
   busy,
   onPick,
-  onMore,
 }: {
   slides: ModeId[];
   modeId: ModeId;
   busy: boolean;
   onPick: (id: ModeId) => void;
-  onMore: () => void;
 }) {
   const t = useT();
   const availability = useModeAvailability();
@@ -822,18 +809,6 @@ function ModeTabs({
           </button>
         );
       })}
-      <button
-        type="button"
-        className="stage-tab stage-tab-more"
-        onClick={onMore}
-        disabled={busy}
-        aria-haspopup="dialog"
-        aria-label={t.modes.more}
-        title={t.modes.more}
-      >
-        <Plus aria-hidden="true" />
-        <span className="stage-tab-more-label">{t.modes.more}</span>
-      </button>
       <span
         className="stage-tab-bar"
         aria-hidden="true"

@@ -80,8 +80,13 @@ reelRig.ts (máquina)   heroRig.ts (escenario)   LabPage (laboratorio)
     actualizaciones por segundo.
   - Si sigue por encima de 34 ms otros 1,5 s, se aparta hasta recargar la página y vuelve la
     imagen fija.
-  - A mitad de cada giro (primera parada) también se mira la mediana de los cuadros de la propia
-    máquina: si pasa de 26 / 34 ms, el rig baja a medio ritmo o se aparta antes de los revelados.
+  - También se mira la mediana de los cuadros de la propia máquina, en tres momentos: al arrancar
+    el rig (los del giro anterior), en la primera parada de cada giro y al final de cada giro. Si
+    pasa de 26 / 34 ms, el rig baja a medio ritmo o se aparta.
+  - En móviles y equipos de pocos núcleos (`lowPower`):
+    - El rig de la máquina arranca al terminar el primer giro (antes no hay personajes que mostrar).
+    - El del escenario espera a que la página quede libre, como mucho 6 s.
+    - Así su puesta en marcha no coincide con un primer giro rápido. Medido en el informe.
   - El laboratorio desactiva el regulador.
   - Con `?debug`, `window.__RIG__` expone el director (estadísticas y presupuesto).
 - **Primer giro**:
@@ -204,6 +209,11 @@ centro.
 | `land`    | 0,5 s    | El héroe llega con un modo nuevo                                                                      |
 | `hop`     | 0,8 s    | GENERAR desde el escenario                                                                            |
 | `blink`   | 0,18 s   | Pestañeo sustituto                                                                                    |
+| `stomp`   | 0,7 s    | Tanque, equipo completo: se planta, salto corto y aterrizaje que hace temblar                         |
+| `pounce`  | 0,75 s   | Jungla: se agacha y se abalanza de lado, como al saltar a un campamento                               |
+| `bounce`  | 0,62 s   | Soporte: dos saltitos ligeros                                                                         |
+| `aim`     | 0,95 s   | Tirador o mago: postura de disparo sostenida y retroceso                                              |
+| `flex`    | 0,95 s   | Luchador: saca pecho, se echa atrás y aguanta con un leve temblor                                     |
 
 ## 5. Sincronización con la máquina
 
@@ -219,8 +229,8 @@ en que lo despacha el motor, con el mismo reloj que los rodillos y el sonido.
 | `reel:stop` (2,08–3,30 s)       | El personaje aparece **bajo el vaso** (dibujado una vez, sin simular hasta el revelado)                                                             |
 | `pokemon:reveal` (3,32–3,97 s)  | Tras 0,16 s (lo que tarda el vaso en despejar) hace `pop` y luego `tipsy`. Los vecinos hacen `flinch` o `startle`, y las miradas pasan al siguiente |
 | `pokemon:accent`                | El más fuerte cambia `pop` por `power`                                                                                                              |
-| `team:complete`                 | Ola de `cheer` de ese equipo (el más fuerte no participa)                                                                                           |
-| `spin:complete`                 | Todos a `idle`; vuelven a mirar el puntero                                                                                                          |
+| `team:complete`                 | Ola de celebraciones de ese equipo, cada una según el rol que juega en su alineación (`ROLE_CHEER`); el más fuerte no participa                     |
+| `spin:complete`                 | Todos a `idle` y vuelven a mirar el puntero, salvo el más fuerte y el más fuerte del rival, que se sostienen la mirada 1,8 s                        |
 | `spin:skip`, `spin:cancel`      | Todos a `idle` sin reacciones                                                                                                                       |
 
 Velocidad instantánea: sin reacciones.
@@ -230,6 +240,55 @@ reaccionan al revelarse y el equipo celebra.
 
 **Héroe**: salta y mira hacia la máquina al pulsar GENERAR; da un respingo con el más fuerte y
 celebra al terminar.
+
+## 5 bis. El anfitrión: el Pokémon del modo pone en marcha la máquina (15 dic 2026)
+
+Idea del propietario: el Pokémon del centro del escenario (el que cambia con cada modo) hace el
+giro de la máquina, equipo por equipo, con sonidos inspirados en _Drunken Goddess Reflux_ y, como
+el arte de UNITE no trae animaciones, con emojis.
+
+- **Dónde**: en el hueco del «VS», entre las dos filas (`MachineHost.tsx`, dentro de
+  `VersusDivider`). No va encima de la máquina, porque el botón GENERAR desplaza la página hasta
+  dejar el borde superior de la máquina arriba del todo: ahí no se vería. El cartel de regla subió
+  sobre la fila morada para no taparlo.
+- **Línea de tiempo** (`timeline.ts`, solo giros completos):
+  - `team:windup` → `team:launch`: golpe a la fila morada a 0,26 s y a la naranja a 0,76 s.
+  - Los rodillos de cada equipo arrancan 0,02 s después de su golpe. Paradas, revelados y
+    duración (4,5 s) no cambian; el arranque se acorta si llegaría a la frenada.
+  - `reel:cover`: el vaso baja (mismo instante que la imagen, `coverTime`).
+  - `spin:heartbeat`: entre la última frenada y el primer revelado.
+- **Cuerpo** (rig, solo escritorio): reacciones nuevas en `moves.ts`.
+  - `strikeUp`: salta hacia la fila de arriba. `strike`: pisa la de abajo. Las dos caen a los
+    0,12 s, igual que `STRIKE_WINDUP`.
+  - `think`, en la tensión, y `point`, para señalar al más fuerte.
+  - Además mira la fila que golpea, cada rodillo que frena y cada revelado.
+  - En móviles, o si el regulador apartó el rig, el golpe y la celebración se hacen con keyframes
+    CSS sobre la imagen.
+- **Emojis** (`PROPS` en `MachineHost.tsx`, animaciones en `machine.css`):
+
+  | Emoji   | Cuándo                            |
+  | ------- | --------------------------------- |
+  | 👊      | Sale hacia la fila que arranca    |
+  | 💥      | Donde cae el golpe                |
+  | 🤔      | En la tensión final               |
+  | 🖐️ 🖐️   | Aparece el más fuerte             |
+  | 👉 / 👈 | Al terminar, señala al más fuerte |
+  | ✨      | Al terminar                       |
+
+  Son emojis del sistema: sin imágenes ni licencias, aunque su aspecto cambia según el sistema
+  operativo. Se animan con CSS (solo transform y opacity) y funcionan también en móviles.
+
+- **Sonidos** (`voices.ts`, síntesis original; nada del juego ni audio oficial de Pokémon):
+  - `strike`: carga ascendente, golpe grave, chasquido y anillo; el morado más grave que el naranja.
+  - `clink`: vidrio al bajar cada vaso.
+  - `heartbeat`: un latido doble que crece.
+  - Un destello sobre cada revelado.
+  - Un sonido de arranque por equipo.
+- **Medido**:
+  - Sincronía audio/vídeo: 100 % de sonidos a ≤ 50 ms de su imagen, media de 8,7 ms
+    (`docs/reports/av-sync-report.md`).
+  - Rendimiento con y sin personajes, en el giro posterior: 266 frente a 267 cuadros y p95 de 19
+    frente a 17 ms. Primer giro: 210 frente a 216 cuadros.
 
 ## 6. Cómo ajustar los movimientos
 
@@ -293,7 +352,10 @@ Cuando un valor convenza en el laboratorio, cópialo al código:
   medición se hizo en escritorio, con la CPU sin frenar y frenada 4×.
 - **No lo ha visto ninguna persona con movimiento y sonido completos**: este equipo tiene el
   movimiento reducido activado.
+- Hechas el 15 dic 2026:
+  - Celebración según el rol funcional que cada Pokémon juega en su alineación.
+  - Al terminar, el más fuerte y el más fuerte del rival se sostienen la mirada 1,8 s (`STARE`); ni
+    el puntero ni los vistazos se la roban.
 - Posibles mejoras:
-  - Una mirada que reaccione al vaso que se levanta (seguir su salida).
-  - Reacciones según el rol funcional (un tanque se planta y un tirador apunta).
-  - Que el más fuerte mire al rival del otro equipo.
+  - Una mirada que siga al vaso mientras se levanta.
+  - Un temblor de cámara opcional para el más fuerte (hoy no lo hay a propósito; ver el análisis).

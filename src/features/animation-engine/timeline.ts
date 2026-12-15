@@ -18,6 +18,16 @@ export type TimelineEventType =
   | 'pokemon:reveal'
   /** The strongest Pokémon of a full spin is revealed (edge glow + low hit), at its reveal time. */
   | 'pokemon:accent'
+  /**
+   * Full spins (2026-12-15): the mode's Pokémon on top of the machine winds up (team:windup) and
+   * strikes (team:launch), one team after the other; that team's reels start right after.
+   */
+  | 'team:windup'
+  | 'team:launch'
+  /** The shot glass comes down over a reel, just before it lands (glass clink). */
+  | 'reel:cover'
+  /** Final tension, between the last reel slowing down and the first reveal. */
+  | 'spin:heartbeat'
   | 'team:complete'
   | 'spin:complete'
   | 'spin:skip'
@@ -64,6 +74,9 @@ export const SETTLE_OVERSHOOT = 0.8;
 
 interface Profile {
   activationEnd: number;
+  /** Full spins: the first team's strike (impact) and the gap before the second team's. */
+  firstLaunch: number;
+  teamLaunchGap: number;
   reelStartBase: number;
   reelStartStep: number;
   accel: number;
@@ -86,6 +99,8 @@ interface Profile {
 const PROFILES: Record<'cinematic' | 'fast', Profile> = {
   cinematic: {
     activationEnd: 0.3,
+    firstLaunch: 0.26,
+    teamLaunchGap: 0.5,
     reelStartBase: 0.14,
     reelStartStep: 0.025,
     accel: 0.5,
@@ -102,6 +117,8 @@ const PROFILES: Record<'cinematic' | 'fast', Profile> = {
   },
   fast: {
     activationEnd: 0.1,
+    firstLaunch: 0.04,
+    teamLaunchGap: 0.12,
     reelStartBase: 0.05,
     reelStartStep: 0.01,
     accel: 0.22,
@@ -129,10 +146,11 @@ function solveDistance(
   p: Profile,
   startAt: number,
   stopAt: number,
+  accel = p.accel,
 ): { distance: number; velocity: number } {
-  const cruise = Math.max(0, stopAt - p.decel - (startAt + p.accel));
+  const cruise = Math.max(0, stopAt - p.decel - (startAt + accel));
   // Distance covered per unit of cruise velocity (accel ease-in-quad + cruise + easeOutBack decel).
-  const k = p.accel / 3 + cruise + p.decel / (SETTLE_OVERSHOOT + 3);
+  const k = accel / 3 + cruise + p.decel / (SETTLE_OVERSHOOT + 3);
   const distance = Math.max(4, Math.round(p.cruiseCellsPerSecond * k));
   return { distance, velocity: distance / k };
 }
@@ -148,6 +166,20 @@ export interface TimelineOptions {
 
 /** A spin of at least this many reels counts as a full spin (not a reroll). */
 export const FULL_SPIN = 6;
+
+/** Seconds the host Pokémon winds up before its strike (moves.ts 'strike' lands at this time). */
+export const STRIKE_WINDUP = 0.12;
+/** Reels of a team start this long after the strike lands. */
+const AFTER_STRIKE = 0.02;
+/**
+ * The glass comes down over the reel shortly before it lands (at most 0.32 s, or 40 % of the
+ * slow-down), so the slow-down stays visible and the landing itself stays hidden.
+ */
+export const CAP_LEAD = 0.32;
+export const coverTime = (p: ReelPlan) =>
+  p.stopAt - Math.min(CAP_LEAD, 0.4 * (p.stopAt - p.decelStart));
+/** Heartbeats of the final tension: spacing (s). */
+const HEARTBEAT = 0.5;
 
 function pushAccent(
   events: TimelineEvent[],
@@ -177,8 +209,24 @@ export function buildTimeline({ speed, reducedMotion, reels, accent }: TimelineO
 
   const p = PROFILES[speed];
   const single = active.length === 1;
+  const full = active.length >= FULL_SPIN;
   const plans: ReelPlan[] = [];
   const events: TimelineEvent[] = [{ type: 'spin:start', at: 0 }];
+
+  // Full spins: one strike per team that spins (purple first), half a second apart (cinematic).
+  // Stops and reveals keep their times, so the whole spin still lasts the same.
+  const launch: Partial<Record<TeamId, number>> = {};
+  if (full) {
+    const teams = (['purple', 'orange'] as TeamId[]).filter((t) =>
+      active.some((r) => reelTeam(r) === t),
+    );
+    teams.forEach((team, i) => {
+      const at = p.firstLaunch + i * p.teamLaunchGap;
+      launch[team] = at;
+      events.push({ type: 'team:windup', at: Math.max(0, at - STRIKE_WINDUP), team });
+      events.push({ type: 'team:launch', at, team, order: i });
+    });
+  }
 
   // Stop order: column by column, purple then orange — a left-to-right cascade across both rows.
   const stopOrder = [...active].sort(
@@ -192,14 +240,21 @@ export function buildTimeline({ speed, reducedMotion, reels, accent }: TimelineO
   for (const reel of active) {
     const column = reelColumn(reel);
     const team = reelTeam(reel);
+    const struck = launch[team];
     const startAt = single
       ? 0.06
-      : p.reelStartBase + column * p.reelStartStep + (team === 'orange' ? p.reelStartStep / 2 : 0);
+      : struck !== undefined
+        ? struck + AFTER_STRIKE + column * p.reelStartStep
+        : p.reelStartBase +
+          column * p.reelStartStep +
+          (team === 'orange' ? p.reelStartStep / 2 : 0);
     const stopIdx = stopOrder.indexOf(reel);
     const stopAt = single
       ? Math.max(p.firstStop * 0.55, startAt + p.accel + p.decel + 0.2)
       : p.firstStop + column * p.columnStep + (team === 'orange' ? p.teamOffset : 0);
-    const { distance, velocity } = solveDistance(p, startAt, stopAt);
+    // A later start keeps the same stop: the spin-up shortens if it would run into the slow-down.
+    const accel = Math.min(p.accel, Math.max(0.12, stopAt - p.decel - startAt - 0.05));
+    const { distance, velocity } = solveDistance(p, startAt, stopAt, accel);
     const revealIdx = revealOrder.indexOf(reel);
     const revealAt = single
       ? stopAt + 0.04
@@ -209,7 +264,7 @@ export function buildTimeline({ speed, reducedMotion, reels, accent }: TimelineO
       team,
       column,
       startAt,
-      accel: p.accel,
+      accel,
       decelStart: stopAt - p.decel,
       stopAt,
       distance,
@@ -220,12 +275,24 @@ export function buildTimeline({ speed, reducedMotion, reels, accent }: TimelineO
     events.push({ type: 'reel:decelerate', at: stopAt - p.decel, reel, team });
     events.push({ type: 'reel:stop', at: stopAt, reel, team, order: stopIdx });
     events.push({ type: 'pokemon:reveal', at: revealAt, reel, team, order: revealIdx });
+    if (full) {
+      const plan = plans[plans.length - 1]!;
+      events.push({ type: 'reel:cover', at: coverTime(plan), reel, team, order: stopIdx });
+    }
   }
 
   // Rhythmic ticks follow the longest-running reel: cell crossings, ≥ 55 ms apart. As the reel
   // slows, the ticks naturally space out (the "falling frequency" of the deceleration phase).
-  const reference = plans.reduce((a, b) => (b.stopAt > a.stopAt ? b : a));
+  const reference = plans.reduce((a, b) => (b.stopAt - b.startAt > a.stopAt - a.startAt ? b : a));
   for (const tick of computeTicks(reference, 0.055)) events.push(tick);
+
+  // Final tension: a heartbeat from the last reel's slow-down until the first result.
+  if (full) {
+    const lastSlow = Math.max(...plans.map((r) => r.decelStart));
+    const firstReveal = Math.min(...plans.map((r) => r.revealAt));
+    for (let t = lastSlow + 0.1, i = 0; t < firstReveal - 0.12; t += HEARTBEAT, i++)
+      events.push({ type: 'spin:heartbeat', at: t, order: i });
+  }
 
   const lastReveal = Math.max(...plans.map((r) => r.revealAt));
   pushAccent(events, plans, accent);

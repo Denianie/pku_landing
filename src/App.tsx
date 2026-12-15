@@ -5,6 +5,7 @@ import { ModeBar } from '@/components/modes/ModeBar';
 import { Footer } from '@/components/layout/Footer';
 import { GameModeSelector } from '@/components/modes/GameModeSelector';
 import { RouletteMachine } from '@/components/roulette/RouletteMachine';
+import { SeriesBar } from '@/components/series/SeriesBar';
 import { GenerateButton } from '@/components/roulette/GenerateButton';
 import { DockedCta } from '@/components/roulette/DockedCta';
 import { ResultActions } from '@/components/feedback/ResultActions';
@@ -60,6 +61,7 @@ export function App() {
             aria-label="UNITE Spin"
             className={`relative mx-auto mt-4 w-full ${streamer ? 'max-w-[1240px]' : 'max-w-[960px]'} scroll-mt-4`}
           >
+            <SeriesBar />
             <RouletteMachine />
             <div className="mt-6 flex flex-col items-center gap-3 pb-1 sm:mt-7">
               <GenerateButton />

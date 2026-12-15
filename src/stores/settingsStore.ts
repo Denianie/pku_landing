@@ -1,6 +1,5 @@
 import { create } from 'zustand';
-import type { CustomModeConfig, DraftRuleId, ModeId } from '@/features/team-generator/modes';
-import { DEFAULT_CUSTOM_CONFIG } from '@/features/team-generator/modes';
+import { toModeId, type ModeId } from '@/features/team-generator/modes';
 import type { SpinSpeed } from '@/features/animation-engine/timeline';
 import { StorageService } from '@/features/storage/StorageService';
 import { settingsSchema } from '@/features/storage/schemas';
@@ -20,8 +19,6 @@ export interface Settings {
   teamNames: { purple: string | null; orange: string | null };
   bannedIds: string[];
   modeId: ModeId;
-  draftRuleId: DraftRuleId | null;
-  custom: CustomModeConfig;
   streamer: boolean;
 }
 
@@ -36,8 +33,6 @@ export const DEFAULT_SETTINGS: Settings = {
   teamNames: { purple: null, orange: null },
   bannedIds: [],
   modeId: 'balanced',
-  draftRuleId: null,
-  custom: DEFAULT_CUSTOM_CONFIG,
   streamer: false,
 };
 
@@ -52,7 +47,10 @@ function load(): { settings: Settings; corrupted: boolean } {
         raw && typeof raw === 'object' ? { ...DEFAULT_SETTINGS, ...(raw as object) } : raw;
       const r = settingsSchema.safeParse(merged);
       return r.success
-        ? { success: true as const, data: r.data as Settings }
+        ? {
+            success: true as const,
+            data: { ...(r.data as Settings), modeId: toModeId(r.data.modeId) },
+          }
         : { success: false as const };
     },
     DEFAULT_SETTINGS,
@@ -104,8 +102,6 @@ useSettings.subscribe((state) => {
     teamNames: state.teamNames,
     bannedIds: state.bannedIds,
     modeId: state.modeId,
-    draftRuleId: state.draftRuleId,
-    custom: state.custom,
     streamer: state.streamer,
   };
   StorageService.write(KEY, snapshot);

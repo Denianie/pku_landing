@@ -50,7 +50,7 @@ export function ShareModal() {
             window.location.origin + window.location.pathname,
           )
         : undefined;
-    const modeName = isModeId(result.modeId) ? t.modes.items[result.modeId].name : result.modeId;
+    const modeName = isModeId(result.modeId) ? t.modes.items[result.modeId].name : t.modes.retired;
     const input = {
       header: t.share.textHeader,
       purpleLabel,

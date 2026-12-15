@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useSettings, resolveLocale } from '@/stores/settingsStore';
 import { useLibrary } from '@/stores/libraryStore';
+import { useSeries } from '@/stores/seriesStore';
 import { useUi } from '@/stores/uiStore';
 import { analytics } from '@/features/analytics/AnalyticsService';
 import { audioEngine } from '@/services/engines';
@@ -16,6 +17,7 @@ export function usePageEffects(page: PageId) {
     hydratedOnce.current = true;
     useSettings.getState().hydrate();
     useLibrary.getState().hydrate();
+    useSeries.getState().hydrate();
     const s = useSettings.getState();
     audioEngine.setVolume(s.volume);
     audioEngine.setMuted(!s.soundEnabled);

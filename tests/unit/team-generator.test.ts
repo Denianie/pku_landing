@@ -1,13 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { setup, makeCatalog } from './fixtures';
+import { setup } from './fixtures';
 import { MODE_IDS, STRATEGIES, type ModeId } from '@/features/team-generator/modes';
 import { DEFAULT_OPTIONS, type GenerationOptions } from '@/features/team-generator/TeamGenerator';
 import { validateTeams } from '@/features/team-generator/ConstraintValidator';
 import { SeededRandom } from '@/features/team-generator/SeededRandomGenerator';
 import { GenerationError } from '@/features/team-generator/errors';
-import { PokemonCatalogService } from '@/features/pokemon-catalog/PokemonCatalogService';
-import { CompetitiveDataService } from '@/features/competitive-data/CompetitiveDataService';
-import { TeamGenerator } from '@/features/team-generator/TeamGenerator';
 
 const opts = (o: Partial<GenerationOptions> = {}): GenerationOptions => ({
   ...DEFAULT_OPTIONS,
@@ -22,24 +19,17 @@ describe('TeamGenerator — invariants for every mode', () => {
         const r = generator.generate({
           modeId,
           seed: `seed-${s}`,
-          options: opts({ date: '2026-11-26' }),
+          options: opts(),
         });
         expect(r.purple).toHaveLength(5);
         expect(r.orange).toHaveLength(5);
         expect(new Set(r.purple).size).toBe(5);
         expect(new Set(r.orange).size).toBe(5);
-        const env = generator.env(
-          new SeededRandom(`${modeId}:${r.seed}`),
-          opts({ date: '2026-11-26' }),
-          r.context,
-          modeId === 'daily',
-        );
+        const env = generator.env(new SeededRandom(`${modeId}:${r.seed}`), opts(), r.context);
         const plan = STRATEGIES[modeId].plan(env);
         const issues = validateTeams({ teams: r, catalog, allowCrossTeamDuplicates: false, plan });
         expect(issues).toEqual([]);
-        if (modeId !== 'mirror') {
-          expect(r.purple.some((id) => r.orange.includes(id))).toBe(false);
-        }
+        expect(r.purple.some((id) => r.orange.includes(id))).toBe(false);
         expect(r.balance.score).toBeGreaterThanOrEqual(0);
         expect(r.balance.score).toBeLessThanOrEqual(100);
       }
@@ -50,7 +40,7 @@ describe('TeamGenerator — invariants for every mode', () => {
 describe('Determinism', () => {
   const { generator } = setup(12);
   it('same seed + mode ⇒ identical teams', () => {
-    for (const modeId of ['balanced', 'chaos', 'meta', 'draft-challenge'] as ModeId[]) {
+    for (const modeId of ['balanced', 'chaos', 'meta'] as ModeId[]) {
       const a = generator.generate({ modeId, seed: 'abc123', options: opts() });
       const b = generator.generate({ modeId, seed: 'abc123', options: opts() });
       expect([a.purple, a.orange]).toEqual([b.purple, b.orange]);
@@ -63,25 +53,6 @@ describe('Determinism', () => {
       seen.add([...r.purple, ...r.orange].join(','));
     }
     expect(seen.size).toBe(50);
-  });
-  it('daily challenge is identical for any request seed on the same date', () => {
-    const a = generator.generate({
-      modeId: 'daily',
-      seed: 'x',
-      options: opts({ date: '2026-11-26' }),
-    });
-    const b = generator.generate({
-      modeId: 'daily',
-      seed: 'y',
-      options: opts({ date: '2026-11-26', bannedIds: ['mon-000'] }),
-    });
-    const c = generator.generate({
-      modeId: 'daily',
-      seed: 'x',
-      options: opts({ date: '2026-11-27' }),
-    });
-    expect([a.purple, a.orange]).toEqual([b.purple, b.orange]);
-    expect([a.purple, a.orange]).not.toEqual([c.purple, c.orange]);
   });
 });
 
@@ -110,47 +81,20 @@ describe('Balanced mode', () => {
   });
 });
 
-describe('Role modes', () => {
-  const { generator, catalog } = setup(12);
-  const cases: [ModeId, string[]][] = [
-    ['only-defender', ['Defender']],
-    ['only-supporter', ['Supporter']],
-    ['only-attacker', ['Attacker']],
-    ['only-all-rounder', ['All-Rounder']],
-    ['only-speedster', ['Speedster']],
-    ['offensive-force', ['Attacker', 'All-Rounder']],
-    ['fortress', ['Defender', 'Supporter']],
-  ];
-  for (const [modeId, roles] of cases) {
-    it(`${modeId} only uses ${roles.join('/')}`, () => {
-      for (let s = 0; s < 30; s++) {
-        const r = generator.generate({ modeId, seed: `r${s}`, options: opts() });
-        for (const id of [...r.purple, ...r.orange])
-          expect(roles).toContain(catalog.require(id).role);
-      }
-    });
-  }
+describe('Small pools', () => {
   it('reports insufficient pool and suggests cross-team duplicates', () => {
-    const { generator: g } = setup({
-      Attacker: 12,
-      Defender: 7,
-      'All-Rounder': 12,
-      Supporter: 12,
-      Speedster: 12,
-    });
-    expect(g.availability('only-defender').available).toBe(false);
-    expect(
-      g.availability('only-defender', opts({ allowCrossTeamDuplicates: true })).available,
-    ).toBe(true);
+    const { generator: g } = setup(1); // 5 Pokémon: enough for one team, not two
+    expect(g.availability('chaos').available).toBe(false);
+    expect(g.availability('chaos', opts({ allowCrossTeamDuplicates: true })).available).toBe(true);
     try {
-      g.generate({ modeId: 'only-defender', seed: 'x', options: opts() });
+      g.generate({ modeId: 'chaos', seed: 'x', options: opts() });
       throw new Error('should fail');
     } catch (e) {
       expect(e).toBeInstanceOf(GenerationError);
       expect((e as GenerationError).suggestions).toContain('enable-cross-team-duplicates');
     }
     const ok = g.generate({
-      modeId: 'only-defender',
+      modeId: 'chaos',
       seed: 'x',
       options: opts({ allowCrossTeamDuplicates: true }),
     });
@@ -203,13 +147,6 @@ describe('Locks, bans, reroll, swap', () => {
     expect(catalog.require(next.orange[3]!).role).toBe(catalog.require(r.orange[3]!).role);
     expect(new Set([...next.purple, ...next.orange]).size).toBe(10);
   });
-  it('reroll keeps mirror teams identical', () => {
-    const r = generator.generate({ modeId: 'mirror', seed: 'm', options: opts() });
-    expect(r.orange).toEqual(r.purple);
-    const next = generator.reroll(r, 'purple', 1, 1, opts());
-    expect(next.orange).toEqual(next.purple);
-    expect(next.purple[1]).not.toBe(r.purple[1]);
-  });
   it('swap exchanges a column and rejects locked slots / mode violations', () => {
     const r = generator.generate({ modeId: 'balanced', seed: 'sw', options: opts() });
     const s = generator.swap(r, 2, [], opts());
@@ -218,8 +155,6 @@ describe('Locks, bans, reroll, swap', () => {
     expect(() =>
       generator.swap(r, 2, [{ team: 'purple', index: 2, pokemonId: r.purple[2]! }], opts()),
     ).toThrow(GenerationError);
-    const mva = generator.generate({ modeId: 'meta-vs-anti', seed: 'q', options: opts() });
-    expect(() => generator.swap(mva, 0, [], opts())).toThrow(/rules/);
   });
   it('rejects the same Pokémon locked on both teams unless duplicates are allowed', () => {
     const id = catalog.enabled()[0]!.id;
@@ -240,90 +175,38 @@ describe('Locks, bans, reroll, swap', () => {
   });
 });
 
-describe('Data-dependent modes', () => {
-  it('are disabled without competitive data', () => {
+describe('Meta (data-dependent)', () => {
+  it('is disabled without competitive data', () => {
     const { generator } = setup(12, false);
-    for (const id of [
-      'meta',
-      'anti-meta',
-      'tournament-picks',
-      'forgotten-legends',
-      'meta-vs-anti',
-    ] as ModeId[]) {
-      const a = generator.availability(id);
-      expect(a.available).toBe(false);
-      expect(a.reason).toMatch(/missing-(ranked|tournament)-data/);
-      expect(() => generator.generate({ modeId: id, seed: 'x', options: opts() })).toThrow(
-        GenerationError,
-      );
-    }
+    const a = generator.availability('meta');
+    expect(a.available).toBe(false);
+    expect(a.reason).toBe('missing-ranked-data');
+    expect(() => generator.generate({ modeId: 'meta', seed: 'x', options: opts() })).toThrow(
+      GenerationError,
+    );
     expect(generator.availability('balanced').available).toBe(true);
   });
-  it('meta draws from the most present Pokémon; anti-meta from the least', () => {
+  it('draws from the most present Pokémon', () => {
     const { generator, competitive, catalog } = setup(12);
     const ranking = competitive.rankedRanking(catalog.enabled()).map((r) => r.pokemonId);
     const top = new Set(ranking.slice(0, 20));
-    const bottom = new Set(ranking.slice(-20));
     for (let s = 0; s < 20; s++) {
       const m = generator.generate({ modeId: 'meta', seed: `m${s}`, options: opts() });
       for (const id of [...m.purple, ...m.orange]) expect(top.has(id)).toBe(true);
-      const a = generator.generate({ modeId: 'anti-meta', seed: `a${s}`, options: opts() });
-      for (const id of [...a.purple, ...a.orange]) expect(bottom.has(id)).toBe(true);
     }
   });
-  it('forgotten legends excludes Pokémon released after the event (not "zero data")', () => {
-    const raw = makeCatalog(12);
-    const late = raw.pokemon.slice(-12).map((p) => p.id);
-    for (const p of raw.pokemon) if (late.includes(p.id)) p.releaseDate = '2026-10-13';
-    const catalog = new PokemonCatalogService(raw);
-    const { competitive: base } = setup(12);
-    const competitive = new CompetitiveDataService(base.snapshots, '2026-10');
-    const g = new TeamGenerator(catalog, competitive);
+  it('the next favourites step in when the top ones are banned (series exclusions)', () => {
+    const { generator, competitive, catalog } = setup(12);
+    const ranking = competitive.rankedRanking(catalog.enabled()).map((r) => r.pokemonId);
+    const bannedIds = ranking.slice(0, 10);
+    const next = new Set(ranking.slice(10, 30));
     for (let s = 0; s < 20; s++) {
-      const r = g.generate({ modeId: 'forgotten-legends', seed: `f${s}`, options: opts() });
-      for (const id of [...r.purple, ...r.orange]) expect(late).not.toContain(id);
-    }
-  });
-});
-
-describe('Custom mode', () => {
-  const { generator, catalog } = setup(12);
-  it('honours allowed roles, quotas and required Pokémon', () => {
-    const required = catalog
-      .byRole('Speedster')
-      .slice(0, 2)
-      .map((p) => p.id);
-    const custom = {
-      allowedRoles: ['Attacker', 'Defender', 'Speedster'] as const,
-      roleQuotas: { Defender: 2 },
-      requiredIds: required,
-      balanceLevel: 'normal' as const,
-    };
-    for (let s = 0; s < 20; s++) {
-      const r = generator.generate({
-        modeId: 'custom',
-        seed: `c${s}`,
-        options: opts({ custom: { ...custom, allowedRoles: [...custom.allowedRoles] } }),
-      });
-      const all = [...r.purple, ...r.orange];
-      for (const id of required) expect(all).toContain(id);
-      for (const team of [r.purple, r.orange]) {
-        const roles = team.map((id) => catalog.require(id).role);
-        expect(roles.filter((x) => x === 'Defender').length).toBeGreaterThanOrEqual(2);
-        for (const role of roles) expect(['Attacker', 'Defender', 'Speedster']).toContain(role);
+      const m = generator.generate({ modeId: 'meta', seed: `n${s}`, options: opts({ bannedIds }) });
+      for (const id of [...m.purple, ...m.orange]) {
+        expect(bannedIds).not.toContain(id);
+        expect(next.has(id)).toBe(true);
       }
     }
-  });
-  it('rejects invalid configs', () => {
-    const bad = {
-      allowedRoles: ['Attacker' as const],
-      roleQuotas: { Attacker: 6 },
-      requiredIds: [],
-      balanceLevel: 'off' as const,
-    };
-    expect(() =>
-      generator.generate({ modeId: 'custom', seed: 'x', options: opts({ custom: bad }) }),
-    ).toThrow(GenerationError);
   });
 });
 

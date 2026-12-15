@@ -8,7 +8,7 @@ import {
   onArtReady,
 } from '@/features/asset-manager/AssetManager';
 import { hashString } from '@/features/team-generator/SeededRandomGenerator';
-import { catalog } from '@/services/data';
+import { catalog, compositionModel } from '@/services/data';
 import { animationEngine } from '@/services/engines';
 import { onSpinEvent, slotRef, useSpin } from '@/stores/spinStore';
 import { SLOT_COUNT } from '@/types/domain';
@@ -131,6 +131,20 @@ export function startReelRig(machine: HTMLElement): () => void {
       return centres[slot] ?? null;
     },
   };
+  // The lineup a reel shows (same rule as shownUrl): its role in that lineup and its strength.
+  const shownLineup = (slot: number) => {
+    const st = useSpin.getState();
+    return st.revealed[slot] || landed.has(slot) ? (st.pending ?? st.result) : st.result;
+  };
+  cast.role = (slot) => {
+    const ref = slotRef(slot);
+    return shownLineup(slot)?.balance.composition?.[ref.team].assignment[ref.index] ?? null;
+  };
+  cast.power = (slot) => {
+    const ref = slotRef(slot);
+    const id = shownLineup(slot)?.[ref.team][ref.index];
+    return id ? (compositionModel?.profile(id)?.power ?? null) : null;
+  };
   const choreo = new ReelChoreographer(cast);
 
   const reconcile = (only?: number) => {
@@ -162,8 +176,9 @@ export function startReelRig(machine: HTMLElement): () => void {
   });
   for (const s of slots) ro.observe(s.win);
 
-  // The machine comes first: before the first reel stops (characters would appear from then on),
-  // look at the machine's own frame rate in this spin and step aside if it is struggling.
+  // The machine comes first: it measures its own frames every spin (AnimationEngine). The rig reads
+  // them at start-up, before the first reel stops (characters appear from then on) and at the end
+  // of each spin, and steps aside if the machine is struggling.
   let checked = false;
   const checkMachine = () => {
     checked = true;
@@ -203,6 +218,8 @@ export function startReelRig(machine: HTMLElement): () => void {
       moving.clear();
       landed.clear();
       for (const x of slots) x.actor.covered = false;
+      // the whole spin's frames: a slow machine keeps the static artwork from now on
+      if (ev.type === 'spin:complete') checkMachine();
       reconcile();
     }
     choreo.onEvent(ev);
@@ -247,6 +264,9 @@ export function startReelRig(machine: HTMLElement): () => void {
   });
   io.observe(machine);
 
+  // Started after a spin (phones wait for the first lineup): judge that spin's frames first, so a
+  // struggling machine never gets characters at all.
+  checkMachine();
   reconcile();
 
   // Idle warm-up before the first spin (desktop only, like prewarmGpu): run every character once,

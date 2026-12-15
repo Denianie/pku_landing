@@ -24,6 +24,7 @@ import { animationEngine, audioEngine, reelContent } from '@/services/engines';
 import { cancelGpuPrewarm, lowPower, prewarmGpu } from '@/components/roulette/reelEffects';
 import { useSettings } from './settingsStore';
 import { useLibrary } from './libraryStore';
+import { seriesExclusions, useSeries } from './seriesStore';
 import { isReducedMotion } from '@/hooks/useReducedMotion';
 import { nextFrame, withTimeout } from '@/utils/async';
 
@@ -77,12 +78,12 @@ const fill = <T>(v: T) => Array<T>(SLOT_COUNT).fill(v);
 
 export function optionsFromSettings(locks: readonly LockedSlot[]): GenerationOptions {
   const s = useSettings.getState();
+  // An open All-Star series adds every Pokémon already played to the bans (seriesStore).
+  const series = seriesExclusions();
   return {
     allowCrossTeamDuplicates: s.allowCrossTeamDuplicates,
-    bannedIds: s.bannedIds.filter((id) => catalog.has(id)),
+    bannedIds: [...new Set([...s.bannedIds, ...series])].filter((id) => catalog.has(id)),
     locked: locks,
-    custom: s.custom,
-    draftRuleId: s.draftRuleId,
   };
 }
 
@@ -189,6 +190,8 @@ export const useSpin = create<SpinState>()((set, get) => ({
   spin: async () => {
     const state = get();
     if (state.busy || animationEngine.isRunning()) return; // no concurrent spins
+    // a finished series: this spin opens a new one (game 1)
+    useSeries.getState().restartIfOver();
     cancelGpuPrewarm();
     unlockAudio();
     const settings = useSettings.getState();
@@ -198,8 +201,11 @@ export const useSpin = create<SpinState>()((set, get) => ({
 
     // Locks only make sense for the lineup on screen.
     const current = state.result;
+    const used = new Set(seriesExclusions());
     const locks = current
-      ? state.locks.filter((l) => current[l.team][l.index] === l.pokemonId)
+      ? state.locks.filter(
+          (l) => current[l.team][l.index] === l.pokemonId && !used.has(l.pokemonId),
+        )
       : [];
     const options = optionsFromSettings(locks);
     let result: GenerationResult;
@@ -261,8 +267,6 @@ export const useSpin = create<SpinState>()((set, get) => ({
     const t0 = performance.now() + 40;
     if (settings.soundEnabled) audioEngine.scheduleTimeline(timeline, t0);
     analytics.spinStarted({ mode: modeId, speed: settings.speed, locks: locks.length });
-    if (modeId === 'daily')
-      analytics.track('daily_challenge_started', { date: result.context.date ?? null });
 
     const outcome = await animationEngine.start(timeline, t0);
     if (outcome === 'cancelled') {
@@ -336,9 +340,7 @@ export const useSpin = create<SpinState>()((set, get) => ({
     reelContent.targets = idsOf(next);
     reelContent.filler = fillerFor(next.modeId as ModeId, next.context);
     await preload(artPlan(idsOf(next), reelContent.filler), 250);
-    // Mirror mode rerolls the matching slot on the other team too.
-    const mirrored = next.modeId === 'mirror' ? (slot + TEAM_SIZE) % SLOT_COUNT : null;
-    const reels = mirrored === null ? [slot] : [slot, mirrored].sort((a, b) => a - b);
+    const reels = [slot];
     set({
       revealed: Array.from({ length: SLOT_COUNT }, (_, i) => !reels.includes(i)),
       spinning: Array.from({ length: SLOT_COUNT }, (_, i) => reels.includes(i)),

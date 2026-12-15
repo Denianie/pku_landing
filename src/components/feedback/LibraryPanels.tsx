@@ -25,7 +25,7 @@ function LineupRow({
 }) {
   const t = useT();
   const locale = useLocale();
-  const mode = isModeId(entry.modeId) ? t.modes.items[entry.modeId].name : entry.modeId;
+  const mode = isModeId(entry.modeId) ? t.modes.items[entry.modeId].name : t.modes.retired;
   const names = (ids: string[]) => ids.map((id) => catalog.displayName(id, locale)).join(', ');
   const outdated = entry.catalogVersion !== catalog.version;
   return (

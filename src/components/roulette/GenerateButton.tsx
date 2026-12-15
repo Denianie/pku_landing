@@ -5,37 +5,38 @@ import { useSettings } from '@/stores/settingsStore';
 import { useT } from '@/hooks/useT';
 import { generator } from '@/services/data';
 import { optionsFromSettings } from '@/stores/spinStore';
+import { useSeries } from '@/stores/seriesStore';
+import { useCtaLabel } from '@/hooks/useCtaLabel';
 
 export function GenerateButton() {
   const t = useT();
   const busy = useSpin((s) => s.busy);
-  const hasResult = useSpin((s) => !!s.result);
   const spin = useSpin((s) => s.spin);
   const skip = useSpin((s) => s.skip);
   const speed = useSettings((s) => s.speed);
   const modeId = useSettings((s) => s.modeId);
   const bans = useSettings((s) => s.bannedIds);
   const dupes = useSettings((s) => s.allowCrossTeamDuplicates);
-  const custom = useSettings((s) => s.custom);
+  const seriesGames = useSeries((s) => s.games);
+  const seriesActive = useSeries((s) => s.active);
   const [pulse, setPulse] = useState(0);
   const available = useMemo(
     () =>
       generator.availability(modeId, {
         ...optionsFromSettings([]),
-        bannedIds: bans,
         allowCrossTeamDuplicates: dupes,
-        custom,
       }).available,
-    [modeId, bans, dupes, custom],
+    // the options read the bans and the series' used Pokémon from their stores
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [modeId, bans, dupes, seriesGames, seriesActive],
   );
+  const label = useCtaLabel();
 
   useEffect(() => {
     if (!pulse) return;
     const id = window.setTimeout(() => setPulse(0), 450);
     return () => window.clearTimeout(id);
   }, [pulse]);
-
-  const label = busy ? t.cta.generating : hasResult ? t.cta.again : t.cta.generate;
 
   return (
     <div className="flex w-full flex-col items-center gap-3" id="cta-anchor">

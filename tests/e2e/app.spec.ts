@@ -77,11 +77,18 @@ test.describe('Core flow', () => {
   test('mode change, lock, reroll and swap', async ({ page }) => {
     await setSettings(page, { speed: 'instant' });
     await page.goto('/');
-    await page.getByRole('button', { name: 'Caos total' }).click();
-    await expect(page.getByRole('button', { name: 'Caos total' })).toHaveAttribute(
+    // the stage tabs (the mode bar above the machine has the same three modes)
+    const tabs = page.getByRole('group', { name: 'Modalidad', exact: true });
+    await tabs.getByRole('button', { name: 'Caos total' }).click();
+    await expect(tabs.getByRole('button', { name: 'Caos total' })).toHaveAttribute(
       'aria-pressed',
       'true',
     );
+    await expect(
+      page
+        .getByRole('group', { name: 'Cambiar modalidad' })
+        .getByRole('button', { name: 'Caos total' }),
+    ).toHaveAttribute('aria-pressed', 'true');
     await spinAndWait(page);
     const first = await page.locator('#machine .reel-name').first().textContent();
     // Lock purple slot 1 through the card action sheet.

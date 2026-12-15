@@ -43,13 +43,16 @@ Actualizado: 14 dic 2026.
 - [ ] Al publicar con dominio (`SITE_URL`): comprobar el sitemap con las tres páginas.
 - [ ] `npm run check:clips` desde esta máquina: desde el 11 dic 2026 YouTube no arranca ningún video en el
       Chrome automático (también en localhost); en un navegador normal la página publicada los reproduce.
-      Repetir más adelante o desde otra red.
+      Repetido el 15 dic 2026: sigue en 0/20 en el automático, y la jugada de Buzzwole arranca en el
+      navegador integrado. Repetir desde otra red u otro equipo.
 - [x] **Meta equilibrado por rol** (10 dic 2026): los 4 más jugados en clasificatoria de cada rol y un
       Pokémon por rol. Antes el 47 % de los equipos tenía tres del mismo rol (sobre todo tiradores).
 - [x] **Animaciones de ruleta de vasos** (10 dic 2026): vasos con «?» que tapan cada carta, cartel de
       regla por modo, marcador de fuerza por equipo y brillo para el más fuerte. Publicado el 11 dic 2026 (versión `20261211-152054`).
-- [ ] Ruleta: que el propietario la vea con movimiento completo y sonido (la máquina de desarrollo tiene
-      el movimiento reducido del sistema); bajar el coste del primer giro (133 ms frente a 83 ms).
+- [ ] Ruleta: bajar el coste del primer giro (133 ms frente a 83 ms el 10 dic). Probado el 15 dic: se
+      amplió el precalentamiento de GPU a la capa de vasos (vasos, cartel de regla, aro y brillo). En 12
+      rondas A/B no mejoró (mixto la primera tanda, peor la segunda) y se revirtió. Falta una traza de
+      rendimiento del primer revelado para encontrar la causa real.
 - [x] **Personajes con vida propia** (14 dic 2026, referencia _Drunken Goddess Reflux_): rig de malla
       deformable sobre el arte de cada Pokémon (respiración, deriva de postura, mirada que sigue al
       puntero y a la máquina, pestañeo sustituto, inercia), sincronizado con los eventos reales de la
@@ -57,12 +60,35 @@ Actualizado: 14 dic 2026.
       equipo) y en el Pokémon del escenario. Laboratorio en `/laboratorio/`. A/B en
       `docs/reports/character-rig-report.md`. Publicado el 14 dic 2026 (versión `20261214-224329`):
       en vivo, 10 personajes tras un giro en escritorio y en móvil, sin errores de consola.
-- [ ] Rig: probarlo en un móvil real y que el propietario lo vea con movimiento completo y sonido
-      (la máquina de desarrollo tiene el movimiento reducido del sistema).
+- [x] **Rig en móvil emulado** (15 dic 2026: Pixel 7, toques, CPU frenada 4×): a la par con y sin rig
+      tras diferir su arranque a después del primer giro y juzgar los cuadros de la máquina.
+- [ ] Rig: probarlo en un móvil real.
+- [ ] e2e intermitente «history and favorites persist across reloads»: 1 fallo en la batería y 1 de 4
+      repeticiones; 0 de 12 al repetirlo con y sin rig. El Escape no cerró el diálogo del historial (¿llega
+      antes de que el diálogo termine de abrirse?). Investigar.
+- [ ] e2e intermitente «opens the player again when YouTube gets stuck» (clips): 2 fallos en 4
+      ejecuciones el 15 dic 2026 (espera «otra vez» 9 s). Ningún archivo de clips cambió salvo los datos
+      de la actualización diaria; parece de tiempos bajo carga. Investigar.
 - [ ] Rig: caras (párpados, bocas) requerirían capas por Pokémon a partir del arte oficial: decisión del
       propietario.
-- [ ] Meta vs Anti-Meta y Tournament Picks: plantilla por rol (aún 30 % y 13 % de equipos con tres del
-      mismo rol).
+- [x] **Solo tres modalidades** (15 dic 2026, decisión del propietario): Equilibrado, Caos total y Meta.
+      Se retiraron las otras 17 (y el panel «Más modos», el modo Personalizado y el Desafío diario). El
+      historial y los enlaces antiguos se abren como Equilibrado; los ajustes guardados se conservan.
+      (Antes, ese mismo día, se había corregido el reparto por rol de cuatro de ellas.)
+- [x] **El Pokémon del modo pone en marcha la máquina** (15 dic 2026): aparece en el hueco del
+      «VS», golpea la fila morada y después la naranja (cada golpe arranca su fila) y actúa con emojis
+      (👊 💥 🤔 🖐️ 👉 ✨); sonidos originales de golpe, vidrio, latido y destello. Misma duración.
+      Corregido el mismo día: solo salía en el primer giro (el separador «VS» entero se recreaba en
+      cada resultado; ahora solo se recrea la insignia) y cada fila tiene su propio 👊/💥 para que a
+      velocidad rápida no se pisen. La prueba e2e exige dos giros seguidos. **Sin publicar.**
+- [x] **Serie al mejor de 3 con la regla All-Star Draft** (15 dic 2026): los 10 Pokémon de cada partida
+      quedan vetados para ambos equipos el resto de la serie; marcador, «¿Quién ganó?», cartel de regla
+      y lista de vetados; persiste al recargar. **Sin publicar.**
+- [x] **Rig: celebración por rol y duelo de miradas** (15 dic 2026): al completar el equipo, cada
+      Pokémon celebra según el rol que juega en su alineación; al terminar, el más fuerte y el más
+      fuerte del rival se sostienen la mirada.
+- [x] **Propuesta de mecánicas** a partir de partidas de _Drunken Goddess Reflux_:
+      `docs/research/drunken-goddess-mechanics.md`. Sin implementar: la elección es del propietario.
 - [x] **Clips que no se abrían** (30 nov 2026): 43 de 119 daban error 150 porque la página se abría por
       IP. Redirección al nombre del servidor en nginx, reintento automático de los arranques atascados,
       mensajes según la causa y `npm run check:clips`. Publicado el 30 nov 2026

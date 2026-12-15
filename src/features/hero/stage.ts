@@ -21,16 +21,10 @@ const MODE_COLOR: Partial<Record<ModeId, StageColor>> = {
   balanced: 'lilac',
   chaos: 'pink',
   meta: 'butter',
-  mirror: 'sky',
-  daily: 'mint',
 };
 const CATEGORY_COLOR: Record<ModeCategory, StageColor> = {
   core: 'lilac',
-  roles: 'mint',
   competitive: 'butter',
-  themed: 'peach',
-  challenge: 'sky',
-  custom: 'mint',
 };
 
 export function stageColor(modeId: ModeId): string {

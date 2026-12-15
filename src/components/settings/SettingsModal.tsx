@@ -6,14 +6,10 @@ import { useSettings } from '@/stores/settingsStore';
 import { useLibrary } from '@/stores/libraryStore';
 import { useT } from '@/hooks/useT';
 import { format } from '@/i18n';
-import { POKEMON_ROLES, TEAM_SIZE, type PokemonRole } from '@/types/domain';
 import { audioEngine } from '@/services/engines';
 import { analytics } from '@/features/analytics/AnalyticsService';
 import { sanitizeTeamName } from '@/features/sharing/ShareService';
 import type { SpinSpeed } from '@/features/animation-engine/timeline';
-import type { BalanceLevel } from '@/features/team-generator/modes';
-import { RoleIcon } from '@/components/ui/RoleSprite';
-import { PokemonPicker } from './PokemonPicker';
 
 function Row({
   label,
@@ -114,22 +110,6 @@ export function SettingsModal() {
     s.set('speed', v);
     analytics.track('animation_speed_changed', { speed: v });
   };
-  const toggleRole = (r: PokemonRole) => {
-    const roles = s.custom.allowedRoles.includes(r)
-      ? s.custom.allowedRoles.filter((x) => x !== r)
-      : [...s.custom.allowedRoles, r];
-    if (!roles.length) return;
-    const quotas = { ...s.custom.roleQuotas };
-    if (!roles.includes(r)) delete quotas[r];
-    s.set('custom', { ...s.custom, allowedRoles: roles, roleQuotas: quotas });
-  };
-  const quotaTotal = Object.values(s.custom.roleQuotas).reduce((a, b) => a + (b ?? 0), 0);
-  const setQuota = (r: PokemonRole, n: number) => {
-    const current = s.custom.roleQuotas[r] ?? 0;
-    if (n < 0 || n > TEAM_SIZE || quotaTotal - current + n > TEAM_SIZE) return;
-    s.set('custom', { ...s.custom, roleQuotas: { ...s.custom.roleQuotas, [r]: n } });
-  };
-
   const fullscreen = () => {
     const el = document.getElementById('machine');
     close();
@@ -272,99 +252,6 @@ export function SettingsModal() {
         </div>
 
         <div className="space-y-6">
-          <Section title={t.settings.custom}>
-            <p className="text-[14px] font-medium text-ink">{t.settings.allowedRoles}</p>
-            <div className="flex flex-wrap gap-1.5 py-1.5">
-              {POKEMON_ROLES.map((r) => (
-                <button
-                  key={r}
-                  type="button"
-                  className="chip !min-h-[36px] !px-3 !text-[12px]"
-                  aria-pressed={s.custom.allowedRoles.includes(r)}
-                  onClick={() => toggleRole(r)}
-                >
-                  <RoleIcon role={r} className="h-3.5 w-3.5" />
-                  {t.roles[r].label}
-                </button>
-              ))}
-            </div>
-            <p className="pt-2 text-[14px] font-medium text-ink">{t.settings.quotas}</p>
-            <ul className="grid gap-1 py-1">
-              {POKEMON_ROLES.filter((r) => s.custom.allowedRoles.includes(r)).map((r) => {
-                const n = s.custom.roleQuotas[r] ?? 0;
-                return (
-                  <li
-                    key={r}
-                    className="flex items-center justify-between gap-2 text-[13px] text-ink-2"
-                  >
-                    <span className="inline-flex items-center gap-1.5">
-                      <RoleIcon role={r} className="h-3.5 w-3.5" />
-                      {t.roles[r].label}
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <button
-                        type="button"
-                        className="icon-btn h-9 w-9"
-                        onClick={() => setQuota(r, n - 1)}
-                        aria-label={`− ${t.roles[r].label}`}
-                        disabled={n === 0}
-                      >
-                        −
-                      </button>
-                      <span
-                        className="w-5 text-center font-semibold tabular-nums text-ink"
-                        aria-live="polite"
-                      >
-                        {n}
-                      </span>
-                      <button
-                        type="button"
-                        className="icon-btn h-9 w-9"
-                        onClick={() => setQuota(r, n + 1)}
-                        aria-label={`+ ${t.roles[r].label}`}
-                        disabled={quotaTotal >= TEAM_SIZE}
-                      >
-                        +
-                      </button>
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-            <div className="space-y-2 py-1">
-              <p className="text-[14px] font-medium text-ink">{t.settings.balanceLevel}</p>
-              <Seg
-                label={t.settings.balanceLevel}
-                value={s.custom.balanceLevel}
-                onChange={(v: BalanceLevel) => s.set('custom', { ...s.custom, balanceLevel: v })}
-                options={(['off', 'normal', 'strict'] as const).map((v) => ({
-                  value: v,
-                  label: t.settings.balanceLevels[v],
-                }))}
-              />
-            </div>
-            <details className="group rounded-[12px] border border-line px-3 py-2">
-              <summary className="flex min-h-[40px] cursor-pointer list-none items-center justify-between text-[14px] font-medium text-ink">
-                {t.settings.required}
-                <span className="text-[12px] text-ink-3">{s.custom.requiredIds.length}/10</span>
-              </summary>
-              <div className="pb-2 pt-2">
-                <PokemonPicker
-                  selected={s.custom.requiredIds}
-                  max={10}
-                  allowBulk={false}
-                  selectedLabel={`${s.custom.requiredIds.length}/10`}
-                  onChange={(ids) =>
-                    s.set('custom', {
-                      ...s.custom,
-                      requiredIds: ids.filter((id) => !s.bannedIds.includes(id)),
-                    })
-                  }
-                />
-              </div>
-            </details>
-          </Section>
-
           <Section title={t.settings.display}>
             <Row label={t.settings.streamer} hint={t.settings.streamerHint} htmlFor="set-streamer">
               <Toggle

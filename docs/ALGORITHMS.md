@@ -10,42 +10,34 @@ bias); Fisher–Yates shuffle; weighted sampling without replacement by Efraimid
 
 ## 2. Mode strategies (`team-generator/modes.ts`)
 
-Each mode returns a **plan**: per-team pool, 5 slot specs (official `roles`, a `functional` role,
-or wildcard), optional weight function, objective (`balance` | `random`), candidate count / top-K,
-a composition rule (`enforce` | `prefer` | none, see §4), flags (mirror, force duplicates, ignore
-user filters) and context (e.g. drawn Draft rule, carry slot).
+Three modes since 2026-12-15 (owner's decision: the other 17 — Anti-Meta, Tournament Picks,
+Forgotten Legends, Meta vs Anti-Meta, Solo <rol> ×5, Fuerza ofensiva, Fortaleza, Velocidad extrema,
+Mirror, Protege al Carry, Desafío diario, Draft Challenge, Personalizado — were not used and were
+removed; history entries and share links of those modes still open, as Equilibrado). Each mode
+returns a **plan**: per-team pool, 5 slot specs (official `roles`, a `functional` role, or
+wildcard), optional weight function, objective (`balance` | `random`), candidate count / top-K, a
+composition rule (`enforce` | `prefer` | none, see §4) and context.
 
-| Mode                          | Pool                                                                                                                               | Slots                                                      | Objective                      |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------ |
-| Equilibrado                   | all                                                                                                                                | **functional**: jungle, tank, support, carry/mage, bruiser | balance 32 / top 4 · enforce   |
-| Caos total                    | all                                                                                                                                | any                                                        | random                         |
-| Solo <rol>                    | that role                                                                                                                          | any                                                        | random                         |
-| Fuerza ofensiva / Fortaleza   | 2 roles                                                                                                                            | alternating pairs + flex                                   | balance                        |
-| Velocidad extrema             | official Mobility ≥ 70th percentile                                                                                                | any                                                        | balance                        |
-| Meta                          | top 4 ranked presence of each functional role (20; top-20 overall without the model)                                               | **functional**, weight √presence + 0.5                     | balance · enforce              |
-| Tournament Picks              | top-20 presence                                                                                                                    | any, weight √presence + 0.5                                | balance                        |
-| Anti-Meta / Forgotten Legends | bottom-20 presence (eligible only)                                                                                                 | any                                                        | balance                        |
-| Meta vs Anti-Meta             | purple = meta pool, orange = anti pool                                                                                             | any                                                        | balance (asymmetric by design) |
-| Mirror                        | all                                                                                                                                | functional template; orange = purple                       | random · enforce               |
-| Protege al Carry              | non-Speedster                                                                                                                      | Attacker (carry), Supporter, Defender, Sup/Def, AR/Def/Sup | balance                        |
-| Desafío diario                | all (ignores bans/locks)                                                                                                           | balanced or a Draft rule drawn from the date               | balance                        |
-| Draft Challenge               | per rule (Melee vs Ranged, Physical vs Special, no Supporters, 2 Speedsters, 3 Attackers, Experts, Novices, all Ranged, forgotten) | per rule                                                   | balance                        |
-| Personalizado                 | allowed roles                                                                                                                      | quotas + wildcards; required picks placed alternately      | off / 32·top4 / 64·top2        |
+| Mode        | Pool                                                                                 | Slots                                                      | Objective                    |
+| ----------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------- | ---------------------------- |
+| Equilibrado | all                                                                                  | **functional**: jungle, tank, support, carry/mage, bruiser | balance 32 / top 4 · enforce |
+| Caos total  | all                                                                                  | any                                                        | random                       |
+| Meta        | top 4 ranked presence of each functional role (20; top-20 overall without the model) | **functional**, weight √presence + 0.5                     | balance 32 / top 4 · enforce |
 
-Availability: data requirements (≥ 30 ranked rows, ≥ 40 tournament games, ≥ 90 % coverage of
-stats/attributes/release dates) and pool feasibility (≥ 10 distinct, or ≥ 5 per team with
-cross-team duplicates).
+The pool is always what is left after the user's bans **and**, during an All-Star series, every
+Pokémon of the games already played (§ 10): Meta's ranking is computed on that remaining pool, so
+the next favourites of each role step in.
 
-Composition rule per mode: **enforce** — Equilibrado, Meta, Mirror, the daily challenge's balanced
-rule, Custom «estricto»; **prefer** — Anti-Meta, Tournament Picks, Forgotten Legends, Meta vs
-Anti-Meta, Custom «normal»; **none** (themed on purpose) — Caos, Solo <rol>, Fuerza ofensiva,
-Fortaleza, Velocidad extrema (its pool is mostly junglers), Protege al Carry, Draft Challenge rules.
-Without the competitive model (unit-test fixtures) Equilibrado falls back to the official
-one-of-each-role template.
+Availability: Meta needs ranked data (≥ 30 rows); every mode needs a feasible pool (≥ 10 distinct,
+or ≥ 5 per team with cross-team duplicates).
+
+Composition rule: **enforce** — Equilibrado and Meta; **none** (on purpose) — Caos total. Without
+the competitive model (unit-test fixtures) Equilibrado falls back to the official
+one-of-each-role template and Meta to `prefer`.
 
 ## 3. Candidate construction (`TeamGenerator.buildCandidate`)
 
-1. Place locks (and Custom's required picks) at their slots; assign each locked member the most
+1. Place locks at their slots; assign each locked member the most
    specific matching slot spec.
 2. Repeatedly fill the open slot with the **fewest legal options** (minimum-remaining-values),
    ties by slot order — scarce roles are never starved by earlier picks.
@@ -285,3 +277,19 @@ nothing is downloaded or re-hosted.
   six stalls studied, the first new player started five and the second the other one.
 - **Refusals**: the error says what happened: the page's address is numeric (YouTube refuses many
   broadcasts there, error 150), the broadcast cannot be embedded, or the video is gone.
+
+## 10. Best-of-3 series with the All-Star Draft rule (`features/series`, 2026-12-15)
+
+Rule of the Aeos Crown 2027 LATAM South qualifiers (Dec 12–13, 2026): every game's 10 Pokémon
+become unavailable to **both** teams for the rest of the series. The site cannot know who won a
+custom match, so the players report it (`¿Quién ganó la partida N?`); the lineup on screen at that
+moment is recorded. The next game's generation adds every recorded Pokémon to the bans
+(`seriesExclusions` → `optionsFromSettings`), so the result is still computed before the
+animation and the machine only reveals it. The series ends at 2 wins or after 3 games; a new spin
+after that opens a new series. Locks are cleared when a game is recorded. State is persisted
+(`unitespin:v1:series`) and hydrated in an effect. Inspired by the rules that change during a
+match in _Drunken Goddess Reflux_ (docs/research/drunken-goddess-mechanics.md, proposal 1).
+
+Tested (tests/unit/series.test.ts): 25 three-game series per mode on the real catalog — no
+Pokémon repeated anywhere in a series, and Equilibrado / Meta still field one jungler, tank,
+support, carry and bruiser per team in game 3 (30 of 102 Pokémon used by then).

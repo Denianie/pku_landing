@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { useSettings } from '@/stores/settingsStore';
 import { optionsFromSettings } from '@/stores/spinStore';
+import { useSeries } from '@/stores/seriesStore';
 import type { ModeId } from '@/features/team-generator/modes';
 import { generator } from '@/services/data';
 import { audioEngine } from '@/services/engines';
@@ -10,18 +11,14 @@ import type { UiSound } from '@/features/audio-engine/voices';
 export function useModeAvailability() {
   const bans = useSettings((s) => s.bannedIds);
   const dupes = useSettings((s) => s.allowCrossTeamDuplicates);
-  const custom = useSettings((s) => s.custom);
-  const draftRuleId = useSettings((s) => s.draftRuleId);
+  const seriesGames = useSeries((s) => s.games);
+  const seriesActive = useSeries((s) => s.active);
   return useMemo(() => {
-    const opts = {
-      ...optionsFromSettings([]),
-      bannedIds: bans,
-      allowCrossTeamDuplicates: dupes,
-      custom,
-      draftRuleId,
-    };
+    // bans + the open series' used Pokémon come from their stores
+    const opts = { ...optionsFromSettings([]), allowCrossTeamDuplicates: dupes };
     return (id: ModeId) => generator.availability(id, opts);
-  }, [bans, dupes, custom, draftRuleId]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bans, dupes, seriesGames, seriesActive]);
 }
 
 export function selectMode(id: ModeId, sound: UiSound = 'select') {

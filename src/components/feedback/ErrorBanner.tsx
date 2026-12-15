@@ -4,6 +4,7 @@ import { useSettings } from '@/stores/settingsStore';
 import { useUi } from '@/stores/uiStore';
 import { useT } from '@/hooks/useT';
 import type { GenerationSuggestion } from '@/features/team-generator/errors';
+import { selectMode } from '@/hooks/useModeAvailability';
 
 export function ErrorBanner() {
   const t = useT();
@@ -17,7 +18,9 @@ export function ErrorBanner() {
     clear();
     if (s === 'enable-cross-team-duplicates') set('allowCrossTeamDuplicates', true);
     else if (s === 'reduce-bans') open('bans');
-    else if (s === 'choose-other-mode') open('modes');
+    // three modes left (2026-12-15): Caos total draws from the whole pool, the least demanding
+    else if (s === 'choose-other-mode')
+      selectMode(useSettings.getState().modeId === 'chaos' ? 'balanced' : 'chaos');
     else if (s === 'relax-quotas') open('settings');
     else if (s === 'reduce-locks') useSpin.setState({ locks: [] });
   };

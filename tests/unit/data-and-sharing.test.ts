@@ -53,29 +53,8 @@ describe('Bundled catalog (real data)', () => {
     const g = new TeamGenerator(c, new CompetitiveDataService(snapshots, '2026-10'));
     for (const id of MODE_IDS) {
       expect(g.availability(id).available, id).toBe(true);
-      const r = g.generate({
-        modeId: id,
-        seed: 'real',
-        options: { ...DEFAULT_OPTIONS, date: '2026-11-26' },
-      });
-      expect(new Set([...r.purple, ...r.orange]).size).toBe(id === 'mirror' ? 5 : 10);
-    }
-  });
-  it('forgotten legends never draws Pokémon released after Worlds 2026', () => {
-    const c = new PokemonCatalogService(rawCatalog as PokemonCatalog);
-    const g = new TeamGenerator(c, new CompetitiveDataService(snapshots, '2026-10'));
-    const late = c
-      .enabled()
-      .filter((p) => (p.releaseDate ?? '') > '2026-08-28')
-      .map((p) => p.id);
-    expect(late).toEqual(expect.arrayContaining(['jolteon', 'flareon', 'toxtricity', 'morpeko']));
-    for (let s = 0; s < 50; s++) {
-      const r = g.generate({
-        modeId: 'forgotten-legends',
-        seed: `f${s}`,
-        options: DEFAULT_OPTIONS,
-      });
-      for (const id of [...r.purple, ...r.orange]) expect(late).not.toContain(id);
+      const r = g.generate({ modeId: id, seed: 'real', options: DEFAULT_OPTIONS });
+      expect(new Set([...r.purple, ...r.orange]).size).toBe(10);
     }
   });
 });
@@ -90,6 +69,14 @@ describe('Share links', () => {
     teamNames: { purple: 'Los Ronchos', orange: '<b>Naranja</b>' },
     context: { rule: 'triple-attacker' },
   };
+  it('links of a removed mode still open, as Equilibrado (2026-12-15)', () => {
+    const old = encodeShare(payload).replace('m=balanced', 'm=mirror');
+    const decoded = decodeShare(`?${old}`);
+    expect(decoded.ok).toBe(true);
+    if (!decoded.ok) return;
+    expect(decoded.payload.modeId).toBe('balanced');
+    expect(decoded.payload.purple).toEqual(payload.purple);
+  });
   it('round-trips explicit Pokémon ids', () => {
     const decoded = decodeShare(`?${encodeShare(payload)}`);
     expect(decoded.ok).toBe(true);

@@ -1,5 +1,10 @@
 import { memo, useEffect, useLayoutEffect, useRef } from 'react';
-import { reelPosition, type ReelPlan, type Timeline } from '@/features/animation-engine/timeline';
+import {
+  coverTime,
+  reelPosition,
+  type ReelPlan,
+  type Timeline,
+} from '@/features/animation-engine/timeline';
 import type { ReelView } from '@/features/animation-engine/AnimationEngine';
 import {
   createCell,
@@ -15,13 +20,8 @@ import { BLUR_LEVELS, lowPower } from './reelEffects';
 import type { TeamId } from '@/types/domain';
 
 const CELLS = 3;
-/**
- * The glass comes down over the reel shortly before it lands (at most 0.32 s, or 40 % of the
- * slow-down), so the slow-down stays visible and the landing itself stays hidden.
- */
-const CAP_LEAD = 0.32;
-const capDropAt = (p: ReelPlan) =>
-  reelPosition(p, p.stopAt - Math.min(CAP_LEAD, 0.4 * (p.stopAt - p.decelStart)));
+/** Same moment as the timeline's 'reel:cover' event (glass clink): coverTime(). */
+const capDropAt = (p: ReelPlan) => reelPosition(p, coverTime(p));
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 interface Props {

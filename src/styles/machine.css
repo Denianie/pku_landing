@@ -933,7 +933,8 @@
 .rule-banner {
   position: absolute;
   left: 50%;
-  top: 50%;
+  /* over the purple row: the VS spot in the middle belongs to the host Pokémon's strikes */
+  top: 27%;
   z-index: 4;
   display: grid;
   justify-items: center;
@@ -1129,5 +1130,450 @@
 @media (hover: hover) and (pointer: fine) {
   .reel[data-interactive='true']:hover .rig-art {
     scale: 1.04;
+  }
+}
+
+/* ───────── Host Pokémon on top of the machine (2026-12-15, MachineHost.tsx + hostRig.ts) ─────────
+   Stands on the machine's top edge during full spins; its strikes start each team's reels. Hidden
+   at rest (no layer, no raster). transform/opacity only. */
+.machine-host {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 5;
+  width: clamp(60px, 7vw, 84px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -50%) scale(0.5);
+  transform-origin: 50% 70%;
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 380ms cubic-bezier(0.34, 1.5, 0.64, 1),
+    visibility 0s linear 380ms;
+}
+.machine-host[data-show] {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
+  transition:
+    opacity 140ms var(--ease-out),
+    transform 380ms cubic-bezier(0.34, 1.5, 0.64, 1);
+}
+.versus {
+  position: relative;
+}
+.vs-badge {
+  transition: opacity 160ms var(--ease-out);
+}
+.versus:has(.machine-host[data-show]) .vs-badge {
+  opacity: 0;
+}
+.machine-host-bob {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.machine-host-bob > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  filter: drop-shadow(0 6px 6px rgb(0 0 0 / 0.35));
+}
+.machine-host[data-rig] .machine-host-bob > img {
+  visibility: hidden;
+}
+.machine-host:not([data-rig]) .rig-host {
+  display: none;
+}
+.rig-art.rig-host {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+.rig-host .rig-tile img {
+  object-position: 50% 100%;
+}
+/* Without the rig (phones, governor): the strike and the cheer as plain keyframes. */
+.machine-host:not([data-rig])[data-strike='purple'] .machine-host-bob {
+  animation: hostStrikeUp 420ms cubic-bezier(0.3, 0.7, 0.4, 1) both;
+}
+.machine-host:not([data-rig])[data-strike='orange'] .machine-host-bob {
+  animation: hostStrike 420ms cubic-bezier(0.3, 0.7, 0.4, 1) both;
+}
+.machine-host:not([data-rig])[data-strike='cheer'] .machine-host-bob {
+  animation: hostCheer 560ms cubic-bezier(0.3, 0.7, 0.4, 1) both;
+}
+.machine-host-bob {
+  transform-origin: 50% 100%;
+}
+@keyframes hostStrike {
+  0% {
+    transform: none;
+  }
+  25% {
+    transform: scale(1.08, 0.86);
+  }
+  32% {
+    transform: translateY(-8%) scale(0.92, 1.1);
+  }
+  40% {
+    transform: scale(1.18, 0.78);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes hostStrikeUp {
+  0% {
+    transform: none;
+  }
+  25% {
+    transform: scale(1.1, 0.84);
+  }
+  32% {
+    transform: translateY(-22%) scale(0.86, 1.2);
+  }
+  60% {
+    transform: translateY(-4%) scale(1.04, 0.97);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes hostCheer {
+  0% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(-14%) scale(0.94, 1.08);
+  }
+  55% {
+    transform: scale(1.1, 0.9);
+  }
+  100% {
+    transform: none;
+  }
+}
+/* A team's panel jolts when the strike lands (its reels start on the same frame). */
+.team-panel[data-launch] {
+  animation: teamLaunch 420ms var(--ease-out);
+}
+.team-panel[data-launch]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    70% 90% at 50% 0%,
+    color-mix(in srgb, var(--team) 38%, transparent),
+    transparent 70%
+  );
+  animation: teamFlash 420ms var(--ease-out) both;
+}
+@keyframes teamLaunch {
+  0% {
+    transform: translateY(5px);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes teamFlash {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+[data-motion='reduce'] .machine-host {
+  display: none;
+}
+
+/* ───────── Host emoji props (2026-12-15, MachineHost PROPS + hostRig prop()) ─────────
+   System emoji acting with the Pokémon (the artwork has no animations of its own): 👊 punches
+   towards the row it starts, 💥 where it lands (one of each per row, so the two strikes never cut
+   each other short: 0.12 s apart at fast speed, or dispatched together after a first-spin hitch), 🤔 in the tension, 🖐️🖐️ for the strongest pick,
+   👉/👈 pointing at it, ✨. Hidden until played; transform/opacity keyframes only. */
+.host-prop {
+  position: absolute;
+  z-index: 1;
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  font-size: clamp(20px, 2.6vw, 32px);
+  line-height: 1;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+}
+.host-prop:not([data-go]) {
+  visibility: hidden;
+}
+.host-prop[data-prop^='fist'] {
+  right: -18%;
+  top: 38%;
+}
+.host-prop[data-prop='fist-up'][data-go] {
+  animation: propFistUp 480ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+.host-prop[data-prop='fist-down'][data-go] {
+  animation: propFistDown 480ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+@keyframes propFistUp {
+  0% {
+    opacity: 0;
+    transform: translate(10%, 30%) scale(0.6);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(15%, 45%) scale(0.85) rotate(12deg);
+  }
+  28% {
+    opacity: 1;
+    transform: translate(-60%, -170%) scale(1.45) rotate(-18deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translate(-60%, -160%) scale(1.3) rotate(-14deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-60%, -190%) scale(1.2) rotate(-14deg);
+  }
+}
+@keyframes propFistDown {
+  0% {
+    opacity: 0;
+    transform: translate(10%, -20%) scale(0.6);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(15%, -40%) scale(0.85) rotate(-10deg);
+  }
+  28% {
+    opacity: 1;
+    transform: translate(-60%, 170%) scale(1.45) rotate(160deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translate(-60%, 160%) scale(1.3) rotate(165deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-60%, 190%) scale(1.2) rotate(165deg);
+  }
+}
+.host-prop[data-prop^='burst'] {
+  left: 50%;
+  top: 50%;
+  margin: -0.5em 0 0 -0.5em;
+}
+.host-prop[data-prop='burst-up'][data-go] {
+  animation: propBurstUp 460ms ease-out both;
+}
+.host-prop[data-prop='burst-down'][data-go] {
+  animation: propBurstDown 460ms ease-out both;
+}
+@keyframes propBurstUp {
+  0% {
+    opacity: 1;
+    transform: translateY(-160%) scale(0.3);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-170%) scale(1.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-180%) scale(1.9);
+  }
+}
+@keyframes propBurstDown {
+  0% {
+    opacity: 1;
+    transform: translateY(160%) scale(0.3);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(170%) scale(1.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(180%) scale(1.9);
+  }
+}
+.host-prop[data-prop='think'] {
+  left: -34%;
+  top: -12%;
+}
+.host-prop[data-prop='think'][data-go] {
+  animation: propThink 1200ms ease-in-out both;
+}
+@keyframes propThink {
+  0% {
+    opacity: 0;
+    transform: translateY(20%) scale(0.5);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-10%) scale(1) rotate(-6deg);
+  }
+  85% {
+    opacity: 1;
+    transform: translateY(-4%) scale(1) rotate(4deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20%) scale(0.8);
+  }
+}
+.host-prop[data-prop='hand-l'] {
+  left: -46%;
+  top: 22%;
+}
+.host-prop[data-prop='hand-r'] {
+  right: -46%;
+  top: 22%;
+}
+.host-prop[data-prop='hand-l'][data-go] {
+  animation: propHandL 900ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+.host-prop[data-prop='hand-r'][data-go] {
+  animation: propHandR 900ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+@keyframes propHandL {
+  0% {
+    opacity: 0;
+    transform: translateX(40%) scale(0.4) rotate(-30deg);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.15) rotate(-12deg);
+  }
+  45% {
+    transform: scale(1.05) rotate(-22deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.1) rotate(-10deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.9) rotate(-16deg);
+  }
+}
+@keyframes propHandR {
+  0% {
+    opacity: 0;
+    transform: translateX(-40%) scale(-0.4, 0.4) rotate(30deg);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(-1.15, 1.15) rotate(12deg);
+  }
+  45% {
+    transform: scale(-1.05, 1.05) rotate(22deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(-1.1, 1.1) rotate(10deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(-0.9, 0.9) rotate(16deg);
+  }
+}
+.host-prop[data-prop='point'] {
+  top: 34%;
+}
+.host-prop[data-prop='point'][data-go='right'] {
+  right: -50%;
+  animation: propPointRight 1300ms ease-out both;
+}
+.host-prop[data-prop='point'][data-go='left'] {
+  left: -50%;
+  animation: propPointLeft 1300ms ease-out both;
+}
+@keyframes propPointRight {
+  0% {
+    opacity: 0;
+    transform: translateX(-40%) scale(0.5);
+  }
+  15% {
+    opacity: 1;
+    transform: translateX(0) scale(1.1);
+  }
+  28% {
+    transform: translateX(-12%) scale(1);
+  }
+  40% {
+    transform: translateX(8%) scale(1.1);
+  }
+  85% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(10%) scale(0.9);
+  }
+}
+@keyframes propPointLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(40%) scale(-0.5, 0.5);
+  }
+  15% {
+    opacity: 1;
+    transform: translateX(0) scale(-1.1, 1.1);
+  }
+  28% {
+    transform: translateX(12%) scale(-1, 1);
+  }
+  40% {
+    transform: translateX(-8%) scale(-1.1, 1.1);
+  }
+  85% {
+    opacity: 1;
+    transform: translateX(0) scale(-1, 1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-10%) scale(-0.9, 0.9);
+  }
+}
+.host-prop[data-prop='sparkle'] {
+  left: 50%;
+  top: -28%;
+  margin-left: -0.5em;
+}
+.host-prop[data-prop='sparkle'][data-go] {
+  animation: propSparkle 900ms ease-out both;
+}
+@keyframes propSparkle {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) rotate(-30deg);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.2) rotate(10deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.95) rotate(-5deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.3) rotate(15deg);
   }
 }

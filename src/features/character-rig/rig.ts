@@ -142,6 +142,9 @@ export class CharacterRig {
   private gazeX = 0;
   private gazeY = 0;
   private gazeWeight = 0;
+  private stareX = 0;
+  private stareY = 0;
+  private stareUntil = 0;
   private glanceX = 0;
   private glanceY = 0;
   private glanceUntil = 0;
@@ -236,6 +239,17 @@ export class CharacterRig {
 
   lookAway(): void {
     this.gazeWeight = 0;
+    this.stareUntil = 0;
+  }
+
+  /**
+   * Holds the gaze on a target for `seconds`, whatever else asks for the eyes meanwhile (the
+   * pointer, glances), then lets go.
+   */
+  stare(x: number, y: number, seconds: number): void {
+    this.stareX = Math.max(-1, Math.min(1, x));
+    this.stareY = Math.max(-1, Math.min(1, y));
+    this.stareUntil = this.time + seconds;
   }
 
   /** Back to the rest pose instantly (springs at rest, no reactions). */
@@ -342,10 +356,13 @@ export class CharacterRig {
         this.glanceUntil = this.time + 0.6 + this.rand() * 1.3;
         this.nextGlance = this.glanceUntil + 1.4 + this.rand() * 3.6;
       }
-      const glancing = spec.glances && this.time < this.glanceUntil;
-      const w = this.gazeWeight * spec.gaze;
-      const gx = this.gazeX * w + (glancing ? this.glanceX : 0) * (1 - w * 0.6);
-      const gy = this.gazeY * w + (glancing ? this.glanceY : 0) * (1 - w * 0.6);
+      const staring = this.time < this.stareUntil;
+      const glancing = !staring && spec.glances && this.time < this.glanceUntil;
+      const w = staring ? 1 : this.gazeWeight * spec.gaze;
+      const tx = staring ? this.stareX : this.gazeX;
+      const ty = staring ? this.stareY : this.gazeY;
+      const gx = tx * w + (glancing ? this.glanceX : 0) * (1 - w * 0.6);
+      const gy = ty * w + (glancing ? this.glanceY : 0) * (1 - w * 0.6);
       T.turn += gx * 0.85 * k;
       T.nod += gy * 0.6 * k;
       T.lean += gx * 0.028 * k;

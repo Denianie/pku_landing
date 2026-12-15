@@ -2,11 +2,14 @@ import { useEffect, useRef } from 'react';
 import { useSpin } from '@/stores/spinStore';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { rigAllowed } from '@/features/character-rig/flags';
+import { useSeries } from '@/stores/seriesStore';
+import { excludedIds, gameNumber } from '@/features/series/series';
+import { format } from '@/i18n';
+import { lowPower } from './reelEffects';
 import { useSettings } from '@/stores/settingsStore';
 import { useT } from '@/hooks/useT';
 import { FULL_SPIN } from '@/features/animation-engine/timeline';
 import { stageColor } from '@/features/hero/stage';
-import { isDraftRuleId } from '@/features/team-generator/modes';
 import { TeamPanel } from '@/components/teams/TeamPanel';
 import { VersusDivider } from '@/components/teams/VersusDivider';
 
@@ -33,8 +36,38 @@ export function RouletteMachine() {
     if (!el || reduced || !rigAllowed()) return;
     let stop: (() => void) | null = null;
     let cancelled = false;
-    void import('./reelRig').then(({ startReelRig }) => {
-      if (!cancelled) stop = startReelRig(el);
+    const begin = () =>
+      void import('./reelRig').then(({ startReelRig }) => {
+        if (!cancelled) stop = startReelRig(el);
+      });
+    // Before the first spin the reels have no character to show. On phones / low-core machines,
+    // setting the rig up then would land on the first spin itself (measured: −30 % frames at 4×
+    // CPU), so it waits until the first lineup is on screen.
+    let unsubscribe: (() => void) | null = null;
+    const ready = (s: { result: unknown; busy: boolean }) => !!s.result && !s.busy;
+    if (!lowPower || ready(useSpin.getState())) begin();
+    else
+      unsubscribe = useSpin.subscribe((s) => {
+        if (!ready(s)) return;
+        unsubscribe?.();
+        unsubscribe = null;
+        begin();
+      });
+    return () => {
+      cancelled = true;
+      unsubscribe?.();
+      stop?.();
+    };
+  }, [reduced]);
+  // The mode's Pokémon on top of the machine strikes each team's row (hostRig.ts). Same switches
+  // as the reels' characters; on phones it is plain CSS on one image, so it starts right away.
+  useEffect(() => {
+    const el = machineRef.current;
+    if (!el || reduced || !rigAllowed()) return;
+    let stop: (() => void) | null = null;
+    let cancelled = false;
+    void import('./hostRig').then(({ startHostRig }) => {
+      if (!cancelled) stop = startHostRig(el);
     });
     return () => {
       cancelled = true;
@@ -72,7 +105,8 @@ function RuleBanner() {
   const modeId = useSettings((s) => s.modeId);
   const speed = useSettings((s) => s.speed);
   const spins = useSpin((s) => s.spins);
-  const rule = useSpin((s) => s.pending?.context.rule ?? null);
+  const seriesActive = useSeries((s) => s.active);
+  const seriesGames = useSeries((s) => s.games);
   const show = useSpin(
     (s) =>
       s.busy &&
@@ -81,7 +115,10 @@ function RuleBanner() {
       (s.phase === 'PREPARING' || s.phase === 'SPINNING'),
   );
   if (!show || speed === 'instant') return null;
-  const item = isDraftRuleId(rule) ? t.draftRules[rule] : t.modes.items[modeId];
+  const item = t.modes.items[modeId];
+  // In an All-Star series, game 2 and 3 stamp the series rule; game 1 names the game.
+  const n = gameNumber(seriesGames);
+  const allStar = seriesActive && n > 1;
   return (
     <div
       key={`rule-${spins}`}
@@ -90,9 +127,13 @@ function RuleBanner() {
       style={{ ['--rule-bg' as string]: stageColor(modeId) }}
       aria-hidden="true"
     >
-      <span className="rule-banner-tag">{t.teams.rule}</span>
-      <strong>{item.name}</strong>
-      <span className="rule-banner-text">{item.short}</span>
+      <span className="rule-banner-tag">
+        {seriesActive ? format(t.series.game, { n }) : t.teams.rule}
+      </span>
+      <strong>{allStar ? t.series.bannerName : item.name}</strong>
+      <span className="rule-banner-text">
+        {allStar ? format(t.series.bannerText, { n: excludedIds(seriesGames).length }) : item.short}
+      </span>
     </div>
   );
 }

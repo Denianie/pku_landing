@@ -54,10 +54,10 @@ test.describe('Visual audit', () => {
     await setSettings(page, { speed: 'instant' });
     await page.goto('/');
     await spinAndWait(page);
-    await page.getByRole('button', { name: 'Más modos' }).click();
-    await page.waitForTimeout(400);
-    await page.screenshot({ path: `${OUT}/390-modes.png` });
-    await page.keyboard.press('Escape');
+    // the All-Star series bar (2026-12-15; the modes panel was removed with the extra modes)
+    await page.getByRole('button', { name: 'Serie al mejor de 3' }).click();
+    await page.waitForTimeout(300);
+    await page.locator('#series').screenshot({ path: `${OUT}/390-series.png` });
     await page.locator('#machine .reel button[aria-haspopup="dialog"]').first().click();
     await page.waitForTimeout(400);
     await page.screenshot({ path: `${OUT}/390-card-actions.png` });

@@ -76,12 +76,7 @@ function chiSquareP(x: number, k: number): number {
 
 function simulate(mode: ModeId): ModeReport {
   const plan = STRATEGIES[mode].plan(
-    generator.env(
-      new SeededRandom('plan'),
-      { ...DEFAULT_OPTIONS, date: '2026-11-26' },
-      null,
-      mode === 'daily',
-    ),
+    generator.env(new SeededRandom('plan'), DEFAULT_OPTIONS, null),
   );
   const poolIds = new Set([...plan.purple.pool, ...plan.orange.pool].map((p) => p.id));
   const freq = new Map<string, number>([...poolIds].map((id) => [id, 0]));
@@ -94,19 +89,14 @@ function simulate(mode: ModeId): ModeReport {
   let jungleConflict = 0;
   let relaxed = 0;
   const t0 = performance.now();
-  const runs = mode === 'daily' ? 1 : RUNS;
+  const runs = RUNS;
   for (let i = 0; i < runs; i++) {
     const r = generator.generate({
       modeId: mode,
       seed: `stat-${i}`,
-      options: { ...DEFAULT_OPTIONS, date: '2026-11-26' },
+      options: DEFAULT_OPTIONS,
     });
-    const env = generator.env(
-      new SeededRandom(`${mode}:${r.seed}`),
-      { ...DEFAULT_OPTIONS, date: '2026-11-26' },
-      r.context,
-      mode === 'daily',
-    );
+    const env = generator.env(new SeededRandom(`${mode}:${r.seed}`), DEFAULT_OPTIONS, r.context);
     const issues = validateTeams({
       teams: r,
       catalog,
@@ -165,41 +155,16 @@ function simulate(mode: ModeId): ModeReport {
   };
 }
 
-const EXPECTATIONS: Partial<Record<ModeId, string>> = {
+const EXPECTATIONS: Record<ModeId, string> = {
   balanced:
     'Uniform within each role (each team gets one per role). Pokémon in small roles (Supporter 12, Defender/Speedster 13) appear more often than All-Rounders (36) — expected, not a bias. Balance objective picks among the top-4 of 32 candidates.',
   chaos: 'Uniform over all 102 (chi-square should NOT reject uniformity).',
-  meta: 'Intentionally weighted toward the top-20 ranked presence (√presence + 0.5).',
-  'anti-meta':
-    'Bottom-20 ranked presence; uniform inside the pool apart from the balance selection.',
-  'tournament-picks': 'Intentionally weighted toward the top-20 tournament presence.',
-  'forgotten-legends':
-    'Bottom-20 eligible tournament presence (Pokémon released after the event are excluded).',
-  mirror: 'Both teams identical; one per role.',
+  meta: 'Intentionally weighted toward the top 4 ranked presence of each functional role (√presence + 0.5).',
 };
 
 describe('Statistical simulation (real catalog)', () => {
-  const modes: ModeId[] = [
-    'balanced',
-    'chaos',
-    'meta',
-    'anti-meta',
-    'tournament-picks',
-    'forgotten-legends',
-    'meta-vs-anti',
-    'only-defender',
-    'only-supporter',
-    'only-attacker',
-    'only-all-rounder',
-    'only-speedster',
-    'offensive-force',
-    'fortress',
-    'extreme-speed',
-    'mirror',
-    'protect-carry',
-    'draft-challenge',
-    'custom',
-  ];
+  // The three modes the site keeps (2026-12-15).
+  const modes: ModeId[] = ['balanced', 'chaos', 'meta'];
   const reports: ModeReport[] = [];
 
   for (const mode of modes) {
@@ -207,7 +172,7 @@ describe('Statistical simulation (real catalog)', () => {
       const r = simulate(mode);
       reports.push(r);
       expect(r.violations).toBe(0);
-      if (mode !== 'draft-challenge') expect(r.neverSeenInPool).toEqual([]);
+      expect(r.neverSeenInPool).toEqual([]);
       expect(r.msPerSpin).toBeLessThan(20);
     });
   }
@@ -225,8 +190,8 @@ describe('Statistical simulation (real catalog)', () => {
     expect(b.relaxedShare).toBe(0);
   });
 
-  it('mirror teams never carry two junglers or none', () => {
-    expect(reports.find((r) => r.mode === 'mirror')!.criticalShare).toBe(0);
+  it('meta lineups never carry two junglers or none', () => {
+    expect(reports.find((r) => r.mode === 'meta')!.criticalShare).toBe(0);
   });
 
   it('writes the report', () => {
@@ -246,7 +211,7 @@ describe('Statistical simulation (real catalog)', () => {
       '',
       '## Functional-role conflicts (share of runs, %)',
       '',
-      'Critical = at least one team has two farm-hungry junglers or nobody who can jungle (see docs/ALGORITHMS.md). Relaxed = the composition rule could not be met with the pool. Themed modes (only-*, fortress, offensive force, protect the carry, chaos) do not apply the rule on purpose.',
+      'Critical = at least one team has two farm-hungry junglers or nobody who can jungle (see docs/ALGORITHMS.md). Relaxed = the composition rule could not be met with the pool. Caos total does not apply the rule on purpose.',
       '',
       '| Mode | critical | jungle conflict | rule relaxed |',
       '|---|---:|---:|---:|',
@@ -274,13 +239,11 @@ describe('Statistical simulation (real catalog)', () => {
       '## Expected distributions',
       '',
       ...Object.entries(EXPECTATIONS).map(([m, e]) => `- **${m}** — ${e}`),
-      '- **Role-only / Offensive force / Fortress** — uniform within the allowed roles; role templates keep both teams symmetric.',
-      "- **Draft Challenge** — a rule is drawn per seed; Pokémon outside every rule's pool can legitimately never appear for some rules.",
       '',
       '## Findings',
       '',
       `- Constraint violations across all modes: **${reports.reduce((a, r) => a + r.violations, 0)}**.`,
-      `- Accidental exclusions (pool members never drawn, excluding Draft Challenge): **${reports.filter((r) => r.mode !== 'draft-challenge').reduce((a, r) => a + r.neverSeenInPool.length, 0)}**.`,
+      `- Accidental exclusions (pool members never drawn): **${reports.reduce((a, r) => a + r.neverSeenInPool.length, 0)}**.`,
       `- Slowest mode: **${[...reports].sort((a, b) => b.msPerSpin - a.msPerSpin)[0]?.mode}** at ${[...reports].sort((a, b) => b.msPerSpin - a.msPerSpin)[0]?.msPerSpin} ms/spin.`,
       '',
     ];

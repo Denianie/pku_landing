@@ -47,21 +47,10 @@ const es = {
   },
   modes: {
     label: 'Modalidad',
-    more: 'Más modos',
-    change: 'Cambiar modo',
-    panelTitle: 'Modalidades',
-    panelSubtitle: 'Elige cómo se reparten los 10 Pokémon.',
-    selected: 'Seleccionado',
-    unavailable: 'No disponible',
-    poolSize: '{n} Pokémon posibles',
-    categories: {
-      core: 'Esenciales',
-      roles: 'Por rol',
-      competitive: 'Competitivo',
-      themed: 'Temáticos',
-      challenge: 'Desafíos',
-      custom: 'Personalizado',
-    },
+    /** History entries and old links whose mode was removed (2026-12-15). */
+    /** The mode bar's quick switch above the machine. */
+    switch: 'Cambiar modalidad',
+    retired: 'Modalidad retirada',
     items: {
       balanced: {
         name: 'Equilibrado',
@@ -69,83 +58,33 @@ const es = {
       },
       chaos: { name: 'Caos total', short: 'Diez Pokémon completamente al azar.' },
       meta: { name: 'Meta', short: 'Los más jugados en clasificatoria de cada rol, uno por rol.' },
-      'anti-meta': {
-        name: 'Anti-Meta',
-        short: 'Los Pokémon con menos presencia en clasificatorias.',
-      },
-      'tournament-picks': {
-        name: 'Tournament Picks',
-        short: 'Los más elegidos y vetados en torneos.',
-      },
-      'forgotten-legends': {
-        name: 'Forgotten Legends',
-        short: 'Elegibles que casi nadie llevó a torneos.',
-      },
-      'meta-vs-anti': {
-        name: 'Meta vs. Anti-Meta',
-        short: 'Desafío temático: populares contra olvidados.',
-      },
-      'only-defender': { name: 'Solo defensivos', short: 'Únicamente Defender.' },
-      'only-supporter': { name: 'Solo auxiliares', short: 'Únicamente Supporter.' },
-      'only-attacker': { name: 'Solo ofensivos', short: 'Únicamente Attacker.' },
-      'only-all-rounder': { name: 'Solo equilibrados', short: 'Únicamente All-Rounder.' },
-      'only-speedster': { name: 'Solo ágiles', short: 'Únicamente Speedster.' },
-      'offensive-force': { name: 'Fuerza ofensiva', short: 'Attacker y All-Rounder, nada más.' },
-      fortress: { name: 'Fortaleza impenetrable', short: 'Defender y Supporter, nada más.' },
-      'extreme-speed': {
-        name: 'Velocidad extrema',
-        short: 'Pokémon con la movilidad oficial más alta.',
-      },
-      mirror: { name: 'Mirror Match', short: 'Ambos equipos con la misma composición.' },
-      'protect-carry': {
-        name: 'Protege al Carry',
-        short: 'Un Attacker como carry y un equipo para cuidarlo.',
-      },
-      daily: { name: 'Desafío diario', short: 'La misma composición para todos, cada día.' },
-      'draft-challenge': {
-        name: 'Draft Challenge',
-        short: 'Una regla temática al azar para ambos equipos.',
-      },
-      custom: { name: 'Personalizado', short: 'Tú defines roles, cupos, vetos y obligatorios.' },
     },
     reasons: {
       'missing-ranked-data': 'Sin datos de clasificatorias verificables para este periodo.',
-      'missing-tournament-data': 'Sin datos de torneos suficientes para este periodo.',
-      'missing-official-stats': 'Faltan las valoraciones oficiales de movilidad.',
-      'missing-release-dates': 'Faltan fechas de lanzamiento para comprobar la elegibilidad.',
-      'missing-attributes': 'Faltan atributos (tipo o alcance de ataque) en el catálogo.',
       'insufficient-pool': 'No hay suficientes Pokémon con tus vetos actuales.',
-      'invalid-config': 'La configuración personalizada no es válida.',
+      'invalid-config': 'Esta modalidad ya no existe.',
     },
     notes: {
-      mirror:
-        'Válido en partidas personalizadas estándar. En Draft Pick no se permite repetir Pokémon entre equipos.',
       dataPeriod: 'Datos: {label}',
-      dailyIgnores:
-        'El desafío diario ignora tus vetos y bloqueos para que todos reciban lo mismo.',
     },
   },
-  draftRules: {
-    'melee-vs-ranged': {
-      name: 'Cuerpo a cuerpo vs. Distancia',
-      short: 'Morado: solo Melee. Naranja: solo Ranged.',
-    },
-    'physical-vs-special': {
-      name: 'Físico vs. Especial',
-      short: 'Morado: ataque físico. Naranja: ataque especial.',
-    },
-    'no-supporters': { name: 'Sin auxiliares', short: 'Nadie puede llevar un Supporter.' },
-    'double-speedster': { name: 'Doble Speedster', short: 'Dos Speedster por equipo.' },
-    'triple-attacker': { name: 'Triple Attacker', short: 'Tres Attacker por equipo.' },
-    'experts-only': { name: 'Solo expertos', short: 'Solo Pokémon de dificultad Experto.' },
-    'novice-squad': { name: 'Escuadrón novato', short: 'Solo Pokémon de dificultad Principiante.' },
-    'all-ranged': { name: 'Todo a distancia', short: 'Ambos equipos solo con ataque a distancia.' },
-    'forgotten-draft': {
-      name: 'Draft olvidado',
-      short: 'Solo Pokémon con poca presencia en torneos.',
-    },
-    balanced: { name: 'Equilibrado clásico', short: 'Un rol real de cada tipo por equipo.' },
-    random: 'Regla al azar',
+  series: {
+    toggle: 'Serie al mejor de 3',
+    title: 'Serie al mejor de 3 · All-Star Draft',
+    rule: 'Regla del Aeos Crown LATAM: los 10 Pokémon de cada partida quedan vetados para ambos equipos el resto de la serie.',
+    game: 'Partida {n} de 3',
+    cta: 'Generar partida {n}',
+    ctaNew: 'Empezar otra serie',
+    whoWon: '¿Quién ganó la partida {n}?',
+    won: 'Ganó {team}',
+    winner: '{team} gana la serie {score}',
+    excluded: '{n} Pokémon vetados por la serie',
+    hint: 'Genera la partida {n}. Al terminarla, marca quién ganó.',
+    leave: 'Salir de la serie',
+    restart: 'Nueva serie',
+    bannerName: 'All-Star Draft',
+    bannerText: 'Los {n} Pokémon de las partidas anteriores ya no están disponibles para nadie.',
+    recorded: 'Partida {n} anotada: ganó {team}.',
   },
   teams: {
     purple: 'Equipo morado',
@@ -315,13 +254,6 @@ const es = {
     clearConfirm:
       '¿Borrar historial, favoritos, estadísticas y preferencias? No se puede deshacer.',
     cleared: 'Datos borrados',
-    custom: 'Modo personalizado',
-    allowedRoles: 'Roles permitidos',
-    quotas: 'Mínimo por rol (por equipo)',
-    required: 'Pokémon obligatorios',
-    balanceLevel: 'Nivel de equilibrio',
-    balanceLevels: { off: 'Sin equilibrar', normal: 'Normal', strict: 'Estricto' },
-    draftRule: 'Regla del Draft Challenge',
     close: 'Cerrar',
   },
   filter: {

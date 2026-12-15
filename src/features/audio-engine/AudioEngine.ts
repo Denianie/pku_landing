@@ -134,7 +134,8 @@ export class AudioEngine {
     this.spinBus = bus;
     const vc = this.voiceContext(bus, this.spinSources);
     const minStart = this.ctx.currentTime + 0.005;
-    let startedReelSound = false;
+    // one spin-up sound per team (full spins start each team with its own strike)
+    const startedReelSound = new Set<string>();
 
     for (const ev of timeline.events) {
       const visualPerf = t0Perf + ev.at * 1000;
@@ -145,12 +146,25 @@ export class AudioEngine {
           if (timeline.style === 'none') scheduled = false;
           else voices.activation(vc, when, timeline.speed === 'fast' ? 0.6 : 1);
           break;
-        case 'reel:accelerate':
-          if (startedReelSound) scheduled = false;
+        case 'reel:accelerate': {
+          const key = timeline.events.some((e) => e.type === 'team:launch')
+            ? (ev.team ?? 'all')
+            : 'all';
+          if (startedReelSound.has(key)) scheduled = false;
           else {
             voices.reelStart(vc, when);
-            startedReelSound = true;
+            startedReelSound.add(key);
           }
+          break;
+        }
+        case 'team:launch':
+          voices.strike(vc, when, ev.team as TeamId);
+          break;
+        case 'reel:cover':
+          voices.clink(vc, when, ev.order ?? 0);
+          break;
+        case 'spin:heartbeat':
+          voices.heartbeat(vc, when, ev.order ?? 0);
           break;
         case 'reel:tick':
           voices.tick(vc, when, ev.intensity ?? 1);

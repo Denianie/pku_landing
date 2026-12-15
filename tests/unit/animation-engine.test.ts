@@ -21,7 +21,50 @@ describe('Timeline', () => {
     const complete = tl.events.find((e) => e.type === 'spin:complete')!;
     expect(complete.at).toBeGreaterThanOrEqual(4.0);
     expect(complete.at).toBeLessThanOrEqual(4.5);
-    for (const r of tl.reels) expect(r.startAt).toBeLessThanOrEqual(0.3);
+    // 2026-12-15: the host Pokémon strikes purple at 0.26 s and orange at 0.76 s; each team's
+    // reels start right after its strike, and the stops/reveals keep their times.
+    for (const r of tl.reels)
+      expect(r.startAt).toBeLessThanOrEqual(r.team === 'purple' ? 0.4 : 0.9);
+    const launches = tl.events.filter((e) => e.type === 'team:launch');
+    expect(launches.map((e) => e.team)).toEqual(['purple', 'orange']);
+    for (const l of launches) {
+      const first = Math.min(...tl.reels.filter((r) => r.team === l.team).map((r) => r.startAt));
+      expect(first - l.at).toBeGreaterThan(0);
+      expect(first - l.at).toBeLessThan(0.05);
+      const windup = tl.events.find((e) => e.type === 'team:windup' && e.team === l.team)!;
+      expect(l.at - windup.at).toBeCloseTo(0.12, 5);
+    }
+  });
+
+  it('no reel spins up into its own slow-down, at any speed', () => {
+    for (const speed of ['cinematic', 'fast'] as const)
+      for (const r of buildTimeline({ speed, reducedMotion: false }).reels)
+        expect(r.startAt + r.accel).toBeLessThanOrEqual(r.decelStart + 1e-9);
+  });
+
+  it('a glass clink precedes every landing and the heartbeat sits in the final tension', () => {
+    const covers = tl.events.filter((e) => e.type === 'reel:cover');
+    expect(covers).toHaveLength(10);
+    for (const c of covers) {
+      const r = tl.reels.find((x) => x.reel === c.reel)!;
+      expect(c.at).toBeLessThan(r.stopAt);
+      expect(c.at).toBeGreaterThan(r.decelStart);
+    }
+    const beats = tl.events.filter((e) => e.type === 'spin:heartbeat').map((e) => e.at);
+    const lastSlow = Math.max(...tl.reels.map((r) => r.decelStart));
+    const firstReveal = Math.min(...tl.reels.map((r) => r.revealAt));
+    expect(beats.length).toBeGreaterThan(0);
+    for (const b of beats) {
+      expect(b).toBeGreaterThan(lastSlow);
+      expect(b).toBeLessThan(firstReveal);
+    }
+    // rerolls keep the plain timeline: no strikes, clinks or heartbeat
+    const reroll = buildTimeline({ speed: 'fast', reducedMotion: false, reels: [3] });
+    expect(
+      reroll.events.filter((e) =>
+        ['team:launch', 'team:windup', 'reel:cover', 'spin:heartbeat'].includes(e.type),
+      ),
+    ).toEqual([]);
   });
 
   it('stops are staggered (no two reels stop within 60 ms)', () => {

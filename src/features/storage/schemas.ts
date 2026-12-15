@@ -1,6 +1,4 @@
 import * as z from 'zod/mini';
-import { POKEMON_ROLES } from '@/types/domain';
-import { MODE_IDS, DRAFT_RULE_IDS } from '@/features/team-generator/modes';
 import { SUPPORTED_LOCALES } from '@/i18n';
 
 const idList = z.array(z.string().check(z.regex(/^[a-z0-9-]{1,48}$/))).check(z.maxLength(200));
@@ -16,14 +14,9 @@ export const settingsSchema = z.object({
   allowCrossTeamDuplicates: z.boolean(),
   teamNames: z.object({ purple: teamName, orange: teamName }),
   bannedIds: idList,
-  modeId: z.enum(MODE_IDS as [string, ...string[]]),
-  draftRuleId: z.nullable(z.enum(DRAFT_RULE_IDS as [string, ...string[]])),
-  custom: z.object({
-    allowedRoles: z.array(z.enum(POKEMON_ROLES)),
-    roleQuotas: z.record(z.string(), z.int().check(z.gte(0), z.lte(5))),
-    requiredIds: idList,
-    balanceLevel: z.enum(['off', 'normal', 'strict']),
-  }),
+  // Any string: a mode removed on 2026-12-15 falls back to Equilibrado (settingsStore) instead of
+  // discarding every saved setting. Old `draftRuleId` / `custom` fields are stripped.
+  modeId: z.string().check(z.maxLength(48)),
   streamer: z.boolean(),
 });
 
@@ -55,3 +48,18 @@ export const personalStatsSchema = z.object({
 
 export type SavedResult = z.infer<typeof savedResultSchema>;
 export type PersonalStats = z.infer<typeof personalStatsSchema>;
+
+/** Best-of-3 series with the All-Star Draft rule (features/series). */
+export const seriesSchema = z.object({
+  active: z.boolean(),
+  games: z
+    .array(
+      z.object({
+        purple: roster,
+        orange: roster,
+        winner: z.enum(['purple', 'orange']),
+        modeId: z.string().check(z.maxLength(48)),
+      }),
+    )
+    .check(z.maxLength(3)),
+});

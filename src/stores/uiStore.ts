@@ -6,7 +6,6 @@ export type PanelId =
   | 'history'
   | 'favorites'
   | 'share'
-  | 'modes'
   | 'info'
   | 'bans'
   | 'balance'

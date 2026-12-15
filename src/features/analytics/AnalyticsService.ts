@@ -20,7 +20,9 @@ export type AnalyticsEvent =
   | 'history_opened'
   | 'audio_toggled'
   | 'animation_speed_changed'
-  | 'daily_challenge_started'
+  | 'series_started'
+  | 'series_game_recorded'
+  | 'series_finished'
   | 'session_returned';
 
 export type AnalyticsProps = Record<string, string | number | boolean | null>;

@@ -5,7 +5,13 @@ import { deformLattice, vertexCount } from '@/features/character-rig/lattice';
 import { MOVES, sampleTrack } from '@/features/character-rig/moves';
 import { CHANNELS, LIMITS, restPose, type Pose } from '@/features/character-rig/pose';
 import { CharacterRig, defaultSettings } from '@/features/character-rig/rig';
-import { ReelChoreographer, type Cast } from '@/features/character-rig/choreography';
+import {
+  ReelChoreographer,
+  ROLE_CHEER,
+  STARE,
+  type Cast,
+} from '@/features/character-rig/choreography';
+import { FUNCTIONAL_ROLES } from '@/types/domain';
 import { buildTimeline } from '@/features/animation-engine/timeline';
 
 const run = (s: SecondOrder, target: number, seconds: number, fps: number) => {
@@ -271,5 +277,66 @@ describe('machine ↔ characters choreography', () => {
     expect(p1.state).toBe('hold');
     expect(p1.pose.turn).toBeGreaterThan(0.2);
     expect(p3.pose.turn).toBeLessThan(-0.2);
+  });
+});
+
+describe('role cheers and the staredown', () => {
+  const roles = ['jungle', 'tank', 'support', 'carry', 'bruiser'] as const;
+  const build = () => {
+    const rigs = new Map(Array.from({ length: 10 }, (_, s) => [s, new CharacterRig(50 + s)]));
+    const cast: Cast = {
+      slots: 10,
+      rig: (s) => rigs.get(s) ?? null,
+      centre: (s) => ({ x: (s % 5) * 120, y: s < 5 ? 0 : 200 }),
+      role: (s) => roles[s % 5]!,
+      // slot 2 is the strongest purple, slot 7 the strongest overall (orange)
+      power: (s) => (s === 7 ? 0.95 : s === 2 ? 0.9 : 0.3),
+    };
+    return { rigs, cast };
+  };
+
+  it('every functional role has its own celebration, and the moves end at rest', () => {
+    expect(Object.keys(ROLE_CHEER).sort()).toEqual([...FUNCTIONAL_ROLES].sort());
+    expect(new Set(Object.values(ROLE_CHEER)).size).toBe(FUNCTIONAL_ROLES.length);
+  });
+
+  it('team complete: each member celebrates in its role, the strongest keeps its jump', () => {
+    const { rigs, cast } = build();
+    const choreo = new ReelChoreographer(cast);
+    for (const ev of buildTimeline({ speed: 'cinematic', reducedMotion: false, accent: 7 })
+      .events) {
+      if (ev.type === 'reel:tick') continue;
+      choreo.onEvent(ev);
+      if (ev.type === 'team:complete' && ev.team === 'orange') {
+        for (const rig of rigs.values()) rig.update(0.9);
+        for (const s of [5, 6, 8, 9])
+          expect(rigs.get(s)!.playing()).toContain(ROLE_CHEER[roles[s % 5]!]);
+        expect(rigs.get(7)!.playing()).not.toContain(ROLE_CHEER[roles[2]]);
+      }
+    }
+  });
+
+  it('after the spin the strongest and the rival strongest look at each other', () => {
+    const { rigs, cast } = build();
+    const choreo = new ReelChoreographer(cast);
+    for (const ev of buildTimeline({ speed: 'fast', reducedMotion: false, accent: 7 }).events)
+      if (ev.type !== 'reel:tick') choreo.onEvent(ev);
+    // a pointer over the machine must not steal the stare
+    choreo.setPointer({ x: 600, y: 400 });
+    // mean head pitch over the stare (their pops and wobbles are still playing on top)
+    let up = 0;
+    let down = 0;
+    const frames = Math.floor(STARE * 60);
+    for (let i = 0; i < frames; i++) {
+      for (const rig of rigs.values()) rig.update(1 / 60);
+      up += rigs.get(7)!.pose.nod / frames;
+      down += rigs.get(2)!.pose.nod / frames;
+    }
+    // 7 (orange, below) looks up at 2 (purple, above, same column); 2 looks down at 7
+    expect(up).toBeLessThan(-0.08);
+    expect(down).toBeGreaterThan(0.08);
+    // and lets go afterwards
+    for (let i = 0; i < 150; i++) rigs.get(7)!.update(1 / 60);
+    expect(rigs.get(7)!.pose.nod).toBeGreaterThan(-0.15);
   });
 });

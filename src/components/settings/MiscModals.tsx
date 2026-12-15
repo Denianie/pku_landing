@@ -73,7 +73,7 @@ export function StatsModal() {
             <ul className="space-y-1 text-[14px]">
               {topModes.map(([id, n]) => (
                 <li key={id} className="flex justify-between gap-2 text-ink-2">
-                  <span>{isModeId(id) ? t.modes.items[id].name : id}</span>
+                  <span>{isModeId(id) ? t.modes.items[id].name : t.modes.retired}</span>
                   <span className="tabular-nums text-ink">{n}</span>
                 </li>
               ))}

@@ -14,7 +14,25 @@ export type Ease = 'linear' | 'in' | 'out' | 'inOut' | 'back' | 'hold';
 export type Key = readonly [t: number, value: number, ease?: Ease];
 
 export type MoveName =
-  'pop' | 'power' | 'cheer' | 'flinch' | 'startle' | 'boop' | 'land' | 'hop' | 'blink' | 'tipsy';
+  | 'pop'
+  | 'power'
+  | 'cheer'
+  | 'flinch'
+  | 'startle'
+  | 'boop'
+  | 'land'
+  | 'hop'
+  | 'blink'
+  | 'tipsy'
+  | 'stomp'
+  | 'pounce'
+  | 'bounce'
+  | 'aim'
+  | 'flex'
+  | 'strike'
+  | 'strikeUp'
+  | 'think'
+  | 'point';
 
 export interface Move {
   duration: number;
@@ -260,6 +278,272 @@ export const MOVES: Record<MoveName, Move> = {
       ],
     },
   },
+  /**
+   * The host Pokémon in the VS spot starts a team's reels (2026-12-15): wind-up crouch looking up,
+   * a short hop, and the stomp lands at 0.12 s — timeline STRIKE_WINDUP — looking down at the
+   * orange row below it.
+   */
+  strike: {
+    duration: 0.55,
+    tracks: {
+      squash: [
+        [0, 0],
+        [0.08, 0.15, 'inOut'],
+        [0.105, -0.12, 'out'],
+        [0.12, 0.24, 'in'],
+        [0.26, -0.05, 'out'],
+        [0.5, 0, 'inOut'],
+      ],
+      y: [
+        [0, 0],
+        [0.08, 0.02],
+        [0.1, -0.06, 'out'],
+        [0.12, 0, 'in'],
+      ],
+      nod: [
+        [0, 0],
+        [0.08, -0.35, 'out'],
+        [0.12, 0.55, 'out'],
+        [0.5, 0, 'inOut'],
+      ],
+    },
+  },
+
+  /** Same strike, upwards: the host in the VS spot leaps into the purple row above it. */
+  strikeUp: {
+    duration: 0.6,
+    tracks: {
+      squash: [
+        [0, 0],
+        [0.08, 0.16, 'inOut'],
+        [0.12, -0.24, 'out'],
+        [0.3, 0.1, 'in'],
+        [0.42, -0.03, 'out'],
+        [0.58, 0, 'inOut'],
+      ],
+      y: [
+        [0, 0],
+        [0.08, 0.02],
+        [0.12, -0.16, 'out'],
+        [0.22, -0.12],
+        [0.3, 0, 'in'],
+      ],
+      nod: [
+        [0, 0],
+        [0.08, 0.3, 'out'],
+        [0.12, -0.6, 'out'],
+        [0.55, 0, 'inOut'],
+      ],
+    },
+  },
+
+  /** Final tension: head tilted down and to one side, as if thinking (with the 🤔 prop). */
+  think: {
+    duration: 1.2,
+    tracks: {
+      nod: [
+        [0, 0],
+        [0.2, 0.25, 'out'],
+        [0.95, 0.22],
+        [1.2, 0, 'inOut'],
+      ],
+      lean: [
+        [0, 0],
+        [0.2, 0.05, 'out'],
+        [0.95, 0.05],
+        [1.2, 0, 'inOut'],
+      ],
+      turn: [
+        [0, 0],
+        [0.2, -0.3, 'out'],
+        [0.95, -0.3],
+        [1.2, 0, 'inOut'],
+      ],
+    },
+  },
+  /** Points at the strongest pick (with the 👉 prop): leans and turns that way (dir), a jab. */
+  point: {
+    duration: 0.95,
+    tracks: {
+      lean: [
+        [0, 0],
+        [0.12, 0.07, 'out'],
+        [0.6, 0.06],
+        [0.95, 0, 'inOut'],
+      ],
+      turn: [
+        [0, 0],
+        [0.12, 0.65, 'out'],
+        [0.6, 0.5],
+        [0.95, 0, 'inOut'],
+      ],
+      x: [
+        [0, 0],
+        [0.12, 0.02, 'out'],
+        [0.3, 0.008, 'inOut'],
+        [0.42, 0.02, 'out'],
+        [0.95, 0, 'inOut'],
+      ],
+      squash: [
+        [0, 0],
+        [0.08, -0.06, 'out'],
+        [0.2, 0.03, 'inOut'],
+        [0.35, 0, 'inOut'],
+      ],
+    },
+  },
+
+  /* Team complete, by functional role (choreography.ts ROLE_CHEER) ─────────────────────── */
+
+  /** Tank: plants its feet — a heavy crouch, a short hop and a ground-shaking landing. */
+  stomp: {
+    duration: 0.7,
+    tracks: {
+      squash: [
+        [0, 0],
+        [0.1, 0.13, 'inOut'],
+        [0.2, -0.07, 'out'],
+        [0.31, 0.21, 'in'],
+        [0.44, -0.04, 'out'],
+        [0.66, 0, 'inOut'],
+      ],
+      y: [
+        [0.1, 0],
+        [0.2, -0.035, 'out'],
+        [0.31, 0, 'in'],
+      ],
+      lean: [
+        [0.31, 0],
+        [0.35, 0.02],
+        [0.39, -0.018],
+        [0.43, 0.01],
+        [0.5, 0, 'out'],
+      ],
+      nod: [
+        [0, 0],
+        [0.31, 0.25, 'in'],
+        [0.66, 0, 'inOut'],
+      ],
+    },
+  },
+  /** Jungle: crouches low and lunges sideways (dir), like jumping a camp, then recovers. */
+  pounce: {
+    duration: 0.75,
+    tracks: {
+      squash: [
+        [0, 0],
+        [0.16, 0.15, 'inOut'],
+        [0.26, -0.15, 'out'],
+        [0.42, 0.07, 'in'],
+        [0.58, 0, 'inOut'],
+      ],
+      x: [
+        [0.16, -0.01],
+        [0.27, 0.035, 'out'],
+        [0.7, 0, 'inOut'],
+      ],
+      lean: [
+        [0, 0],
+        [0.16, -0.05, 'inOut'],
+        [0.27, 0.08, 'out'],
+        [0.7, 0, 'inOut'],
+      ],
+      y: [
+        [0.16, 0],
+        [0.26, -0.05, 'out'],
+        [0.4, 0, 'in'],
+      ],
+    },
+  },
+  /** Support: two small, light hops. */
+  bounce: {
+    duration: 0.62,
+    tracks: {
+      y: [
+        [0, 0],
+        [0.11, -0.05, 'out'],
+        [0.21, 0, 'in'],
+        [0.33, -0.035, 'out'],
+        [0.43, 0, 'in'],
+      ],
+      squash: [
+        [0, 0],
+        [0.05, 0.06, 'out'],
+        [0.12, -0.08, 'out'],
+        [0.21, 0.07, 'in'],
+        [0.27, -0.05, 'out'],
+        [0.43, 0.05, 'in'],
+        [0.6, 0, 'inOut'],
+      ],
+      nod: [
+        [0, 0],
+        [0.12, -0.3, 'out'],
+        [0.6, 0, 'inOut'],
+      ],
+    },
+  },
+  /** Carry: settles into a firing stance, holds still, a sharp recoil, back to rest. */
+  aim: {
+    duration: 0.95,
+    tracks: {
+      squash: [
+        [0, 0],
+        [0.14, 0.07, 'out'],
+        [0.55, 0.07],
+        [0.59, -0.09, 'out'],
+        [0.8, 0, 'inOut'],
+      ],
+      nod: [
+        [0, 0],
+        [0.14, 0.3, 'out'],
+        [0.55, 0.3],
+        [0.6, -0.15, 'out'],
+        [0.9, 0, 'inOut'],
+      ],
+      x: [
+        [0.55, 0],
+        [0.6, -0.025, 'out'],
+        [0.9, 0, 'inOut'],
+      ],
+      lean: [
+        [0.55, 0],
+        [0.6, -0.05, 'out'],
+        [0.9, 0, 'inOut'],
+      ],
+    },
+  },
+  /** Bruiser: puffs its chest out and leans back, holds it with a slight shiver, releases. */
+  flex: {
+    duration: 0.95,
+    tracks: {
+      breath: [
+        [0, 0],
+        [0.16, 1, 'out'],
+        [0.62, 1],
+        [0.9, 0, 'inOut'],
+      ],
+      squash: [
+        [0, 0],
+        [0.08, 0.06, 'out'],
+        [0.18, -0.06, 'out'],
+        [0.62, -0.05],
+        [0.9, 0, 'inOut'],
+      ],
+      lean: [
+        [0, 0],
+        [0.18, -0.05, 'out'],
+        [0.62, -0.045],
+        [0.9, 0, 'inOut'],
+      ],
+      nod: [
+        [0, 0],
+        [0.18, -0.4, 'out'],
+        [0.62, -0.35],
+        [0.9, 0, 'inOut'],
+      ],
+    },
+  },
+
   /** Stands in for a blink (the art has no separate eyelids): a tiny head dip. */
   blink: {
     duration: 0.18,

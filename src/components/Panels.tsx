@@ -1,5 +1,4 @@
 import { LazyMotion, domAnimation } from 'motion/react';
-import { GameModeModal } from '@/components/modes/GameModeModal';
 import { SettingsModal } from '@/components/settings/SettingsModal';
 import { HistoryPanel, FavoritesPanel } from '@/components/feedback/LibraryPanels';
 import { ShareModal } from '@/components/feedback/ShareModal';
@@ -11,7 +10,6 @@ import { BalanceExplainer } from '@/components/teams/BalanceExplainer';
 export default function Panels() {
   return (
     <LazyMotion features={domAnimation} strict>
-      <GameModeModal />
       <SettingsModal />
       <HistoryPanel />
       <FavoritesPanel />

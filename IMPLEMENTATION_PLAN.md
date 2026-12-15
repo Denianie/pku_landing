@@ -43,6 +43,70 @@
 - **Datos diarios**: `npm run update:daily` + workflow; activar la programación requiere
   autorización del propietario (publica si hay un host conectado).
 
+## Decisión 2026-12-15 — el Pokémon del modo pone en marcha la máquina
+
+- **Petición**: el Pokémon del centro del escenario hace el giro de la máquina para cada equipo,
+  con sonidos parecidos a los de _Drunken Goddess Reflux_ relacionados con Pokémon. Después: «como
+  no tiene muchas animaciones, créalas o usa emojis» (memes de gatos con 👊, 🖐️, 🤔, 👉).
+- **Elegido por el propietario**: sobre la máquina, misma duración total, sonidos originales.
+- **Decisión**:
+  - El anfitrión va en el hueco del «VS». Encima de la máquina quedaría fuera de la vista tras el
+    desplazamiento de GENERAR.
+  - Golpea la fila morada (0,26 s) y después la naranja (0,76 s); cada golpe arranca su fila.
+    Paradas, revelados y los 4,5 s no cambian.
+  - Actúa con emojis del sistema (👊 💥 🤔 🖐️ 👉 ✨), sin imágenes nuevas.
+  - Sonidos sintetizados nuevos: golpe, vidrio, latido y destello.
+- **Descartado**: usar audio del juego o de Pokémon (derechos de autor y regla del proyecto) y las
+  imágenes de memes (de terceros). Los emojis de Noto o Twemoji darían un aspecto idéntico en todos
+  los sistemas, pero habría que descargarlos y citar su licencia: pendiente de que lo pida el
+  propietario.
+- **Medido**: sincronía al 100 % (≤ 50 ms) y rendimiento a la par con y sin personajes
+  (`docs/design/CHARACTER-RIG.md` § 5 bis).
+
+## Decisión 2026-12-15 — tres modalidades y serie All-Star
+
+- **Petición**: «quita las otras modalidades porque no se utilizan; quédate con Equilibrado, Caos
+  total y Meta». Además, implementar la propuesta 1 de mecánicas: serie al mejor de 3 con la regla
+  All-Star Draft.
+- **Modalidades**:
+  - Se retiran 17: los datos, las estrategias, el panel «Más modos», el modo Personalizado (y su
+    sección de Ajustes), el Desafío diario y las reglas del Draft Challenge.
+  - El selector del escenario y la barra sobre la máquina muestran los tres modos directamente.
+  - **Compatibilidad**: un modo retirado en los ajustes guardados pasa a Equilibrado sin borrar el
+    resto. Los enlaces e historiales de modos retirados se abren como Equilibrado
+    (`RETIRED_MODE_IDS`). Un valor desconocido en un enlace sigue siendo inválido.
+- **Serie** (`features/series`, `seriesStore`, `SeriesBar`):
+  - Es un interruptor que funciona con los tres modos, no un modo más.
+  - Los jugadores marcan quién ganó cada partida. La siguiente se genera con todos los Pokémon ya
+    jugados como vetos para ambos equipos. Así el resultado sigue calculándose antes de la
+    animación.
+  - El cartel de regla estampa «All-Star Draft» en las partidas 2 y 3. Termina con 2 victorias o
+    tras 3 partidas. Persiste al recargar.
+- **Medido**: 25 series de 3 partidas por modo, sin ningún Pokémon repetido. Equilibrado y Meta
+  siguen poniendo un rol por Pokémon en la partida 3.
+
+## Decisión 2026-12-15 — modos de datos con un Pokémon por rol (superada el mismo día: esos modos se retiraron)
+
+- **Pendiente desde el 10 dic**: Meta vs Anti-Meta y Tournament Picks no tenían plantilla por rol.
+  Al medir aparecieron Anti-Meta y Leyendas olvidadas con el mismo fallo, y peor.
+- **Medido con 2.000 tiradas por modo** (datos reales de 2026-10, porcentaje de equipos con 3 o
+  más del mismo rol):
+
+  | Modo               | Antes  | Después |
+  | ------------------ | ------ | ------- |
+  | Meta vs Anti-Meta  | 28,9 % | 0 %     |
+  | Tournament Picks   | 12,7 % | 0 %     |
+  | Anti-Meta          | 62,3 % | 0 %     |
+  | Leyendas olvidadas | 17,4 % | 0 %     |
+
+  Además, todos los equipos cubren los 5 roles, el equilibrio medio sube entre 1,5 y 4,8 puntos y
+  no hay ningún fallo de generación.
+
+- **Decisión**: los cuatro pools pasan a ser por rol funcional, como el de Meta. Toman los 4 más
+  (o menos) presentes de cada rol, especialistas primero, y usan la plantilla de un rol por
+  Pokémon con `enforce`. Cada modo conserva su tema: una prueba comprueba que sus Pokémon siguen
+  en la mitad alta o baja de su ranking. Sin el modelo, todo sigue como antes.
+
 ## Decisión 2026-12-14 — personajes con vida propia (rig de malla)
 
 - **Petición**: estudiar cómo se mueven los personajes de _Drunken Goddess Reflux_ y aplicar esas

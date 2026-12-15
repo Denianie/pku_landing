@@ -14,12 +14,9 @@ import { ISSUE_THRESHOLDS, type CompositionModel } from '@/features/team-balance
 import { SeededRandom } from './SeededRandomGenerator';
 import { GenerationError } from './errors';
 import {
-  DEFAULT_CUSTOM_CONFIG,
   STRATEGIES,
   modeAvailability,
   poolRequirement,
-  type CustomModeConfig,
-  type DraftRuleId,
   type ModeEnv,
   type ModeId,
   type ModePlan,
@@ -31,10 +28,6 @@ export interface GenerationOptions {
   allowCrossTeamDuplicates: boolean;
   bannedIds: readonly string[];
   locked: readonly LockedSlot[];
-  custom?: CustomModeConfig;
-  draftRuleId?: DraftRuleId | null;
-  /** Local date YYYY-MM-DD (daily challenge). */
-  date?: string;
 }
 
 export interface GenerationRequest {
@@ -62,12 +55,6 @@ export const MIN_COHERENCE = 0.1;
 const COMPOSITION_SEARCH = { enforce: 6, prefer: 3 } as const;
 
 type Partial5 = (string | null)[];
-
-function today(): string {
-  const d = new Date();
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-}
 
 const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 
@@ -110,37 +97,30 @@ export class TeamGenerator {
       composition: this.model,
       pool: this.catalog.enabled().filter((p) => !banned.has(p.id)),
       rng,
-      custom: options.custom ?? DEFAULT_CUSTOM_CONFIG,
-      draftRuleId: options.draftRuleId ?? null,
-      date: options.date ?? today(),
       previousContext,
     };
   }
 
   availability(modeId: ModeId, options: GenerationOptions = DEFAULT_OPTIONS) {
     const rng = new SeededRandom(`availability:${modeId}`);
-    const ignore = modeId === 'daily';
     return modeAvailability(
       modeId,
-      this.env(rng, options, null, ignore),
+      this.env(rng, options, null),
       options.allowCrossTeamDuplicates,
     );
   }
 
-  /** Daily ignores user bans/locks so everyone gets the same challenge. */
   private plan(
     modeId: ModeId,
     rng: SeededRandom,
     options: GenerationOptions,
     previousContext: Record<string, string> | null,
   ): ModePlan {
-    return STRATEGIES[modeId].plan(this.env(rng, options, previousContext, modeId === 'daily'));
+    return STRATEGIES[modeId].plan(this.env(rng, options, previousContext));
   }
 
   generate(request: GenerationRequest): GenerationResult {
-    const { modeId, options } = request;
-    const seed =
-      modeId === 'daily' ? dailySeed(options.date ?? today(), this.catalog.version) : request.seed;
+    const { modeId, options, seed } = request;
     const availability = this.availability(modeId, options);
     if (!availability.available) {
       throw new GenerationError(
@@ -160,12 +140,8 @@ export class TeamGenerator {
     const plan = this.plan(modeId, rng, options, null);
     const dupAllowed = !!plan.forceCrossTeamDuplicates || options.allowCrossTeamDuplicates;
     const warnings: GenerationWarning[] = [];
-    if (modeId === 'custom')
-      validateCustomConfig(options.custom ?? DEFAULT_CUSTOM_CONFIG, this.catalog, options);
     const userLocks = plan.ignoreUserFilters ? [] : [...options.locked];
-    const requiredLocks =
-      modeId === 'custom' ? requiredAsLocks(options.custom?.requiredIds ?? [], userLocks) : [];
-    const locks = this.validateLocks([...userLocks, ...requiredLocks], dupAllowed);
+    const locks = this.validateLocks(userLocks, dupAllowed);
     if (plan.mirror && locks.some((l) => l.team === 'orange')) {
       warnings.push({ code: 'locked-outside-mode', detail: 'mirror-orange-locks-ignored' });
     }
@@ -591,74 +567,6 @@ function assignSpecsToLocks(
   return remaining;
 }
 
-/** Custom mode: required Pokémon are placed alternately (purple, orange, …) in the first free slots. */
-function requiredAsLocks(
-  requiredIds: readonly string[],
-  locks: readonly LockedSlot[],
-): LockedSlot[] {
-  const out: LockedSlot[] = [];
-  const taken = new Set(locks.map((l) => `${l.team}:${l.index}`));
-  const already = new Set(locks.map((l) => `${l.team}:${l.pokemonId}`));
-  let turn = 0;
-  for (const id of requiredIds) {
-    if (already.has(`purple:${id}`) || already.has(`orange:${id}`)) continue;
-    let placed = false;
-    for (let attempt = 0; attempt < 2 && !placed; attempt++) {
-      const team: TeamId = (turn + attempt) % 2 === 0 ? 'purple' : 'orange';
-      for (let index = 0; index < TEAM_SIZE; index++) {
-        if (taken.has(`${team}:${index}`)) continue;
-        out.push({ team, index, pokemonId: id });
-        taken.add(`${team}:${index}`);
-        placed = true;
-        break;
-      }
-    }
-    if (!placed) {
-      throw new GenerationError('invalid-config', 'Too many required Pokémon for the free slots', {
-        suggestions: ['reduce-locks', 'relax-quotas'],
-      });
-    }
-    turn++;
-  }
-  return out;
-}
-
-export function validateCustomConfig(
-  cfg: CustomModeConfig,
-  catalog: PokemonCatalogService,
-  options: GenerationOptions,
-): void {
-  if (!cfg.allowedRoles.length)
-    throw new GenerationError('invalid-config', 'Select at least one role');
-  let total = 0;
-  for (const [role, n] of Object.entries(cfg.roleQuotas)) {
-    if (n === undefined) continue;
-    if (!Number.isInteger(n) || n < 0 || n > TEAM_SIZE)
-      throw new GenerationError('invalid-config', `Bad quota for ${role}`);
-    if (n > 0 && !cfg.allowedRoles.includes(role as never)) {
-      throw new GenerationError('invalid-config', `Quota for excluded role ${role}`, {
-        suggestions: ['relax-quotas'],
-      });
-    }
-    total += n;
-  }
-  if (total > TEAM_SIZE)
-    throw new GenerationError('invalid-config', 'Role quotas exceed 5 per team', {
-      suggestions: ['relax-quotas'],
-    });
-  if (cfg.requiredIds.length > TEAM_SIZE * 2)
-    throw new GenerationError('invalid-config', 'At most 10 required Pokémon');
-  for (const id of cfg.requiredIds) {
-    if (!catalog.has(id))
-      throw new GenerationError('invalid-config', `Unknown required Pokémon ${id}`);
-    if (options.bannedIds.includes(id)) {
-      throw new GenerationError('invalid-config', `${id} is both required and banned`, {
-        suggestions: ['reduce-bans'],
-      });
-    }
-  }
-}
-
 function dedupeWarnings(list: GenerationWarning[]): GenerationWarning[] {
   const seen = new Set<string>();
   return list.filter((w) => {
@@ -675,10 +583,6 @@ function suggestionsFor(options: GenerationOptions) {
     ...(options.bannedIds.length ? (['reduce-bans'] as const) : []),
     'choose-other-mode' as const,
   ];
-}
-
-export function dailySeed(date: string, catalogVersion: string): string {
-  return `daily-${date}-v${catalogVersion}`.toLowerCase().replace(/[^a-z0-9:_.-]/g, '-');
 }
 
 export { poolRequirement };

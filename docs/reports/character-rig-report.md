@@ -54,6 +54,27 @@ En un equipo así, el rig se retira antes de que aparezca el primer personaje y 
 sin él. Antes de la comprobación a mitad de giro (exigía 12 cuadros y a ~6 fps no llegaban), el
 primer giro bajaba de 28 a 19 cuadros.
 
+### Móvil emulado (Pixel 7, toques, CPU frenada 4×; 15 dic 2026)
+
+|                          | Primer giro: cuadros / p95 | Segundo giro: cuadros / p95 | Presupuesto del rig al final  |
+| ------------------------ | -------------------------- | --------------------------- | ----------------------------- |
+| Primera versión, con rig | 24 / 406 ms                | 41 / 278 ms                 | `off`                         |
+| Sin rig                  | 38 / 382 ms                | 40 / 335 ms                 | —                             |
+| **Final, con rig**       | 72 / 272 ms                | 87 / 171 ms                 | `off` en el 2.º giro (3 de 3) |
+| Sin rig (misma tanda)    | 51 / 261 ms                | 86 / 242 ms                 | —                             |
+
+En la primera versión, la puesta en marcha del rig (cargar el código, crear teselas y decodificar)
+coincidía con el primer giro y le quitaba cuadros, aunque el rig ya estuviera apagado. Por eso, en
+móviles y equipos de pocos núcleos (`lowPower`):
+
+- El rig de la máquina arranca **al terminar el primer giro**; antes no hay personajes que mostrar.
+- El del escenario espera a que la página quede libre, como mucho 6 s.
+- El rig juzga los cuadros de la propia máquina (mediana) al arrancar, en la primera parada y al
+  final de cada giro. Si el giro anterior fue lento, no llega a activarse.
+
+En escritorio, sin freno de CPU (2 rondas por lado), sigue activo y a la par: 262 frente a 238
+cuadros en el primer giro y 268 frente a 270 en el segundo, con un p95 de 17 frente a 18 ms.
+
 ## Cómo se llegó (mismo método; peor hueco mediano / p95, con rig frente a sin rig)
 
 | Versión                                        | Primer giro                     | Giro posterior    |

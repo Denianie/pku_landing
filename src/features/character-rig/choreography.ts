@@ -1,4 +1,6 @@
 import type { TimelineEvent } from '@/features/animation-engine/timeline';
+import type { FunctionalRole } from '@/types/domain';
+import type { MoveName } from './moves';
 import type { CharacterRig } from './rig';
 
 /**
@@ -24,7 +26,27 @@ export interface Cast {
   centre(slot: number): { x: number; y: number } | null;
   /** All slots. */
   readonly slots: number;
+  /** The functional role a reel's Pokémon plays in its lineup (jungle, tank…), when known. */
+  role?(slot: number): FunctionalRole | null;
+  /** Its strength (model power 0…1), when known. */
+  power?(slot: number): number | null;
 }
+
+/**
+ * How each functional role celebrates when its team is complete (moves.ts). Read as body
+ * language, not as game mechanics: the tank plants its feet, the jungler crouches and lunges, the
+ * support bounces, the carry settles into a firing stance, the bruiser puffs its chest out.
+ */
+export const ROLE_CHEER: Record<FunctionalRole, MoveName> = {
+  tank: 'stomp',
+  jungle: 'pounce',
+  support: 'bounce',
+  carry: 'aim',
+  bruiser: 'flex',
+};
+
+/** Seconds the strongest pick and its rival hold each other's gaze after the spin. */
+export const STARE = 1.8;
 
 export interface ChoreoEvent extends Pick<TimelineEvent, 'type' | 'at' | 'reel' | 'team'> {
   skipped?: boolean;
@@ -122,8 +144,14 @@ export class ReelChoreographer {
         if (quiet || !ev.team) break;
         for (let s = 0; s < this.cast.slots; s++) {
           if (teamOf(s) !== ev.team || s === this.accent) continue;
-          // after the last pop has landed, a wave along the row
-          this.cast.rig(s)?.play('cheer', { delay: GLASS + 0.42 + column(s) * 0.07, gain: 0.85 });
+          // after the last pop has landed, a wave along the row, each in its role's way
+          const role = this.cast.role?.(s) ?? null;
+          this.cast.rig(s)?.play(role ? ROLE_CHEER[role] : 'cheer', {
+            delay: GLASS + 0.42 + column(s) * 0.07,
+            gain: 0.85,
+            // lunges and recoils point towards the middle of the row
+            dir: column(s) < 2 ? 1 : column(s) > 2 ? -1 : s % 2 ? -1 : 1,
+          });
         }
         break;
       }
@@ -139,6 +167,7 @@ export class ReelChoreographer {
           rig.setState('idle');
         });
         this.applyPointer();
+        if (ev.type === 'spin:complete' && !quiet) this.staredown();
         break;
       }
       default:
@@ -156,6 +185,30 @@ export class ReelChoreographer {
   refreshGaze(): void {
     if (this.focus !== null) this.setFocus(this.focus);
     else this.applyPointer();
+  }
+
+  /**
+   * The strongest pick of the spin and the strongest of the other team look at each other for a
+   * moment (the strongest is the one that did the big jump).
+   */
+  private staredown() {
+    const a = this.accent;
+    if (a === null || !this.cast.power) return;
+    let rival: number | null = null;
+    let top = -1;
+    for (let s = 0; s < this.cast.slots; s++) {
+      if (teamOf(s) === teamOf(a) || !this.cast.rig(s)) continue;
+      const p = this.cast.power(s) ?? -1;
+      if (p > top) {
+        top = p;
+        rival = s;
+      }
+    }
+    const ca = this.cast.centre(a);
+    const cr = rival === null ? null : this.cast.centre(rival);
+    if (rival === null || !ca || !cr) return;
+    this.cast.rig(a)?.stare(dir(cr.x - ca.x, 150), dir(cr.y - ca.y, 150) * 0.8, STARE);
+    this.cast.rig(rival)?.stare(dir(ca.x - cr.x, 150), dir(ca.y - cr.y, 150) * 0.8, STARE);
   }
 
   private each(fn: (rig: CharacterRig, slot: number) => void, except?: number) {

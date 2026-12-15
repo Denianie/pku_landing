@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Shuffle } from 'lucide-react';
 import { useSpin } from '@/stores/spinStore';
-import { useT } from '@/hooks/useT';
+import { useCtaLabel } from '@/hooks/useCtaLabel';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useUi } from '@/stores/uiStore';
 
@@ -12,10 +12,9 @@ import { useUi } from '@/stores/uiStore';
  * into view and starts the spin; it disappears as soon as the real CTA is visible.
  */
 export function DockedCta() {
-  const t = useT();
+  const ctaLabel = useCtaLabel();
   const reduced = useReducedMotion();
   const busy = useSpin((s) => s.busy);
-  const hasResult = useSpin((s) => !!s.result);
   const spin = useSpin((s) => s.spin);
   const panelOpen = useUi((s) => s.panel !== null || s.cardActions !== null);
   const [below, setBelow] = useState(false);
@@ -60,7 +59,7 @@ export function DockedCta() {
         }}
       >
         <Shuffle className="cta-icon" aria-hidden="true" />
-        <span>{busy ? t.cta.generating : hasResult ? t.cta.again : t.cta.generate}</span>
+        <span>{ctaLabel}</span>
       </button>
     </div>,
     document.body,

@@ -190,7 +190,7 @@ export const voices = {
     tone(vc, when + 0.004, note(order), { type: 'triangle', peak: 0.07 * gain, decay: 0.12 });
   },
 
-  /** Brief confirmation as a Pokémon's name and role appear. */
+  /** Brief confirmation as a Pokémon's name and role appear, with a small sparkle on top. */
   reveal(vc: VoiceContext, when: number, order: number, team: TeamId, total: number) {
     const idx = total > 1 ? order % 5 : 2;
     const step = (team === 'purple' ? 5 : 6) + idx;
@@ -198,6 +198,76 @@ export const voices = {
     tone(vc, when, f, { peak: 0.085, attack: 0.005, decay: 0.2 });
     tone(vc, when, f * 1.5, { peak: 0.03, attack: 0.008, decay: 0.16 });
     tone(vc, when + 0.01, f * 4, { peak: 0.012, attack: 0.003, decay: 0.08 });
+    // sparkle (2026-12-15): three quick high glints and a breath of airy noise
+    [0, 1, 2].forEach((k) =>
+      tone(vc, when + 0.025 + k * 0.03, note(step + k * 2, 2), {
+        peak: 0.011,
+        attack: 0.001,
+        decay: 0.05,
+      }),
+    );
+    noiseBurst(vc, when + 0.02, {
+      filter: 'bandpass',
+      freq: 7200,
+      q: 1.4,
+      peak: 0.009,
+      decay: 0.07,
+    });
+  },
+
+  /**
+   * The mode's Pokémon strikes the machine and that team's reels start (2026-12-15): a short rising
+   * charge into the hit, a deep thump, a snap and an energy ring tinted per team (purple lower,
+   * orange higher). Original synthesis, no game samples.
+   */
+  strike(vc: VoiceContext, when: number, team: TeamId) {
+    const pre = Math.max(vc.ctx.currentTime + 0.005, when - 0.12);
+    if (when - pre > 0.03) {
+      tone(vc, pre, 220, {
+        type: 'triangle',
+        attack: when - pre - 0.005,
+        peak: 0.035,
+        decay: 0.02,
+        glideTo: 880,
+        glide: when - pre,
+      });
+      noiseBurst(vc, pre, {
+        filter: 'bandpass',
+        freq: 600,
+        freqTo: 3200,
+        q: 1.8,
+        attack: when - pre - 0.005,
+        peak: 0.05,
+        decay: 0.03,
+      });
+    }
+    tone(vc, when, 110, { peak: 0.3, attack: 0.003, decay: 0.24, glideTo: 45, glide: 0.18 });
+    noiseBurst(vc, when, { filter: 'lowpass', freq: 2600, freqTo: 380, peak: 0.17, decay: 0.08 });
+    const ring = team === 'purple' ? note(2, 1) : note(4, 1);
+    tone(vc, when + 0.006, ring, { type: 'triangle', peak: 0.05, attack: 0.004, decay: 0.3 });
+    tone(vc, when + 0.006, ring * 1.5, { peak: 0.018, attack: 0.004, decay: 0.22, detune: 6 });
+  },
+
+  /** The glass comes down over a reel: a short glassy clink (inharmonic partials), soft. */
+  clink(vc: VoiceContext, when: number, order: number) {
+    const f = 2350 + (order % 5) * 135;
+    tone(vc, when, f, { peak: 0.026, attack: 0.001, decay: 0.12 });
+    tone(vc, when, f * 2.76, { peak: 0.011, attack: 0.001, decay: 0.07 });
+    noiseBurst(vc, when, { filter: 'highpass', freq: 6000, peak: 0.012, decay: 0.012 });
+  },
+
+  /** Final tension: a low lub-dub heartbeat that grows a little with each beat. */
+  heartbeat(vc: VoiceContext, when: number, order: number) {
+    const k = Math.min(1.3, 0.85 + order * 0.15);
+    tone(vc, when, 64, { peak: 0.2 * k, attack: 0.006, decay: 0.12, glideTo: 48, glide: 0.1 });
+    noiseBurst(vc, when, { filter: 'lowpass', freq: 200, peak: 0.04 * k, decay: 0.08 });
+    tone(vc, when + 0.16, 56, {
+      peak: 0.15 * k,
+      attack: 0.006,
+      decay: 0.14,
+      glideTo: 42,
+      glide: 0.12,
+    });
   },
 
   /** Original technological chord when a team's five reveals finish. */

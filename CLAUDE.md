@@ -36,7 +36,10 @@ prerendered.
   every speed / skip.
 - Balance is about **functional roles** (how a Pokémon is actually played), not official labels:
   balanced modes never put two farm-hungry junglers (or none) on a team. Don't reintroduce
-  official-role templates for balance; official roles stay for themed modes (Solo <rol>, etc.).
+  official-role templates for balance.
+- **Three modes only** (owner, 2026-12-15): Equilibrado, Caos total, Meta. The other 17 were removed
+  because nobody used them; old history entries / share links open as Equilibrado
+  (`RETIRED_MODE_IDS`, `toModeId`). Don't bring modes back without the owner asking.
 - No dark patterns: no streaks, fake scarcity, near-miss signals, coin/casino sounds, forced waits.
 - Don't claim a target is met without a measurement (reports live in `docs/reports/`).
 - Snapshots in `src/data/meta|tournaments/` are historical: add new periods, never rewrite old ones.
@@ -74,7 +77,12 @@ Playwright uses the installed Google Chrome (`channel: 'chrome'`); run `npm run 
 - `src/features/audio-engine` — `AudioEngine` + `voices.ts` (synthesised SFX scheduled on the
   AudioContext clock from the same timeline).
 - `src/stores` — zustand: `settingsStore` (persisted), `spinStore` (spin controller),
-  `libraryStore` (history/favorites/stats), `uiStore` (panels/toasts).
+  `libraryStore` (history/favorites/stats), `uiStore` (panels/toasts), `seriesStore` (persisted).
+- `src/features/series` + `components/series/SeriesBar.tsx` — best-of-3 **All-Star series**
+  (2026-12-15): each game's 10 Pokémon are banned for both teams for the rest of the series (Aeos
+  Crown LATAM rule); players report each winner; the next game's bans include every Pokémon played
+  (`seriesExclusions` in `optionsFromSettings`). Toggle in the result actions; the rule banner
+  stamps «All-Star Draft» on games 2–3. `docs/ALGORITHMS.md` § 10.
 - `src/components/roulette/PokemonReel.tsx` — imperative reel view: 3 recycled DOM cells,
   transforms only, never React state per frame. `reelEffects.ts` — blur levels + idle GPU
   pre-warm (desktop only; fixes first-spin shader-compile hitches — see performance report).
@@ -92,7 +100,11 @@ Playwright uses the installed Google Chrome (`channel: 'chrome'`); run `npm run 
   `states.ts`, `choreography.ts` (events → behaviour, no DOM), `director.ts` (one rAF for all,
   sleeps after 14 s without the visitor, budget governor that steps aside on slow devices),
   `MeshActor.ts` (DOM). Wiring: `components/roulette/reelRig.ts` (via `spinStore.onSpinEvent`) and
-  `components/hero/heroRig.ts`. Off with reduced motion or `?rig=0`. Tune in `/laboratorio/`;
+  `components/hero/heroRig.ts`. **Host** (2026-12-15): the mode's stage Pokémon takes the VS spot
+  during full spins (`MachineHost.tsx` + `hostRig.ts`) and starts each row — timeline
+  `team:windup`/`team:launch` (purple 0.26 s, orange 0.76 s; stops/reveals unchanged) — acting with
+  system-emoji props (👊 💥 🤔 🖐️ 👉 ✨, CSS keyframes); original synthesized sounds `strike`,
+  `clink` (`reel:cover`), `heartbeat` (`spin:heartbeat`), reveal sparkle. Off with reduced motion or `?rig=0`. Tune in `/laboratorio/`;
   re-measure with the A/B in `docs/reports/character-rig-report.md` before adding cost. Reference
   analysis: `docs/research/drunken-goddess-motion.md` (principles only, no assets of that game).
 - `src/components/hero/HeroStage.tsx` — the landing's first screen: full-screen pastel "mode

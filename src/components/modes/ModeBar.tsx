@@ -1,26 +1,21 @@
-import { SlidersHorizontal } from 'lucide-react';
 import { useSettings } from '@/stores/settingsStore';
 import { useSpin } from '@/stores/spinStore';
-import { useUi } from '@/stores/uiStore';
 import { useLocale, useT } from '@/hooks/useT';
-import { useModeAvailability } from '@/hooks/useModeAvailability';
+import { selectMode, useModeAvailability } from '@/hooks/useModeAvailability';
+import { FEATURED_MODES } from '@/features/team-generator/modes';
 import { META_INDEX } from '@/services/data';
-import { audioEngine } from '@/services/engines';
 import { format } from '@/i18n';
 import { ModeIcon } from './ModeIcon';
 
-const DATA_MODES = ['meta', 'anti-meta', 'tournament-picks', 'forgotten-legends', 'meta-vs-anti'];
-
 /**
- * The active mode, right above the machine: what will be generated and a way to change it without
- * scrolling back to the stage (the stage tabs are the main mode picker).
+ * The active mode, right above the machine: what will be generated, and the three modes to switch
+ * to without scrolling back to the stage (the stage tabs are the main mode picker).
  */
 export function ModeBar() {
   const t = useT();
   const locale = useLocale();
   const modeId = useSettings((s) => s.modeId);
   const busy = useSpin((s) => s.busy);
-  const open = useUi((s) => s.open);
   const availability = useModeAvailability();
   const current = availability(modeId);
   const period = META_INDEX.periods.find((p) => p.period === META_INDEX.activePeriod);
@@ -37,7 +32,7 @@ export function ModeBar() {
           {current.available
             ? t.modes.items[modeId].short
             : t.modes.reasons[current.reason ?? 'insufficient-pool']}
-          {current.available && DATA_MODES.includes(modeId) && period && (
+          {current.available && modeId === 'meta' && period && (
             <>
               {' '}
               {format(t.modes.notes.dataPeriod, {
@@ -47,19 +42,24 @@ export function ModeBar() {
           )}
         </span>
       </p>
-      <button
-        type="button"
-        className="ghost-btn flex-none"
-        disabled={busy}
-        aria-haspopup="dialog"
-        onClick={() => {
-          audioEngine.play('open');
-          open('modes');
-        }}
-      >
-        <SlidersHorizontal size={16} aria-hidden="true" />
-        {t.modes.change}
-      </button>
+      <div className="mode-bar-picks" role="group" aria-label={t.modes.switch}>
+        {FEATURED_MODES.map((id) => {
+          const a = availability(id);
+          return (
+            <button
+              key={id}
+              type="button"
+              className="mode-bar-pick"
+              aria-pressed={modeId === id}
+              disabled={busy || !a.available}
+              title={a.reason ? t.modes.reasons[a.reason] : t.modes.items[id].short}
+              onClick={() => selectMode(id)}
+            >
+              {t.modes.items[id].name}
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }

@@ -32,6 +32,40 @@ test.describe('Character rig', () => {
     expect(errors).toEqual([]);
   });
 
+  test('the mode Pokémon takes the VS spot and strikes each row, then leaves', async ({ page }) => {
+    const errors = collectConsoleErrors(page);
+    await setSettings(page, { motion: 'full', soundEnabled: false, speed: 'cinematic' });
+    await page.goto('/?debug');
+    await page.locator('#machine .machine').scrollIntoViewIfNeeded();
+    await page.locator('#cta-main').click();
+    await expect(page.locator('.machine-host[data-show]')).toHaveCount(1, { timeout: 2000 });
+    await expect(page.locator('.team-panel[data-team="orange"][data-launch]')).toHaveCount(1, {
+      timeout: 2000,
+    });
+    // purple strike first, orange half a second later (timeline team:launch)
+    const launches = await page.evaluate(() => {
+      type Ev = { type: string; team?: string; at: number };
+      const dbg = (window as unknown as { __UNITE_SPIN_DEBUG__: { visual: () => Ev[] } })
+        .__UNITE_SPIN_DEBUG__;
+      return dbg
+        .visual()
+        .filter((e) => e.type === 'team:launch')
+        .map((e) => [e.team ?? '', e.at] as const);
+    });
+    expect(launches.map(([team]) => team)).toEqual(['purple', 'orange']);
+    expect(launches[1]![1] - launches[0]![1]).toBeCloseTo(0.5, 2);
+    await expect(page.locator('.machine-host[data-show]')).toHaveCount(0, { timeout: 9000 });
+    // not a one-off: every full spin brings it back, with both rows' fists
+    await page.locator('#cta-main').click();
+    await expect(page.locator('.machine-host[data-show]')).toHaveCount(1, { timeout: 2000 });
+    await expect(page.locator('.host-prop[data-prop="fist-up"][data-go]')).toHaveCount(1);
+    await expect(page.locator('.host-prop[data-prop="fist-down"][data-go]')).toHaveCount(1, {
+      timeout: 2000,
+    });
+    await expect(page.locator('.machine-host[data-show]')).toHaveCount(0, { timeout: 9000 });
+    expect(errors).toEqual([]);
+  });
+
   test('the stage Pokémon comes alive once the page is idle', async ({ page }) => {
     await setSettings(page, { motion: 'full', soundEnabled: false });
     await page.goto('/');

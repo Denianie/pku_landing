@@ -1,6 +1,6 @@
 import type { GenerationResult, TeamRoster } from '@/types/domain';
 import { TEAM_SIZE } from '@/types/domain';
-import { isModeId, type ModeId } from '@/features/team-generator/modes';
+import { isKnownModeId, toModeId, type ModeId } from '@/features/team-generator/modes';
 import { isValidSeed } from '@/features/team-generator/SeededRandomGenerator';
 
 /**
@@ -72,7 +72,8 @@ export function decodeShare(search: string): DecodeResult {
     r.every((s) => SLUG.test(s) && s.length <= 48) &&
     new Set(r).size === TEAM_SIZE;
   if (
-    !isModeId(modeId) ||
+    // a mode removed on 2026-12-15 still opens: the lineup is what matters (toModeId below)
+    !isKnownModeId(modeId) ||
     !isValidSeed(seed) ||
     !VERSION.test(catalogVersion) ||
     !validRoster(purple) ||
@@ -86,7 +87,7 @@ export function decodeShare(search: string): DecodeResult {
   return {
     ok: true,
     payload: {
-      modeId,
+      modeId: toModeId(modeId),
       seed,
       catalogVersion,
       purple,

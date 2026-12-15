@@ -41,9 +41,10 @@ Despliegue: ver [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) (Cloudflare Pages, Ve
   instantánea, botón y tecla para omitir, y modo de movimiento reducido (fundidos).
 - **Audio original sintetizado** (Web Audio API) programado sobre el mismo reloj que la animación.
   Medido: mediana 9,2 ms de desfase, 100 % de eventos ≤ 50 ms ([informe](docs/reports/av-sync-report.md)).
-- **20 modalidades**: Equilibrado, Caos total, Meta, Anti-Meta, Tournament Picks, Forgotten
-  Legends, Meta vs. Anti-Meta, 5 de un solo rol, Fuerza ofensiva, Fortaleza, Velocidad extrema,
-  Mirror Match, Protege al Carry, Desafío diario, Draft Challenge (9 reglas) y Personalizado.
+- **3 modalidades**: Equilibrado, Caos total y Meta (las otras 17 se retiraron el 15 dic 2026
+  porque no se usaban).
+- **Serie al mejor de 3 con la regla All-Star Draft** del Aeos Crown LATAM: los 10 Pokémon de cada
+  partida quedan vetados para ambos equipos el resto de la serie; marcador y ganador.
 - **Motor de generación** determinista por semilla (sfc32), con restricciones, candidatos
   puntuados y elección aleatoria entre los mejores; **balanceScore** heurístico (no es
   probabilidad de victoria) con explicación por criterio.

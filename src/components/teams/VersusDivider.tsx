@@ -4,6 +4,7 @@ import { useSettings } from '@/stores/settingsStore';
 import { useUi } from '@/stores/uiStore';
 import { useT } from '@/hooks/useT';
 import { ModeIcon } from '@/components/modes/ModeIcon';
+import { MachineHost } from '@/components/roulette/MachineHost';
 import type { BalanceLabel } from '@/types/domain';
 
 const SEGMENTS: Record<BalanceLabel, number> = {
@@ -64,7 +65,10 @@ export function VersusDivider() {
   const active = useSpin((s) => s.phase === 'COMPLETED' && !s.busy && !!s.result);
   const spins = useSpin((s) => s.spins);
   return (
-    <div className="versus" data-active={active} key={active ? `vs-${spins}` : 'vs'}>
+    // Only the badge is keyed (its pop replays on every result). Keying the whole divider remounted
+    // the host Pokémon below at each result, so from the second spin it was driven on a detached
+    // node and never showed again (found 2026-12-15).
+    <div className="versus" data-active={active}>
       <div className="versus-side">
         <span className="inline-flex min-w-0 items-center gap-2 rounded-full border border-line bg-bg/60 py-1 pl-2 pr-2 text-[12px] font-semibold text-ink-2 min-[480px]:pr-3">
           <ModeIcon modeId={modeId} size={14} className="flex-none text-purple-hi" />
@@ -73,9 +77,11 @@ export function VersusDivider() {
           </span>
         </span>
       </div>
-      <div className="vs-badge" aria-hidden="true">
+      <div className="vs-badge" aria-hidden="true" key={active ? `vs-${spins}` : 'vs'}>
         {t.teams.vs}
       </div>
+      {/* the mode's Pokémon takes the VS spot during full spins and starts each row (hostRig.ts) */}
+      <MachineHost />
       <div className="versus-side right">
         <TeamBalanceIndicator />
       </div>

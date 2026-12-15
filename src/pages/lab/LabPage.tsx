@@ -10,7 +10,7 @@ import type { SpinSpeed, Timeline, TimelineEvent } from '@/features/animation-en
 import { artUrl } from '@/features/asset-manager/AssetManager';
 import { SeededRandom } from '@/features/team-generator/SeededRandomGenerator';
 import { systemPrefersReducedMotion } from '@/hooks/useReducedMotion';
-import { catalog } from '@/services/data';
+import { catalog, compositionModel } from '@/services/data';
 import { format } from '@/i18n';
 import labEs from '@/i18n/locales/lab.es';
 import labEn from '@/i18n/locales/lab.en';
@@ -93,6 +93,10 @@ interface Readout {
 export function LabPage() {
   const [seed, setSeed] = useState('lab');
   const cast = useMemo(() => pickCast(seed), [seed]);
+  const castIds = useRef(cast);
+  useEffect(() => {
+    castIds.current = cast;
+  }, [cast]);
   const [selected, setSelected] = useState(2);
   const [spinSpeed, setSpinSpeed] = useState<SpinSpeed>('cinematic');
   const [speed, setSpeed] = useState(1);
@@ -222,6 +226,9 @@ export function LabPage() {
         return a?.active ? a.rig : null;
       },
       centre: (s) => centres()[s] ?? null,
+      // the lab has no lineup: each Pokémon's main functional role and its strength from the model
+      role: (s) => compositionModel?.profile(castIds.current[s] ?? '')?.primary ?? null,
+      power: (s) => compositionModel?.profile(castIds.current[s] ?? '')?.power ?? null,
     };
     const c = new ReelChoreographer(castApi);
     choreo.current = c;
