@@ -80,10 +80,11 @@ Actualizado: 14 dic 2026.
       (👊 💥 🤔 🖐️ 👉 ✨); sonidos originales de golpe, vidrio, latido y destello. Misma duración.
       Corregido el mismo día: solo salía en el primer giro (el separador «VS» entero se recreaba en
       cada resultado; ahora solo se recrea la insignia) y cada fila tiene su propio 👊/💥 para que a
-      velocidad rápida no se pisen. La prueba e2e exige dos giros seguidos. **Sin publicar.**
+      velocidad rápida no se pisen. La prueba e2e exige dos giros seguidos. Publicado el 15 dic 2026
+      (versión `20261215-185722`): en vivo, el anfitrión sale también en el segundo giro.
 - [x] **Serie al mejor de 3 con la regla All-Star Draft** (15 dic 2026): los 10 Pokémon de cada partida
       quedan vetados para ambos equipos el resto de la serie; marcador, «¿Quién ganó?», cartel de regla
-      y lista de vetados; persiste al recargar. **Sin publicar.**
+      y lista de vetados; persiste al recargar. Publicado el 15 dic 2026 (versión `20261215-185722`).
 - [x] **Rig: celebración por rol y duelo de miradas** (15 dic 2026): al completar el equipo, cada
       Pokémon celebra según el rol que juega en su alineación; al terminar, el más fuerte y el más
       fuerte del rival se sostienen la mirada.
