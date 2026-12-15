@@ -75,6 +75,20 @@ Actualizado: 14 dic 2026.
       Se retiraron las otras 17 (y el panel «Más modos», el modo Personalizado y el Desafío diario). El
       historial y los enlaces antiguos se abren como Equilibrado; los ajustes guardados se conservan.
       (Antes, ese mismo día, se había corregido el reparto por rol de cuatro de ellas.)
+- [x] **Decorado 3D del escenario** (15 dic 2026, decisión del propietario): maqueta original por
+      modo detrás del escenario 2D (podio bajo el Pokémon central + figuras del modo), three.js en
+      un fragmento diferido, solo escritorio; pausa en los giros, se duerme a los 14 s, regulador.
+      Todo el 3D se dibuja en un worker con `OffscreenCanvas` (cero tareas largas en el hilo
+      principal). `docs/design/STAGE-3D.md`. **Sin publicar.**
+- [x] **Rig más profundo** (15 dic 2026): zonas flexibles medidas en cada silueta (colas, alas,
+      orejas; 95 de 102 Pokémon) en el Pokémon del escenario; el equipo que gana una partida de la
+      serie celebra con 🏆; el anfitrión opina 😬 / 😮 según el equilibrio. **Sin publicar.**
+- [ ] Draft: reacciones de los Pokémon elegidos — **descartado por ahora**: iconos de 44 px y los
+      datos no dicen quién gana un enfrentamiento (`CHARACTER-RIG.md` § 5 ter).
+- [ ] Decorado 3D: probarlo en un móvil potente con `?3d=1` antes de activarlo en móviles.
+- [x] Decorado 3D: algunos arranques no ocurrían. Causa: el efecto que trae al resto de los Pokémon
+      cancelaba temporizadores ajenos con `clearTimeout(id de requestIdleCallback)`. Corregido el
+      15 dic 2026; 12 de 12 arranques correctos después.
 - [x] **El Pokémon del modo pone en marcha la máquina** (15 dic 2026): aparece en el hueco del
       «VS», golpea la fila morada y después la naranja (cada golpe arranca su fila) y actúa con emojis
       (👊 💥 🤔 🖐️ 👉 ✨); sonidos originales de golpe, vidrio, latido y destello. Misma duración.

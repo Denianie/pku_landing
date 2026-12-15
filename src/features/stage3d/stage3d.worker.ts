@@ -1,0 +1,180 @@
+import type { ModeId } from '@/features/team-generator/modes';
+import type { Rect } from './layout';
+import { createStageScene, type StageScene } from './scene';
+
+/**
+ * The 3D stage decor runs here, off the page's main thread: three.js is parsed here, the WebGL
+ * context is created here (the first one in a page costs ~100–400 ms while the GPU process starts),
+ * the shaders compile here and every frame is drawn here on an OffscreenCanvas whose frames show
+ * in the stage's <canvas>. The page only sends sizes, the pointer parallax, the mode and run/stop
+ * (components/hero/stage3d.ts). It also keeps its own frame-time governor.
+ */
+
+export type ToStage3d =
+  | {
+      type: 'init';
+      canvas: OffscreenCanvas;
+      ratio: number;
+      mode: ModeId;
+      color: string;
+      canvasRect: Rect;
+      frameRect: Rect;
+    }
+  | { type: 'fit'; canvasRect: Rect; frameRect: Rect }
+  | { type: 'mode'; mode: ModeId; color: string; delay: number | null }
+  | { type: 'pointer'; mx: number; my: number }
+  | { type: 'run' }
+  | { type: 'stop' }
+  | { type: 'bounce' }
+  | { type: 'snapshot'; id: number }
+  | { type: 'dispose' };
+
+export type FromStage3d =
+  | { type: 'ready'; contextMs: number; compileMs: number }
+  | { type: 'failed' }
+  | { type: 'frames'; frames: number }
+  | { type: 'ratio'; ratio: number }
+  | { type: 'off' }
+  | { type: 'snapshot'; id: number; bitmap: ImageBitmap | null };
+
+const scope = self as unknown as DedicatedWorkerGlobalScope;
+const post = (m: FromStage3d, transfer: Transferable[] = []) => scope.postMessage(m, transfer);
+
+const rafFn: (cb: (t: number) => void) => number =
+  typeof scope.requestAnimationFrame === 'function'
+    ? (cb) => scope.requestAnimationFrame(cb)
+    : (cb) => setTimeout(() => cb(performance.now()), 16) as unknown as number;
+const cafFn: (id: number) => void =
+  typeof scope.cancelAnimationFrame === 'function'
+    ? (id) => scope.cancelAnimationFrame(id)
+    : (id) => clearTimeout(id);
+
+const SLOW_MS = 26;
+const SETTLE_MS = 1200;
+
+let scene: StageScene | null = null;
+let canvas: OffscreenCanvas | null = null;
+let running = false;
+let raf = 0;
+let last = 0;
+let frames = 0;
+let mx = 0;
+let my = 0;
+let ratio = 1;
+let startedAt = 0;
+const recent: number[] = [];
+let slowFor = 0;
+
+const median = (a: number[]) => {
+  const s = [...a].sort((x, y) => x - y);
+  return s[s.length >> 1] ?? 0;
+};
+
+function govern(now: number, interval: number) {
+  if (now - startedAt < SETTLE_MS || interval > 250) return;
+  recent.push(interval);
+  if (recent.length > 30) recent.shift();
+  if (recent.length < 30) return;
+  if (median(recent) > SLOW_MS) slowFor += interval / 1000;
+  else slowFor = Math.max(0, slowFor - interval / 2000);
+  if (slowFor < 1.5) return;
+  slowFor = 0;
+  recent.length = 0;
+  if (ratio > 1 && scene) {
+    ratio = 1;
+    scene.setPixelRatio(1);
+    post({ type: 'ratio', ratio });
+  } else {
+    stop();
+    post({ type: 'off' });
+  }
+}
+
+function tick(now: number) {
+  raf = 0;
+  if (!running || !scene) return;
+  const interval = last ? now - last : 1000 / 60;
+  last = now;
+  scene.render(Math.min(0.05, interval / 1000), mx, my);
+  frames++;
+  if (frames % 30 === 0) post({ type: 'frames', frames });
+  govern(now, interval);
+  if (running) raf = rafFn(tick);
+}
+
+function stop() {
+  running = false;
+  if (raf) cafFn(raf);
+  raf = 0;
+  last = 0;
+  post({ type: 'frames', frames });
+}
+
+scope.onmessage = async (e: MessageEvent<ToStage3d>) => {
+  const m = e.data;
+  switch (m.type) {
+    case 'init': {
+      canvas = m.canvas;
+      let t = performance.now();
+      scene = createStageScene(canvas);
+      const contextMs = performance.now() - t;
+      if (!scene) {
+        post({ type: 'failed' });
+        return;
+      }
+      ratio = m.ratio;
+      scene.setPixelRatio(ratio);
+      scene.fit(m.canvasRect, m.frameRect);
+      scene.setMode(m.mode, m.color, null);
+      t = performance.now();
+      await scene.prepare();
+      startedAt = performance.now();
+      post({ type: 'ready', contextMs, compileMs: performance.now() - t });
+      break;
+    }
+    case 'fit':
+      scene?.fit(m.canvasRect, m.frameRect);
+      if (!running) scene?.drawNow();
+      break;
+    case 'mode':
+      scene?.setMode(m.mode, m.color, m.delay);
+      break;
+    case 'pointer':
+      mx = m.mx;
+      my = m.my;
+      break;
+    case 'run':
+      if (!running && scene) {
+        running = true;
+        last = 0;
+        raf = rafFn(tick);
+      }
+      break;
+    case 'stop':
+      if (running) stop();
+      break;
+    case 'bounce':
+      scene?.bounce();
+      break;
+    case 'snapshot': {
+      let bitmap: ImageBitmap | null = null;
+      if (scene && canvas) {
+        // draw and copy in the same task, while the drawing buffer is intact
+        scene.drawNow();
+        try {
+          bitmap = await createImageBitmap(canvas);
+        } catch {
+          bitmap = null;
+        }
+      }
+      post({ type: 'snapshot', id: m.id, bitmap }, bitmap ? [bitmap] : []);
+      break;
+    }
+    case 'dispose':
+      stop();
+      scene?.dispose();
+      scene = null;
+      scope.close();
+      break;
+  }
+};

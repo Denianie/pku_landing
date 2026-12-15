@@ -31,6 +31,7 @@
     "fetch:ranked": "tsx --tsconfig tsconfig.node.json scripts/fetch-ranked-snapshot.ts",
     "build:model": "tsx --tsconfig tsconfig.node.json scripts/build-competitive-model.ts",
     "build:draft": "tsx --tsconfig tsconfig.node.json scripts/build-draft-data.ts",
+    "build:flex": "tsx --tsconfig tsconfig.node.json scripts/build-rig-flex.ts",
     "build:clips": "tsx --tsconfig tsconfig.node.json scripts/build-clips.ts",
     "check:clips": "tsx --tsconfig tsconfig.node.json scripts/check-clip-playback.ts",
     "update:daily": "tsx --tsconfig tsconfig.node.json scripts/update-daily.ts"
@@ -42,6 +43,7 @@
     "motion": "14.14.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "three": "0.187.0",
     "zod": "4.6.7",
     "zustand": "5.1.0"
   },
@@ -53,6 +55,7 @@
     "@types/node": "24.10.1",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
     "@vitejs/plugin-react": "6.3.0",
     "eslint": "10.15.0",
     "eslint-plugin-react-hooks": "7.1.1",

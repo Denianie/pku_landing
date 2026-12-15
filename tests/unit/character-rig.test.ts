@@ -13,6 +13,9 @@ import {
 } from '@/features/character-rig/choreography';
 import { FUNCTIONAL_ROLES } from '@/types/domain';
 import { buildTimeline } from '@/features/animation-engine/timeline';
+import { artId, buildFlexField, type FlexZoneData } from '@/features/character-rig/flex';
+import flexJson from '@/data/rig-flex.json';
+import { analyse } from '../../scripts/build-rig-flex';
 
 const run = (s: SecondOrder, target: number, seconds: number, fps: number) => {
   const dt = 1 / fps;
@@ -316,6 +319,22 @@ describe('role cheers and the staredown', () => {
     }
   });
 
+  it('series game won: the winners cheer in their roles, the others look up at them', () => {
+    const { rigs, cast } = build();
+    const choreo = new ReelChoreographer(cast);
+    choreo.celebrate('purple');
+    for (const rig of rigs.values()) rig.update(0.4);
+    for (const s of [0, 1, 2, 3, 4])
+      expect(rigs.get(s)!.playing()).toContain(ROLE_CHEER[roles[s]!]);
+    let nod = 0;
+    for (let i = 0; i < 30; i++) {
+      for (const rig of rigs.values()) rig.update(1 / 60);
+      nod += rigs.get(7)!.pose.nod / 30;
+    }
+    expect(rigs.get(7)!.playing()).toEqual([]);
+    expect(nod).toBeLessThan(-0.05); // orange is the lower row: it looks up at purple
+  });
+
   it('after the spin the strongest and the rival strongest look at each other', () => {
     const { rigs, cast } = build();
     const choreo = new ReelChoreographer(cast);
@@ -338,5 +357,80 @@ describe('role cheers and the staredown', () => {
     // and lets go afterwards
     for (let i = 0; i < 150; i++) rigs.get(7)!.update(1 / 60);
     expect(rigs.get(7)!.pose.nod).toBeGreaterThan(-0.15);
+  });
+});
+
+describe('flexible zones (tails, wings, ears)', () => {
+  const spec = { cols: 4, rows: 6 };
+  // a tail from the body's middle out to the upper right, like Pikachu's
+  const TAIL: FlexZoneData[] = [[0.5, 0.6, 1, 0.2, 0.06]];
+
+  it('weights grow from the root along the zone; the feet row never moves', () => {
+    const field = buildFlexField(TAIL, spec, 1)!;
+    expect(field).not.toBeNull();
+    const w = field.weights[0]!;
+    const at = (c: number, r: number) => w[r * (spec.cols + 1) + c]!;
+    expect(at(4, 1)).toBeGreaterThan(0.3); // near the tip
+    expect(at(0, 1)).toBe(0); // the far side of the body
+    for (let c = 0; c <= spec.cols; c++) expect(at(c, spec.rows)).toBe(0);
+    expect(buildFlexField(undefined, spec, 1)).toBeNull();
+    expect(buildFlexField([], spec, 1)).toBeNull();
+  });
+
+  it('at rest the lattice is the exact grid; follow-through swings only the zone', () => {
+    const field = buildFlexField(TAIL, spec, 1)!;
+    const n = (spec.cols + 1) * (spec.rows + 1) * 2;
+    const plain = deformLattice(restPose(), spec, 200, 200, new Float32Array(n));
+    const rest = deformLattice(restPose(), spec, 200, 200, new Float32Array(n), field);
+    expect([...rest]).toEqual([...plain]);
+    const swung = deformLattice(
+      { ...restPose(), lag: 0.05 },
+      spec,
+      200,
+      200,
+      new Float32Array(n),
+      field,
+    );
+    const flat = deformLattice({ ...restPose(), lag: 0.05 }, spec, 200, 200, new Float32Array(n));
+    const tip = (1 * (spec.cols + 1) + 4) * 2;
+    const far = (1 * (spec.cols + 1) + 0) * 2;
+    const moved = Math.hypot(swung[tip]! - flat[tip]!, swung[tip + 1]! - flat[tip + 1]!);
+    expect(moved).toBeGreaterThan(2);
+    expect(swung[far]).toBeCloseTo(flat[far]!, 6);
+    expect(swung[far + 1]).toBeCloseTo(flat[far + 1]!, 6);
+  });
+
+  it('finds a tail on a synthetic silhouette and reads ids from artwork URLs', () => {
+    // a disc (body) with a thin stalk out to the right
+    const w = 72;
+    const h = 72;
+    const alpha = new Uint8Array(w * h);
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < w; x++) {
+        const body = (x - 26) ** 2 + (y - 44) ** 2 < 18 ** 2;
+        const tail = x >= 40 && x <= 68 && Math.abs(y - 30) <= 2;
+        alpha[y * w + x] = body || tail ? 255 : 0;
+      }
+    const zones = analyse(alpha, w, h);
+    expect(zones.length).toBeGreaterThanOrEqual(1);
+    const [z] = zones;
+    expect(z!.tip[0]).toBeGreaterThan(0.85);
+    expect(z!.root[0]).toBeLessThan(z!.tip[0]);
+    expect(artId('/pokemon/mew-thumb.webp')).toBe('mew');
+    expect(artId('http://x/pokemon/alolan-raichu-spin.webp')).toBe('alolan-raichu');
+    expect(artId('/pokemon/sirfetchd.webp')).toBe('sirfetchd');
+    expect(artId('/img/other.png')).toBeNull();
+  });
+
+  it('every flexible zone in the data stays off the feet and inside the image', () => {
+    for (const zones of Object.values(
+      (flexJson as unknown as { zones: Record<string, FlexZoneData[]> }).zones,
+    ))
+      for (const [ru, rv, tu, tv, thick] of zones) {
+        for (const v of [ru, rv, tu, tv]) expect(v).toBeGreaterThanOrEqual(0);
+        for (const v of [ru, rv, tu, tv]) expect(v).toBeLessThanOrEqual(1);
+        expect(tv).toBeLessThan(0.88);
+        expect(thick).toBeGreaterThan(0);
+      }
   });
 });

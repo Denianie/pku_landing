@@ -25,6 +25,10 @@ export interface Pose {
   nod: number;
   /** Chest expansion −1…1 (breathing). */
   breath: number;
+  /** Vertical follow-through of flexible zones (tails, wings), fraction of height (+ down). */
+  fy: number;
+  /** Idle wag of flexible zones −1…1. Zones only exist where rig-flex.json found them. */
+  wag: number;
 }
 
 export type Channel = keyof Pose;
@@ -39,6 +43,8 @@ export const CHANNELS: readonly Channel[] = [
   'turn',
   'nod',
   'breath',
+  'fy',
+  'wag',
 ];
 
 export const restPose = (): Pose => ({
@@ -51,6 +57,8 @@ export const restPose = (): Pose => ({
   turn: 0,
   nod: 0,
   breath: 0,
+  fy: 0,
+  wag: 0,
 });
 
 /** out += p · w (partial poses allowed). */
@@ -85,6 +93,8 @@ export const LIMITS: Record<Channel, number> = {
   turn: 1,
   nod: 1,
   breath: 1,
+  fy: 0.08,
+  wag: 1,
 };
 
 export function clampPose(p: Pose): Pose {

@@ -1,3 +1,4 @@
+import { buildFlexField, type FlexField, type FlexZoneData } from './flex';
 import { squareToQuad, toMatrix3d } from './homography';
 import { cellCorners, deformLattice, vertexCount, type LatticeSpec } from './lattice';
 import { restPose, type Pose } from './pose';
@@ -33,6 +34,8 @@ export class MeshActor {
   private box: Rect = { x: 0, y: 0, w: 0, h: 0 };
   private url: string | null = null;
   private pose: Pose = restPose();
+  private flexData: readonly FlexZoneData[] | null = null;
+  private flex: FlexField | null = null;
 
   constructor(host: HTMLElement, spec: LatticeSpec) {
     this.host = host;
@@ -72,6 +75,12 @@ export class MeshActor {
     this.layout();
   }
 
+  /** Flexible zones of this artwork (rig-flex.json), or null. Rebuilt with the image's aspect. */
+  setFlex(zones: readonly FlexZoneData[] | null | undefined): void {
+    this.flexData = zones?.length ? zones : null;
+    this.layout();
+  }
+
   /** Art box size in CSS px (from a ResizeObserver: layout size, unaffected by transforms). */
   resize(w: number, h: number): void {
     if (w === this.art.w && h === this.art.h) return;
@@ -105,6 +114,10 @@ export class MeshActor {
     } else {
       this.box = { x: 0, y: 0, w: W, h: H };
     }
+    this.flex =
+      this.flexData && this.box.h > 0
+        ? buildFlexField(this.flexData, this.spec, this.box.w / this.box.h)
+        : null;
     const { cols, rows } = this.spec;
     const tw = this.box.w / cols;
     const th = this.box.h / rows;
@@ -130,7 +143,7 @@ export class MeshActor {
     const { w, h, x: bx, y: by } = this.box;
     if (!w || !h) return;
     const spec = this.spec;
-    const v = deformLattice(pose, spec, w, h, this.verts);
+    const v = deformLattice(pose, spec, w, h, this.verts, this.flex);
     const tw = w / spec.cols;
     const th = h / spec.rows;
     for (let r = 0; r < spec.rows; r++) {

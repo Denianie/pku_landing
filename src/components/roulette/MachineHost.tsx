@@ -20,6 +20,9 @@ const PROPS = [
   ['hand-r', '🖐️'],
   ['point', '👉'],
   ['sparkle', '✨'],
+  // the verdict on the result's balance (TeamBalancer label): very even 😬, lopsided 😮
+  ['close', '😬'],
+  ['lopsided', '😮'],
 ] as const;
 
 /**

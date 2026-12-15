@@ -23,12 +23,12 @@ así que las cifras absolutas no son comparables con las de abajo. Se midió el 
 (`32e0c49`, sin rediseño) y el rediseño **alternando** ejecuciones de Lighthouse 13.6 sobre el
 build de producción (`vite preview`), con perfil móvil simulado y escritorio.
 
-| Perfil | Versión | Ejecuciones | Rendimiento | LCP | TBT | Peso inicial | A11y / BP / SEO |
-| --- | --- | --: | --- | --- | --- | --- | --- |
-| Móvil | anterior | 3 | 72, 71, 87 | 0,83–0,91 s (texto) | 0,5–2,3 s | 240 KiB | 100 / 100 / 100 |
-| Móvil | rediseño | 3 | 69, 76, 69 | 2,94–3,04 s (imagen) | 0,8–1,4 s | 275–351 KiB | 100 / 100 / 100 |
-| Escritorio | anterior | 2 | 91, 89 | 0,23 s | 238–269 ms | 240 KiB | 100 / 100 / 100 |
-| Escritorio | rediseño | 2 | 97, 99 | 0,40–0,41 s | 59–120 ms | 343 KiB | 100\* / 100 / 100 |
+| Perfil     | Versión  | Ejecuciones | Rendimiento | LCP                  | TBT        | Peso inicial | A11y / BP / SEO   |
+| ---------- | -------- | ----------: | ----------- | -------------------- | ---------- | ------------ | ----------------- |
+| Móvil      | anterior |           3 | 72, 71, 87  | 0,83–0,91 s (texto)  | 0,5–2,3 s  | 240 KiB      | 100 / 100 / 100   |
+| Móvil      | rediseño |           3 | 69, 76, 69  | 2,94–3,04 s (imagen) | 0,8–1,4 s  | 275–351 KiB  | 100 / 100 / 100   |
+| Escritorio | anterior |           2 | 91, 89      | 0,23 s               | 238–269 ms | 240 KiB      | 100 / 100 / 100   |
+| Escritorio | rediseño |           2 | 97, 99      | 0,40–0,41 s          | 59–120 ms  | 343 KiB      | 100\* / 100 / 100 |
 
 \* La primera medición dio 95 por un `aria-label` en un `<span>` (índice «01 / 03»); corregido con
 texto `sr-only` y **re-medido: 100 en escritorio y móvil**. En esa misma pasada final (una sola
@@ -50,10 +50,26 @@ las comparaciones alternadas de la tabla.
 
   Efecto en móvil: 57–65 → 69–76, peso 351 → 275 KiB en carga y TBT por debajo de la versión
   anterior. En escritorio, de 72 a 97–99.
+
 - **Sincronía A/V y fluidez**: `av-sync-report.md` (27 nov). Desfase máximo de 17,9 ms; primer
   giro con 3 frames > 25 ms (antes 5).
 - **Pendiente** para bajar el LCP móvil de 2,5 s: una variante de ~480 px para el sujeto, o
   servir el JS con menor prioridad que la imagen. Hay que medirlo en dispositivos reales.
+
+## Decorado 3D del escenario (15 dic 2026)
+
+Detalle y método en `docs/design/STAGE-3D.md`.
+
+- **Peso.** No cambia la carga inicial. El 3D llega después de la carga, en un worker de 549 KB
+  (~138 KB gzip) y un módulo de 4,8 KB (2,3 KB gzip).
+- **Primera versión (en el hilo principal).** Lighthouse de escritorio bajó de 99, 98 y 87 a 88,
+  73 y 90. El tiempo de bloqueo subió a 218–580 ms: el primer contexto WebGL de la página cuesta
+  100–400 ms mientras arranca el proceso de la GPU, más three.js y los shaders.
+- **Versión publicada (worker con OffscreenCanvas).** Cero tareas largas del 3D en el hilo
+  principal. En las rondas de Lighthouse en que el 3D se cargó, el bloqueo fue de 26 y 15 ms y la
+  puntuación 98 y 98, frente a 78–98 sin 3D en la misma tanda (máquina con mucha varianza).
+- **Giros.** A la par con y sin 3D: 238 frente a 242 cuadros en el primer giro y 272 frente a 271
+  en el segundo; el 3D se pausa durante los giros.
 
 ## Lighthouse
 

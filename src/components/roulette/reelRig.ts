@@ -11,6 +11,7 @@ import { hashString } from '@/features/team-generator/SeededRandomGenerator';
 import { catalog, compositionModel } from '@/services/data';
 import { animationEngine } from '@/services/engines';
 import { onSpinEvent, slotRef, useSpin } from '@/stores/spinStore';
+import { useSeries } from '@/stores/seriesStore';
 import { SLOT_COUNT } from '@/types/domain';
 import { lowPower } from './reelEffects';
 
@@ -299,9 +300,29 @@ export function startReelRig(machine: HTMLElement): () => void {
   if (typeof w.requestIdleCallback === 'function')
     warmId = w.requestIdleCallback(warmUp, { timeout: 4000 });
 
+  /* series: the visitor reports who won this game → the winners celebrate (🏆 over their row) */
+  let games = useSeries.getState().games.length;
+  const offSeries = useSeries.subscribe((st) => {
+    const n = st.games.length;
+    const last = st.games[n - 1];
+    if (n > games && last) {
+      choreo.celebrate(last.winner);
+      rigDirector.wake();
+      const panel = machine.querySelector<HTMLElement>(`.team-panel[data-team="${last.winner}"]`);
+      if (panel) {
+        delete panel.dataset.won;
+        void panel.offsetWidth; // replay on a quick second report
+        panel.dataset.won = '';
+        window.setTimeout(() => delete panel.dataset.won, 2200);
+      }
+    }
+    games = n;
+  });
+
   return () => {
     if (warmId) w.cancelIdleCallback(warmId);
     offSpin();
+    offSeries();
     offStore();
     offArt();
     ro.disconnect();

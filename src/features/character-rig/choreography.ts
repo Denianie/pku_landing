@@ -188,6 +188,37 @@ export class ReelChoreographer {
   }
 
   /**
+   * A series game was won (the visitor reported it in the series bar): the winners cheer in a wave
+   * along their row, each in its role's way, and the other row turns to look at them.
+   */
+  celebrate(team: 'purple' | 'orange'): void {
+    let sx = 0;
+    let sy = 0;
+    let n = 0;
+    for (let s = 0; s < this.cast.slots; s++) {
+      const c = teamOf(s) === team ? this.cast.centre(s) : null;
+      if (!c) continue;
+      sx += c.x;
+      sy += c.y;
+      n++;
+    }
+    for (let s = 0; s < this.cast.slots; s++) {
+      const rig = this.cast.rig(s);
+      if (!rig) continue;
+      if (teamOf(s) === team) {
+        const role = this.cast.role?.(s) ?? null;
+        rig.play(role ? ROLE_CHEER[role] : 'cheer', {
+          delay: column(s) * 0.08,
+          dir: column(s) < 2 ? 1 : column(s) > 2 ? -1 : s % 2 ? -1 : 1,
+        });
+      } else if (n) {
+        const c = this.cast.centre(s);
+        if (c) rig.stare(dir(sx / n - c.x, 150), dir(sy / n - c.y, 150) * 0.8, STARE);
+      }
+    }
+  }
+
+  /**
    * The strongest pick of the spin and the strongest of the other team look at each other for a
    * moment (the strongest is the one that did the big jump).
    */

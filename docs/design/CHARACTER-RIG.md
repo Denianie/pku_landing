@@ -290,6 +290,74 @@ el arte de UNITE no trae animaciones, con emojis.
   - Rendimiento con y sin personajes, en el giro posterior: 266 frente a 267 cuadros y p95 de 19
     frente a 17 ms. Primer giro: 210 frente a 216 cuadros.
 
+### Golpe más fuerte (15 dic 2026, pedido dos veces por el propietario)
+
+- **Cuerpo del anfitrión:** más aplastamiento (hasta el límite de la pose), más hundimiento o
+  salto y un cabeceo de 0,92 hacia abajo o 0,95 hacia arriba (antes 0,55 y 0,6).
+- **Emojis:** el 👊 llega a 2,1× y el 💥 a 3,2×.
+- **Panel golpeado:** sale empujado en la dirección del golpe (el morado hacia arriba, el naranja
+  hacia abajo) 15 px, con un rebote amortiguado. El destello sale del borde donde pega.
+- **Resto de la máquina:** el otro panel y el VS se sacuden 4 px. El contenedor de la máquina no se
+  mueve, porque su sombra grande se repintaría justo cuando arrancan los rodillos.
+- **Sonido:** retumbo más grave y largo, un sub-grave para auriculares, un cuerpo medio para
+  altavoces de portátil y un chasquido más seco. Medido a través de la cadena real del motor
+  (volumen por defecto y limitador) con un `OfflineAudioContext`:
+
+  | Versión          | Pico     | Energía (150 ms) |
+  | ---------------- | -------- | ---------------- |
+  | Original         | −11,1 dB | −24,4 dB         |
+  | Primer refuerzo  | −8,9 dB  | −21,3 dB         |
+  | Segundo refuerzo | −5,6 dB  | −18,6 dB         |
+
+  En total, +5,5 dB de pico y +5,8 dB de energía. Sigue siendo el sonido más fuerte de la máquina,
+  por debajo de 0 dB.
+
+- **Coste:** comparación A/B de la sacudida en la misma tanda, con la sacudida y sin ella. Primer
+  giro: 214 frente a 221 cuadros. Segundo giro: 261 frente a 260. Sin diferencia medible.
+
+## 5 ter. Zonas flexibles, celebración de la serie y veredicto (15 dic 2026)
+
+El propietario pidió profundizar el rig.
+
+### Zonas flexibles: colas, alas, orejas largas
+
+- **Qué hace.** El arte es una sola imagen, así que el rig no sabía dónde hay una cola.
+  `npm run build:flex` (`scripts/build-rig-flex.ts`) mide la silueta de cada Pokémon y encuentra
+  sus salientes finos. Son partes lejos del núcleo grueso del cuerpo, medido a lo largo de la
+  silueta, y delgadas en comparación con él. Guarda raíz, punta y grosor en
+  `src/data/rig-flex.json`.
+- **Cobertura.** 95 de los 102 Pokémon tienen zonas; los otros 7 son compactos. Ejemplos: la cola de
+  Mew, la cola y las orejas de Pikachu, el puerro de Sirfetch'd. Las zonas que terminan en el 12 %
+  inferior se descartan: patas y pies siguen apoyados.
+- **Cómo se mueven** (`flex.ts`). Cada zona gira alrededor de su raíz con el retraso del cuerpo.
+  Hay dos canales de pose nuevos:
+  - `fy`: retraso vertical en saltos y aplastamientos;
+  - `wag`: un vaivén lento que depende de lo vivo que esté el estado, y es cero en reposo.
+
+  Solo mueven los vértices cercanos al eje de la zona; la fila de los pies nunca.
+
+- **Dónde.** En el Pokémon del escenario, con una malla más fina (4 × 6) cuando tiene zonas. Los
+  rodillos (2 × 3) y el anfitrión son demasiado pequeños para que se note. Sin zonas, la malla se
+  deforma exactamente igual que antes (comprobado en las pruebas).
+
+### Celebración de la serie y veredicto del anfitrión
+
+- **Serie.** Cuando el visitante anota quién ganó una partida de la serie:
+  - el equipo ganador celebra en ola, cada uno según su rol;
+  - el otro equipo se gira a mirarlo;
+  - sale un 🏆 sobre la fila ganadora (`ReelChoreographer.celebrate`, `reelRig.ts`).
+- **Veredicto del anfitrión.** Tras señalar al más fuerte, el anfitrión opina sobre el equilibrio
+  del resultado: 😬 si es «muy equilibrado» y 😮 si es «asimétrico». Usa la etiqueta de
+  `TeamBalancer` de la alineación nueva (`pending`: al terminar el giro, `result` todavía es la
+  anterior).
+
+### Lo que no se hizo: reacciones en `/draft/`
+
+Las elecciones del draft son iconos de 44 px: un rig apenas se notaría. Además, los datos solo dicen
+qué suelen elegir los profesionales contra cada Pokémon, no quién gana: según el historial, las
+victorias por enfrentamiento aciertan al ganador un 49 % de las veces. Un gesto de miedo o de
+ventaja insinuaría algo que los datos no sostienen.
+
 ## 6. Cómo ajustar los movimientos
 
 **Herramienta**: `/laboratorio/` (`npm run dev` → `http://localhost:5173/laboratorio/`). Tiene:

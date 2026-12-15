@@ -241,8 +241,13 @@ export const voices = {
         decay: 0.03,
       });
     }
-    tone(vc, when, 110, { peak: 0.3, attack: 0.003, decay: 0.24, glideTo: 45, glide: 0.18 });
-    noiseBurst(vc, when, { filter: 'lowpass', freq: 2600, freqTo: 380, peak: 0.17, decay: 0.08 });
+    // the hit: a deeper, longer thump, a mid "body" that small laptop speakers can reproduce, and
+    // a harder snap, plus a sub boom for headphones (15 dec 2026: the owner asked twice for a
+    // stronger hit)
+    tone(vc, when, 130, { peak: 0.5, attack: 0.003, decay: 0.38, glideTo: 40, glide: 0.24 });
+    tone(vc, when, 58, { peak: 0.22, attack: 0.006, decay: 0.42, glideTo: 36, glide: 0.3 });
+    tone(vc, when, 200, { peak: 0.14, attack: 0.002, decay: 0.12, glideTo: 90, glide: 0.1 });
+    noiseBurst(vc, when, { filter: 'lowpass', freq: 3400, freqTo: 360, peak: 0.3, decay: 0.12 });
     const ring = team === 'purple' ? note(2, 1) : note(4, 1);
     tone(vc, when + 0.006, ring, { type: 'triangle', peak: 0.05, attack: 0.004, decay: 0.3 });
     tone(vc, when + 0.006, ring * 1.5, { peak: 0.018, attack: 0.004, decay: 0.22, detune: 6 });

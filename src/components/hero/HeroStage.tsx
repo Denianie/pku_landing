@@ -41,6 +41,8 @@ import {
 import type { StageCast } from '@/features/hero/cast';
 import { castOf } from '@/features/hero/castCache';
 import { rigAllowed } from '@/features/character-rig/flags';
+import { scene3dAllowed } from '@/features/stage3d/flags';
+import type { Stage3d } from './stage3d';
 import { lowPower } from '@/components/roulette/reelEffects';
 import { Header } from '@/components/layout/Header';
 
@@ -194,6 +196,8 @@ function Slide({
       ref={(el) => register(modeId, el)}
       style={{ '--slide': stageColor(modeId) } as CSSProperties}
     >
+      {/* 3D decor (stage3d.ts): an imperative WebGL canvas lands here once loaded; React keeps it empty */}
+      <div className="stage-layer" data-layer="scene" style={layer('scene')} />
       <div className="stage-frame">
         <div className="stage-layer" data-layer="word" style={layer('word')}>
           <span
@@ -313,18 +317,18 @@ export function HeroStage() {
     let timer = 0;
     const w: Window = window;
     const go = () => {
-      idle =
-        typeof w.requestIdleCallback === 'function'
-          ? w.requestIdleCallback(() => setFull(true), { timeout: 1500 })
-          : window.setTimeout(() => setFull(true), 300);
+      if (typeof w.requestIdleCallback === 'function')
+        idle = w.requestIdleCallback(() => setFull(true), { timeout: 1500 });
+      else timer = window.setTimeout(() => setFull(true), 300);
     };
     if (document.readyState === 'complete') timer = window.setTimeout(go, 150);
     else window.addEventListener('load', go, { once: true });
     return () => {
       window.removeEventListener('load', go);
       window.clearTimeout(timer);
-      if (typeof w.cancelIdleCallback === 'function') w.cancelIdleCallback(idle);
-      window.clearTimeout(idle);
+      // an idle-callback handle is not a timeout id: clearTimeout(idle) cancelled unrelated timers
+      // that happened to share the number (it stopped the 3D decor's start, 15 dec 2026)
+      if (idle) w.cancelIdleCallback(idle);
     };
   }, [full]);
 
@@ -360,6 +364,8 @@ export function HeroStage() {
       return;
     }
     stageRef.current?.removeAttribute('data-intro');
+    // the 3D decor: a still copy stays on the outgoing slide, the live one enters with the new
+    scene3d.current?.wipe(out, inn, state.shown, (WIPE_MS * 0.45) / 1000);
     const frameW = inn.querySelector<HTMLElement>('.stage-frame')?.offsetWidth ?? 1440;
     const outLayers = [...out.querySelectorAll<HTMLElement>('[data-layer]')];
     const inLayers = [...inn.querySelectorAll<HTMLElement>('[data-layer]')];
@@ -513,6 +519,86 @@ export function HeroStage() {
       el.style.removeProperty('--my');
     };
   }, [reduced]);
+
+  /* 3D decor (stage3d.ts, features/stage3d): capable devices only, once the page is idle and never
+     while a spin runs (parsing three.js and compiling shaders would cost the spin frames). */
+  const scene3d = useRef<Stage3d | null>(null);
+  useEffect(() => {
+    const trail = (step: string) => {
+      const w = window as unknown as { __STAGE3D_BOOT__?: string[] };
+      if (location.search.includes('debug'))
+        (w.__STAGE3D_BOOT__ ??= []).push(`${Math.round(performance.now())} ${step}`);
+    };
+    trail(
+      `effect reduced=${reduced} allowed=${scene3dAllowed(lowPower)} ready=${document.readyState}`,
+    );
+    if (reduced || !scene3dAllowed(lowPower)) return;
+    let cancelled = false;
+    let timer = 0;
+    let idle = 0;
+    let unsub: (() => void) | null = null;
+    const w: Window = window;
+    const schedule = (delay: number) => {
+      trail(`schedule ${delay}`);
+      timer = window.setTimeout(() => {
+        trail('timer');
+        if (typeof w.requestIdleCallback === 'function')
+          idle = w.requestIdleCallback(load, { timeout: 3000 });
+        else timer = window.setTimeout(load, 200);
+      }, delay);
+    };
+    const whenCalm = () => {
+      unsub = useSpin.subscribe((s) => {
+        if (s.busy) return;
+        unsub?.();
+        unsub = null;
+        schedule(1500);
+      });
+    };
+    function load() {
+      trail(`load cancelled=${cancelled} busy=${useSpin.getState().busy}`);
+      if (cancelled) return;
+      if (useSpin.getState().busy) return whenCalm();
+      void import('./stage3d').then(async ({ startStage3d }) => {
+        trail('imported');
+        if (cancelled) return;
+        if (useSpin.getState().busy) return whenCalm();
+        const stage = stageRef.current;
+        if (!stage) return;
+        const handle = await startStage3d(
+          stage,
+          () => {
+            const mode = live.current.state.shown;
+            const slide = slideEls.current.get(mode);
+            return slide ? { slide, mode } : null;
+          },
+          () => cancelled,
+        );
+        if (cancelled) handle?.stop();
+        else scene3d.current = handle;
+      });
+    }
+    const onLoad = () => schedule(1200);
+    if (document.readyState === 'complete') schedule(1200);
+    else window.addEventListener('load', onLoad, { once: true });
+    return () => {
+      trail('cleanup');
+      cancelled = true;
+      window.removeEventListener('load', onLoad);
+      window.clearTimeout(timer);
+      if (idle) w.cancelIdleCallback(idle);
+      unsub?.();
+      scene3d.current?.stop();
+      scene3d.current = null;
+    };
+  }, [reduced]);
+
+  /* a mode change without a wipe (saved settings, reduced paths): the decor follows the slide */
+  useEffect(() => {
+    if (state.leaving) return;
+    const slide = slideEls.current.get(state.shown);
+    if (slide) scene3d.current?.mount(slide, state.shown);
+  }, [state.shown, state.leaving]);
 
   /* the centre Pokémon comes alive (character rig, heroRig.ts). The first time only after the page
      has gone idle, so it never competes with the LCP image; later modes drop in with a landing. */

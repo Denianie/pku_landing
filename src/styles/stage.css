@@ -271,6 +271,21 @@
     calc(var(--my, 0) * var(--depth) * 0.6 * var(--u));
 }
 
+/* 3D decor (components/hero/stage3d.ts): one WebGL canvas in the current slide's scene layer,
+   under the giant word and the Pokémon. The 2D stage is complete without it. */
+.stage-scene-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+.stage[data-scene='off'] .stage-scene-canvas {
+  opacity: 0;
+}
+
 .stage-word {
   position: absolute;
   left: -50%;

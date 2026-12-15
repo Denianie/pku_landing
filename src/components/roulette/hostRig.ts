@@ -1,6 +1,6 @@
 import { rigDirector, type Actor } from '@/features/character-rig/director';
 import { MeshActor } from '@/features/character-rig/MeshActor';
-import { onSpinEvent } from '@/stores/spinStore';
+import { onSpinEvent, useSpin } from '@/stores/spinStore';
 import type { TeamId } from '@/types/domain';
 import { lowPower } from './reelEffects';
 
@@ -12,7 +12,8 @@ import { lowPower } from './reelEffects';
  *   reel:decelerate eyes on the reel that is slowing down
  *   spin:heartbeat  holds its breath, 🤔
  *   pokemon:reveal  glances at each result; the strongest pick: 🖐️ 🖐️ (surprise)
- *   spin:complete   👉 / 👈 at the strongest pick with ✨, cheers, then leaves; skip / cancel →
+ *   spin:complete   👉 / 👈 at the strongest pick with ✨, then 😬 (very even) or 😮 (lopsided),
+ *                   cheers, then leaves; skip / cancel →
  *                   leaves at once
  *
  * The emoji props are CSS animations on system emoji (MachineHost.tsx), so they also play on
@@ -52,6 +53,8 @@ export function startHostRig(machine: HTMLElement): () => void {
   ro.observe(bob);
 
   let leaveTimer = 0;
+  let verdictTimer = 0;
+  let hitTimer = 0;
   let shown = false;
   const show = () => {
     window.clearTimeout(leaveTimer);
@@ -67,6 +70,7 @@ export function startHostRig(machine: HTMLElement): () => void {
   };
   const hide = () => {
     window.clearTimeout(leaveTimer);
+    window.clearTimeout(verdictTimer);
     shown = false;
     delete host.dataset.show;
     delete host.dataset.strike;
@@ -124,6 +128,10 @@ export function startHostRig(machine: HTMLElement): () => void {
       case 'team:launch': {
         const panel = machine.querySelector<HTMLElement>(`.team-panel[data-team="${ev.team}"]`);
         if (panel) restart(panel, 'launch', ev.team as TeamId);
+        // the rest of the machine shakes with the hit (CSS: the other row and the VS spot)
+        restart(machine, 'hit', ev.team ?? '');
+        window.clearTimeout(hitTimer);
+        hitTimer = window.setTimeout(() => delete machine.dataset.hit, 400);
         prop(ev.team === 'purple' ? 'burst-up' : 'burst-down');
         break;
       }
@@ -161,6 +169,13 @@ export function startHostRig(machine: HTMLElement): () => void {
         const side = sideOf(target);
         if (target) prop('point', side);
         prop('sparkle');
+        // then its verdict on how even the match looks (the balance label of the result)
+        // (at spin:complete the new lineup is still `pending`; `result` is the previous one)
+        const st = useSpin.getState();
+        const label = (st.pending ?? st.result)?.balance.label;
+        const verdict =
+          label === 'very-balanced' ? 'close' : label === 'asymmetric' ? 'lopsided' : null;
+        if (verdict) verdictTimer = window.setTimeout(() => prop(verdict), 950);
         if (live) {
           actor!.rig.setState('idle');
           if (target) {
@@ -186,6 +201,8 @@ export function startHostRig(machine: HTMLElement): () => void {
     off();
     ro.disconnect();
     hide();
+    window.clearTimeout(hitTimer);
+    delete machine.dataset.hit;
     if (actor) {
       rigDirector.remove(KEY);
       actor.mesh.dispose();

@@ -155,6 +155,8 @@ export class CharacterRig {
   private readonly target: Pose = restPose();
   private readonly out: Pose = restPose();
   private prevTop = 0;
+  private prevLift = 0;
+  private readonly wagPhase: number;
 
   private readonly sTurn: SecondOrder;
   private readonly sNod: SecondOrder;
@@ -163,6 +165,7 @@ export class CharacterRig {
   private readonly sX: SecondOrder;
   private readonly sSquash: SecondOrder;
   private readonly sLag: SecondOrder;
+  private readonly sFy: SecondOrder;
 
   constructor(seed: number, settings: RigSettings = defaultSettings()) {
     this.seed = seed >>> 0;
@@ -181,6 +184,8 @@ export class CharacterRig {
     this.sX = new SecondOrder(sp.body);
     this.sSquash = new SecondOrder(sp.squash);
     this.sLag = new SecondOrder(sp.hair);
+    this.sFy = new SecondOrder(sp.hair);
+    this.wagPhase = this.rand() * Math.PI * 2;
     this.version = settings.version;
   }
 
@@ -263,10 +268,12 @@ export class CharacterRig {
       this.sX,
       this.sSquash,
       this.sLag,
+      this.sFy,
     ])
       s.reset(0);
     Object.assign(this.out, restPose());
     this.prevTop = 0;
+    this.prevLift = 0;
   }
 
   /** True while a reaction is playing (or waiting in its pre-roll). */
@@ -302,6 +309,7 @@ export class CharacterRig {
     this.sX.set(sp.body);
     this.sSquash.set(sp.squash);
     this.sLag.set(sp.hair);
+    this.sFy.set(sp.hair);
   }
 
   update(dt: number): Pose {
@@ -414,6 +422,16 @@ export class CharacterRig {
     this.prevTop = top;
     const lagTarget = toggles.followThrough ? Math.max(-0.08, Math.min(0.08, -vel * 0.05)) : 0;
     O.lag = this.sLag.update(dt, lagTarget + T.lag);
+    // flexible zones (tails, wings): also lag behind hops and squashes, and wag slowly while awake
+    // (as lively as the state's micro-movements: none at rest)
+    const lift = O.y - O.squash * 0.5;
+    const vy = (lift - this.prevLift) / dt;
+    this.prevLift = lift;
+    const fyTarget = toggles.followThrough ? Math.max(-0.08, Math.min(0.08, -vy * 0.05)) : 0;
+    O.fy = this.sFy.update(dt, fyTarget + T.fy);
+    O.wag = toggles.followThrough
+      ? Math.sin(this.time * 2 * Math.PI * 0.55 + this.wagPhase) * 0.6 * k * spec.micro + T.wag
+      : T.wag;
     return clampPose(O);
   }
 }

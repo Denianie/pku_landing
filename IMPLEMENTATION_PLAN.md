@@ -43,6 +43,29 @@
 - **Datos diarios**: `npm run update:daily` + workflow; activar la programación requiere
   autorización del propietario (publica si hay un host conectado).
 
+## Decisión 2026-12-15 — decorado 3D del escenario y rig más profundo
+
+- **Pregunta del propietario**: ¿personajes 2D con capas, 2D con rigging o 3D, como diferenciador?
+- **Recomendación**: seguir con el rig 2D y dejar el 3D para más adelante, porque el juego cierra el
+  23 mar 2027.
+- **Decisión del propietario**:
+  - profundizar el rig;
+  - implementar también el decorado 3D, porque el 3D de personajes se reutiliza después del cierre
+    del juego.
+- **Hecho**:
+  - Decorado 3D procedural por modo, con los Pokémon 2D delante. Es un motor reutilizable: la cámara
+    está alineada con el marco, se pausa, se duerme, tiene regulador, hace el barrido y tiene un
+    hueco (`stand`) para personajes 3D.
+  - Zonas flexibles medidas en cada silueta.
+  - El ganador de una partida de la serie celebra con 🏆.
+  - Veredicto del anfitrión: 😬 o 😮.
+- **Descartado**:
+  - Modelos 3D de Pokémon: no hay una fuente legal, y extraerlos del juego no es aceptable.
+  - Reacciones en el draft: sobreinterpretarían datos que no predicen ganadores.
+  - Activar el 3D en móviles sin una prueba real.
+- **Medido**: con 3D y sin 3D salen los mismos cuadros en los giros y con el escenario en pantalla
+  (`docs/design/STAGE-3D.md`).
+
 ## Decisión 2026-12-15 — el Pokémon del modo pone en marcha la máquina
 
 - **Petición**: el Pokémon del centro del escenario hace el giro de la máquina para cada equipo,

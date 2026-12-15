@@ -55,6 +55,7 @@ npm run update:stats   -- --from <competitive.json> --period YYYY-MM
 npm run optimize:assets
 npm run update:daily   # Liquipedia + unite-db + UNITE API → history → model → draft → clips → validate → tests
 npm run build:draft    # draft priors/synergies/kits → src/data/draft-data.json + draft-model-report.md
+npm run build:flex     # rig flexible zones from each artwork's silhouette → src/data/rig-flex.json
 npm run build:clips    # tournament clips → src/data/clips.json + clips-report.md (checks every embed)
 npm run check:clips -- --origin http://<name>:8080   # plays them from the published address (--all)
 npm run fetch:tournaments | build:tournaments | fetch:unitedb | fetch:ranked | build:model
@@ -104,7 +105,17 @@ Playwright uses the installed Google Chrome (`channel: 'chrome'`); run `npm run 
   during full spins (`MachineHost.tsx` + `hostRig.ts`) and starts each row — timeline
   `team:windup`/`team:launch` (purple 0.26 s, orange 0.76 s; stops/reveals unchanged) — acting with
   system-emoji props (👊 💥 🤔 🖐️ 👉 ✨, CSS keyframes); original synthesized sounds `strike`,
-  `clink` (`reel:cover`), `heartbeat` (`spin:heartbeat`), reveal sparkle. Off with reduced motion or `?rig=0`. Tune in `/laboratorio/`;
+  `clink` (`reel:cover`), `heartbeat` (`spin:heartbeat`), reveal sparkle. Off with reduced motion or `?rig=0`.
+  **Flexible zones** (tails, wings, ears) measured on each silhouette by `npm run build:flex` →
+  `src/data/rig-flex.json`, swung by `flex.ts` (stage Pokémon only). Series win → winners cheer + 🏆;
+  host verdict 😬 / 😮 from the result's balance label.
+- `src/features/stage3d` + `src/components/hero/stage3d.ts` — **3D stage decor** (2026-12-15,
+  `docs/design/STAGE-3D.md`): procedural toon diorama per mode (podium under the centre Pokémon +
+  mode shapes) in one canvas in each slide's `scene` layer, under the word and the 2D Pokémon. All
+  3D work (three.js MIT, WebGL context, shaders, frames) runs in `stage3d.worker.ts` on an
+  OffscreenCanvas: the main thread never blocks on it (the first WebGL context costs 100–400 ms). Lazy chunk after load + idle, never during a spin; pauses while spinning /
+  off-screen, sleeps after 14 s, governor steps aside. Desktop only (`lowPower` and reduced motion
+  keep 2D); `?3d=0` off, `?3d=1` forced. `scene.stand` is the slot for future 3D characters. Tune in `/laboratorio/`;
   re-measure with the A/B in `docs/reports/character-rig-report.md` before adding cost. Reference
   analysis: `docs/research/drunken-goddess-motion.md` (principles only, no assets of that game).
 - `src/components/hero/HeroStage.tsx` — the landing's first screen: full-screen pastel "mode

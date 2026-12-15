@@ -1,3 +1,4 @@
+import { flexAngles, type FlexField } from './flex';
 import type { Pose } from './pose';
 
 /**
@@ -49,10 +50,12 @@ export function deformLattice(
   width: number,
   height: number,
   out: Float32Array,
+  flex: FlexField | null = null,
 ): Float32Array {
   const { cols, rows } = spec;
   const W = width;
   const H = height;
+  const angles = flex ? flexAngles(flex, pose, W, H) : null;
   const sy = Math.max(0.6, 1 - pose.squash);
   const widen = 1 / sy - 1;
   let i = 0;
@@ -69,6 +72,18 @@ export function deformLattice(
       const u = c / cols;
       let px = (u - 0.5) * W;
       let py = -h * H;
+      // flexible zones swing about their roots first; the body's deformation then carries them
+      if (flex && angles) {
+        const vi = r * (cols + 1) + c;
+        for (let z = 0; z < angles.length; z++) {
+          const wz = flex.weights[z]![vi]!;
+          if (!wz) continue;
+          const zone = flex.zones[z]!;
+          const a = angles[z]! * wz;
+          px += -a * (v - zone.rv) * H;
+          py += a * (u - zone.ru) * W;
+        }
+      }
       // breathing: the chest widens, the shoulders rise
       px *= 1 + pose.breath * DEFORM.breathWidth * bell(h, 0.55, 0.28);
       py *= 1 + pose.breath * DEFORM.breathRise;

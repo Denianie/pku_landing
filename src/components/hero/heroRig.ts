@@ -3,6 +3,8 @@ import { MeshActor } from '@/features/character-rig/MeshActor';
 import { hashString } from '@/features/team-generator/SeededRandomGenerator';
 import { onSpinEvent } from '@/stores/spinStore';
 import { lowPower } from '@/components/roulette/reelEffects';
+import { artId, type FlexZoneData } from '@/features/character-rig/flex';
+import flexData from '@/data/rig-flex.json';
 
 /**
  * The stage's centre Pokémon as a living character (docs/design/CHARACTER-RIG.md):
@@ -13,6 +15,9 @@ import { lowPower } from '@/components/roulette/reelEffects';
  * The CSS float of the piece keeps running; the rig deforms the artwork inside it.
  */
 const LATTICE = lowPower ? { cols: 2, rows: 3 } : { cols: 3, rows: 5 };
+/** Finer lattice when the artwork has flexible zones (a tail needs vertices of its own). */
+const FLEX_LATTICE = { cols: 4, rows: 6 };
+const FLEX = (flexData as unknown as { zones: Record<string, FlexZoneData[]> }).zones;
 const KEY = 'hero';
 const dir = (d: number, scale: number) => d / (Math.abs(d) + scale);
 
@@ -27,7 +32,9 @@ export function startHeroRig(
   const art = document.createElement('div');
   art.className = 'rig-art rig-hero';
   bob.appendChild(art);
-  const mesh = new MeshActor(art, LATTICE);
+  const zones = lowPower ? undefined : FLEX[artId(img.currentSrc || img.src) ?? ''];
+  const mesh = new MeshActor(art, zones?.length ? FLEX_LATTICE : LATTICE);
+  mesh.setFlex(zones);
   const actor = rigDirector.add(KEY, mesh, hashString(img.currentSrc || img.src));
   actor.onActive = (on) => {
     if (on) piece.dataset.rig = '';

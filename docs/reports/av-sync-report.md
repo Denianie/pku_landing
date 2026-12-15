@@ -8,25 +8,25 @@ Measured by `npx playwright test tests/e2e/av-sync.spec.ts` on 2026-12-15 · 5 c
 
 | events | mean | median | p95 | max | ≤ 50 ms |
 |---:|---:|---:|---:|---:|---:|
-| 245 | 13.6 ms | 9.3 ms | 17.5 ms | 323.9 ms | 98.0 % |
+| 245 | 9.5 ms | 9.4 ms | 16.7 ms | 31.8 ms | 100.0 % |
 
 | event type | n | mean |
 |---|---:|---:|
-| reel:tick | 130 | 13.4 ms |
-| reel:stop | 50 | 20.4 ms |
+| reel:tick | 130 | 9.4 ms |
+| reel:stop | 50 | 9.1 ms |
 | pokemon:reveal | 50 | 9.0 ms |
-| team:complete | 10 | 8.3 ms |
-| spin:complete | 5 | 8.3 ms |
+| team:complete | 10 | 13.1 ms |
+| spin:complete | 5 | 12.3 ms |
 
 ## Frame pacing (per spin)
 
 | run | frames | median Δt | p95 Δt | max Δt | frames > 25 ms |
 |---:|---:|---:|---:|---:|---:|
-| 1 | 249 | 16.6 ms | 17.9 ms | 378.4 ms | 2 |
-| 2 | 264 | 16.7 ms | 20.9 ms | 40.5 ms | 2 |
-| 3 | 267 | 16.7 ms | 19.2 ms | 25.3 ms | 1 |
-| 4 | 259 | 16.7 ms | 22.4 ms | 40.2 ms | 6 |
-| 5 | 259 | 16.7 ms | 22.6 ms | 36.1 ms | 8 |
+| 1 | 264 | 16.7 ms | 22.5 ms | 40.8 ms | 8 |
+| 2 | 257 | 16.7 ms | 24.3 ms | 47.8 ms | 9 |
+| 3 | 249 | 16.8 ms | 26.4 ms | 48.0 ms | 18 |
+| 4 | 265 | 16.7 ms | 19.9 ms | 85.6 ms | 5 |
+| 5 | 265 | 16.6 ms | 18.8 ms | 61.0 ms | 2 |
 
 ## Limits
 

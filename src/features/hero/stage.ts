@@ -81,10 +81,12 @@ export function estimateInkRatio(word: string): number {
   return Math.max(1, word.length * 0.6);
 }
 
-export type StageLayer = 'word' | 'shadow' | 'center' | 'fruit' | 'corner';
+export type StageLayer = 'scene' | 'word' | 'shadow' | 'center' | 'fruit' | 'corner';
 
 /** How far each layer travels on entry, as a share of the frame width (fruit travels farthest). */
 export const LAYER_TRAVEL: Record<StageLayer, number> = {
+  /** the 3D decor (stage3d): it also assembles itself as the slide arrives */
+  scene: 0.2,
   word: 0.4,
   shadow: 0.3,
   center: 0.15,
@@ -94,6 +96,8 @@ export const LAYER_TRAVEL: Record<StageLayer, number> = {
 
 /** Pointer parallax depth in design px at full deflection. */
 export const LAYER_DEPTH: Record<StageLayer, number> = {
+  /** 0: the 3D camera does its own, true parallax */
+  scene: 0,
   word: 8,
   shadow: 12,
   center: 16,
