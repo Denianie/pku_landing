@@ -1,6 +1,6 @@
 # Draft model report
 
-Generated 2026-12-14 by `npm run build:draft` (scripts/build-draft-data.ts).
+Generated 2026-12-15 by `npm run build:draft` (scripts/build-draft-data.ts).
 
 ## Data
 
