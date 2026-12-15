@@ -79,10 +79,12 @@ Actualizado: 14 dic 2026.
       modo detrás del escenario 2D (podio bajo el Pokémon central + figuras del modo), three.js en
       un fragmento diferido, solo escritorio; pausa en los giros, se duerme a los 14 s, regulador.
       Todo el 3D se dibuja en un worker con `OffscreenCanvas` (cero tareas largas en el hilo
-      principal). `docs/design/STAGE-3D.md`. **Sin publicar.**
+      principal). `docs/design/STAGE-3D.md`. Publicado el 15 dic 2026 (versión `20261215-224900`):
+      en vivo arranca en el worker (contexto 52–56 ms, compilación 56–93 ms) y se pausa en los giros.
 - [x] **Rig más profundo** (15 dic 2026): zonas flexibles medidas en cada silueta (colas, alas,
       orejas; 95 de 102 Pokémon) en el Pokémon del escenario; el equipo que gana una partida de la
-      serie celebra con 🏆; el anfitrión opina 😬 / 😮 según el equilibrio. **Sin publicar.**
+      serie celebra con 🏆; el anfitrión opina 😬 / 😮 según el equilibrio; golpe más fuerte (+5,8 dB,
+      sacudida de la máquina). Publicado el 15 dic 2026 (versión `20261215-224900`).
 - [ ] Draft: reacciones de los Pokémon elegidos — **descartado por ahora**: iconos de 44 px y los
       datos no dicen quién gana un enfrentamiento (`CHARACTER-RIG.md` § 5 ter).
 - [ ] Decorado 3D: probarlo en un móvil potente con `?3d=1` antes de activarlo en móviles.
