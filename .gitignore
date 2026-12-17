@@ -12,3 +12,6 @@ coverage
 assets-src/**/*
 !assets-src/README.md
 logs
+# 3D figures (npm run build:figure3d): kept out of the public repo while a shape's licence limits
+# where it may be shown (Hunyuan3D-2); see ASSET_LICENSES.md
+public/pokemon/3d/

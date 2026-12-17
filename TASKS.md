@@ -1,6 +1,6 @@
 # Tareas
 
-Actualizado: 14 dic 2026.
+Actualizado: 17 dic 2026.
 
 ## Completadas
 
@@ -75,6 +75,51 @@ Actualizado: 14 dic 2026.
       Se retiraron las otras 17 (y el panel «Más modos», el modo Personalizado y el Desafío diario). El
       historial y los enlaces antiguos se abren como Equilibrado; los ajustes guardados se conservan.
       (Antes, ese mismo día, se había corregido el reparto por rol de cuatro de ellas.)
+- [x] **Psyduck en 3D como relieve de su render oficial** (16 dic 2026): de frente es idéntico al
+      arte de UNITE, con volumen, luz y paralaje; cae al podio de Caos total, respira, se inclina
+      hacia el puntero y salta al tocarlo. El modelo hecho a mano se descartó a petición del
+      propietario. El mismo día, el propietario vio una parte del pico que parecía transparente: era
+      un pliegue del relieve. Se arregló inflando la silueta con Poisson (sin pliegues). Luego vio
+      bordes pixelados: el contorno se cortaba con un umbral de alfa; ahora se mezcla como la imagen
+      2D. **Sin publicar.**
+- [x] **Psyduck completo, se gira y se le ve la espalda** (16 dic 2026): forma generada gratis con
+      Hunyuan3D-2 (demo de Hugging Face) desde el render oficial, pintada en local con el render y
+      los colores de cada parte, y con la cola que le faltaba. Arrastrarlo lo gira y vuelve solo a
+      mirar al frente; un toque lo hace saltar. Diseño: `docs/design/STAGE-3D.md`. **Sin publicar.**
+      Tras «no se parece a Psyduck de UNITE»:
+      - en reposo muestra el relieve del render oficial (idéntico al arte);
+      - la figura completa aparece solo al girarlo (~3°–25°), colocada en el ángulo del render.
+- [x] **Figura completa apagada** (17 dic 2026): la licencia de Hunyuan3D-2 prohíbe mostrar sus
+      resultados en la UE, el Reino Unido y Corea del Sur, así que `TURNING_IDS` y `MODELS` quedan
+      vacíos y se publica Psyduck en relieve. La figura queda solo en local
+      (`assets-src/pokemon/3d/psyduck-hunyuan.fig`, fuera de git y de la compilación). Claude no
+      genera réplicas 3D de los personajes, así que no se regenerará con TRELLIS; el camino es un
+      modelo hecho por el propietario en Blender.
+- [ ] **Psyduck modelado a mano en Blender** (16 dic 2026, kit preparado): `tools/blender/README.md`.
+      El propietario (o un artista) lo modela con la guía y la cámara del render oficial. Al
+      recibir `assets-src/pokemon/3d/psyduck-blender.glb`, cargarlo en la web en lugar de la figura
+      de la IA, con la misma mezcla con el render. Hace falta añadir la carga de GLB al worker.
+      Blender 4.2.16 LTS instalado (16 dic, winget, desde blender.org). Kit probado en él:
+      la escena se crea bien, la cámara coincide con el render al 97,1 % y la exportación
+      funciona.
+- [x] **Sirfetch'd más grande** (16 dic 2026): su puerro ocupaba la mitad de su recuadro y el cuerpo se
+      veía chico como Pokémon central de Meta. `ART_SCALE` (`features/hero/stage.ts`) lo agranda
+      ×1,3 con los pies en su sitio, en el escenario y en la máquina.
+- [x] **Salto del podio a la máquina** (17 dic 2026, pedido del propietario): al pulsar GENERAR en el
+      escenario, el Pokémon central se agacha, salta, la página baja con él, cae en el lugar del VS
+      (aplastamiento y rebote) y el giro arranca para que su primer golpe llegue al aterrizar.
+      Sonidos `hop` y `land`. El podio queda vacío hasta que deja la máquina. Comprobado cuadro a
+      cuadro en Chrome sin ventana a 1440×900 y 390×844 (a 1/8 de velocidad) y el relevo al
+      anfitrión en el mismo cuadro. Se quitó el cartel del modo que tapaba la máquina al empezar.
+      Pendiente: verlo en un móvil real y con sonido.
+- [ ] Pulido de la figura completa: transición bajo el pico, puntas de los mechones, línea clara en
+      el brazo izquierdo. Opcional: `application/octet-stream` en `gzip_types` de nginx (312 KB sin
+      comprimir; cambiarlo requiere autorización).
+- [x] Camino de pago descartado (16 dic 2026): el render se subió a Higgsfield con autorización
+      (Rodin Gen-2.5: 12,5 créditos; Meshy 7: 38), pero la cuenta tiene 0 créditos y el propietario
+      no quiere gastar. El PC (Intel UHD 620, 8 GB) no puede generar el modelo en local.
+- [ ] Figuras 3D: revisión de Psyduck por el propietario; después, si le gusta, Mew (Equilibrado)
+      y Sirfetch'd (Meta), que solo necesitan añadirse a `CHARACTER_IDS` y `RELIEFS`.
 - [x] **Decorado 3D del escenario** (15 dic 2026, decisión del propietario): maqueta original por
       modo detrás del escenario 2D (podio bajo el Pokémon central + figuras del modo), three.js en
       un fragmento diferido, solo escritorio; pausa en los giros, se duerme a los 14 s, regulador.

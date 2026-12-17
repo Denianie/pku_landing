@@ -169,6 +169,14 @@ export const FULL_SPIN = 6;
 
 /** Seconds the host Pokémon winds up before its strike (moves.ts 'strike' lands at this time). */
 export const STRIKE_WINDUP = 0.12;
+/**
+ * When the host Pokémon first shows up in a full spin (its first windup), in seconds from the
+ * spin's start. The stage's jump (components/hero/stageJump.ts) starts the spin this much before
+ * it lands, so the host's first strike comes right as it arrives.
+ */
+export function firstWindupAt(speed: 'cinematic' | 'fast'): number {
+  return Math.max(0, PROFILES[speed].firstLaunch - STRIKE_WINDUP);
+}
 /** Reels of a team start this long after the strike lands. */
 const AFTER_STRIKE = 0.02;
 /**

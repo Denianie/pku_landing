@@ -135,21 +135,138 @@ worker).
   bloqueo fue de 26 y 15 ms. La versión anterior, en el hilo principal, daba 88, 73 y 90 con 3D
   (bloqueo de 218–580 ms), frente a 99, 98 y 87 sin él.
 
-## Cómo añadir un personaje 3D más adelante
+## Figuras 3D de Pokémon: relieves del render oficial (16 dic 2026)
 
-`scene.stand` es un grupo situado sobre el podio, en coordenadas de diseño. Un personaje 3D entraría
-como hijo suyo. Requisitos para hacerlo bien:
+El propietario pidió los Pokémon en 3D. Un primer Psyduck modelado a mano con primitivas no se
+parecía al arte, y el propietario lo rechazó. Entonces eligió el **relieve del arte oficial**:
 
-1. **Origen y licencia.** Un modelo propio o con licencia registrada (como `licenses.json` para el
-   arte). Nunca un modelo extraído del juego.
-2. **Carga.** Un `GLTFLoader` en el mismo fragmento diferido, con el modelo en `public/` comprimido
-   (Draco o Meshopt).
-3. **Coste.** Mantener el presupuesto: medirlo con las mismas pruebas A/B de arriba.
-4. **Animación.** Esqueleto y `AnimationMixer`, conectados a los mismos eventos de la línea de tiempo
-   que usan el rig 2D y el anfitrión (`onSpinEvent`).
+- **Qué es** (`characters/relief.ts`): el render oficial de UNITE (`public/pokemon/<id>.webp`) se
+  infla a partir de su silueta como un globo: la altura es √u, donde u resuelve la ecuación de
+  Poisson ∇²u = −1 dentro de la silueta, con u = 0 fuera.
+  - La sección es redonda: un disco de radio R da una media esfera de altura R/2 y una tira de
+    medio ancho a, un medio cilindro de altura a/√2. La barriga es una cúpula y las partes finas
+    (brazos, pelo, cola) siguen finas.
+  - Donde se unen dos partes (el pico y la cabeza de Psyduck) la altura cambia sin escalones.
+  - **Por qué Poisson** (16 dic 2026): el primer perfil usaba el grosor local (√(d·(2T − d)), con T
+    el radio del círculo más grande que cabe en la silueta). T saltaba donde se tocaban los
+    círculos de dos partes, y ese salto era una pared de 67° a lo largo del pico. La luz de
+    contorno la aclaraba y la inclinación comprimía la textura: el propietario la veía como una
+    parte transparente del pico. Con Poisson no queda ninguna pendiente interior de más de 65°
+    (antes, 227 celdas). Lo vigila una prueba unitaria (cabeza con pico ancho, sin pliegue).
+  - La propia imagen es su superficie. De frente es exactamente el arte oficial; gana profundidad,
+    luz y paralaje.
+  - **Bordes** (16 dic 2026): el borde suave del arte (rampa de 2–3 px) se mezcla con
+    transparencia, como la imagen 2D. Antes se cortaba con un umbral (alphaTest 0,04 con
+    alpha-to-coverage) y el contorno salía dentado: el propietario lo vio pixelado. El color del
+    borde se extiende 8 px hacia los píxeles vacíos (`bleed`) para que el filtrado no traiga un
+    reborde negro. La malla conserva toda celda a una celda del arte, para no recortar puntas
+    finas (pelo, dedos) en escalera.
+  - No tiene espalda, así que nunca gira más de ~0,32 rad.
+- **Tamaño**: el mismo que la pieza 2D central (`CENTER.w`, 460 px de diseño, arte contenido). El
+  podio lo lleva en cada cuadro (`stand`).
+- **Luz**: el render ya trae su luz. Brilla por sí mismo al 0,8 y las luces de la figura (cielo,
+  principal y contorno) añaden el ~0,2 restante en lo que mira al visitante. De frente coincide con
+  el arte; al inclinarse, los lados se oscurecen un poco y aparece un contorno suave.
+- **Dónde se dibuja**: en un segundo lienzo del worker (`.stage-figure-canvas`), en la capa
+  `figure` del marco, por encima de la palabra gigante. La placa recibe `data-char3d` y oculta su
+  arte 2D, que sigue en su sitio para la sombra y para recibir los toques. En el barrido, la placa
+  saliente conserva una copia fija.
+- **Animación** (`characters/puppet.ts`):
+  - cae sobre el podio y se aplasta al aterrizar;
+  - respira y se balancea;
+  - se inclina hacia el puntero (±0,32 rad de giro, ±0,12 de cabeceo);
+  - al tocarlo se aplasta y da un saltito.
+- **Carga**: el worker descarga el render y calcula el relieve (malla de 112 columnas) en el arranque
+  o al cambiar de modo, sin tocar el hilo principal. Resolver Poisson en esa malla tarda ~46 ms
+  (medido en Node), una vez por figura.
+- **Medido** (16 dic 2026, máquina cargada):
+  - Escenario de Caos total en pantalla, 3 rondas alternadas: con 3D, 239, 271 y 265 cuadros; sin
+    3D, 257, 238 y 280. 0 tareas largas en todas.
+  - Una primera ronda suelta con 3D dio 133 cuadros y 10 tareas largas, y no se repitió.
+  - Worker: contextos en 725–1227 ms y compilación en 215–262 ms, fuera del hilo principal.
 
-El motor (cámara alineada con el marco, pausas, sueño, regulador, barrido) no depende de Pokémon
-UNITE: sirve para otro juego u otro producto.
+**Para añadir otro Pokémon**:
+
+1. Añadir su id a `characters/ids.ts` (`CHARACTER_IDS`) y su especificación a `characters/index.ts`
+   (`RELIEFS`: `box: CENTER.w` y `depth`, el abombamiento como fracción del ancho).
+2. Compararlo de cerca con su render 2D, como se hizo con Psyduck.
+
+El método sirve para cualquier imagen con transparencia. Un personaje propio, original y
+reutilizable fuera de Pokémon, entraría igual: con su ilustración o con un modelo glTF bajo
+`stand`, registrando su licencia.
+
+## Figura completa: Psyduck se gira y se le ve la espalda (16 dic 2026)
+
+El propietario esperaba poder jugar con Psyduck y verle la espalda; el relieve no la tiene. Sin
+presupuesto (Higgsfield pedía créditos), se hizo con una demo gratuita de Hugging Face y pintura
+propia.
+
+- **Forma**: la generó Hunyuan3D-2 desde el render oficial. Solo la forma: su generador de texturas
+  estaba caído. Las otras demos gratuitas no sirvieron:
+  - TRELLIS.2 pide 360 s de GPU, más de lo que permite el plan gratuito;
+  - TRELLIS comunitaria agotó la cuota diaria.
+- **Licencia**: ver `ASSET_LICENSES.md`. La licencia de Hunyuan3D-2 prohíbe mostrar sus resultados
+  en la UE, el Reino Unido y Corea del Sur, así que **no se publica** hasta regenerar la forma con
+  un modelo MIT.
+- **Pintura** (`scripts/build-figure3d.ts`, `npm run build:figure3d -- --id psyduck`):
+  1. Simplifica la forma de 844 802 a 24 000 triángulos (meshoptimizer).
+  2. Busca la cámara del render: giro, inclinación y campo de visión cuya silueta encaja mejor con
+     la del render. IoU 0,973 con un z-buffer en CPU.
+  3. Proyecta el render sobre lo que esa cámara veía. Cada vértice guarda dónde cae en
+     `psyduck.webp` y cuánto arte lleva. El arte se apaga de cara al borde, cerca del contorno y en
+     la frontera entre pico y cuerpo, para que un desajuste de pocos píxeles no pinte una parte
+     sobre otra.
+  4. Nombra las partes con el color del render: cuerpo amarillo, pico y patas crema, pelo negro.
+     Las extiende a lo oculto: cada zona oculta toma el color de la mayor parte de su borde. El negro
+     va solo en los mechones (partes finas, medidas con rayos). El crema, solo en el pico (su mayor
+     grupo) y en las patas. Donde se tocan amarillo y crema, se mezclan sin escalones.
+  5. Añade la cola corta y rechoncha que faltaba ([Bulbapedia](https://bulbapedia.bulbagarden.net/wiki/Psyduck_(Pok%C3%A9mon))).
+  6. Lo deja mirando al visitante como en el render, con los pies en y = 0 y altura 1.
+- **Archivo**: `public/pokemon/3d/psyduck.fig`, 312 KB, 24 520 triángulos. Formato en
+  `characters/figure-format.ts`. La textura es el mismo `psyduck.webp` del escenario 2D: no se
+  descarga dos veces. Si el archivo falla, Psyduck vuelve a ser el relieve.
+- **Material** (`characters/model.ts`): mezcla el color de la parte y el render según el peso de
+  arte de cada vértice. El render brilla por sí mismo a 0,8, como los relieves, y el color liso a
+  0,62. Las luces de la figura modelan los lados y la espalda.
+- **Jugar**:
+  - Arrastrar a Psyduck lo gira: unos 0,6° por píxel, media vuelta con 300 px.
+  - Al soltarlo sigue girando un poco por inercia.
+  - A los 2,2 s sin tocarlo vuelve solo a mirar al visitante, por el camino corto.
+  - Un toque sin arrastre lo hace saltar.
+  - Arrastrarlo no cambia de modo: HeroStage ignora el deslizamiento que empieza sobre una figura
+    que gira (`data-char3d="turn"`). Fuera de Psyduck, el deslizamiento funciona igual.
+- **Comprobado** (16 dic 2026, Chrome sin interfaz, Caos total):
+  - 150 px de arrastre lo giran 1,57 rad y 300 px, 3,15 rad;
+  - el modo sigue en Caos total y no hay errores;
+  - a los 5 s vuelve a mirar al frente y un toque lo hace saltar;
+  - se ve de frente, de lado, de espaldas y desde arriba.
+- **«No se parece a Psyduck de UNITE»** (propietario, 16 dic 2026). Comparados lado a lado, había
+  dos causas:
+  1. **El ángulo**: el render mira desde arriba (14°) y un poco de lado; en el escenario estaba de
+     pie y de frente, así que se le veía la parte inferior del pico y el arte proyectado se
+     estiraba. Ahora se coloca en el ángulo de la cámara del render (`pitch`, `roll` en el
+     archivo) y gira sobre su propio eje, como en un plato giratorio.
+  2. **La forma de la IA no es la del modelo oficial**: solo existe una imagen oficial, así que
+     cualquier figura completa es una aproximación (más rechoncha y con el arte algo corrido).
+     Solución:
+     - **En reposo se ve el relieve del render, idéntico al arte oficial.**
+     - **Al girarlo, de ~3° a ~25°, aparece la figura completa.** La figura se dibuja sólida y el
+       relieve se desvanece encima como una capa, sin dejar ver el fondo.
+     - Al volver de frente, regresa el render.
+     - Las dos piezas se alinean con el punto del render donde cae el origen del modelo
+       (`anchor` en el archivo). Queda un breve doble contorno entre 3° y 25°.
+- **Kit para modelarlo a mano** (`tools/blender/`, 16 dic 2026). `build:figure3d` escribe en
+  `assets-src/pokemon/3d/`:
+  - **la guía**: la figura en color, de pie y mirando al frente, en GLB;
+  - **la cámara del render oficial**: posición, campo de visión y desplazamiento de lente obtenidos
+    del ajuste. A través de ella, la guía coincide con el render al 97,1 %, comprobado en three.js.
+
+  `psyduck_setup.py` monta la escena con la guía, la cámara con el render de fondo y los materiales.
+  `psyduck_export.py` saca la colección «Modelo» a GLB.
+- **Detalles pendientes**:
+  - bajo el pico queda una transición crema-amarillo algo difusa;
+  - la punta de algún mechón sale amarilla;
+  - en el brazo izquierdo se ve una línea clara del contorno del render.
 
 ## Limitaciones
 
@@ -161,4 +278,11 @@ UNITE: sirve para otro juego u otro producto.
   cada 2 veces en una secuencia concreta de pruebas. Después de corregirlo, 12 de 12 arranques
   salieron bien.
 
-- Las figuras son genéricas a propósito: no imitan objetos ni escenarios del juego.
+- Las figuras del decorado son genéricas a propósito: no imitan objetos ni escenarios del juego.
+- **El relieve no tiene espalda**: es el render oficial con volumen, no un modelo completo. Por eso
+  solo se inclina un poco. Psyduck ya tiene figura completa (sección anterior), pero está pendiente
+  de la licencia de su forma.
+- **La espalda de la figura completa la inventa la IA**: no hay un render oficial de espaldas. Se
+  revisó contra la descripción de Bulbapedia: espalda amarilla, cola corta, tres mechones negros.
+- **La figura no reacciona al giro**: el escenario está fuera de pantalla y el 3D en pausa mientras
+  gira la máquina. En el escenario no se agacha ante el botón como lo hace el rig 2D.

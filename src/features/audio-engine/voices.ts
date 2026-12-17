@@ -22,7 +22,9 @@ export type UiSound =
   | 'open'
   | 'swipe'
   | 'swipe-back'
-  | 'pop';
+  | 'pop'
+  | 'hop'
+  | 'land';
 
 const PENTA = [293.66, 329.63, 369.99, 440.0, 493.88]; // D4 E4 F#4 A4 B4
 
@@ -394,6 +396,32 @@ export const voices = {
           glide: 0.07,
         });
         tone(vc, when + 0.05, 1318.5, { type: 'triangle', peak: 0.018, decay: 0.08 });
+        break;
+      case 'hop':
+        // The stage Pokémon takes off from its podium (stageJump.ts): a springy rise and air.
+        tone(vc, when, 196, {
+          type: 'sine',
+          peak: 0.07,
+          attack: 0.004,
+          decay: 0.16,
+          glideTo: 587.33,
+          glide: 0.12,
+        });
+        noiseBurst(vc, when + 0.02, {
+          filter: 'bandpass',
+          freq: 700,
+          freqTo: 2400,
+          q: 1.3,
+          attack: 0.05,
+          peak: 0.03,
+          decay: 0.3,
+        });
+        break;
+      case 'land':
+        // ...and lands in the machine: a soft body thump and a short metallic touch of the cabinet.
+        tone(vc, when, 120, { peak: 0.12, attack: 0.004, decay: 0.14, glideTo: 58, glide: 0.1 });
+        noiseBurst(vc, when, { filter: 'lowpass', freq: 900, peak: 0.05, decay: 0.07 });
+        tone(vc, when + 0.015, note(8), { type: 'triangle', peak: 0.02, decay: 0.12 });
         break;
     }
   },

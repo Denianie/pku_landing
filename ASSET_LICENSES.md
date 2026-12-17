@@ -32,6 +32,67 @@ ausencia de licencia y afiliación, y que el arte se retirará si el titular lo 
 en `src/data/pokemon.json` (o reimportar el roster) y restaurar el texto `footer.artNotice`. La app
 vuelve sola a los emblemas originales: el contrato de arte es el mismo.
 
+## Figuras 3D de Pokémon — relieves del arte oficial, por decisión del propietario (16 dic 2026)
+
+Las figuras 3D (`src/features/stage3d/characters/`) son relieves de los mismos renders oficiales de
+UNITE de la sección anterior (`public/pokemon/<id>.webp`). La silueta se infla en volumen y la
+imagen se usa como superficie. No hay archivos de modelo ni se descargó nada nuevo: fuente,
+titulares y aviso son los del arte. (Un primer Psyduck modelado a mano se descartó.)
+
+**Representan personajes con derechos de sus titulares**: son obras derivadas, igual que el arte.
+Los términos citados arriba prohíben las obras derivadas, así que esto amplía la decisión del
+26 nov sobre el arte. Mismos titulares y mismos avisos.
+
+**Contenido oficial de UNITE en 3D**: el 16 dic 2026 el propietario quitó la regla que lo prohibía.
+Si se incorpora, se registra aquí como el arte: fuente, titulares y aviso.
+
+**Cómo retirarlas**: dejar vacío `CHARACTER_IDS` en `src/features/stage3d/characters/ids.ts`.
+El escenario vuelve solo al arte 2D, o a los emblemas si también se retira el arte.
+
+### Figura completa de Psyduck (16 dic 2026) — **no publicar sin resolver la licencia de la forma**
+
+El propietario quería poder girar a Psyduck y ver su espalda. La figura completa
+(`public/pokemon/3d/psyduck.fig`) se hizo así:
+
+- **Forma** (`assets-src/pokemon/3d/psyduck.glb`, 844 802 triángulos, solo geometría): generada
+  el 16 dic 2026 por **Hunyuan3D-2** de Tencent, en su demo gratuita de Hugging Face
+  (`tencent/Hunyuan3D-2`), a partir del render oficial `assets-src/pokemon/psyduck.png`. El
+  propietario autorizó subir ese render a la demo. Su generador de texturas estaba caído, así que
+  solo se usó la forma.
+- **Color**: lo pone `scripts/build-figure3d.ts` en local. Proyecta el mismo render oficial y pinta
+  lo oculto con los colores de cada parte, sacados del render. La cola corta se añadió a mano, según
+  la descripción de Bulbapedia.
+- **Licencia de la forma**: Tencent Hunyuan 3D 2.0 Community License
+  (https://huggingface.co/tencent/Hunyuan3D-2/blob/main/LICENSE.txt).
+  - Tencent no reclama derechos sobre los resultados (§ 5.d).
+  - El § 5.c prohíbe usar, distribuir o **mostrar** los resultados fuera de su «Territory», que
+    **excluye la Unión Europea, el Reino Unido y Corea del Sur**.
+  - Una web pública también se ve desde allí. Por eso **esta forma no debe publicarse tal cual**.
+  - Salida limpia: regenerar la forma con un modelo de licencia MIT y volver a ejecutar
+    `npm run build:figure3d -- --id psyduck`, que acepta cualquier GLB:
+    - **TRELLIS**, demo comunitaria `trellis-community/TRELLIS`, pesos de Microsoft con licencia
+      MIT. El 16 dic agotó la cuota gratuita del día.
+    - o **TRELLIS.2**, que pide más GPU de la gratuita.
+- **Personaje**: además, es una obra derivada del personaje y del render oficial, con los mismos
+  titulares y avisos que el arte.
+- **Subidas a terceros** (16 dic 2026), todas autorizadas por el propietario:
+  - el render, a **Higgsfield** (sin generar nada, porque no había créditos);
+  - el render preparado, a **TRELLIS.2** (rechazó el trabajo);
+  - el render, a la demo comunitaria **TRELLIS** (agotó la cuota);
+  - el render, a **Hunyuan3D-2** (de ahí salió la forma).
+- **Cómo retirarla**: vaciar `TURNING_IDS` (ids.ts) y `MODELS` (characters/index.ts). Psyduck
+  vuelve a ser el relieve.
+- **Protecciones**:
+  - `public/pokemon/3d/` está fuera de git, y la forma y la guía viven en `assets-src/`, también
+    fuera de git.
+  - La cabecera del `.fig` lleva `licence` y `restricted`, y `scripts/deploy-vps.sh` se niega a
+    publicar figuras restringidas.
+- **Guía para modelar a mano** (`assets-src/pokemon/3d/psyduck-guide.glb`, `tools/blender/`):
+  - Es la misma forma de Hunyuan3D-2, así que solo se usa como referencia local, en el Territory.
+  - Un modelo hecho a mano en Blender con ella como guía de proporciones es obra del propietario.
+    No debe copiar su malla.
+  - Psyduck sigue siendo un personaje de sus titulares.
+
 ## Recursos propios y de terceros incluidos
 
 | Recurso                                                      | Origen                                                | Licencia                  |

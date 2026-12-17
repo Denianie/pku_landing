@@ -43,6 +43,92 @@
 - **Datos diarios**: `npm run update:daily` + workflow; activar la programación requiere
   autorización del propietario (publica si hay un host conectado).
 
+## Decisión 2026-12-17 — el Pokémon del escenario salta a la máquina
+
+- **Motivo**: el propietario pidió que el Pokémon central salte desde su plataforma hasta la máquina
+  «con todas las fases de movimiento» al pulsar GENERAR, y permitió quitar el cartel del modo.
+- **Decisión**: fases anticipación (agacharse), despegue (estirarse), vuelo en arco de proyectil,
+  aterrizaje (aplastarse) y rebote amortiguado, en ~1 s (cinemática) o ~0,6 s (rápida). Se dibuja
+  como una copia fija del arte que ya está en pantalla, con transformaciones de la imagen completa;
+  la página se desplaza bajo el salto como una cámara que lo sigue y el arco se calcula en pantalla
+  para que nunca se salga por arriba. El giro arranca `firstWindupAt` antes del aterrizaje (el
+  resultado se sigue calculando antes de la animación) y la copia cede su lugar al anfitrión en el
+  mismo cuadro en que aparece. Se quitó el cartel de la regla del modo: tapaba la fila morada justo
+  cuando el Pokémon aterriza y golpea; la barra de la serie ya muestra la partida y los vetos.
+- **Alcance**: solo el GENERAR del escenario (el Pokémon está a la vista). Sin salto con movimiento
+  reducido, velocidad instantánea o `?rig=0`.
+- **Alternativa descartada**: retrasar el inicio del giro hasta después del aterrizaje (espera
+  forzada); el arco en coordenadas de página (la cámara iba más rápido que la caída y el Pokémon
+  salía por arriba de la pantalla).
+
+## Decisión 2026-12-16 — figuras 3D como relieve del render oficial
+
+- **Motivo**: el propietario dijo del Psyduck modelado a mano que estaba horrible y que no se
+  parecía en nada al arte oficial, y pidió que el 3D quedara igual que el arte de UNITE.
+- **Opciones presentadas**:
+  1. Relieve del arte oficial: gratis, sin servicios externos e idéntico de frente.
+  2. Generación con IA desde el render: con coste y subiendo el arte a un tercero.
+  3. Artista o modelo con licencia.
+- **Elegida por el propietario**: el relieve. Se borraron el modelo hecho a mano y su kit de
+  primitivas.
+- **Límite**: no tiene espalda, así que solo se inclina; para girarlo del todo haría falta la opción
+  2 o la 3.
+- **Corrección del mismo día**: el propietario vio una parte del pico que parecía transparente. No
+  lo era (sobre un fondo verde no se veía nada a través). Era un pliegue: el perfil de grosor local
+  daba un escalón de 67° donde el pico se une a la cabeza, y la luz de contorno lo aclaraba. Se
+  cambió por un inflado de Poisson (√u, ∇²u = −1), suave por dentro. Detalle en
+  `docs/design/STAGE-3D.md`.
+
+## Decisión 2026-12-16 — Psyduck completo (girable), gratis
+
+- **Motivo**: el propietario esperaba «poder jugar» con Psyduck y verle la espalda. El relieve no la
+  tiene.
+- **Camino de pago descartado**: Higgsfield (Meshy 7: 38 créditos; Rodin Gen-2.5: 12,5). Se subió
+  el render con autorización, pero la cuenta tenía 0 créditos y el propietario no quiere gastar.
+- **Demos gratuitas de Hugging Face**, autorizadas por el propietario:
+  - TRELLIS.2: pide 360 s de GPU, por encima del máximo gratuito.
+  - TRELLIS comunitaria: primero falló por una carpeta de sesión; al reintentar, la cuota diaria
+    sin cuenta ya estaba agotada.
+  - Hunyuan3D-2: generó la forma. Su generador de texturas estaba caído.
+- **Pintura propia** (`scripts/build-figure3d.ts`):
+  - el render oficial proyectado donde la cámara del render veía la superficie;
+  - colores por parte en lo oculto;
+  - la cola añadida según Bulbapedia, porque la forma no la traía.
+- **Interacción**: arrastrar gira, con inercia; vuelve a mirar al frente; un toque lo hace saltar;
+  no cambia de modo.
+- **Licencia**: Hunyuan3D-2 prohíbe mostrar sus resultados fuera de su Territory (sin UE, Reino
+  Unido ni Corea del Sur). **No se publica** hasta regenerar la forma con TRELLIS (MIT). El código
+  y el formato no cambian.
+
+## Decisión 2026-12-16 — se quita la prohibición de usar contenido oficial de UNITE en 3D
+
+- **Decisión del propietario**: «quita esa regla del proyecto de no usar contenido oficial de UNITE».
+  Antes las notas decían «nunca un modelo extraído del juego».
+- **Queda**: como con el arte (26 nov 2026), cada recurso oficial que se incorpore se registra con
+  su fuente y su aviso de derechos en `ASSET_LICENSES.md`.
+- **Sin cambios**: no se añaden logotipos ni audio oficial (regla aparte, que el propietario no ha
+  tocado).
+
+## Decisión 2026-12-16 — primeros Pokémon en 3D
+
+- **Petición**: «empieza con la creación 3D de los Pokémon».
+- **Decisión**: figuras modeladas en código con primitivas suaves (kit + un archivo por Pokémon),
+  sin archivos de modelo, sin descargas y sin extraer nada de un juego. La primera es Psyduck, el
+  central de Caos total.
+  - Se dibujan en un segundo lienzo del worker, encima de la palabra.
+  - Sustituyen al arte 2D solo en su placa; sin figura, se ve el 2D.
+  - Animación: caída al podio, respiración, mirada, parpadeo y toque.
+- **Derechos**: son obras derivadas de personajes con derechos. Amplía la decisión del 26 nov sobre
+  el arte y queda registrado en `ASSET_LICENSES.md`, con el procedimiento para retirarlas.
+- **Descartado**:
+  - Modelos extraídos del juego. _Actualizado el mismo día: el propietario quitó la regla que
+    prohibía el contenido oficial de UNITE en 3D (ver abajo)._
+  - Generar los modelos con un servicio de IA a partir del arte oficial: tiene coste, envía el arte
+    a un tercero y la licencia del resultado no está clara. Se puede reconsiderar si el propietario
+    lo pide.
+- **Siguiente**: que el propietario revise el aspecto de Psyduck antes de modelar a Mew
+  (Equilibrado) y a Sirfetch'd (Meta).
+
 ## Decisión 2026-12-15 — decorado 3D del escenario y rig más profundo
 
 - **Pregunta del propietario**: ¿personajes 2D con capas, 2D con rigging o 3D, como diferenciador?

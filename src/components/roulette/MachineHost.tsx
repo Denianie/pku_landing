@@ -1,5 +1,7 @@
+import type { CSSProperties } from 'react';
 import { useSettings } from '@/stores/settingsStore';
 import { castOf } from '@/features/hero/castCache';
+import { ART_SCALE } from '@/features/hero/stage';
 
 const ART_BASE = (import.meta.env?.BASE_URL ?? '/') + 'pokemon/';
 
@@ -35,9 +37,11 @@ const PROPS = [
 export function MachineHost() {
   const modeId = useSettings((s) => s.modeId);
   const id = castOf(modeId).center;
+  // same optical size as on the stage (Sirfetch'd's leek leaves its body small in the frame)
+  const k = ART_SCALE[id];
   return (
     <div className="machine-host" aria-hidden="true">
-      <div className="machine-host-bob">
+      <div className="machine-host-bob" style={k ? ({ '--art-k': k } as CSSProperties) : undefined}>
         <img
           src={`${ART_BASE}${id}-thumb.webp`}
           alt=""

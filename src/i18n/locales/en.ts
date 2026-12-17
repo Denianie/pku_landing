@@ -84,8 +84,6 @@ const en: Messages = {
     hint: 'Generate game {n}. When it ends, mark who won.',
     leave: 'Leave the series',
     restart: 'New series',
-    bannerName: 'All-Star Draft',
-    bannerText: 'The {n} Pokémon of the previous games are no longer available to anyone.',
     recorded: 'Game {n} recorded: {team} won.',
   },
   teams: {
@@ -99,7 +97,6 @@ const en: Messages = {
     carry: 'Carry',
     strength: 'Strength',
     strengthOf: '{team} strength: {n} of {max}',
-    rule: 'Rule',
   },
   functional: {
     jungle: { label: 'Jungler', plain: 'jungler' },

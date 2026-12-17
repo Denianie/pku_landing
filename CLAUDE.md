@@ -82,15 +82,15 @@ Playwright uses the installed Google Chrome (`channel: 'chrome'`); run `npm run 
 - `src/features/series` + `components/series/SeriesBar.tsx` — best-of-3 **All-Star series**
   (2026-12-15): each game's 10 Pokémon are banned for both teams for the rest of the series (Aeos
   Crown LATAM rule); players report each winner; the next game's bans include every Pokémon played
-  (`seriesExclusions` in `optionsFromSettings`). Toggle in the result actions; the rule banner
-  stamps «All-Star Draft» on games 2–3. `docs/ALGORITHMS.md` § 10.
+  (`seriesExclusions` in `optionsFromSettings`). Toggle in the result actions; the series bar shows
+  the game and how many Pokémon are banned. `docs/ALGORITHMS.md` § 10.
 - `src/components/roulette/PokemonReel.tsx` — imperative reel view: 3 recycled DOM cells,
   transforms only, never React state per frame. `reelEffects.ts` — blur levels + idle GPU
   pre-warm (desktop only; fixes first-spin shader-compile hitches — see performance report).
   Shot-glass layer (2026-12-10, `machine.css`): each card has a face-down glass (`.reel-cap`) that
   PokemonReel lifts when the reel starts and drops just before it lands (imperative, no React
-  state); it lifts at the reveal. `RuleBanner` stamps the mode's rule at each full spin; the team
-  header shows a strength scoreboard (model power, 0–10 each); the strongest pick fires the
+  state); it lifts at the reveal. The mode's rule banner over the machine was removed (owner,
+  2026-12-17): the stage's jump opens the spin instead. The team header shows a strength scoreboard (model power, 0–10 each); the strongest pick fires the
   timeline event `pokemon:accent` (edge glow + low hit). Animate transform/opacity only.
 - `src/features/character-rig` — **character rig** (2026-12-14, `docs/design/CHARACTER-RIG.md`):
   the Pokémon on the reels and the stage's centre Pokémon breathe, look around, follow the pointer
@@ -106,6 +106,14 @@ Playwright uses the installed Google Chrome (`channel: 'chrome'`); run `npm run 
   `team:windup`/`team:launch` (purple 0.26 s, orange 0.76 s; stops/reveals unchanged) — acting with
   system-emoji props (👊 💥 🤔 🖐️ 👉 ✨, CSS keyframes); original synthesized sounds `strike`,
   `clink` (`reel:cover`), `heartbeat` (`spin:heartbeat`), reveal sparkle. Off with reduced motion or `?rig=0`.
+  **Jump** (2026-12-17, owner's request): the stage's GENERAR makes the centre Pokémon jump from its
+  podium into the VS spot — crouch, take-off, arc, landing squash, settle (`features/hero/jump.ts`,
+  pure) — as a fixed copy of the artwork (`components/hero/stageJump.ts`) while the page scrolls under
+  it; it hands over to the host in the frame the host appears (`data-landed`: no pop-in, no second
+  landing). The spin starts `firstWindupAt(speed)` before it lands, so the first strike meets it.
+  Sounds `hop` / `land`. The podium stays empty until the host leaves. Not with reduced motion,
+  instant speed or `?rig=0`; the machine's own GENERAR keeps the pop-in. Per-artwork optical size:
+  `ART_SCALE` in `features/hero/stage.ts` (Sirfetch'd 1.3, stage and host).
   **Flexible zones** (tails, wings, ears) measured on each silhouette by `npm run build:flex` →
   `src/data/rig-flex.json`, swung by `flex.ts` (stage Pokémon only). Series win → winners cheer + 🏆;
   host verdict 😬 / 😮 from the result's balance label.
@@ -115,7 +123,27 @@ Playwright uses the installed Google Chrome (`channel: 'chrome'`); run `npm run 
   3D work (three.js MIT, WebGL context, shaders, frames) runs in `stage3d.worker.ts` on an
   OffscreenCanvas: the main thread never blocks on it (the first WebGL context costs 100–400 ms). Lazy chunk after load + idle, never during a spin; pauses while spinning /
   off-screen, sleeps after 14 s, governor steps aside. Desktop only (`lowPower` and reduced motion
-  keep 2D); `?3d=0` off, `?3d=1` forced. `scene.stand` is the slot for future 3D characters. Tune in `/laboratorio/`;
+  keep 2D); `?3d=0` off, `?3d=1` forced. **3D Pokémon figures** (2026-12-16, owner's request;
+  derivative works recorded in `ASSET_LICENSES.md`): **reliefs of the official UNITE render** —
+  the silhouette inflated as a Poisson balloon (√u, ∇²u = −1; a local-thickness profile left a
+  crease that looked see-through on the bill), the render as its surface (`stage3d/characters/`:
+  `relief.ts`, `RELIEFS` in `index.ts`, `puppet.ts`; a hand-modelled Psyduck was rejected by the
+  owner as not looking like the art). Drawn on a second worker
+  canvas in the frame's `figure` layer (above the word), carried by the podium's `stand`; the slide
+  gets `data-char3d` and hides its 2D centre. First: Psyduck. **Full figures** (`model.ts`,
+  `figure-format.ts`, `public/pokemon/3d/<id>.fig` from `npm run build:figure3d`): an AI-generated
+  shape painted with the official render + part colours; dragging turns it (`data-char3d="turn"`,
+  HeroStage skips the swipe), it returns to face the visitor. At rest the relief (exact render)
+  shows; the full figure fades in only while turned. **Switched off (2026-12-17): `MODELS` and
+  `TURNING_IDS` are empty**, so the published Psyduck is the relief. Its only full shape came from
+  Hunyuan3D-2, whose licence forbids showing it in the EU/UK/South Korea: never publish it (kept
+  locally as `assets-src/pokemon/3d/psyduck-hunyuan.fig`; ASSET_LICENSES.md). Claude does not
+  generate 3D replicas of the characters (TRELLIS was dropped); a shape the owner models in Blender
+  can be added. The .fig header carries `restricted` and `scripts/deploy-vps.sh` refuses
+  restricted figures; `public/pokemon/3d/` is not in git. **Hand modelling
+  kit**: `tools/blender/` (README in Spanish; setup + export scripts; guide GLB + fitted render
+  camera written by build:figure3d into assets-src). The owner lifted the ban on official UNITE 3D content (2026-12-16): record each
+  asset's source and rights notice in `ASSET_LICENSES.md`, as for the artwork. Tune in `/laboratorio/`;
   re-measure with the A/B in `docs/reports/character-rig-report.md` before adding cost. Reference
   analysis: `docs/research/drunken-goddess-motion.md` (principles only, no assets of that game).
 - `src/components/hero/HeroStage.tsx` — the landing's first screen: full-screen pastel "mode

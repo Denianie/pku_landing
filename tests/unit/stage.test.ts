@@ -12,6 +12,7 @@ import { TeamGenerator } from '@/features/team-generator/TeamGenerator';
 import { MODE_IDS } from '@/features/team-generator/modes';
 import { stageCast } from '@/features/hero/cast';
 import {
+  ART_SCALE,
   CENTER,
   CORNERS,
   FLOATERS,
@@ -19,6 +20,7 @@ import {
   arrive,
   bobTiming,
   cover,
+  spotFor,
   stageColor,
 } from '@/features/hero/stage';
 import type { CompetitiveModel, CompetitiveSnapshot, PokemonCatalog } from '@/types/domain';
@@ -121,5 +123,18 @@ describe('stage casts (real data)', () => {
   it('the subject sits in the phone crop (centre 600 design px of the frame)', () => {
     expect(CENTER.x).toBeGreaterThanOrEqual(720 - 300);
     expect(CENTER.x + CENTER.w).toBeLessThanOrEqual(720 + 300);
+  });
+
+  it('a subject grown for its optical size keeps its feet in place and stays in the phone crop', () => {
+    for (const id of Object.keys(ART_SCALE)) {
+      const s = spotFor(CENTER, id);
+      expect(s.w).toBeGreaterThan(CENTER.w);
+      expect(s.x + s.w / 2).toBeCloseTo(CENTER.x + CENTER.w / 2, 5);
+      expect(s.y + s.w).toBe(CENTER.y + CENTER.w);
+      expect(s.x).toBeGreaterThanOrEqual(720 - 300);
+      expect(s.x + s.w).toBeLessThanOrEqual(720 + 300);
+      expect(s.y).toBeGreaterThan(0);
+    }
+    expect(spotFor(CENTER, 'pikachu')).toBe(CENTER);
   });
 });

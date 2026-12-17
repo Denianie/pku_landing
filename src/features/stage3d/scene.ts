@@ -9,6 +9,7 @@ import {
   DirectionalLight,
   DodecahedronGeometry,
   Group,
+  HemisphereLight,
   IcosahedronGeometry,
   Mesh,
   MeshToonMaterial,
@@ -35,6 +36,10 @@ import {
   type Shape,
   type ShapeKind,
 } from './layout';
+import { MODELS, RELIEFS } from './characters';
+import { loadModel, type Model } from './characters/model';
+import { Puppet } from './characters/puppet';
+import { loadRelief, type Relief } from './characters/relief';
 
 /**
  * The 3D decor of the mode stage (layout.ts explains the idea and the coordinates). One WebGL
@@ -53,20 +58,44 @@ const BASE_H = 6;
 const HEX_W = 62;
 
 export interface StageScene {
-  /** Rebuilds the decor for a mode; the entrance starts after `delay` s (null: appear at rest). */
-  setMode(modeId: ModeId, slideColor: string, delay: number | null): void;
-  /** Canvas and design-frame rectangles in CSS px (same origin). */
+  /**
+   * Rebuilds the decor for a mode; the entrance starts after `delay` s (null: appear at rest).
+   * `character`: the centre Pokémon; when its figure is loaded (loadFigure) it stands on the
+   * podium. Returns whether a figure is shown (the page then hides the 2D artwork).
+   */
+  setMode(
+    modeId: ModeId,
+    slideColor: string,
+    delay: number | null,
+    character?: string | null,
+  ): boolean;
+  /**
+   * Canvas and design-frame rectangles in CSS px (same origin). The figure canvas covers the frame
+   * exactly (it sits in a layer of the frame, above the giant word).
+   */
   fit(canvas: Rect, frame: Rect): void;
   /** Advances by dt seconds and draws. `mx`, `my`: the stage's pointer parallax (−1…1). */
   render(dt: number, mx: number, my: number): void;
-  /** A squash-and-recover of the podium (the Pokémon on it was tapped). */
+  /** A squash-and-recover of the podium and a hop of the figure on it (it was tapped). */
   bounce(strength?: number): void;
   /** Compiles the shaders without blocking (KHR_parallel_shader_compile where available). */
   prepare(): Promise<void>;
+  /**
+   * Loads a Pokémon's 3D figure: its full figure (`artBase`3d/<id>.fig, painted with its official
+   * render) when it has one, else — or if that fails — a relief of the official render.
+   */
+  loadFigure(id: string, artBase: string): Promise<boolean>;
+  /** The visitor turns the figure (full figures only): take hold, drag by `dx` CSS px, let go. */
+  spin(phase: 'start' | 'move' | 'end', dx: number): void;
+  /** Whether the figure on the podium is a full figure that turns. */
+  readonly turns: boolean;
+  /** The visitor's current turn of the figure (radians; 0 when none). */
+  readonly spinAngle: number;
   /** Draws the current state again without advancing time (before copying the canvas). */
   drawNow(): void;
   setPixelRatio(ratio: number): void;
   readonly canvas: HTMLCanvasElement | OffscreenCanvas;
+  readonly figureCanvas: HTMLCanvasElement | OffscreenCanvas | null;
   readonly stand: Group;
   dispose(): void;
 }
@@ -112,20 +141,38 @@ interface Placed {
   index: number;
 }
 
-export function createStageScene(canvas: HTMLCanvasElement | OffscreenCanvas): StageScene | null {
+type AnyCanvas = HTMLCanvasElement | OffscreenCanvas;
+
+const makeRenderer = (canvas: AnyCanvas) => {
+  const r = new WebGLRenderer({
+    canvas,
+    alpha: true,
+    antialias: true,
+    powerPreference: 'low-power',
+    premultipliedAlpha: true,
+  });
+  r.setClearColor(0x000000, 0);
+  return r;
+};
+
+/**
+ * `canvas`: the decor, under the giant word. `figureCanvas`: the 3D figures, in a layer of the
+ * design frame above the word (where the 2D centre Pokémon is); without it there are no figures.
+ */
+export function createStageScene(
+  canvas: AnyCanvas,
+  figureCanvas: AnyCanvas | null = null,
+): StageScene | null {
   let renderer: WebGLRenderer;
+  let figRenderer: WebGLRenderer | null = null;
   try {
-    renderer = new WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: true,
-      powerPreference: 'low-power',
-      premultipliedAlpha: true,
-    });
+    renderer = makeRenderer(canvas);
+    if (figureCanvas) figRenderer = makeRenderer(figureCanvas);
   } catch {
     return null; // no WebGL2: the stage stays 2D
   }
-  renderer.setClearColor(0x000000, 0);
+  const figCamera = new PerspectiveCamera(30, 1, 50, 6000);
+  let figureDrawn = false;
 
   const scene = new Scene();
   const camera = new PerspectiveCamera(30, 1, 50, 6000);
@@ -175,6 +222,110 @@ export function createStageScene(canvas: HTMLCanvasElement | OffscreenCanvas): S
   scene.add(decor);
   let placed: Placed[] = [];
 
+  /* 3D figures: their own scene and lights (soft renders, like the official artwork), drawn in a
+     second pass on top of the decor and carried by the podium's `stand` every frame */
+  const charScene = new Scene();
+  // Figures are reliefs of renders that already carry their own light (relief.ts): the render
+  // shines by itself at 0.8 and these lights add the last ~0.2 on surfaces facing the viewer, so
+  // the front matches the official art, while the sides and anything that leans away get a touch
+  // darker and the right edge a soft rim — the shading that changes as it moves. (Light
+  // intensities here: 1 → albedo/π.)
+  const sky = new HemisphereLight(0xffffff, 0xfff1d6, 0.28);
+  charScene.add(sky);
+  const key = new DirectionalLight(0xfff6ea, 0.62);
+  key.position.set(-0.6, 0.9, 1);
+  const rimLight = new DirectionalLight(0xffffff, 0.9);
+  rimLight.position.set(0.8, 0.5, -0.9);
+  charScene.add(key, rimLight);
+  const anchor = new Group();
+  charScene.add(anchor);
+  interface Figure {
+    holder: Group;
+    puppet: Puppet;
+    pieces: (Relief | Model)[];
+    turns: boolean;
+    /** A full figure with its exact front: the relief at rest, the full figure while turned. */
+    pair: { model: Model; front: Relief; frontSpin: Group } | null;
+  }
+  interface Loaded {
+    rig: Relief['rig'];
+    pieces: (Relief | Model)[];
+    pair: Figure['pair'];
+  }
+  /**
+   * The full figure and the relief of the render in one rig: both lean, breathe, drop and hop
+   * together; the full figure turns on its turntable. At rest the relief shows (exactly the official
+   * render); turning, the full figure fades in (only one official image exists, so the full
+   * figure's sides and back are an approximation: they show only while the visitor plays with it).
+   */
+  const pairUp = (model: Model, front: Relief | null): Loaded => {
+    if (!front) return { rig: model.rig, pieces: [model], pair: null };
+    const root = new Group();
+    const body = new Group();
+    // the relief turns with the visitor too (upright, about its own axis) while it fades out
+    const frontSpin = new Group();
+    frontSpin.add(front.rig.body);
+    body.add(frontSpin, ...model.rig.root.children);
+    root.add(body);
+    model.rig.body.visible = false;
+    // line the figure up with the relief: its origin goes where the render shows it
+    const g = (front.rig.body as Mesh).geometry;
+    g.computeBoundingBox();
+    const box = g.boundingBox!;
+    const [u] = model.anchor;
+    for (const child of body.children) if (child !== frontSpin) child.position.x += box.min.x + u * (box.max.x - box.min.x);
+    return {
+      rig: { root, body, turns: true, turntable: model.rig.turntable },
+      pieces: [model, front],
+      pair: { model, front, frontSpin },
+    };
+  };
+  const figures = new Map<string, Figure>();
+  const loading = new Map<string, Promise<boolean>>();
+  let figure: Figure | null = null;
+  /** Loads a Pokémon's figure once (full figure, else relief); false if it cannot. */
+  const loadFigure = (id: string, artBase: string): Promise<boolean> => {
+    if (figures.has(id)) return Promise.resolve(true);
+    const relief = RELIEFS[id];
+    const model = MODELS[id];
+    if ((!relief && !model) || !figRenderer) return Promise.resolve(false);
+    let p = loading.get(id);
+    if (!p) {
+      const art = `${artBase}${id}.webp`;
+      const asRelief = (): Promise<Loaded> =>
+        relief
+          ? loadRelief(art, relief).then((r) => ({ rig: r.rig, pieces: [r], pair: null }))
+          : Promise.reject(new Error(id));
+      const loaded: Promise<Loaded> = model
+        ? Promise.all([
+            loadModel(`${artBase}3d/${id}.fig`, art, model),
+            relief ? loadRelief(art, relief).catch(() => null) : Promise.resolve(null),
+          ])
+            .then(([m, r]) => pairUp(m, r))
+            .catch(asRelief)
+        : asRelief();
+      p = loaded.then(
+        (got) => {
+          const holder = new Group();
+          // upright to the viewer although the podium under it is tilted towards them
+          holder.rotation.x = -TILT;
+          holder.add(got.rig.root);
+          figures.set(id, {
+            holder,
+            puppet: new Puppet(got.rig, id.length * 31),
+            pieces: got.pieces,
+            turns: !!got.rig.turns,
+            pair: got.pair,
+          });
+          return true;
+        },
+        () => false,
+      );
+      loading.set(id, p);
+    }
+    return p;
+  };
+
   let time = 0;
   let enterAt = 0;
   let entering = false;
@@ -185,7 +336,12 @@ export function createStageScene(canvas: HTMLCanvasElement | OffscreenCanvas): S
   let canvasRect: Rect = { left: 0, top: 0, width: 1, height: 1 };
   let frameRect: Rect = { left: 0, top: 0, width: 1440, height: 900 };
 
-  const setMode = (modeId: ModeId, slideColor: string, delay: number | null) => {
+  const setMode = (
+    modeId: ModeId,
+    slideColor: string,
+    delay: number | null,
+    character: string | null = null,
+  ): boolean => {
     const p = palette(slideColor);
     top.material = mat(p.podiumTop);
     base.material = mat(p.podiumBase);
@@ -201,6 +357,16 @@ export function createStageScene(canvas: HTMLCanvasElement | OffscreenCanvas): S
     entering = delay !== null;
     landed = !entering;
     enterAt = time + (delay ?? 0);
+
+    // the figure, if this Pokémon has one: it drops onto the podium as the podium lands
+    const next = character ? (figures.get(character) ?? null) : null;
+    if (figure && figure !== next) anchor.remove(figure.holder);
+    figure = next;
+    if (!figure) return false;
+    anchor.add(figure.holder);
+    if (delay === null) figure.puppet.stand();
+    else figure.puppet.drop(delay + 0.12);
+    return true;
   };
 
   const scaleOf = (shape: Shape, k: number) => {
@@ -218,6 +384,19 @@ export function createStageScene(canvas: HTMLCanvasElement | OffscreenCanvas): S
       view.h = c.height;
       renderer.setSize(Math.max(1, Math.round(c.width)), Math.max(1, Math.round(c.height)), false);
     }
+    if (figRenderer) {
+      figRenderer.setSize(
+        Math.max(1, Math.round(f.width)),
+        Math.max(1, Math.round(f.height)),
+        false,
+      );
+      // the figure canvas is the frame itself, and its layer already moves with the pointer (CSS)
+      const cam = fitCamera(f, f);
+      figCamera.position.set(cam.x, cam.y, cam.z);
+      figCamera.fov = cam.fov;
+      figCamera.aspect = cam.aspect;
+      figCamera.updateProjectionMatrix();
+    }
   };
 
   const draw = (mx: number, my: number) => {
@@ -228,7 +407,22 @@ export function createStageScene(canvas: HTMLCanvasElement | OffscreenCanvas): S
       camera.aspect = cam.aspect;
       camera.updateProjectionMatrix();
     }
+    passes();
+  };
+
+  /** The decor on its canvas; the figure, carried by the podium, on the figure canvas. */
+  const passes = () => {
     renderer.render(scene, camera);
+    if (!figRenderer) return;
+    if (figure) {
+      stand.updateWorldMatrix(true, false);
+      stand.matrixWorld.decompose(anchor.position, anchor.quaternion, anchor.scale);
+      figRenderer.render(charScene, figCamera);
+      figureDrawn = true;
+    } else if (figureDrawn) {
+      figRenderer.clear();
+      figureDrawn = false;
+    }
   };
 
   const render = (dt: number, mx: number, my: number) => {
@@ -260,14 +454,37 @@ export function createStageScene(canvas: HTMLCanvasElement | OffscreenCanvas): S
       mesh.rotation.z += shape.spin[2] * dt;
       mesh.position.y = -shape.y + Math.sin(time * 1.15 + shape.phase) * shape.bob;
     }
+    if (figure) {
+      figure.puppet.update(dt, mx, my);
+      if (figure.pair) {
+        // the exact front at rest, the full figure while turned. Cross-fade without seeing through:
+        // the full figure is drawn solid, and the relief (transparent pass, so after it) fades out
+        // over it as a layer — no depth test against the figure while both show
+        const b = figure.puppet.turnBlend;
+        figure.pair.front.material.opacity = 1 - b;
+        figure.pair.front.material.depthTest = b === 0;
+        figure.pair.front.rig.body.visible = b < 1;
+        figure.pair.model.rig.body.visible = b > 0;
+        figure.pair.frontSpin.rotation.y = figure.puppet.spin;
+      }
+    }
     draw(mx, my);
   };
 
   const bounce = (strength = 1) => {
     squashV += 2.2 * strength;
+    figure?.puppet.boop();
   };
 
-  const drawNow = () => renderer.render(scene, camera);
+  const drawNow = () => passes();
+
+  const spin = (phase: 'start' | 'move' | 'end', dx: number) => {
+    if (!figure?.turns) return;
+    if (phase === 'start') figure.puppet.grab();
+    // about 0.6° per CSS px: dragging across the figure (≈ 300 px) turns it half way round
+    else if (phase === 'move') figure.puppet.turn(dx * 0.0105);
+    else figure.puppet.release();
+  };
 
   const prepare = async () => {
     const cam = fitCamera(canvasRect, frameRect);
@@ -276,27 +493,48 @@ export function createStageScene(canvas: HTMLCanvasElement | OffscreenCanvas): S
     camera.aspect = cam.aspect;
     camera.updateProjectionMatrix();
     await renderer.compileAsync(scene, camera);
+    if (figure && figRenderer) await figRenderer.compileAsync(charScene, figCamera);
   };
 
   return {
     canvas,
+    figureCanvas,
     stand,
     prepare,
+    loadFigure,
     setMode,
     fit,
     render,
     bounce,
     drawNow,
+    spin,
+    get turns() {
+      return !!figure?.turns;
+    },
+    get spinAngle() {
+      return figure?.puppet.spin ?? 0;
+    },
     setPixelRatio: (ratio) => {
       renderer.setPixelRatio(ratio);
       renderer.setSize(Math.max(1, Math.round(view.w)), Math.max(1, Math.round(view.h)), false);
+      if (figRenderer) {
+        figRenderer.setPixelRatio(ratio);
+        figRenderer.setSize(
+          Math.max(1, Math.round(frameRect.width)),
+          Math.max(1, Math.round(frameRect.height)),
+          false,
+        );
+      }
     },
     dispose: () => {
       for (const g of geometries.values()) g.dispose();
       for (const m of materials.values()) m.dispose();
+      for (const f of figures.values()) for (const piece of f.pieces) piece.dispose();
       ramp.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
+      figRenderer?.dispose();
+      figRenderer?.forceContextLoss();
     },
   };
 }

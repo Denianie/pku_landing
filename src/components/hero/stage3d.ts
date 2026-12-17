@@ -1,4 +1,6 @@
+import { castOf } from '@/features/hero/castCache';
 import { stageColor } from '@/features/hero/stage';
+import { hasCharacter, turnsFigure } from '@/features/stage3d/characters/ids';
 import type { Rect } from '@/features/stage3d/layout';
 import type { FromStage3d, ToStage3d } from '@/features/stage3d/stage3d.worker';
 import Stage3dWorker from '@/features/stage3d/stage3d.worker?worker';
@@ -17,7 +19,9 @@ import { useSpin } from '@/stores/spinStore';
  *  - mode change with the panel wipe: the outgoing slide keeps a still copy of its decor and the
  *    canvas moves to the incoming slide, whose decor enters as the new slide arrives;
  *  - decides when frames are worth drawing: stage on screen, tab visible, no spin running (the spin
- *    is priority 1), the visitor active in the last 14 s (like the character rig).
+ *    is priority 1), the visitor active in the last 14 s (like the character rig);
+ *  - a full 3D figure (`data-char3d="turn"`) turns when the visitor drags it (HeroStage then does not
+ *    swipe the mode); a tap still makes it hop.
  *
  * Without OffscreenCanvas / module workers / WebGL2 the stage simply stays 2D.
  */
@@ -26,6 +30,8 @@ const AWAKE_S = 14;
 const MAX_RATIO = 1.5;
 /** How long the live canvas waits on the outgoing slide for its still copy. */
 const SNAPSHOT_WAIT_MS = 150;
+/** Below this much pointer travel (CSS px) a press on a turning figure is a tap: it hops. */
+const TAP_PX = 6;
 
 export type SceneState = 'live' | 'paused' | 'asleep' | 'off';
 
@@ -98,6 +104,11 @@ export async function startStage3d(
   canvas.className = 'stage-scene-canvas';
   canvas.setAttribute('aria-hidden', 'true');
   const offscreen = canvas.transferControlToOffscreen();
+  // the 3D figures get a canvas of their own, above the giant word (layer `figure` of the frame)
+  const figureCanvas = document.createElement('canvas');
+  figureCanvas.className = 'stage-figure-canvas';
+  figureCanvas.setAttribute('aria-hidden', 'true');
+  const figureOffscreen = figureCanvas.transferControlToOffscreen();
   const worker = new Stage3dWorker();
   const send = (m: ToStage3d, transfer: Transferable[] = []) => worker.postMessage(m, transfer);
 
@@ -126,12 +137,29 @@ export async function startStage3d(
     timer: number;
   } | null = null;
   let boot: { contextMs: number; compileMs: number } | null = null;
+  let spinAngle = 0;
+  /** The visitor's drag on a turning figure. */
+  let drag: { pointer: number; x: number; travel: number } | null = null;
 
   const holder = (s: HTMLElement) => s.querySelector<HTMLElement>(':scope > [data-layer="scene"]');
+  const figureHolder = (s: HTMLElement) =>
+    s.querySelector<HTMLElement>(':scope > .stage-frame > [data-layer="figure"]');
   const place = (s: HTMLElement) => {
+    const fh = figureHolder(s);
+    if (fh && figureCanvas.parentElement !== fh) fh.appendChild(figureCanvas);
     const h = holder(s);
     if (h && canvas.parentElement !== h) h.appendChild(canvas);
     current = s;
+  };
+  /** The mode's centre Pokémon, when it has a 3D figure (features/stage3d/characters). */
+  const figureOf = (m: ModeId) => {
+    const id = castOf(m).center;
+    return hasCharacter(id) ? id : null;
+  };
+  /** `turns`: a full figure the visitor can turn (`data-char3d="turn"`); else a relief (''). */
+  const showFigure = (s: HTMLElement, on: boolean, turns = false) => {
+    if (on) s.dataset.char3d = turns ? 'turn' : '';
+    else delete s.dataset.char3d;
   };
   const setState = (s: SceneState) => {
     if (stage.dataset.scene !== s) stage.dataset.scene = s;
@@ -182,27 +210,38 @@ export async function startStage3d(
     if (r && !off) send({ type: 'fit', canvasRect: r.canvas, frameRect: r.frame });
   };
 
-  const finishSwap = (bitmap: ImageBitmap | null) => {
+  /** A still copy of a canvas, left in the outgoing slide while it is wiped away. */
+  const leaveStill = (bitmap: ImageBitmap | null, className: string, into: HTMLElement | null) => {
+    if (!bitmap) return;
+    const still = document.createElement('canvas');
+    still.className = className;
+    still.setAttribute('aria-hidden', 'true');
+    still.width = bitmap.width;
+    still.height = bitmap.height;
+    const ctx = still.getContext('bitmaprenderer');
+    if (ctx && into) {
+      ctx.transferFromImageBitmap(bitmap);
+      into.appendChild(still);
+    } else bitmap.close();
+  };
+  const finishSwap = (bitmap: ImageBitmap | null, figure: ImageBitmap | null = null) => {
     if (!swap) return;
     const s = swap;
     swap = null;
     window.clearTimeout(s.timer);
-    if (bitmap) {
-      const still = document.createElement('canvas');
-      still.className = 'stage-scene-canvas';
-      still.setAttribute('aria-hidden', 'true');
-      still.width = bitmap.width;
-      still.height = bitmap.height;
-      const ctx = still.getContext('bitmaprenderer');
-      if (ctx) {
-        ctx.transferFromImageBitmap(bitmap);
-        holder(s.out)?.appendChild(still);
-      } else bitmap.close();
-    }
+    leaveStill(bitmap, 'stage-scene-canvas', holder(s.out));
+    // the outgoing slide's figure: its still copy (its 2D artwork stays hidden there)
+    leaveStill(figure, 'stage-figure-canvas', figureHolder(s.out));
     place(s.inn);
     mode = s.mode;
     const elapsed = (performance.now() - s.at) / 1000;
-    send({ type: 'mode', mode, color: stageColor(mode), delay: Math.max(0, s.delay - elapsed) });
+    send({
+      type: 'mode',
+      mode,
+      color: stageColor(mode),
+      delay: Math.max(0, s.delay - elapsed),
+      character: figureOf(mode),
+    });
     wake();
   };
 
@@ -219,8 +258,31 @@ export async function startStage3d(
   const onVisible = () => (document.hidden ? update() : wake());
   const onActivity = () => wake();
   const onDown = (e: PointerEvent) => {
-    if ((e.target as Element | null)?.closest?.('.stage-piece[data-kind="center"]'))
-      send({ type: 'bounce' });
+    const piece = (e.target as Element | null)?.closest?.('.stage-piece[data-kind="center"]');
+    if (piece && piece.closest('.stage-slide')?.getAttribute('data-char3d') === 'turn') {
+      // a full figure: take hold of it (a tap — no travel — makes it hop when let go)
+      if (e.pointerType !== 'mouse' || e.button === 0) {
+        drag = { pointer: e.pointerId, x: e.clientX, travel: 0 };
+        send({ type: 'spin', phase: 'start', dx: 0 });
+      }
+    } else if (piece) send({ type: 'bounce' });
+    wake();
+  };
+  const onDragMove = (e: PointerEvent) => {
+    if (!drag || e.pointerId !== drag.pointer) return;
+    const dx = e.clientX - drag.x;
+    if (!dx) return;
+    drag.x = e.clientX;
+    drag.travel += Math.abs(dx);
+    send({ type: 'spin', phase: 'move', dx });
+    wake();
+  };
+  const onDragEnd = (e: PointerEvent) => {
+    if (!drag || e.pointerId !== drag.pointer) return;
+    const tap = drag.travel < TAP_PX;
+    drag = null;
+    send({ type: 'spin', phase: 'end', dx: 0 });
+    if (tap) send({ type: 'bounce' });
     wake();
   };
   let unsubscribe: () => void = () => undefined;
@@ -233,12 +295,19 @@ export async function startStage3d(
       void refit();
       if (id !== mode) {
         mode = id;
-        send({ type: 'mode', mode, color: stageColor(mode), delay: null });
+        send({
+          type: 'mode',
+          mode,
+          color: stageColor(mode),
+          delay: null,
+          character: figureOf(mode),
+        });
       }
       wake(4);
     },
     wipe(out, inn, id, delay) {
       if (off || !ready) return;
+      showFigure(inn, !!figureOf(id), turnsFigure(figureOf(id)));
       if (swap) finishSwap(null);
       const snapId = ++snapSeq;
       swap = {
@@ -265,11 +334,17 @@ export async function startStage3d(
       document.removeEventListener('visibilitychange', onVisible);
       stage.removeEventListener('pointermove', onActivity);
       stage.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('pointermove', onDragMove);
+      window.removeEventListener('pointerup', onDragEnd);
+      window.removeEventListener('pointercancel', onDragEnd);
       window.removeEventListener('keydown', onActivity);
       unsubscribe();
       send({ type: 'dispose' });
       window.setTimeout(() => worker.terminate(), 200);
       canvas.remove();
+      figureCanvas.remove();
+      for (const el of stage.querySelectorAll<HTMLElement>('[data-char3d]'))
+        delete el.dataset.char3d;
       delete stage.dataset.scene;
     },
   };
@@ -301,9 +376,19 @@ export async function startStage3d(
           setState('off');
           window.setTimeout(() => handle.stop(), 500);
           break;
+        case 'figure':
+          // the 3D figure stands in for the centre Pokémon's 2D artwork on this slide
+          if (current && m.mode === mode) showFigure(current, m.shown, m.turns);
+          break;
+        case 'spun':
+          spinAngle = m.angle;
+          break;
         case 'snapshot':
-          if (swap?.id === m.id) finishSwap(m.bitmap);
-          else m.bitmap?.close();
+          if (swap?.id === m.id) finishSwap(m.bitmap, m.figure);
+          else {
+            m.bitmap?.close();
+            m.figure?.close();
+          }
           break;
       }
     };
@@ -314,13 +399,16 @@ export async function startStage3d(
     {
       type: 'init',
       canvas: offscreen,
+      figureCanvas: figureOffscreen,
+      artBase: (import.meta.env?.BASE_URL ?? '/') + 'pokemon/',
       ratio,
       mode,
       color: stageColor(mode),
+      character: figureOf(mode),
       canvasRect: rects.canvas,
       frameRect: rects.frame,
     },
-    [offscreen],
+    [offscreen, figureOffscreen],
   );
 
   const ok = await started;
@@ -336,13 +424,16 @@ export async function startStage3d(
   const now = at() ?? first;
   place(now.slide);
   mode = now.mode;
-  send({ type: 'mode', mode, color: stageColor(mode), delay: 0.05 });
+  send({ type: 'mode', mode, color: stageColor(mode), delay: 0.05, character: figureOf(mode) });
   ready = true;
   io.observe(stage);
   ro.observe(stage);
   document.addEventListener('visibilitychange', onVisible);
   stage.addEventListener('pointermove', onActivity, { passive: true });
   stage.addEventListener('pointerdown', onDown, { passive: true });
+  window.addEventListener('pointermove', onDragMove, { passive: true });
+  window.addEventListener('pointerup', onDragEnd, { passive: true });
+  window.addEventListener('pointercancel', onDragEnd, { passive: true });
   window.addEventListener('keydown', onActivity);
   unsubscribe = useSpin.subscribe((s) => {
     if (s.busy === busy) return;
@@ -369,6 +460,10 @@ export async function startStage3d(
       },
       get boot() {
         return boot;
+      },
+      /** The figure's turn after the last drag step (radians). */
+      get spin() {
+        return spinAngle;
       },
     };
   }

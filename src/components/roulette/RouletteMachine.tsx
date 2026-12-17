@@ -2,14 +2,8 @@ import { useEffect, useRef } from 'react';
 import { useSpin } from '@/stores/spinStore';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { rigAllowed } from '@/features/character-rig/flags';
-import { useSeries } from '@/stores/seriesStore';
-import { excludedIds, gameNumber } from '@/features/series/series';
-import { format } from '@/i18n';
 import { lowPower } from './reelEffects';
-import { useSettings } from '@/stores/settingsStore';
 import { useT } from '@/hooks/useT';
-import { FULL_SPIN } from '@/features/animation-engine/timeline';
-import { stageColor } from '@/features/hero/stage';
 import { TeamPanel } from '@/components/teams/TeamPanel';
 import { VersusDivider } from '@/components/teams/VersusDivider';
 
@@ -85,55 +79,12 @@ export function RouletteMachine() {
       {accent !== null && (
         <span key={`glow-${spins}`} className="machine-glow" aria-hidden="true" />
       )}
-      <RuleBanner />
       <TeamPanel team="purple" />
       <VersusDivider />
       <TeamPanel team="orange" />
       <p className="sr-only" aria-live="polite">
         {status ?? ''}
       </p>
-    </div>
-  );
-}
-
-/**
- * "Rule change" banner: each full spin opens by stamping the mode's rule over the machine (the drawn
- * rule in Draft Challenge), in the mode's colour. Gone before the first reel stops; not on rerolls.
- */
-function RuleBanner() {
-  const t = useT();
-  const modeId = useSettings((s) => s.modeId);
-  const speed = useSettings((s) => s.speed);
-  const spins = useSpin((s) => s.spins);
-  const seriesActive = useSeries((s) => s.active);
-  const seriesGames = useSeries((s) => s.games);
-  const show = useSpin(
-    (s) =>
-      s.busy &&
-      !!s.pending &&
-      s.spinning.filter(Boolean).length >= FULL_SPIN &&
-      (s.phase === 'PREPARING' || s.phase === 'SPINNING'),
-  );
-  if (!show || speed === 'instant') return null;
-  const item = t.modes.items[modeId];
-  // In an All-Star series, game 2 and 3 stamp the series rule; game 1 names the game.
-  const n = gameNumber(seriesGames);
-  const allStar = seriesActive && n > 1;
-  return (
-    <div
-      key={`rule-${spins}`}
-      className="rule-banner"
-      data-speed={speed}
-      style={{ ['--rule-bg' as string]: stageColor(modeId) }}
-      aria-hidden="true"
-    >
-      <span className="rule-banner-tag">
-        {seriesActive ? format(t.series.game, { n }) : t.teams.rule}
-      </span>
-      <strong>{allStar ? t.series.bannerName : item.name}</strong>
-      <span className="rule-banner-text">
-        {allStar ? format(t.series.bannerText, { n: excludedIds(seriesGames).length }) : item.short}
-      </span>
     </div>
   );
 }

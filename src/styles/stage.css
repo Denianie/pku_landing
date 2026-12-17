@@ -282,8 +282,58 @@
   pointer-events: none;
   transition: opacity 0.45s ease;
 }
-.stage[data-scene='off'] .stage-scene-canvas {
+.stage-figure-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+.stage[data-scene='off'] .stage-scene-canvas,
+.stage[data-scene='off'] .stage-figure-canvas {
   opacity: 0;
+}
+/* a 3D figure stands on the podium instead of the centre Pokémon's 2D artwork (stage3d.ts). The
+   piece stays in place: its floor shadow falls on the podium and it still takes the taps. */
+.stage-slide[data-char3d] .stage-piece[data-kind='center'] .stage-bob {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+.stage[data-scene='off'] .stage-slide[data-char3d] .stage-piece[data-kind='center'] .stage-bob {
+  opacity: 1;
+}
+/* the centre Pokémon jumped into the machine (stageJump.ts): its podium stays empty until the
+   machine's host leaves, then it pops back */
+.stage-slide[data-away] .stage-piece[data-kind='center'],
+.stage-slide[data-away] .stage-layer[data-layer='figure'] {
+  visibility: hidden;
+}
+.stage-slide[data-back] .stage-piece[data-kind='center'] {
+  animation: piece-in 620ms cubic-bezier(0.34, 1.45, 0.64, 1) both;
+}
+.stage-jumper {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  display: block;
+  object-fit: contain;
+  object-position: 50% 100%;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+/* a full figure turns when dragged: say so with the cursor, and keep the drag from selecting */
+.stage:not([data-scene='off']) .stage-slide[data-char3d='turn'] .stage-piece[data-kind='center'] {
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+.stage:not([data-scene='off']) .stage-slide[data-char3d='turn'] .stage-piece[data-kind='center']:active {
+  cursor: grabbing;
 }
 
 .stage-word {

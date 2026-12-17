@@ -13,6 +13,14 @@ KEY="${DEPLOY_KEY:-$HOME/.ssh/id_ed25519_unitespin}"
 SSH_OPTS=(-i "$KEY" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20)
 cd "$(dirname "$0")/.."
 test -f dist/index.html || { echo "dist/ is missing: run npm run build first" >&2; exit 1; }
+# 3D figures whose shape licence limits where they may be shown (e.g. Hunyuan3D-2: not in the EU,
+# UK or South Korea) are never published: ASSET_LICENSES.md § Figura completa de Psyduck
+if grep -l '"restricted":true' dist/pokemon/3d/*.fig >/dev/null 2>&1; then
+  echo "refusing to deploy: restricted 3D figure(s) in dist/pokemon/3d:" >&2
+  grep -l '"restricted":true' dist/pokemon/3d/*.fig >&2
+  echo "regenerate the shape with an MIT model (TRELLIS) or remove the file, then rebuild" >&2
+  exit 1
+fi
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT

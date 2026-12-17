@@ -60,6 +60,22 @@ export const CORNERS: readonly PieceSpot[] = [
   { x: 1262, y: 26, w: 220, rot: 14 },
 ];
 
+/**
+ * Optical size per artwork (2026-12-16, owner: Sirfetch'd looked small as Meta's centre). Every
+ * piece is contained in a square box, so an artwork whose frame is mostly a prop shows a small
+ * body: Sirfetch'd's leek fills the top ~60 % of its render (filled area 0.28 of its frame against
+ * a roster median of 0.42). Its box grows around the bottom centre, so the feet stay on the floor.
+ */
+export const ART_SCALE: Readonly<Partial<Record<string, number>>> = { sirfetchd: 1.3 };
+
+/** The spot a given Pokémon actually takes there (its box grown by ART_SCALE, feet in place). */
+export function spotFor(spot: PieceSpot, id: string): PieceSpot {
+  const k = ART_SCALE[id] ?? 1;
+  if (k === 1) return spot;
+  const w = Math.round(spot.w * k);
+  return { ...spot, x: spot.x - (w - spot.w) / 2, y: spot.y - (w - spot.w), w };
+}
+
 /** Soft floor shadows: centre x, centre y, width, height. */
 export const SHADOWS: readonly [number, number, number, number][] = [
   [720, 690, 360, 32],
@@ -81,7 +97,7 @@ export function estimateInkRatio(word: string): number {
   return Math.max(1, word.length * 0.6);
 }
 
-export type StageLayer = 'scene' | 'word' | 'shadow' | 'center' | 'fruit' | 'corner';
+export type StageLayer = 'scene' | 'word' | 'shadow' | 'figure' | 'center' | 'fruit' | 'corner';
 
 /** How far each layer travels on entry, as a share of the frame width (fruit travels farthest). */
 export const LAYER_TRAVEL: Record<StageLayer, number> = {
@@ -89,6 +105,8 @@ export const LAYER_TRAVEL: Record<StageLayer, number> = {
   scene: 0.2,
   word: 0.4,
   shadow: 0.3,
+  /** 3D figures (stage3d): they arrive and move exactly like the centre Pokémon they stand in for */
+  figure: 0.15,
   center: 0.15,
   fruit: 0.55,
   corner: 0.75,
@@ -100,6 +118,7 @@ export const LAYER_DEPTH: Record<StageLayer, number> = {
   scene: 0,
   word: 8,
   shadow: 12,
+  figure: 16,
   center: 16,
   fruit: 30,
   corner: 46,

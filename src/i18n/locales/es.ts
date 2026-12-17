@@ -82,8 +82,6 @@ const es = {
     hint: 'Genera la partida {n}. Al terminarla, marca quién ganó.',
     leave: 'Salir de la serie',
     restart: 'Nueva serie',
-    bannerName: 'All-Star Draft',
-    bannerText: 'Los {n} Pokémon de las partidas anteriores ya no están disponibles para nadie.',
     recorded: 'Partida {n} anotada: ganó {team}.',
   },
   teams: {
@@ -97,7 +95,6 @@ const es = {
     carry: 'Carry',
     strength: 'Fuerza',
     strengthOf: 'Fuerza de {team}: {n} de {max}',
-    rule: 'Regla',
   },
   functional: {
     jungle: { label: 'Jungla', plain: 'jungla' },

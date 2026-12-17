@@ -14,18 +14,24 @@ export type ToStage3d =
   | {
       type: 'init';
       canvas: OffscreenCanvas;
+      figureCanvas: OffscreenCanvas;
       ratio: number;
       mode: ModeId;
       color: string;
+      character: string | null;
+      /** URL prefix of the Pokémon renders (`/pokemon/`): reliefs are made from them. */
+      artBase: string;
       canvasRect: Rect;
       frameRect: Rect;
     }
   | { type: 'fit'; canvasRect: Rect; frameRect: Rect }
-  | { type: 'mode'; mode: ModeId; color: string; delay: number | null }
+  | { type: 'mode'; mode: ModeId; color: string; delay: number | null; character: string | null }
   | { type: 'pointer'; mx: number; my: number }
   | { type: 'run' }
   | { type: 'stop' }
   | { type: 'bounce' }
+  /** The visitor turns a full figure by dragging it: take hold, drag by dx CSS px, let go. */
+  | { type: 'spin'; phase: 'start' | 'move' | 'end'; dx: number }
   | { type: 'snapshot'; id: number }
   | { type: 'dispose' };
 
@@ -35,7 +41,11 @@ export type FromStage3d =
   | { type: 'frames'; frames: number }
   | { type: 'ratio'; ratio: number }
   | { type: 'off' }
-  | { type: 'snapshot'; id: number; bitmap: ImageBitmap | null };
+  /** `turns`: a full figure stands there (dragging it turns it, instead of swiping the stage). */
+  | { type: 'figure'; mode: ModeId; shown: boolean; turns: boolean }
+  /** The figure's turn after a drag step (radians), for the page's debug handle. */
+  | { type: 'spun'; angle: number }
+  | { type: 'snapshot'; id: number; bitmap: ImageBitmap | null; figure: ImageBitmap | null };
 
 const scope = self as unknown as DedicatedWorkerGlobalScope;
 const post = (m: FromStage3d, transfer: Transferable[] = []) => scope.postMessage(m, transfer);
@@ -54,6 +64,7 @@ const SETTLE_MS = 1200;
 
 let scene: StageScene | null = null;
 let canvas: OffscreenCanvas | null = null;
+let figureCanvas: OffscreenCanvas | null = null;
 let running = false;
 let raf = 0;
 let last = 0;
@@ -61,6 +72,9 @@ let frames = 0;
 let mx = 0;
 let my = 0;
 let ratio = 1;
+let artBase = '/pokemon/';
+/** Mode changes run one after another (a figure may have to load first). */
+let queue: Promise<void> = Promise.resolve();
 let startedAt = 0;
 const recent: number[] = [];
 let slowFor = 0;
@@ -115,17 +129,20 @@ scope.onmessage = async (e: MessageEvent<ToStage3d>) => {
   switch (m.type) {
     case 'init': {
       canvas = m.canvas;
+      figureCanvas = m.figureCanvas;
       let t = performance.now();
-      scene = createStageScene(canvas);
+      scene = createStageScene(canvas, figureCanvas);
       const contextMs = performance.now() - t;
       if (!scene) {
         post({ type: 'failed' });
         return;
       }
       ratio = m.ratio;
+      artBase = m.artBase;
       scene.setPixelRatio(ratio);
       scene.fit(m.canvasRect, m.frameRect);
-      scene.setMode(m.mode, m.color, null);
+      if (m.character) await scene.loadFigure(m.character, artBase);
+      scene.setMode(m.mode, m.color, null, m.character);
       t = performance.now();
       await scene.prepare();
       startedAt = performance.now();
@@ -136,9 +153,19 @@ scope.onmessage = async (e: MessageEvent<ToStage3d>) => {
       scene?.fit(m.canvasRect, m.frameRect);
       if (!running) scene?.drawNow();
       break;
-    case 'mode':
-      scene?.setMode(m.mode, m.color, m.delay);
+    case 'mode': {
+      const at = performance.now();
+      queue = queue.then(async () => {
+        if (!scene) return;
+        if (m.character) await scene.loadFigure(m.character, artBase);
+        // the entrance keeps its moment even if the figure took a while to load
+        const late = (performance.now() - at) / 1000;
+        const delay = m.delay === null ? null : Math.max(0, m.delay - late);
+        const shown = scene.setMode(m.mode, m.color, delay, m.character);
+        post({ type: 'figure', mode: m.mode, shown, turns: shown && scene.turns });
+      });
       break;
+    }
     case 'pointer':
       mx = m.mx;
       my = m.my;
@@ -156,18 +183,23 @@ scope.onmessage = async (e: MessageEvent<ToStage3d>) => {
     case 'bounce':
       scene?.bounce();
       break;
+    case 'spin':
+      if (!scene) break;
+      scene.spin(m.phase, m.dx);
+      if (m.phase !== 'start') post({ type: 'spun', angle: scene.spinAngle });
+      break;
     case 'snapshot': {
       let bitmap: ImageBitmap | null = null;
+      let figure: ImageBitmap | null = null;
       if (scene && canvas) {
-        // draw and copy in the same task, while the drawing buffer is intact
+        // draw and copy in the same task, while the drawing buffers are intact
         scene.drawNow();
-        try {
-          bitmap = await createImageBitmap(canvas);
-        } catch {
-          bitmap = null;
-        }
+        const copy = (c: OffscreenCanvas | null) =>
+          c ? createImageBitmap(c).catch(() => null) : Promise.resolve(null);
+        [bitmap, figure] = await Promise.all([copy(canvas), copy(figureCanvas)]);
       }
-      post({ type: 'snapshot', id: m.id, bitmap }, bitmap ? [bitmap] : []);
+      const transfer = [bitmap, figure].filter((b): b is ImageBitmap => !!b);
+      post({ type: 'snapshot', id: m.id, bitmap, figure }, transfer);
       break;
     }
     case 'dispose':

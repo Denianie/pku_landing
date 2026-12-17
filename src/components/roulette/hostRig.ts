@@ -65,7 +65,8 @@ export function startHostRig(machine: HTMLElement): () => void {
       actor.mesh.setImage(img.currentSrc || img.src, { w: img.naturalWidth, h: img.naturalHeight });
       rigDirector.setActive(actor, true);
       actor.rig.setState('watch');
-      actor.rig.play('land');
+      // after the stage's jump it is already standing here: no second landing
+      if (!('landed' in host.dataset)) actor.rig.play('land');
     }
   };
   const hide = () => {
@@ -74,6 +75,7 @@ export function startHostRig(machine: HTMLElement): () => void {
     shown = false;
     delete host.dataset.show;
     delete host.dataset.strike;
+    delete host.dataset.landed;
     if (actor) rigDirector.setActive(actor, false);
   };
   const restart = (el: HTMLElement, attr: string, value = '') => {

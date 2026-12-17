@@ -34,6 +34,7 @@ import {
   bobTiming,
   cover,
   estimateInkRatio,
+  spotFor,
   stageColor,
   type PieceSpot,
   type StageLayer,
@@ -41,6 +42,8 @@ import {
 import type { StageCast } from '@/features/hero/cast';
 import { castOf } from '@/features/hero/castCache';
 import { rigAllowed } from '@/features/character-rig/flags';
+import { firstWindupAt } from '@/features/animation-engine/timeline';
+import { isJumping, jumpToMachine } from './stageJump';
 import { scene3dAllowed } from '@/features/stage3d/flags';
 import type { Stage3d } from './stage3d';
 import { lowPower } from '@/components/roulette/reelEffects';
@@ -49,6 +52,8 @@ import { Header } from '@/components/layout/Header';
 /* ───────────────────────── data ───────────────────────── */
 
 const ART_BASE = (import.meta.env?.BASE_URL ?? '/') + 'pokemon/';
+/** The centre Pokémon when it is a full 3D figure the visitor turns by dragging (stage3d.ts). */
+const TURNING_FIGURE = '.stage-slide[data-char3d="turn"] .stage-piece[data-kind="center"]';
 
 function srcSet(id: string): string {
   return `${ART_BASE}${id}-spin.webp 200w, ${ART_BASE}${id}-thumb.webp 384w, ${ART_BASE}${id}.webp 640w`;
@@ -70,8 +75,8 @@ function preloadArt(id: string, w: number): Promise<void> {
   return img.decode().catch(() => undefined);
 }
 function preloadCast(cast: StageCast) {
-  void preloadArt(cast.center, CENTER.w);
-  cast.floaters.forEach((id, i) => void preloadArt(id, FLOATERS[i]!.w));
+  void preloadArt(cast.center, spotFor(CENTER, cast.center).w);
+  cast.floaters.forEach((id, i) => void preloadArt(id, spotFor(FLOATERS[i]!, id).w));
   cast.corners.forEach((id) => {
     if (typeof Image !== 'undefined') new Image().src = `${ART_BASE}${id}-spin.webp`;
   });
@@ -119,13 +124,14 @@ function Piece({
   kind: 'center' | 'fruit' | 'corner';
   pop?: 'out' | 'in';
 }) {
+  const box = spotFor(spot, id);
   const bob = bobTiming(index);
   const style = {
     '--arrive': `${index * 70}ms`,
-    '--x': spot.x,
-    '--y': spot.y,
-    '--w': spot.w,
-    '--rot': `${spot.rot}deg`,
+    '--x': box.x,
+    '--y': box.y,
+    '--w': box.w,
+    '--rot': `${box.rot}deg`,
     '--dur': `${bob.duration.toFixed(2)}s`,
     '--delay': `${bob.delay.toFixed(2)}s`,
   } as CSSProperties;
@@ -152,7 +158,7 @@ function Piece({
         ) : (
           <img
             srcSet={srcSet(id)}
-            sizes={sizes(spot.w)}
+            sizes={sizes(box.w)}
             src={`${ART_BASE}${id}-thumb.webp`}
             alt=""
             draggable={false}
@@ -223,6 +229,8 @@ function Slide({
             />
           ))}
         </div>
+        {/* 3D figures (stage3d.ts): an imperative canvas lands here, above the word */}
+        <div className="stage-layer" data-layer="figure" style={layer('figure')} />
         <div className="stage-layer" data-layer="center" style={layer('center')}>
           <Piece id={cast.center} spot={CENTER} index={0} kind="center" />
         </div>
@@ -397,7 +405,7 @@ export function HeroStage() {
   /* slide changes from the stage's own controls */
   const choose = useCallback(
     (id: ModeId, dir: 1 | -1) => {
-      if (live.current.busy || live.current.state.leaving || id === modeId) return;
+      if (live.current.busy || isJumping() || live.current.state.leaving || id === modeId) return;
       interacted.current = true;
       pendingDir.current = dir;
       selectMode(id, dir > 0 ? 'swipe' : 'swipe-back');
@@ -440,6 +448,8 @@ export function HeroStage() {
     let start: { x: number; y: number } | null = null;
     const down = (e: PointerEvent) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
+      // dragging a full 3D figure turns it (stage3d.ts), it does not change the mode
+      if ((e.target as Element | null)?.closest?.(TURNING_FIGURE)) return;
       start = { x: e.clientX, y: e.clientY };
     };
     const up = (e: PointerEvent) => {
@@ -721,13 +731,31 @@ export function HeroStage() {
   }, [pulse]);
 
   const generate = () => {
-    if (busy) return;
+    if (busy || isJumping()) return;
     setPulse(true);
+    const machine = document.querySelector<HTMLElement>('#machine .machine');
+    // The centre Pokémon jumps from its podium into the machine (stageJump.ts) and the spin starts
+    // as it lands; the page scrolls with it. Only where the machine has its host Pokémon.
+    const speed = useSettings.getState().speed;
+    const slide = stageRef.current?.querySelector<HTMLElement>('.stage-slide[data-role="current"]');
+    if (
+      !reduced &&
+      speed !== 'instant' &&
+      rigAllowed() &&
+      slide &&
+      machine &&
+      jumpToMachine({
+        slide,
+        machine,
+        speed,
+        lead: firstWindupAt(speed),
+        launch: () => void spin(),
+      })
+    )
+      return;
     void spin();
     // Bring the reels to the top of the viewport (CTA + skip fit below them on laptops).
-    document
-      .querySelector('#machine .machine')
-      ?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    machine?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
   };
 
   const word = (id: ModeId) => t.hero.words[id] ?? t.modes.items[id].name;

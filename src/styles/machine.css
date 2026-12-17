@@ -929,80 +929,6 @@
   }
 }
 
-/* "Rule" banner stamped over the machine at the start of a full spin, in the mode's colour. */
-.rule-banner {
-  position: absolute;
-  left: 50%;
-  /* over the purple row: the VS spot in the middle belongs to the host Pokémon's strikes */
-  top: 27%;
-  z-index: 4;
-  display: grid;
-  justify-items: center;
-  gap: 4px;
-  width: min(86%, 560px);
-  padding: 12px 18px 14px;
-  border-radius: 16px;
-  background: var(--rule-bg, #c2b0dc);
-  color: #1b1530;
-  text-align: center;
-  pointer-events: none;
-  border: 2px solid #1b1530;
-  box-shadow: 6px 7px 0 #1b1530;
-  transform: translate(-50%, -50%) rotate(-3deg);
-  animation: ruleStamp 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-.rule-banner[data-speed='fast'] {
-  animation-duration: 0.72s;
-}
-.rule-banner-tag {
-  padding: 4px 9px;
-  border-radius: 999px;
-  background: #1b1530;
-  color: var(--rule-bg, #c2b0dc);
-  font-family: var(--font-display);
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-}
-.rule-banner strong {
-  font-family: var(--font-display);
-  font-size: clamp(22px, 4.2vw, 40px);
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-}
-.rule-banner-text {
-  max-width: 44ch;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.3;
-  color: #332a4b;
-}
-@keyframes ruleStamp {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -95%) rotate(-7deg);
-  }
-  12% {
-    opacity: 1;
-    transform: translate(-50%, -46%) rotate(-2deg);
-  }
-  19% {
-    transform: translate(-50%, -50%) rotate(-3deg);
-  }
-  76% {
-    opacity: 1;
-    transform: translate(-50%, -50%) rotate(-3deg);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) translateX(30%) rotate(3deg);
-  }
-}
-
 /* Strength scoreboard in the team header: current / 50, filled at each reveal. */
 .team-meter {
   display: grid;
@@ -1077,9 +1003,6 @@
 }
 [data-motion='reduce'] .team-meter-bar > span {
   transition: none;
-}
-[data-motion='reduce'] .rule-banner {
-  display: none;
 }
 
 /* ───────── Character rig (2026-12-14, components/roulette/reelRig.ts) ─────────
@@ -1161,13 +1084,19 @@
     opacity 140ms var(--ease-out),
     transform 380ms cubic-bezier(0.34, 1.5, 0.64, 1);
 }
+/* arrived by the stage's jump (stageJump.ts): already full size where it landed, no pop-in */
+.machine-host[data-landed] {
+  transform: translate(-50%, -50%) scale(1);
+  transition: none;
+}
 .versus {
   position: relative;
 }
 .vs-badge {
   transition: opacity 160ms var(--ease-out);
 }
-.versus:has(.machine-host[data-show]) .vs-badge {
+.versus:has(.machine-host[data-show]) .vs-badge,
+.versus:has(.machine-host[data-landed]) .vs-badge {
   opacity: 0;
 }
 .machine-host-bob {
@@ -1210,6 +1139,9 @@
 }
 .machine-host-bob {
   transform-origin: 50% 100%;
+  /* optical size of the artwork (ART_SCALE in features/hero/stage.ts): grows from the feet and
+     composes with the strike keyframes, which animate `transform` */
+  scale: var(--art-k, 1);
 }
 @keyframes hostStrike {
   0% {
