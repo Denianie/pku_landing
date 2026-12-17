@@ -81,7 +81,7 @@ Actualizado: 17 dic 2026.
       propietario. El mismo día, el propietario vio una parte del pico que parecía transparente: era
       un pliegue del relieve. Se arregló inflando la silueta con Poisson (sin pliegues). Luego vio
       bordes pixelados: el contorno se cortaba con un umbral de alfa; ahora se mezcla como la imagen
-      2D. **Sin publicar.**
+      2D. Publicado el 17 dic 2026 (versión `20261217-175620`).
 - [x] **Psyduck completo, se gira y se le ve la espalda** (16 dic 2026): forma generada gratis con
       Hunyuan3D-2 (demo de Hugging Face) desde el render oficial, pintada en local con el render y
       los colores de cada parte, y con la cola que le faltaba. Arrastrarlo lo gira y vuelve solo a
@@ -104,14 +104,15 @@ Actualizado: 17 dic 2026.
       funciona.
 - [x] **Sirfetch'd más grande** (16 dic 2026): su puerro ocupaba la mitad de su recuadro y el cuerpo se
       veía chico como Pokémon central de Meta. `ART_SCALE` (`features/hero/stage.ts`) lo agranda
-      ×1,3 con los pies en su sitio, en el escenario y en la máquina.
+      ×1,3 con los pies en su sitio, en el escenario y en la máquina. Publicado el 17 dic 2026 (versión `20261217-175620`).
 - [x] **Salto del podio a la máquina** (17 dic 2026, pedido del propietario): al pulsar GENERAR en el
       escenario, el Pokémon central se agacha, salta, la página baja con él, cae en el lugar del VS
       (aplastamiento y rebote) y el giro arranca para que su primer golpe llegue al aterrizar.
       Sonidos `hop` y `land`. El podio queda vacío hasta que deja la máquina. Comprobado cuadro a
       cuadro en Chrome sin ventana a 1440×900 y 390×844 (a 1/8 de velocidad) y el relevo al
       anfitrión en el mismo cuadro. Se quitó el cartel del modo que tapaba la máquina al empezar.
-      Pendiente: verlo en un móvil real y con sonido.
+      Publicado el 17 dic 2026 (versión `20261217-175620`); comprobado en la dirección publicada con Chrome sin ventana (salto, relevo, giro y
+      vuelta al podio, sin errores). Pendiente: verlo en un móvil real y con sonido.
 - [ ] Pulido de la figura completa: transición bajo el pico, puntas de los mechones, línea clara en
       el brazo izquierdo. Opcional: `application/octet-stream` en `gzip_types` de nginx (312 KB sin
       comprimir; cambiarlo requiere autorización).
