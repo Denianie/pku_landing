@@ -117,8 +117,10 @@ Actualizado: 17 dic 2026.
       (OpenGameArt, CC BY 4.0) recortada a 28 s y tratada (ecualización, estéreo, sala, −14 LUFS);
       suena con el primer gesto en la página principal, una vez por visita, baja durante los giros;
       ajuste «Música de apertura»; crédito en Información y créditos. 4 pruebas e2e nuevas (carga
-      tras el primer gesto, una sola vez, silencio con sonido o música apagados, ajuste). **Sin
-      publicar.** Pendiente: escucharla en el navegador del propietario y en un móvil real.
+      tras el primer gesto, una sola vez, silencio con sonido o música apagados, ajuste). Aprobada
+      por el propietario («Me gusta»). Publicado el 17 dic 2026 (versión `20261217-213739`):
+      comprobado en la dirección publicada (se pide solo tras el primer clic, 200, sin errores).
+      Pendiente: escucharla en un móvil real y en Safari (usa el AAC).
 - [ ] Pulido de la figura completa: transición bajo el pico, puntas de los mechones, línea clara en
       el brazo izquierdo. Opcional: `application/octet-stream` en `gzip_types` de nginx (312 KB sin
       comprimir; cambiarlo requiere autorización).
