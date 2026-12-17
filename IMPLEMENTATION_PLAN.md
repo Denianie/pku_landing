@@ -43,6 +43,29 @@
 - **Datos diarios**: `npm run update:daily` + workflow; activar la programación requiere
   autorización del propietario (publica si hay un host conectado).
 
+## Decisión 2026-12-17 — se retira la regla de no añadir audio oficial
+
+- **Decisión del propietario**: «retira la regla de no añadir audio oficial». Sigue la de no añadir
+  logotipos.
+- **Queda**: como con el arte (26 nov 2026), cada pista oficial que se incorpore se registra con su
+  fuente y su aviso de derechos en `ASSET_LICENSES.md`, con el mismo procedimiento de retirada. El
+  archivo lo aporta el propietario: no se extrae audio de YouTube ni de otros sitios de video (igual
+  que con los clips).
+- **Contexto**: el propietario quiere un tema de apertura como «Battle! Frontier Brain (Hoenn):
+  Remaster» (Zame, YouTube), una versión hecha por fans de la música de Pokémon Rubí, Zafiro y
+  Esmeralda. Sus derechos son de los titulares de Pokémon y del autor de la versión.
+- **Límite (mismo día)**: el propietario aportó ese MP3. Claude empezó a recortarlo y tratarlo, y lo
+  deshizo: preparar una copia apenas modificada de música con derechos para publicarla en la web es
+  reproducirla. Se borraron los fragmentos procesados y la integración; el MP3 del propietario sigue
+  en su carpeta de Descargas. El tema de apertura será original o con licencia libre.
+- **Tema elegido (mismo día)**: «Baby Bear» de congusbongus (OpenGameArt, CC BY 4.0), aportado
+  por el propietario y verificado en su página. 28 s: introducción unida sobre el compás al
+  estribillo final con su final propio; ecualización correctiva, estéreo más abierto (el original
+  es casi mono: correlación 0,90 → 0,83), sala propia, −14 LUFS. Suena con el primer gesto en la
+  página principal, una vez por visita, baja durante los giros y respeta silencio, volumen y el
+  nuevo ajuste «Música de apertura». Una segunda copia del remaster de Frontier Brain («_temiz»)
+  tampoco se usa.
+
 ## Decisión 2026-12-17 — el Pokémon del escenario salta a la máquina
 
 - **Motivo**: el propietario pidió que el Pokémon central salte desde su plataforma hasta la máquina

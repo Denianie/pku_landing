@@ -113,6 +113,12 @@ Actualizado: 17 dic 2026.
       anfitrión en el mismo cuadro. Se quitó el cartel del modo que tapaba la máquina al empezar.
       Publicado el 17 dic 2026 (versión `20261217-175620`); comprobado en la dirección publicada con Chrome sin ventana (salto, relevo, giro y
       vuelta al podio, sin errores). Pendiente: verlo en un móvil real y con sonido.
+- [x] **Música de apertura** (17 dic 2026, pedido del propietario): «Baby Bear» de congusbongus
+      (OpenGameArt, CC BY 4.0) recortada a 28 s y tratada (ecualización, estéreo, sala, −14 LUFS);
+      suena con el primer gesto en la página principal, una vez por visita, baja durante los giros;
+      ajuste «Música de apertura»; crédito en Información y créditos. 4 pruebas e2e nuevas (carga
+      tras el primer gesto, una sola vez, silencio con sonido o música apagados, ajuste). **Sin
+      publicar.** Pendiente: escucharla en el navegador del propietario y en un móvil real.
 - [ ] Pulido de la figura completa: transición bajo el pico, puntas de los mechones, línea clara en
       el brazo izquierdo. Opcional: `application/octet-stream` en `gzip_types` de nginx (312 KB sin
       comprimir; cambiarlo requiere autorización).

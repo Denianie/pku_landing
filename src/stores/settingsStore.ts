@@ -13,6 +13,8 @@ export interface Settings {
   soundEnabled: boolean;
   volume: number;
   hoverSound: boolean;
+  /** The opening theme on the first interaction of a visit (features/audio-engine/opening.ts). */
+  music: boolean;
   speed: SpinSpeed;
   motion: MotionPreference;
   allowCrossTeamDuplicates: boolean;
@@ -27,6 +29,7 @@ export const DEFAULT_SETTINGS: Settings = {
   soundEnabled: true,
   volume: 0.7,
   hoverSound: false,
+  music: true,
   speed: 'cinematic',
   motion: 'system',
   allowCrossTeamDuplicates: false,
@@ -96,6 +99,7 @@ useSettings.subscribe((state) => {
     soundEnabled: state.soundEnabled,
     volume: state.volume,
     hoverSound: state.hoverSound,
+    music: state.music,
     speed: state.speed,
     motion: state.motion,
     allowCrossTeamDuplicates: state.allowCrossTeamDuplicates,

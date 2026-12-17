@@ -228,6 +228,7 @@ const es = {
     soundEnabled: 'Efectos de sonido',
     volume: 'Volumen',
     hoverSound: 'Sonido al pasar el cursor',
+    music: 'Música de apertura',
     animation: 'Animación',
     speed: 'Velocidad',
     speeds: { cinematic: 'Cinemática', fast: 'Rápida', instant: 'Instantánea' },
@@ -314,7 +315,7 @@ const es = {
     sourcesTitle: 'Fuentes de datos',
     creditsTitle: 'Créditos',
     creditsBody:
-      'Diseño, código y sonido originales de UNITE Spin. Ilustraciones de Pokémon UNITE obtenidas de WikiDex y de pokemonunite.jp (© de sus titulares). Tipografías Space Grotesk e Inter (SIL Open Font License). Iconos Lucide (ISC).',
+      'Diseño, código y efectos de sonido originales de UNITE Spin. Música de apertura: «Baby Bear» de congusbongus (opengameart.org/content/baby-bear), licencia CC BY 4.0 (creativecommons.org/licenses/by/4.0); fragmentos unidos y tratados para la web (ecualización, estéreo, sala y nivel). Ilustraciones de Pokémon UNITE obtenidas de WikiDex y de pokemonunite.jp (© de sus titulares). Tipografías Space Grotesk e Inter (SIL Open Font License). Iconos Lucide (ISC).',
     legalTitle: 'Aviso legal',
     privacyTitle: 'Privacidad',
     privacyBody:

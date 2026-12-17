@@ -101,12 +101,32 @@ El propietario quería poder girar a Psyduck y ver su espalda. La figura complet
 | Marca UNITE Spin (`favicon.svg`, iconos PWA, `og-image.png`) | Original (`scripts/generate-brand-assets.ts`)         | Del proyecto              |
 | Glifos de rol (`ROLE_ICON_PATHS`)                            | Originales                                            | Del proyecto              |
 | Efectos de sonido                                            | Sintetizados en tiempo real (Web Audio), sin muestras | Del proyecto              |
+| Música de apertura (`public/audio/opening.{webm,m4a}`)       | «Baby Bear», congusbongus (OpenGameArt), adaptada      | CC BY 4.0 (y OGA-BY 4.0)  |
 | Space Grotesk Variable, Inter Variable                       | Fontsource 5.3.0, autohospedadas                      | SIL Open Font License 1.1 |
 | Iconos de interfaz                                           | Lucide (lucide-react 1.72.0)                          | ISC                       |
 | Datos                                                        | Ver DATA_SOURCES.md                                   | —                         |
 
 «Pokémon», «Pokémon UNITE» y los nombres de Pokémon son marcas de sus titulares; se usan de forma
 nominativa. Proyecto no oficial, sin afiliación ni monetización.
+
+### Música de apertura (17 dic 2026)
+
+- **Obra**: «Baby Bear», de **congusbongus**, publicada el 13 dic 2026 en
+  <https://opengameart.org/content/baby-bear> («A chill electropop chiptune made with
+  wavetracker»). Licencias de la página: **OGA-BY 4.0** y **CC BY 4.0**; se usa con CC BY 4.0
+  (<https://creativecommons.org/licenses/by/4.0/>). Verificada en la página el 17 dic 2026; el
+  archivo que aportó el propietario (`baby_bear.ogg`, 5 702 508 bytes) es el mismo de la página.
+- **Cambios** (la licencia pide indicarlos): 28 s formados por la introducción (0:00–0:10) unida
+  sobre el compás al estribillo final con su final propio (3:06–3:24); corte de graves bajo 28 Hz,
+  −2,5 dB en 250 Hz, −1 dB en 120 Hz y −1 dB sobre 10 kHz; lado estéreo +6 dB sobre 250 Hz
+  (graves en mono); sala sintetizada propia a −16 dB; nivel −14 LUFS con limitador
+  (pico real −1,3 dBTP en Opus, −1,9 dBTP en AAC); entrada de 5 ms y salida de 0,5 s.
+  Codificada en Opus 128 kbit/s (WebM, 441 KB) y AAC 160 kbit/s (M4A, 568 KB).
+- **Crédito**: en Información y créditos (`info.creditsBody`, es/en) con título, autor, enlace,
+  licencia y cambios. El original queda fuera de git en `assets-src/audio/baby-bear.ogg`.
+- **No se usa**: «Battle! Frontier Brain (Hoenn): Remaster» (Zame), versión de música de Pokémon
+  con derechos de terceros. Claude no la recorta ni la trata para publicarla, tampoco con un
+  archivo aportado por el propietario (ver IMPLEMENTATION_PLAN.md, 17 dic).
 
 ## Videos de torneos
 

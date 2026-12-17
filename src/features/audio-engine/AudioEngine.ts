@@ -17,10 +17,19 @@ interface AudioCtor {
   new (options?: AudioContextOptions): AudioContext;
 }
 
+/** Opening music level at full volume (the track is mastered at −14 LUFS, peaks ≤ −1.3 dBTP). */
+export const MUSIC_LEVEL = 0.6;
+/** Music level while a spin's sounds play (about −8 dB), so the reels stay in front. */
+export const MUSIC_DUCK = 0.4;
+
 /**
- * Original, fully synthesised sound design (Web Audio API — no samples, no licensed audio).
- * Every spin sound is scheduled in advance on the AudioContext clock from the same timeline the
- * AnimationEngine renders, using getOutputTimestamp() to map performance.now() ↔ audio time.
+ * Original, fully synthesised sound design (Web Audio API — no samples). Every spin sound is
+ * scheduled in advance on the AudioContext clock from the same timeline the AnimationEngine
+ * renders, using getOutputTimestamp() to map performance.now() ↔ audio time.
+ *
+ * The one recorded track is the opening music (features/audio-engine/opening.ts, «Baby Bear» by
+ * congusbongus, CC BY 4.0 — ASSET_LICENSES.md): it plays once on its own bus after the effects'
+ * limiter (it is already mastered), follows volume and mute, and ducks under each spin.
  */
 export class AudioEngine {
   private ctx: AudioContext | null = null;
@@ -33,6 +42,8 @@ export class AudioEngine {
   private muted = false;
   private lastUi = new Map<string, number>();
   private schedule: ScheduledSound[] = [];
+  private musicBus: GainNode | null = null;
+  private music: AudioBufferSourceNode | null = null;
   /** Presentation delay of a frame drawn in rAF (≈ one 60 Hz frame). */
   visualLatencyMs = 16;
 
@@ -85,12 +96,85 @@ export class AudioEngine {
   setVolume(volume: number): void {
     this.volume = Math.min(1, Math.max(0, volume));
     this.rampMaster();
+    this.rampMusic(0.03);
   }
 
   setMuted(muted: boolean): void {
     this.muted = muted;
     this.rampMaster();
-    if (muted) this.cancelSpin(30);
+    if (muted) {
+      this.cancelSpin(30);
+      // an opening theme does not come back halfway through when the sound is turned on again
+      this.stopMusic(150);
+    }
+  }
+
+  get musicPlaying(): boolean {
+    return !!this.music;
+  }
+
+  private musicGain() {
+    return this.muted ? 0 : this.volume * MUSIC_LEVEL;
+  }
+
+  private rampMusic(timeConstant: number) {
+    if (!this.ctx || !this.musicBus || !this.music) return;
+    const t = this.ctx.currentTime;
+    this.musicBus.gain.cancelScheduledValues(t);
+    this.musicBus.gain.setTargetAtTime(this.musicGain(), t, timeConstant);
+  }
+
+  /**
+   * Plays a recorded track once (fetched and decoded now). False when it cannot: no unlocked
+   * context, muted, already playing, or the file failed to load or decode.
+   */
+  async playMusic(url: string): Promise<boolean> {
+    if (!this.ctx || this.muted || this.ctx.state !== 'running' || this.music) return false;
+    let buffer: AudioBuffer;
+    try {
+      const res = await fetch(url);
+      if (!res.ok) return false;
+      buffer = await this.ctx.decodeAudioData(await res.arrayBuffer());
+    } catch {
+      return false;
+    }
+    const ctx = this.ctx;
+    if (!ctx || this.muted || this.music || ctx.state !== 'running') return false;
+    if (!this.musicBus) {
+      this.musicBus = ctx.createGain();
+      this.musicBus.connect(ctx.destination);
+    }
+    const t = ctx.currentTime + 0.02;
+    const level = this.musicGain() * (this.spinBus ? MUSIC_DUCK : 1);
+    this.musicBus.gain.cancelScheduledValues(t);
+    this.musicBus.gain.setValueAtTime(level, t);
+    const src = ctx.createBufferSource();
+    src.buffer = buffer;
+    src.connect(this.musicBus);
+    src.onended = () => {
+      if (this.music === src) this.music = null;
+      src.disconnect();
+    };
+    src.start(t);
+    this.music = src;
+    return true;
+  }
+
+  /** Fades the music out and stops it. */
+  stopMusic(fadeMs = 250): void {
+    const src = this.music;
+    const bus = this.musicBus;
+    this.music = null;
+    if (!src || !bus || !this.ctx) return;
+    const t = this.ctx.currentTime;
+    bus.gain.cancelScheduledValues(t);
+    bus.gain.setValueAtTime(bus.gain.value, t);
+    bus.gain.linearRampToValueAtTime(0, t + fadeMs / 1000);
+    try {
+      src.stop(t + fadeMs / 1000 + 0.02);
+    } catch {
+      /* already stopped */
+    }
   }
 
   private rampMaster() {
@@ -134,6 +218,14 @@ export class AudioEngine {
     this.spinBus = bus;
     const vc = this.voiceContext(bus, this.spinSources);
     const minStart = this.ctx.currentTime + 0.005;
+    // the opening music steps back while the spin plays and comes back as it ends
+    if (this.music && this.musicBus) {
+      const from = Math.max(minStart, this.perfToContext(t0Perf + this.visualLatencyMs));
+      const g = this.musicBus.gain;
+      g.cancelScheduledValues(from);
+      g.setTargetAtTime(this.musicGain() * MUSIC_DUCK, from, 0.08);
+      g.setTargetAtTime(this.musicGain(), from + Math.max(timeline.duration, 0.3), 0.35);
+    }
     // one spin-up sound per team (full spins start each team with its own strike)
     const startedReelSound = new Set<string>();
 
@@ -229,6 +321,7 @@ export class AudioEngine {
     this.spinBus = null;
     this.spinSources = [];
     if (!ctx || !bus) return;
+    this.rampMusic(0.2);
     const t = ctx.currentTime;
     bus.gain.cancelScheduledValues(t);
     bus.gain.setValueAtTime(bus.gain.value, t);
@@ -261,6 +354,8 @@ export class AudioEngine {
 
   async dispose(): Promise<void> {
     this.cancelSpin(0);
+    this.stopMusic(0);
+    this.musicBus = null;
     if (this.ctx) {
       try {
         await this.ctx.close();

@@ -44,6 +44,7 @@ import { castOf } from '@/features/hero/castCache';
 import { rigAllowed } from '@/features/character-rig/flags';
 import { firstWindupAt } from '@/features/animation-engine/timeline';
 import { isJumping, jumpToMachine } from './stageJump';
+import { startOpeningTheme } from '@/features/audio-engine/opening';
 import { scene3dAllowed } from '@/features/stage3d/flags';
 import type { Stage3d } from './stage3d';
 import { lowPower } from '@/components/roulette/reelEffects';
@@ -301,12 +302,14 @@ export function HeroStage() {
     else slideEls.current.delete(id);
   }, []);
 
-  /* first real interaction: from then on, mode changes animate (saved settings apply instantly) */
+  /* first real interaction: from then on, mode changes animate (saved settings apply instantly),
+     and the opening theme starts (once per visit, with sound and music on) */
   useEffect(() => {
     const mark = () => {
       interacted.current = true;
       setFull(true);
       setEngaged(true);
+      startOpeningTheme();
     };
     window.addEventListener('pointerdown', mark, { capture: true, once: true });
     window.addEventListener('keydown', mark, { capture: true, once: true });

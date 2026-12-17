@@ -9,6 +9,7 @@ export const settingsSchema = z.object({
   soundEnabled: z.boolean(),
   volume: z.number().check(z.gte(0), z.lte(1)),
   hoverSound: z.boolean(),
+  music: z.boolean(),
   speed: z.enum(['cinematic', 'fast', 'instant']),
   motion: z.enum(['system', 'reduce', 'full']),
   allowCrossTeamDuplicates: z.boolean(),

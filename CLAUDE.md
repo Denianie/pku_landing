@@ -30,8 +30,13 @@ prerendered.
 - **Official Pokémon UNITE artwork is included without a redistribution license, by the owner's
   explicit decision (2026-11-26).** Every image must have its source + rights notice recorded
   (`assets-src/pokemon/licenses.json` → catalog `assetSource/assetLicense`); keep the footer notice;
-  never add logos or official audio. Removal procedure: `ASSET_LICENSES.md`. Emblems remain the
+  never add logos. Removal procedure: `ASSET_LICENSES.md`. Emblems remain the
   fallback while artwork decodes. Pipeline: `scripts/fetch-artwork.ts` → `npm run optimize:assets`.
+  **Official audio is allowed too, by the owner's decision (2026-12-17)**: record each track's
+  source + rights notice in `ASSET_LICENSES.md`, as for the artwork; the owner supplies the file
+  (never rip audio from YouTube or other video sites, as with the clips). Claude does not cut,
+  remaster or publish third-party copyrighted tracks for the site (2026-12-17): the opening theme
+  is to be original or openly licensed.
 - The result is computed **before** the animation; the machine only reveals it. Same result at
   every speed / skip.
 - Balance is about **functional roles** (how a Pokémon is actually played), not official labels:
@@ -76,7 +81,12 @@ Playwright uses the installed Google Chrome (`channel: 'chrome'`); run `npm run 
 - `src/features/animation-engine` — `timeline.ts` (shared timeline + reel kinematics) and
   `AnimationEngine` (state machine, single rAF loop, master clock, skip/cancel/visibility).
 - `src/features/audio-engine` — `AudioEngine` + `voices.ts` (synthesised SFX scheduled on the
-  AudioContext clock from the same timeline).
+  AudioContext clock from the same timeline). **Opening music** (2026-12-17, `opening.ts`):
+  «Baby Bear» by congusbongus (OpenGameArt, CC BY 4.0, credited in `info.creditsBody`), 28 s cut
+  and mastered (−14 LUFS) into `public/audio/opening.{webm,m4a}`; plays on the first click / tap /
+  key on the stage page, once per tab session, only with sound and the `music` setting on; own bus
+  after the limiter, ducks −8 dB under each spin, stops when muted. Source in
+  `assets-src/audio/` (not in git); treatment in ASSET_LICENSES.md.
 - `src/stores` — zustand: `settingsStore` (persisted), `spinStore` (spin controller),
   `libraryStore` (history/favorites/stats), `uiStore` (panels/toasts), `seriesStore` (persisted).
 - `src/features/series` + `components/series/SeriesBar.tsx` — best-of-3 **All-Star series**
