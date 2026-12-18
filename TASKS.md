@@ -124,7 +124,7 @@ Actualizado: 17 dic 2026.
       18 dic: el propietario la encontró muy fuerte. Medido (OfflineAudioContext, BS.1770, volumen
       por defecto): los efectos de un giro dan −23,7 LUFS y la música −20,7 LUFS (3 dB por encima).
       `MUSIC_LEVEL` 0,6 → 0,21: ahora −29,9 LUFS, 6 dB por debajo de los efectos y unos 14 dB
-      durante el giro. Sin publicar.
+      durante el giro. Publicado el 18 dic 2026 (versión `20261218-152810`).
 - [x] **Counters en la generación de equipos** (18 dic 2026, pedido del propietario tras un Zoroark
       con muchos counters en Meta): nuevo criterio «Enfrentamientos» (15 % del equilibrio) que compara
       la presión de counters por kit de cada equipo (reglas del simulador de Draft, tabla compacta
@@ -134,7 +134,8 @@ Actualizado: 17 dic 2026.
       con brecha de presión ≥ 2, Equilibrado 44 % → 12 %, Meta 36 % → 7 %; extremos → 0; misma
       variedad. La etiqueta «muy equilibrado» baja de ~65 % a ~36 % porque ahora cuentan los counters.
       El ejemplo del propietario (Zoroark: 4 counters, 1,45) no lo habría cambiado: en conjunto los dos
-      equipos recibían presión parecida. **Sin publicar.**
+      equipos recibían presión parecida. Publicado el 18 dic 2026 (versión `20261218-152810`): comprobado en la dirección publicada (criterio
+      «Enfrentamientos» y amenazas de los 10 Pokémon en el panel, sin errores).
 - [ ] Pulido de la figura completa: transición bajo el pico, puntas de los mechones, línea clara en
       el brazo izquierdo. Opcional: `application/octet-stream` en `gzip_types` de nginx (312 KB sin
       comprimir; cambiarlo requiere autorización).
