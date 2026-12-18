@@ -138,7 +138,7 @@ Actualizado: 18 dic 2026.
       «Enfrentamientos» y amenazas de los 10 Pokémon en el panel, sin errores).
 - [x] **Música de apertura retirada** (18 dic 2026, pedido del propietario): fuera «Baby Bear», el
       ajuste «Música de apertura», el bus de música del motor de audio y sus pruebas; quedan solo los
-      efectos sintetizados. Pendiente: publicar (requiere autorización).
+      efectos sintetizados. Publicado el 18 dic 2026 (versión `20261218-230401`).
 - [x] **Navidad en el escenario** (18 dic 2026, pedidos del propietario; referencia wishfultree.com):
       del 1 dic al 6 ene (`?xmas=1|0`). Tras cuatro árboles rechazados y una auditoría de EE. UU.,
       China, Japón, Europa y código abierto (169 enlaces, `docs/research/xmas-integration-audit.md`),
@@ -147,7 +147,8 @@ Actualizado: 18 dic 2026.
       toques, GENERAR), un muñeco de nieve, un reno y abetos pequeños animados en JavaScript. Todo
       diseño propio. Sin nieve sobre las letras (se leía como relieve) y sin el árbol junto al podio
       (retirado el mismo día a pedido del propietario).
-      `docs/design/XMAS-TREE.md`. Pendiente: publicar (requiere autorización).
+      `docs/design/XMAS-TREE.md`. Publicado el 18 dic 2026 (versión `20261218-230401`): en vivo, la
+      escena completa en escritorio y teléfono y un giro, sin errores de consola.
 - [ ] Pulido de la figura completa: transición bajo el pico, puntas de los mechones, línea clara en
       el brazo izquierdo. Opcional: `application/octet-stream` en `gzip_types` de nginx (312 KB sin
       comprimir; cambiarlo requiere autorización).
