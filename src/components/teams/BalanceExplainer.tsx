@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Modal } from '@/components/ui/Modal';
 import { useUi } from '@/stores/uiStore';
 import { useSpin } from '@/stores/spinStore';
@@ -20,9 +21,21 @@ export function BalanceExplainer() {
   const balance = result?.balance;
   const locale = useLocale();
   const relaxed = !!result?.warnings.some((w) => w.code === 'composition-relaxed');
+  const open = panel === 'balance' && !!balance;
+  // Each Pokémon's kit threats: the draft data loads only once this panel opens (threats.ts).
+  const [threats, setThreats] = useState<typeof import('./threats') | null>(null);
+  useEffect(() => {
+    if (!open || threats) return;
+    let live = true;
+    void import('./threats').then((m) => live && setThreats(m));
+    return () => {
+      live = false;
+    };
+  }, [open, threats]);
 
   const teamBlock = (team: TeamId, report: TeamCompositionReport, label: string) => {
     const ids = team === 'purple' ? result!.purple : result!.orange;
+    const enemies = team === 'purple' ? result!.orange : result!.purple;
     const names = (list: string[]) => list.map((id) => catalog.displayName(id, locale)).join(', ');
     return (
       <div key={team} className="rounded-[12px] border border-line px-4 py-3">
@@ -30,23 +43,52 @@ export function BalanceExplainer() {
         <p className="text-[12px] text-ink-3">
           {format(t.balance.coherence, { n: Math.round(report.coherence * 100) })}
         </p>
-        <ul className="mt-2 space-y-1 text-[13px]">
+        <ul className="mt-2 space-y-2 text-[13px]">
           {ids.map((id, k) => {
             const role = report.assignment[k];
             const official = catalog.get(id)?.role;
             const pseudo = role && official && EXPECTED_FUNCTIONAL_ROLE[official] !== role;
+            const th = threats ? threats.threatsFor(id, enemies, t, locale) : null;
             return (
-              <li key={`${id}-${k}`} className="flex flex-wrap gap-x-2">
-                <span className="font-medium text-ink">{catalog.displayName(id, locale)}</span>
-                {role && (
-                  <span className="text-ink-2">
-                    {format(t.balance.playsAs, { role: t.functional[role].plain })}
-                  </span>
-                )}
-                {pseudo && official && (
-                  <span className="text-ink-3">
-                    ({format(t.balance.officialRole, { role: t.roles[official].label })})
-                  </span>
+              <li key={`${id}-${k}`} className="balance-member">
+                <p className="flex flex-wrap gap-x-2">
+                  <span className="font-medium text-ink">{catalog.displayName(id, locale)}</span>
+                  {role && (
+                    <span className="text-ink-2">
+                      {format(t.balance.playsAs, { role: t.functional[role].plain })}
+                    </span>
+                  )}
+                  {pseudo && official && (
+                    <span className="text-ink-3">
+                      ({format(t.balance.officialRole, { role: t.roles[official].label })})
+                    </span>
+                  )}
+                </p>
+                {th && th.count > 0 && (
+                  <div className="balance-threats">
+                    <p className="text-[12px] text-ink-3">
+                      {format(t.balance.counteredBy, { n: th.count })}
+                    </p>
+                    <ul>
+                      {th.top.map((x) => (
+                        <li key={x.by} className="text-[12px] text-ink-2">
+                          <span className="font-medium text-ink">
+                            {format(t.balance.watchOut, {
+                              name: catalog.displayName(x.by, locale),
+                            })}
+                          </span>
+                          {': '}
+                          {x.text}
+                          {x.evidence && (
+                            <details>
+                              <summary>{t.balance.evidence}</summary>
+                              <q lang="en">{x.evidence}</q>
+                            </details>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 )}
               </li>
             );
@@ -73,7 +115,7 @@ export function BalanceExplainer() {
 
   return (
     <Modal
-      open={panel === 'balance' && !!balance}
+      open={open}
       onClose={close}
       title={t.balance.title}
       subtitle={t.balance.disclaimer}
@@ -140,6 +182,7 @@ export function BalanceExplainer() {
               >
                 {t.balance.compositionTitle}
               </h3>
+              <p className="text-[12px] text-ink-3">{t.balance.threatsNote}</p>
               {teamBlock('purple', balance.composition.purple, purple)}
               {teamBlock('orange', balance.composition.orange, orange)}
             </section>

@@ -13,6 +13,8 @@
  * 4. build:model → src/data/competitive-model.json (functional roles, pro strength)
  *    build:draft → src/data/draft-data.json (draft priors, synergies, kits; re-checks every kit
  *    quote against the fresh unite-db text and reports dropped tags in draft-model-report.md)
+ *    build:counters → src/data/counters.json (kit counters between Pokémon, for the generator's
+ *    «Enfrentamientos» criterion; read from the fresh draft data)
  *    build:clips → src/data/clips.json (tournament clips; checks every embed with YouTube oEmbed)
  * 5. validate:catalog + unit tests. Any failure exits non-zero, so CI never publishes bad data.
  *
@@ -74,6 +76,7 @@ function main() {
   run('Tournament history dataset', [...TSX, 'scripts/build-tournament-history.ts']);
   run('Competitive model', [...TSX, 'scripts/build-competitive-model.ts', '--no-validate']);
   run('Tournament draft data', [...TSX, 'scripts/build-draft-data.ts']);
+  run('Kit counter table (team generator)', [...TSX, 'scripts/build-counters.ts']);
   // Drops the clips of broadcasts that are gone; a network problem keeps the previous check.
   run('Tournament clips', [...TSX, 'scripts/build-clips.ts', ...(offline ? ['--offline'] : [])], {
     allowFail: true,

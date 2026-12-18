@@ -10,6 +10,7 @@ import type {
 } from '@/types/domain';
 import { FUNCTIONAL_ROLES, POKEMON_ROLES } from '@/types/domain';
 import type { CompositionModel, TeamComposition } from './CompositionModel';
+import type { CounterTable } from './counters';
 
 /**
  * balanceScore (0–100): a heuristic of how evenly matched two lineups are.
@@ -18,14 +19,21 @@ import type { CompositionModel, TeamComposition } from './CompositionModel';
  * Rationale, data sources and validation: docs/ALGORITHMS.md § Balance.
  */
 export const DEFAULT_BALANCE_WEIGHTS: Record<BalanceComponentKey, number> = {
-  composition: 0.25,
-  roles: 0.15,
-  strength: 0.2,
-  tempo: 0.1,
-  offense: 0.08,
-  defense: 0.08,
-  utility: 0.07,
-  mobility: 0.07,
+  composition: 0.21,
+  roles: 0.13,
+  strength: 0.17,
+  tempo: 0.09,
+  // Kit counters (added 2026-12-18, owner's request). Kept under strength on purpose: they describe
+  // mechanics and cannot be validated against results with public data
+  // (docs/reports/draft-model-report.md). Measured on 2 × 400 spins per mode with a tolerance of 5:
+  // 13 % → lineups with a counter-pressure gap ≥ 2 Balanced 14–15 %, Meta 9 %; 15 % → 11 % and 7 %;
+  // 17 % → 8 % and 5 % (it would outweigh strength). Before: 44–46 % and 38 %. No loss of variety
+  // and the same share of «very balanced» labels at all three. The others keep their proportions.
+  matchups: 0.15,
+  offense: 0.07,
+  defense: 0.06,
+  utility: 0.06,
+  mobility: 0.06,
 };
 
 /** A one-sided critical issue (e.g. two junglers on one team only) caps the score here. */
@@ -46,6 +54,11 @@ export interface BalancerConfig {
   powerTolerance: number;
   /** Gap in mean early-game power (0..1) at which tempo reaches 0. */
   tempoTolerance: number;
+  /**
+   * Gap in total kit-counter pressure between the teams at which «matchups» reaches 0. Typical
+   * generated lineups take 6–8 each; a gap of 2 (one team clearly more countered) reads 0.6.
+   */
+  matchupTolerance: number;
   /** Min members per team with data for a component to count. */
   minCoverage: number;
 }
@@ -56,6 +69,7 @@ export const DEFAULT_BALANCER_CONFIG: Omit<BalancerConfig, 'statScale'> = {
   strengthTolerancePp: 4,
   powerTolerance: 0.3,
   tempoTolerance: 0.25,
+  matchupTolerance: 5,
   minCoverage: 4,
 };
 
@@ -109,17 +123,20 @@ export class TeamBalancer {
   private readonly lookup: (id: string) => Pokemon | undefined;
   private readonly winRate: WinRateLookup;
   readonly model: CompositionModel | null;
+  readonly counters: CounterTable | null;
 
   constructor(
     lookup: (id: string) => Pokemon | undefined,
     config: Partial<BalancerConfig> & { statScale: BalancerConfig['statScale'] },
     winRate: WinRateLookup = () => null,
     model: CompositionModel | null = null,
+    counters: CounterTable | null = null,
   ) {
     this.lookup = lookup;
     this.config = { ...DEFAULT_BALANCER_CONFIG, ...config };
     this.winRate = winRate;
     this.model = model;
+    this.counters = counters;
   }
 
   /** Functional-role read of one team (null without a model). */
@@ -139,6 +156,7 @@ export class TeamBalancer {
       { key: 'roles', weight: w.roles, ...this.roleParity(a, b, ca, cb) },
       { key: 'strength', weight: w.strength, ...this.strength(a, b) },
       { key: 'tempo', weight: w.tempo, ...this.tempo(teams, ca, cb) },
+      { key: 'matchups', weight: w.matchups, ...this.matchups(teams) },
       { key: 'offense', weight: w.offense, ...this.axis(a, b, 'offense') },
       { key: 'defense', weight: w.defense, ...this.axis(a, b, 'endurance') },
       { key: 'utility', weight: w.utility, ...this.axis(a, b, 'support') },
@@ -181,6 +199,22 @@ export class TeamBalancer {
       if (p) out.push(p);
     }
     return out;
+  }
+
+  /**
+   * Kit-counter pressure: how much each lineup is countered by the other's kits (sum over every
+   * pair, counters.ts). Even when both take about the same; the team taking less leads.
+   */
+  private matchups(teams: TeamResult): Pick<BalanceComponent, 'value' | 'leader'> {
+    const c = this.counters;
+    if (!c || !c.covers(teams.purple) || !c.covers(teams.orange)) return { value: null, leader: null };
+    const onPurple = c.pressure(teams.purple, teams.orange);
+    const onOrange = c.pressure(teams.orange, teams.purple);
+    const gap = Math.abs(onPurple - onOrange);
+    return {
+      value: 1 - Math.min(1, gap / this.config.matchupTolerance),
+      leader: gap < 0.5 ? 'even' : onPurple < onOrange ? 'purple' : 'orange',
+    };
   }
 
   /** How close both lineups are to a composition pros actually field (fairness of structure). */

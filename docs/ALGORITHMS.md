@@ -115,14 +115,15 @@ Similarity heuristic in 0–100, **not a win probability**.
 
 | Component   | Weight | Similarity (0–1)                                                             | Data                              |
 | ----------- | -----: | ---------------------------------------------------------------------------- | --------------------------------- |
-| Composition |   0.25 | 1 − \|coherence A − coherence B\|                                            | pro compositions (model)          |
-| Roles       |   0.15 | 1 − L1(expected functional-role counts)/10 (official labels without a model) | functional roles (model)          |
-| Strength    |   0.20 | 1 − min(1, \|mean power A − B\| / 0.30); ranked WR (4 pp) without a model    | ranked WR + pro WR + pro presence |
-| Tempo       |   0.10 | 1 − min(1, \|mean early power A − B\| / 0.25)                                | guides + unite-db unlock levels   |
-| Offense     |   0.08 | 1 − min(1, \|Σa − Σb\| / 7.5) on the official Offense rating                 | official chart                    |
-| Defense     |   0.08 | same on Endurance                                                            | official chart                    |
-| Utility     |   0.07 | same on Support                                                              | official chart                    |
-| Mobility    |   0.07 | same on Mobility                                                             | official chart                    |
+| Composition |   0.21 | 1 − \|coherence A − coherence B\|                                            | pro compositions (model)          |
+| Roles       |   0.13 | 1 − L1(expected functional-role counts)/10 (official labels without a model) | functional roles (model)          |
+| Strength    |   0.17 | 1 − min(1, \|mean power A − B\| / 0.30); ranked WR (4 pp) without a model    | ranked WR + pro WR + pro presence |
+| Tempo       |   0.09 | 1 − min(1, \|mean early power A − B\| / 0.25)                                | guides + unite-db unlock levels   |
+| Matchups    |   0.15 | 1 − min(1, \|counter pressure on A − on B\| / 5)                             | kit rules (counters.json)         |
+| Offense     |   0.07 | 1 − min(1, \|Σa − Σb\| / 7.5) on the official Offense rating                 | official chart                    |
+| Defense     |   0.06 | same on Endurance                                                            | official chart                    |
+| Utility     |   0.06 | same on Support                                                              | official chart                    |
+| Mobility    |   0.06 | same on Mobility                                                             | official chart                    |
 
 - **Power** (per Pokémon, 0..1): mean of three percentiles — current ranked win rate (UNITE API),
   pro win rate (half-life 180 days, shrunk to 50 % with 20 pseudo-games, ≥ 3 games) and pro
@@ -132,6 +133,27 @@ Similarity heuristic in 0–100, **not a win probability**.
   first move-upgrade level (≤ 3: 0.75, 4: 0.65, 5: 0.55, 6: 0.45, ≥ 7: 0.4). A member with jungle
   membership ≥ 0.5 that this lineup does **not** assign to the jungle is farm-starved: × 0.55
   (high farm dependency, the default), 0.7 (medium) or 0.8 (low). These mappings are heuristics.
+- **Matchups** (2026-12-18, owner's request after a Zoroark that faced a wall of counters): the
+  draft simulator's kit rules (§ 7: reliable lockdown vs mobile picks, aimed holds, anti-heal vs
+  healing, dive vs immobile ranged carries, unstoppable vs heavy CC, poke, lane bullies, peel,
+  cleanse; each backed by a verbatim unite-db sentence) precomputed for every pair on default
+  builds by `npm run build:counters` into `src/data/counters.json` (102 × 102 bytes, 2.5 KB
+  gzipped). Pressure on a team = Σ over its members of how much each opponent counters them;
+  the criterion compares both. The leader is the less-countered team. Weight kept under strength
+  because the rules describe mechanics and cannot be validated against results with public data.
+  Weights tried (2 × 400 spins per mode, tolerance 5): 13 % → share of spins with a pressure gap
+  ≥ 2 Balanced 14–15 %, Meta 9 %; **15 % → 11 % and 7 %**; 17 % → 8 % and 5 %. Before: 44–46 %
+  and 38 %. Variety (distinct Pokémon, most frequent one's share) and the share of «muy
+  equilibrado» labels did not change between the three; the labels did drop from ~65 % to ~36 %
+  against the old score, because counter gaps that were invisible before now count.
+- **Brake on extreme matchups** (`TeamGenerator.extremeMatchup`): a candidate whose jungler or
+  carry is countered by all five opponents with ≥ 2.8 in total (the worst ~5 % of Balanced
+  spins before, ~20 % in Meta, whose pool is the 20 most played) is set aside when the search
+  found others. With the criterion on, none are left in 300 spins per mode
+  (`tests/stats/counters.test.ts`). Chaos total stays random.
+- **Threats in the result**: the balance panel's «Cómo juega cada equipo» lists, for each member,
+  how many opponents counter it by kit and the two strongest, worded and sourced like the draft
+  simulator (move + unite-db sentence). The draft data loads only when the panel opens.
 - **Critical cap**: if exactly one team has a critical issue (two junglers, or none), the score is
   capped at **45** (asymmetric challenge) and the UI says why. Symmetric issues are not capped (the
   matchup is still even).

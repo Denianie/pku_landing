@@ -6,6 +6,8 @@ import { TeamGenerator } from '@/features/team-generator/TeamGenerator';
 import metaIndex from '@/data/meta/index.json';
 import rawModel from '@/data/competitive-model.json';
 import { CompositionModel, isCompetitiveModel } from '@/features/team-balancer/CompositionModel';
+import rawCounters from '@/data/counters.json';
+import { CounterTable, isCounterTableData } from '@/features/team-balancer/counters';
 
 /**
  * Every snapshot JSON under src/data/meta and src/data/tournaments is bundled automatically.
@@ -56,4 +58,6 @@ export const competitive = new CompetitiveDataService(
 export const compositionModel = isCompetitiveModel(rawModel)
   ? new CompositionModel(rawModel)
   : null;
-export const generator = new TeamGenerator(catalog, competitive, compositionModel);
+/** Kit-mechanics counters between Pokémon, rebuilt by `npm run build:counters` (2.5 KB gzipped). */
+export const counterTable = isCounterTableData(rawCounters) ? new CounterTable(rawCounters) : null;
+export const generator = new TeamGenerator(catalog, competitive, compositionModel, counterTable);

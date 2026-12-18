@@ -43,6 +43,21 @@
 - **Datos diarios**: `npm run update:daily` + workflow; activar la programación requiere
   autorización del propietario (publica si hay un host conectado).
 
+## Decisión 2026-12-18 — counters por kit en la generación de equipos
+
+- **Motivo**: en Meta salió un Zoroark frente a varios rivales que lo contrarrestan; el propietario
+  preguntó si los equipos se arman por rol o por pick. Se arman por rol, sin mirar al rival.
+- **Medición previa**: con las reglas de kit del simulador de Draft, el Pokémon más contrarrestado de
+  un giro enfrenta 4–5 counters en el 73 % (Equilibrado) y 88 % (Meta) de los giros: un tope por
+  Pokémon descartaría casi todo. La brecha de presión entre equipos (≥ 2) aparecía en el 44 % y 38 %.
+- **Decisión**: criterio «Enfrentamientos» en el equilibrio (15 %, por debajo de fuerza, porque las
+  reglas de kit describen mecánicas y no se pueden validar contra resultados con datos públicos);
+  freno solo a casos extremos; amenazas visibles en el panel con su fuente. Nunca se presenta como
+  predicción de victoria. Las tasas de victoria por enfrentamiento siguen sin usarse (≈ 49 %).
+- **Alternativas descartadas**: tope de counters por Pokémon (sin variedad); peso 17 % (bajaba la
+  brecha a 8 %/5 %, pero quedaba por encima de la fuerza); cargar los datos del Draft (90 KB
+  comprimidos) en la página principal en lugar de una tabla de 2,5 KB.
+
 ## Decisión 2026-12-17 — se retira la regla de no añadir audio oficial
 
 - **Decisión del propietario**: «retira la regla de no añadir audio oficial». Sigue la de no añadir

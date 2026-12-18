@@ -193,7 +193,16 @@ export interface BalanceComponent {
 }
 
 export type BalanceComponentKey =
-  'composition' | 'roles' | 'strength' | 'tempo' | 'offense' | 'defense' | 'utility' | 'mobility';
+  | 'composition'
+  | 'roles'
+  | 'strength'
+  | 'tempo'
+  /** Kit-mechanics counter pressure each team takes from the other (team-balancer/counters.ts). */
+  | 'matchups'
+  | 'offense'
+  | 'defense'
+  | 'utility'
+  | 'mobility';
 
 export type CompositionIssueCode =
   /** Two or more farm-hungry junglers: one of them is starved of jungle farm. */

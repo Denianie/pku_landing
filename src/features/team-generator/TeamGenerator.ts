@@ -1,4 +1,5 @@
 import type {
+  BalanceReport,
   GenerationResult,
   GenerationWarning,
   LockedSlot,
@@ -11,6 +12,7 @@ import type { PokemonCatalogService } from '@/features/pokemon-catalog/PokemonCa
 import type { CompetitiveDataService } from '@/features/competitive-data/CompetitiveDataService';
 import { TeamBalancer } from '@/features/team-balancer/TeamBalancer';
 import { ISSUE_THRESHOLDS, type CompositionModel } from '@/features/team-balancer/CompositionModel';
+import type { CounterTable } from '@/features/team-balancer/counters';
 import { SeededRandom } from './SeededRandomGenerator';
 import { GenerationError } from './errors';
 import {
@@ -54,6 +56,16 @@ export const MIN_COHERENCE = 0.1;
 /** Extra attempts (× candidates) spent looking for rule-abiding lineups. */
 const COMPOSITION_SEARCH = { enforce: 6, prefer: 3 } as const;
 
+/**
+ * Brake on extreme matchups (2026-12-18, owner's request after a Zoroark facing a wall of
+ * counters): a lineup is set aside, when the search found others, if its jungler or carry is
+ * countered by all five opponents' kits with this much total (team-balancer/counters.ts). 2.8 is
+ * the worst ~5 % of Balanced spins before the change (Meta, whose pool is the 20 most played:
+ * ~13 %); with the «matchups» criterion none are left in 500 spins per mode (docs/ALGORITHMS.md).
+ */
+export const EXTREME_RECEIVED = 2.8;
+const EXTREME_ROLES = new Set(['jungle', 'carry']);
+
 type Partial5 = (string | null)[];
 
 const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
@@ -67,21 +79,48 @@ export class TeamGenerator {
   readonly competitive: CompetitiveDataService;
   readonly balancer: TeamBalancer;
   readonly model: CompositionModel | null;
+  readonly counters: CounterTable | null;
 
   constructor(
     catalog: PokemonCatalogService,
     competitive: CompetitiveDataService,
     model: CompositionModel | null = null,
+    counters: CounterTable | null = null,
   ) {
     this.catalog = catalog;
     this.competitive = competitive;
     this.model = model;
+    this.counters = counters;
     this.balancer = new TeamBalancer(
       (id) => catalog.get(id),
       { statScale: catalog.catalog.statScale },
       (id) => competitive.rankedWinRate(id),
       model,
+      counters,
     );
+  }
+
+  /**
+   * The lineup's jungler or carry (functional roles) is countered by all five opponents' kits
+   * with at least EXTREME_RECEIVED in total. False without counters or a composition model.
+   */
+  extremeMatchup(teams: TeamResult, report?: BalanceReport): boolean {
+    const c = this.counters;
+    const comp = report?.composition;
+    if (!c || !comp) return false;
+    for (const [team, enemy] of [
+      ['purple', 'orange'],
+      ['orange', 'purple'],
+    ] as const) {
+      const assignment = comp[team].assignment;
+      const ids = teams[team];
+      for (let k = 0; k < ids.length; k++) {
+        if (!EXTREME_ROLES.has(assignment[k] ?? '')) continue;
+        const r = c.received(ids[k]!, teams[enemy]);
+        if (r.count >= TEAM_SIZE && r.value >= EXTREME_RECEIVED) return true;
+      }
+    }
+    return false;
   }
 
   env(
@@ -158,6 +197,7 @@ export class TeamGenerator {
       teams: TeamResult;
       score: number;
       ok: boolean;
+      extreme: boolean;
       warnings: GenerationWarning[];
     }[] = [];
     let valid = 0;
@@ -166,8 +206,10 @@ export class TeamGenerator {
       const w: GenerationWarning[] = [];
       const teams = this.buildCandidate(plan, effectiveLocks, dupAllowed, rng, w);
       const ok = !rule || ruleTeams.every((t) => this.model!.acceptable(teams[t], minCoherence));
-      const score = plan.objective === 'balance' ? this.balancer.evaluate(teams).score : 0;
-      candidates.push({ teams, score, ok, warnings: w });
+      const report = plan.objective === 'balance' ? this.balancer.evaluate(teams) : null;
+      const score = report ? report.score : 0;
+      const extreme = report ? this.extremeMatchup(teams, report) : false;
+      candidates.push({ teams, score, ok, extreme, warnings: w });
       if (ok) valid++;
       if (now() - started > TIME_BUDGET_MS && candidates.length >= 1) {
         warnings.push({ code: 'balance-fallback', detail: `stopped-after-${candidates.length}` });
@@ -175,8 +217,11 @@ export class TeamGenerator {
       }
     }
     // Rule-abiding lineups only, when there are any; otherwise the best of what was found.
-    const eligible = valid > 0 ? candidates.filter((c) => c.ok) : candidates;
+    const abiding = valid > 0 ? candidates.filter((c) => c.ok) : candidates;
     if (rule && valid === 0) warnings.push({ code: 'composition-relaxed' });
+    // …and without an extreme matchup, when the search found any.
+    const calm = abiding.filter((c) => !c.extreme);
+    const eligible = calm.length > 0 ? calm : abiding;
 
     // Rank by score (stable), then pick at random among the top K: quality without repetition.
     const ranked = eligible

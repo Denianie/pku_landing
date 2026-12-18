@@ -26,7 +26,8 @@ export function pct(x: number, locale: UiLocale): string {
 }
 const times = (x: number, locale: UiLocale) => (Math.round(x * 10) / 10).toLocaleString(locale);
 
-function kitText(r: KitReason, t: DraftT, locale: UiLocale) {
+/** One kit reason in plain words (also used by the balance panel's threats, components/teams/threats.ts). */
+export function kitText(r: KitReason, t: DraftT, locale: UiLocale) {
   const name = nameOf(r.vs, locale);
   const w = t.draft.why;
   switch (r.rule) {

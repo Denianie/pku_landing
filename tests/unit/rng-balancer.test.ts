@@ -4,7 +4,7 @@ import {
   createSeed,
   isValidSeed,
 } from '@/features/team-generator/SeededRandomGenerator';
-import { TeamBalancer, labelFor, CRITICAL_CAP } from '@/features/team-balancer/TeamBalancer';
+import { TeamBalancer, labelFor, CRITICAL_CAP, DEFAULT_BALANCE_WEIGHTS } from '@/features/team-balancer/TeamBalancer';
 import { CompositionModel } from '@/features/team-balancer/CompositionModel';
 import type { PokemonProfile } from '@/types/domain';
 import { makePokemon, setup } from './fixtures';
@@ -61,7 +61,8 @@ describe('TeamBalancer', () => {
       orange: mons.slice(5).map((m) => m.id),
     });
     expect(r.score).toBe(100); // only role parity available, and roles match
-    expect(r.dataCoverage).toBeCloseTo(0.15, 5);
+    // only role parity has data: coverage is its share of the weights (they sum to 1)
+    expect(r.dataCoverage).toBeCloseTo(DEFAULT_BALANCE_WEIGHTS.roles, 5);
     expect(r.components.filter((c) => c.value === null).map((c) => c.key)).toEqual(
       expect.arrayContaining([
         'composition',

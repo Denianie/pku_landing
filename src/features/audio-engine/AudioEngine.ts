@@ -17,8 +17,13 @@ interface AudioCtor {
   new (options?: AudioContextOptions): AudioContext;
 }
 
-/** Opening music level at full volume (the track is mastered at −14 LUFS, peaks ≤ −1.3 dBTP). */
-export const MUSIC_LEVEL = 0.6;
+/**
+ * Opening music level at full volume (the track is mastered at −14 LUFS, peaks ≤ −1.3 dBTP).
+ * Measured at the default volume (OfflineAudioContext, BS.1770): a cinematic spin's effects are
+ * −23.7 LUFS; at 0.6 the music was −20.7 LUFS, louder than the machine (owner: «muy fuerte»).
+ * At 0.21 it sits about 6 dB under the effects, and 14 dB under them while ducked in a spin.
+ */
+export const MUSIC_LEVEL = 0.21;
 /** Music level while a spin's sounds play (about −8 dB), so the reels stay in front. */
 export const MUSIC_DUCK = 0.4;
 

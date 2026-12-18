@@ -140,6 +140,7 @@ const es = {
       roles: 'Roles reales (cómo se juegan)',
       strength: 'Fuerza (clasificatorias y torneos)',
       tempo: 'Inicio de partida (hasta el nivel 5)',
+      matchups: 'Enfrentamientos (counters por el kit)',
       offense: 'Ofensiva (valoración oficial)',
       defense: 'Resistencia (valoración oficial)',
       utility: 'Apoyo (valoración oficial)',
@@ -159,6 +160,11 @@ const es = {
       'missing-role': 'El equipo no tiene {role}.',
     },
     playsAs: 'juega de {role}',
+    counteredBy: 'Le hacen counter {n} de 5 rivales por su kit',
+    watchOut: 'Cuidado con {name}',
+    evidence: 'Texto de unite-db',
+    threatsNote:
+      'Counters por mecánica del kit (los mismos del simulador de Draft): ayudan a jugar, no predicen quién gana.',
     officialRole: 'rol oficial: {role}',
     levels: {
       high: 'Parejo',

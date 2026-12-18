@@ -203,6 +203,30 @@
     color: var(--color-ink-3);
   }
 
+  /* balance panel: each Pokémon's kit threats (components/teams/threats.ts) */
+  .balance-threats {
+    margin-top: 3px;
+    padding-left: 10px;
+    border-left: 2px solid var(--color-line);
+  }
+  .balance-threats ul {
+    display: grid;
+    gap: 3px;
+    margin-top: 2px;
+  }
+  .balance-threats summary {
+    cursor: pointer;
+    font-size: 11px;
+    color: var(--color-ink-3);
+  }
+  .balance-threats q {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    font-style: italic;
+    color: var(--color-ink-3);
+  }
+
   .toggle {
     position: relative;
     width: 44px;

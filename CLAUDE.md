@@ -60,6 +60,7 @@ npm run update:stats   -- --from <competitive.json> --period YYYY-MM
 npm run optimize:assets
 npm run update:daily   # Liquipedia + unite-db + UNITE API → history → model → draft → clips → validate → tests
 npm run build:draft    # draft priors/synergies/kits → src/data/draft-data.json + draft-model-report.md
+npm run build:counters # kit counters between Pokémon → src/data/counters.json (after build:draft)
 npm run build:flex     # rig flexible zones from each artwork's silhouette → src/data/rig-flex.json
 npm run build:clips    # tournament clips → src/data/clips.json + clips-report.md (checks every embed)
 npm run check:clips -- --origin http://<name>:8080   # plays them from the published address (--all)
@@ -78,6 +79,13 @@ Playwright uses the installed Google Chrome (`channel: 'chrome'`); run `npm run 
   game; coherence percentile, per-team role assignment, critical issues such as two junglers).
   Data: `src/data/competitive-model.json`, rebuilt by `npm run build:model` from
   `src/data/history/tournament-games.json` (build-time only, never import it at runtime).
+  **Matchups** (2026-12-18, owner's request): a «matchups» criterion (15 %) compares the kit-counter
+  pressure each team takes, from the draft simulator's kit rules precomputed by
+  `npm run build:counters` into `src/data/counters.json` (2.5 KB gzipped; `counters.ts`); the
+  generator sets aside lineups whose jungler or carry is countered by all five with ≥ 2.8
+  (`EXTREME_RECEIVED`); the balance panel lists each Pokémon's kit threats (`teams/threats.ts`, draft
+  data loaded on open). Kit rules describe mechanics, not results: never present them as a win
+  prediction. Measurements: docs/ALGORITHMS.md § 4.4, `tests/stats/counters.test.ts`.
 - `src/features/animation-engine` — `timeline.ts` (shared timeline + reel kinematics) and
   `AnimationEngine` (state machine, single rAF loop, master clock, skip/cancel/visibility).
 - `src/features/audio-engine` — `AudioEngine` + `voices.ts` (synthesised SFX scheduled on the
@@ -85,7 +93,9 @@ Playwright uses the installed Google Chrome (`channel: 'chrome'`); run `npm run 
   «Baby Bear» by congusbongus (OpenGameArt, CC BY 4.0, credited in `info.creditsBody`), 28 s cut
   and mastered (−14 LUFS) into `public/audio/opening.{webm,m4a}`; plays on the first click / tap /
   key on the stage page, once per tab session, only with sound and the `music` setting on; own bus
-  after the limiter, ducks −8 dB under each spin, stops when muted. Source in
+  after the limiter at `MUSIC_LEVEL` 0.21 (measured 2026-12-18: −29.9 LUFS at the default volume,
+  6 dB under a spin's effects; it was 3 dB over them and the owner found it too loud), ducks −8 dB
+  under each spin, stops when muted. Source in
   `assets-src/audio/` (not in git); treatment in ASSET_LICENSES.md.
 - `src/stores` — zustand: `settingsStore` (persisted), `spinStore` (spin controller),
   `libraryStore` (history/favorites/stats), `uiStore` (panels/toasts), `seriesStore` (persisted).
