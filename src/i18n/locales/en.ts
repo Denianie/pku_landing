@@ -229,7 +229,6 @@ const en: Messages = {
     soundEnabled: 'Sound effects',
     volume: 'Volume',
     hoverSound: 'Hover sound',
-    music: 'Opening music',
     animation: 'Animation',
     speed: 'Speed',
     speeds: { cinematic: 'Cinematic', fast: 'Fast', instant: 'Instant' },
@@ -315,7 +314,7 @@ const en: Messages = {
     sourcesTitle: 'Data sources',
     creditsTitle: 'Credits',
     creditsBody:
-      'Original UNITE Spin design, code and sound effects. Opening music: “Baby Bear” by congusbongus (opengameart.org/content/baby-bear), licensed CC BY 4.0 (creativecommons.org/licenses/by/4.0); excerpts joined and treated for the web (EQ, stereo, room and level). Pokémon UNITE artwork sourced from WikiDex and pokemonunite.jp (© their owners). Space Grotesk and Inter typefaces (SIL Open Font License). Lucide icons (ISC).',
+      'Original UNITE Spin design, code and sound effects. Pokémon UNITE artwork sourced from WikiDex and pokemonunite.jp (© their owners). Space Grotesk and Inter typefaces (SIL Open Font License). Lucide icons (ISC).',
     legalTitle: 'Legal notice',
     privacyTitle: 'Privacy',
     privacyBody:

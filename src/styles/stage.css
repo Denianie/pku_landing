@@ -1023,3 +1023,95 @@ body {
 [data-motion='reduce'] .series-btn {
   transition: none;
 }
+
+/* ───────── Christmas on the stage (2026-12-18; features/hero/xmas.ts) ─────────
+   The whole scene dresses for winter (owner: «ambiente en toda la escena»): a winter evening light
+   and snowy floor under the 3D decor (XmasGround), a garland behind the word (XmasGarland), the
+   snowman, the reindeer and the firs on the floor (XmasProps, animated by propsMotion.ts), the
+   blizzard on two canvases (blizzard.ts). */
+/* winter evening light from above, in the mode's deep tone (full bleed, under everything) */
+.xmas-dusk {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, var(--dusk-top), var(--dusk-mid) 45%, transparent 70%);
+}
+/* snow drifts along the floor, from far left to far right of any screen */
+.xmas-drift {
+  position: absolute;
+  left: calc(-1200 * var(--u));
+  top: calc(700 * var(--u));
+  width: calc(3840 * var(--u));
+  height: calc(1200 * var(--u));
+  overflow: visible;
+}
+.xmas-garland,
+.xmas-props {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* each prop at its foot (design px); a narrow spot on portrait phones, or none */
+.xmas-prop {
+  transform: translate(calc(var(--px) * 1px), calc(var(--py) * 1px)) scale(var(--pk));
+}
+@media (max-width: 820px), (orientation: portrait) {
+  .xmas-prop {
+    transform: translate(calc(var(--nx) * 1px), calc(var(--ny) * 1px)) scale(var(--nk));
+  }
+  .xmas-prop[data-wide-only] {
+    display: none;
+  }
+}
+/* the blizzard: far snow inside the current slide (behind the word), near snow over the stage */
+.xmas-blizzard {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.xmas-blizzard[data-depth='front'] {
+  z-index: 3;
+}
+.xmas-bulb {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xmas-twinkle 1.8s ease-in-out calc(var(--i) * -0.29s) infinite alternate;
+}
+.xmas-bulb:nth-of-type(3n) {
+  animation-duration: 2.4s;
+}
+.xmas-bulb:nth-of-type(4n + 1) {
+  animation-duration: 1.3s;
+}
+/* GENERAR: a wave of light runs along the garland */
+.stage[data-cheer] .xmas-bulb {
+  animation: xmas-wave 0.55s ease-out calc(var(--h) * 0.7s) 1 both;
+}
+@keyframes xmas-twinkle {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes xmas-wave {
+  0% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(2.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+html[data-motion='reduce'] .xmas-garland * {
+  animation: none !important;
+}

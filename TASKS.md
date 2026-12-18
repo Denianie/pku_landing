@@ -1,6 +1,6 @@
 # Tareas
 
-Actualizado: 17 dic 2026.
+Actualizado: 18 dic 2026.
 
 ## Completadas
 
@@ -136,6 +136,18 @@ Actualizado: 17 dic 2026.
       El ejemplo del propietario (Zoroark: 4 counters, 1,45) no lo habría cambiado: en conjunto los dos
       equipos recibían presión parecida. Publicado el 18 dic 2026 (versión `20261218-152810`): comprobado en la dirección publicada (criterio
       «Enfrentamientos» y amenazas de los 10 Pokémon en el panel, sin errores).
+- [x] **Música de apertura retirada** (18 dic 2026, pedido del propietario): fuera «Baby Bear», el
+      ajuste «Música de apertura», el bus de música del motor de audio y sus pruebas; quedan solo los
+      efectos sintetizados. Pendiente: publicar (requiere autorización).
+- [x] **Navidad en el escenario** (18 dic 2026, pedidos del propietario; referencia wishfultree.com):
+      del 1 dic al 6 ene (`?xmas=1|0`). Tras cuatro árboles rechazados y una auditoría de EE. UU.,
+      China, Japón, Europa y código abierto (169 enlaces, `docs/research/xmas-integration-audit.md`),
+      el propietario pidió «ambiente en toda la escena»: luz de atardecer de invierno y suelo nevado,
+      nieve 3D en el borde del podio, guirnalda de luces, ventisca caricaturesca e interactiva (puntero,
+      toques, GENERAR), un muñeco de nieve, un reno y abetos pequeños animados en JavaScript. Todo
+      diseño propio. Sin nieve sobre las letras (se leía como relieve) y sin el árbol junto al podio
+      (retirado el mismo día a pedido del propietario).
+      `docs/design/XMAS-TREE.md`. Pendiente: publicar (requiere autorización).
 - [ ] Pulido de la figura completa: transición bajo el pico, puntas de los mechones, línea clara en
       el brazo izquierdo. Opcional: `application/octet-stream` en `gzip_types` de nginx (312 KB sin
       comprimir; cambiarlo requiere autorización).

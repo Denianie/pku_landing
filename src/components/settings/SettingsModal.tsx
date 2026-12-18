@@ -171,18 +171,6 @@ export function SettingsModal() {
                 onPointerUp={() => audioEngine.play('select')}
               />
             </div>
-            <Row label={t.settings.music} htmlFor="set-music">
-              <Toggle
-                id="set-music"
-                label={t.settings.music}
-                checked={s.music}
-                disabled={!s.soundEnabled}
-                onChange={(v) => {
-                  s.set('music', v);
-                  if (!v) audioEngine.stopMusic();
-                }}
-              />
-            </Row>
             <Row label={t.settings.hoverSound} htmlFor="set-hover">
               <Toggle
                 id="set-hover"

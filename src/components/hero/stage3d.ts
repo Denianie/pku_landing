@@ -58,7 +58,7 @@ const plain = (r: DOMRectReadOnly): Rect => ({
 
 /** The slide's and its design frame's rectangles, read without forcing a layout. */
 function readRects(slide: HTMLElement): Promise<{ canvas: Rect; frame: Rect } | null> {
-  const frame = slide.querySelector<HTMLElement>('.stage-frame');
+  const frame = slide.querySelector<HTMLElement>(':scope > .stage-frame');
   if (!frame) return Promise.resolve(null);
   return new Promise((resolve) => {
     const got = new Map<Element, DOMRectReadOnly>();
@@ -91,6 +91,8 @@ export async function startStage3d(
   stage: HTMLElement,
   at: () => { slide: HTMLElement; mode: ModeId } | null,
   cancelled: () => boolean,
+  /** Christmas season (features/hero/xmas.ts): snow on the podium's rim. */
+  xmas = false,
 ): Promise<Stage3d | null> {
   if (!supports3d()) {
     stage.dataset.scene = 'off';
@@ -407,6 +409,7 @@ export async function startStage3d(
       character: figureOf(mode),
       canvasRect: rects.canvas,
       frameRect: rects.frame,
+      xmas,
     },
     [offscreen, figureOffscreen],
   );

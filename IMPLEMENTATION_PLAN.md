@@ -43,6 +43,31 @@
 - **Datos diarios**: `npm run update:daily` + workflow; activar la programación requiere
   autorización del propietario (publica si hay un host conectado).
 
+## Decisión 2026-12-18 — sin música de apertura
+
+- **Motivo**: el propietario pidió quitar «Baby Bear».
+- **Decisión**: se retira la pista, el ajuste de música y el bus de música del motor de audio (no
+  queda código sin uso). Los efectos sintetizados siguen igual. Una música futura tendría que ser
+  original o con licencia abierta (CLAUDE.md).
+
+## Decisión 2026-12-18 — Navidad: toda la escena en invierno
+
+- **Motivo**: el propietario rechazó cuatro árboles (toon plano, la celosía de Printables, un abeto
+  brillante en la esquina y un abeto secundario con nieve en las letras). Preguntado qué faltaba,
+  marcó «ambiente en toda la escena»; tras ampliar la auditoría con Europa aprobó la maqueta y pidió
+  una ventisca caricaturesca e interactiva y varios objetos navideños bien animados en JavaScript.
+- **Hallazgos** (`docs/research/xmas-integration-audit.md`, 169 enlaces): en EE. UU., China y Japón
+  se viste lo que ya existe con la misma luz y paleta; en Europa el árbol con impacto es central y
+  se reescribe en el lenguaje de la casa, y la luz se enciende con un acto (personaje o jugador).
+- **Decisión**: vestir el escenario entero con diseño propio (luz, suelo, podio, guirnalda, ventisca,
+  muñeco, reno, abetos pequeños), con la interacción y GENERAR como disparadores, sin tocar el arte
+  oficial ni el resultado del giro. La nieve sobre las letras se retira (se leía como relieve).
+- **Coste**: la ventisca y la animación de los objetos van en un fragmento que solo se carga en
+  temporada, en un único bucle que se pausa fuera de pantalla; medido a 60 fps en escritorio.
+- **Árbol retirado (mismo día)**: el propietario pidió quitar el abeto junto al podio. Fuera el modelo
+  3D, las imágenes `public/xmas/`, `npm run build:xmas` y su pasada en el lienzo de las figuras. No
+  volver a poner un árbol protagonista sin que lo pida.
+
 ## Decisión 2026-12-18 — counters por kit en la generación de equipos
 
 - **Motivo**: en Meta salió un Zoroark frente a varios rivales que lo contrarrestan; el propietario

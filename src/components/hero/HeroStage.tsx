@@ -44,7 +44,10 @@ import { castOf } from '@/features/hero/castCache';
 import { rigAllowed } from '@/features/character-rig/flags';
 import { firstWindupAt } from '@/features/animation-engine/timeline';
 import { isJumping, jumpToMachine } from './stageJump';
-import { startOpeningTheme } from '@/features/audio-engine/opening';
+import { christmasOn } from '@/features/hero/xmas';
+import type { Blizzard } from './blizzard';
+import { XmasProps } from './XmasProps';
+import { XmasGarland, XmasGround } from './XmasScene';
 import { scene3dAllowed } from '@/features/stage3d/flags';
 import type { Stage3d } from './stage3d';
 import { lowPower } from '@/components/roulette/reelEffects';
@@ -182,6 +185,7 @@ function Slide({
   full,
   pop,
   register,
+  xmas,
 }: {
   modeId: ModeId;
   word: string;
@@ -191,6 +195,8 @@ function Slide({
   full: boolean;
   pop: { slot: number; phase: 'out' | 'in' } | null;
   register: (id: ModeId, el: HTMLDivElement | null) => void;
+  /** Christmas season: the winter scene (XmasScene.tsx, XmasProps.tsx). */
+  xmas: boolean;
 }) {
   const cast = castOf(modeId);
   const ratio = estimateInkRatio(word);
@@ -203,10 +209,17 @@ function Slide({
       ref={(el) => register(modeId, el)}
       style={{ '--slide': stageColor(modeId) } as CSSProperties}
     >
+      {/* Christmas: the winter evening light and the snowy floor, under the 3D decor (XmasScene.tsx) */}
+      {xmas && (
+        <div className="stage-layer" data-layer="ground" style={layer('scene')}>
+          <XmasGround modeId={modeId} />
+        </div>
+      )}
       {/* 3D decor (stage3d.ts): an imperative WebGL canvas lands here once loaded; React keeps it empty */}
       <div className="stage-layer" data-layer="scene" style={layer('scene')} />
       <div className="stage-frame">
         <div className="stage-layer" data-layer="word" style={layer('word')}>
+          {xmas && <XmasGarland modeId={modeId} />}
           <span
             className="stage-word"
             data-word={word}
@@ -230,6 +243,12 @@ function Slide({
             />
           ))}
         </div>
+        {/* Christmas: the snowman, the reindeer and the firs on the snowy floor (XmasProps.tsx) */}
+        {xmas && (
+          <div className="stage-layer" data-layer="props" style={layer('shadow')}>
+            <XmasProps modeId={modeId} />
+          </div>
+        )}
         {/* 3D figures (stage3d.ts): an imperative canvas lands here, above the word */}
         <div className="stage-layer" data-layer="figure" style={layer('figure')} />
         <div className="stage-layer" data-layer="center" style={layer('center')}>
@@ -284,6 +303,10 @@ export function HeroStage() {
   const overridesRef = useRef(overrides);
   const [pop, setPop] = useState<{ mode: ModeId; slot: number; phase: 'out' | 'in' } | null>(null);
   const [pulse, setPulse] = useState(false);
+  /* Christmas season (features/hero/xmas.ts): client-only, after hydration (the prerender is not
+     dated). */
+  const [xmas, setXmas] = useState(false);
+  useEffect(() => setXmas(christmasOn(window.location.search, new Date())), []);
   /** Floaters + corners join after load (or on the first interaction): LCP stays one image. */
   const [full, setFull] = useState(false);
   /** The visitor has interacted: only then warm the other modes' artwork. */
@@ -302,14 +325,12 @@ export function HeroStage() {
     else slideEls.current.delete(id);
   }, []);
 
-  /* first real interaction: from then on, mode changes animate (saved settings apply instantly),
-     and the opening theme starts (once per visit, with sound and music on) */
+  /* first real interaction: from then on, mode changes animate (saved settings apply instantly) */
   useEffect(() => {
     const mark = () => {
       interacted.current = true;
       setFull(true);
       setEngaged(true);
-      startOpeningTheme();
     };
     window.addEventListener('pointerdown', mark, { capture: true, once: true });
     window.addEventListener('keydown', mark, { capture: true, once: true });
@@ -377,7 +398,7 @@ export function HeroStage() {
     stageRef.current?.removeAttribute('data-intro');
     // the 3D decor: a still copy stays on the outgoing slide, the live one enters with the new
     scene3d.current?.wipe(out, inn, state.shown, (WIPE_MS * 0.45) / 1000);
-    const frameW = inn.querySelector<HTMLElement>('.stage-frame')?.offsetWidth ?? 1440;
+    const frameW = inn.querySelector<HTMLElement>(':scope > .stage-frame')?.offsetWidth ?? 1440;
     const outLayers = [...out.querySelectorAll<HTMLElement>('[data-layer]')];
     const inLayers = [...inn.querySelectorAll<HTMLElement>('[data-layer]')];
     const travel = (el: HTMLElement) => LAYER_TRAVEL[el.dataset.layer as StageLayer] ?? 0.3;
@@ -586,6 +607,7 @@ export function HeroStage() {
             return slide ? { slide, mode } : null;
           },
           () => cancelled,
+          christmasOn(window.location.search, new Date()),
         );
         if (cancelled) handle?.stop();
         else scene3d.current = handle;
@@ -605,6 +627,36 @@ export function HeroStage() {
       scene3d.current = null;
     };
   }, [reduced]);
+
+  /* Christmas: the blizzard and the winter props' animation (blizzard.ts, propsMotion.ts), loaded
+     on its own chunk in the season only; it follows the current slide and its colour */
+  const blizzard = useRef<Blizzard | null>(null);
+  const shownRef = useRef(state.shown);
+  shownRef.current = state.shown;
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!xmas || !stage) return;
+    let cancelled = false;
+    void import('./blizzard').then(({ startBlizzard }) => {
+      if (cancelled) return;
+      blizzard.current = startBlizzard(stage, {
+        reduced,
+        lowPower,
+        color: stageColor(shownRef.current),
+      });
+    });
+    return () => {
+      cancelled = true;
+      blizzard.current?.stop();
+      blizzard.current = null;
+    };
+  }, [xmas, reduced]);
+  useEffect(() => {
+    const slide = slideEls.current.get(state.shown);
+    if (!slide || !blizzard.current) return;
+    blizzard.current.mount(slide);
+    blizzard.current.setColor(stageColor(state.shown));
+  }, [state.shown, state.leaving]);
 
   /* a mode change without a wipe (saved settings, reduced paths): the decor follows the slide */
   useEffect(() => {
@@ -736,6 +788,15 @@ export function HeroStage() {
   const generate = () => {
     if (busy || isJumping()) return;
     setPulse(true);
+    // Christmas: the blizzard whips up, the props cheer and a wave of light runs along the garland
+    blizzard.current?.swirl();
+    const stage = stageRef.current;
+    if (stage?.dataset.xmas !== undefined) {
+      delete stage.dataset.cheer;
+      void stage.offsetWidth; // restart the CSS wave on rapid presses
+      stage.dataset.cheer = '';
+      window.setTimeout(() => delete stage.dataset.cheer, 2000);
+    }
     const machine = document.querySelector<HTMLElement>('#machine .machine');
     // The centre Pokémon jumps from its podium into the machine (stageJump.ts) and the spin starts
     // as it lands; the page scrolls with it. Only where the machine has its host Pokémon.
@@ -772,7 +833,13 @@ export function HeroStage() {
     rendered.push({ id: state.leaving.id, role: 'leaving' });
 
   return (
-    <section ref={stageRef} className="stage" data-intro="" aria-labelledby="hero-title">
+    <section
+      ref={stageRef}
+      className="stage"
+      data-intro=""
+      data-xmas={xmas || undefined}
+      aria-labelledby="hero-title"
+    >
       <div className="stage-slides" aria-hidden="true">
         {rendered.map(({ id, role }) => (
           <Slide
@@ -784,6 +851,7 @@ export function HeroStage() {
             full={full}
             pop={pop?.mode === id ? pop : null}
             register={register}
+            xmas={xmas}
           />
         ))}
       </div>

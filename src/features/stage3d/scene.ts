@@ -11,16 +11,20 @@ import {
   Group,
   HemisphereLight,
   IcosahedronGeometry,
+  InstancedMesh,
+  Matrix4,
   Mesh,
   MeshToonMaterial,
   NearestFilter,
   OctahedronGeometry,
   PerspectiveCamera,
+  Quaternion,
   RedFormat,
   Scene,
   SphereGeometry,
   TetrahedronGeometry,
   TorusGeometry,
+  Vector3,
   WebGLRenderer,
   type BufferGeometry,
 } from 'three';
@@ -162,6 +166,8 @@ const makeRenderer = (canvas: AnyCanvas) => {
 export function createStageScene(
   canvas: AnyCanvas,
   figureCanvas: AnyCanvas | null = null,
+  /** `xmas`: Christmas season, snow on the podium's rim. */
+  options: { xmas?: boolean } = {},
 ): StageScene | null {
   let renderer: WebGLRenderer;
   let figRenderer: WebGLRenderer | null = null;
@@ -182,7 +188,7 @@ export function createStageScene(
   scene.add(sun);
 
   const ramp = toonRamp();
-  const geometries = new Map<ShapeKind | 'top' | 'base' | 'rim', BufferGeometry>();
+  const geometries = new Map<ShapeKind | 'top' | 'base' | 'rim' | 'snowcap', BufferGeometry>();
   const geo = (k: ShapeKind) => {
     let g = geometries.get(k);
     if (!g) geometries.set(k, (g = geometryFor(k)));
@@ -214,6 +220,29 @@ export function createStageScene(
   rim.rotation.x = Math.PI / 2;
   rim.position.y = 0.5;
   squashGroup.add(base, top, rim);
+  /* Christmas: snow resting on the podium's rim — soft cushions of the decor's own white toon, of
+     uneven sizes with a few gaps, carried by the podium (they squash and land with it) */
+  if (options.xmas) {
+    const cushions: Matrix4[] = [];
+    let seed = 1225;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const up = new Vector3(0, 1, 0);
+    for (let a = 0; a < Math.PI * 2; a += 0.1 + rnd() * 0.14) {
+      if (rnd() < 0.16) continue;
+      const r = 7 + rnd() * 9;
+      cushions.push(
+        new Matrix4().compose(
+          new Vector3(Math.cos(a) * (TOP_R - 3), 2 + r * 0.25, Math.sin(a) * (TOP_R - 3)),
+          new Quaternion().setFromAxisAngle(up, -(a + Math.PI / 2)),
+          new Vector3(r * 1.8, r * 0.75, r * 1.25),
+        ),
+      );
+    }
+    geometries.set('snowcap', new SphereGeometry(1, 14, 10));
+    const snowCap = new InstancedMesh(geometries.get('snowcap'), mat('#ffffff'), cushions.length);
+    cushions.forEach((m, i) => snowCap.setMatrixAt(i, m));
+    squashGroup.add(snowCap);
+  }
   const stand = new Group();
   squashGroup.add(stand);
   scene.add(podium);

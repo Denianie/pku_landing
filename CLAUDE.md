@@ -89,14 +89,9 @@ Playwright uses the installed Google Chrome (`channel: 'chrome'`); run `npm run 
 - `src/features/animation-engine` — `timeline.ts` (shared timeline + reel kinematics) and
   `AnimationEngine` (state machine, single rAF loop, master clock, skip/cancel/visibility).
 - `src/features/audio-engine` — `AudioEngine` + `voices.ts` (synthesised SFX scheduled on the
-  AudioContext clock from the same timeline). **Opening music** (2026-12-17, `opening.ts`):
-  «Baby Bear» by congusbongus (OpenGameArt, CC BY 4.0, credited in `info.creditsBody`), 28 s cut
-  and mastered (−14 LUFS) into `public/audio/opening.{webm,m4a}`; plays on the first click / tap /
-  key on the stage page, once per tab session, only with sound and the `music` setting on; own bus
-  after the limiter at `MUSIC_LEVEL` 0.21 (measured 2026-12-18: −29.9 LUFS at the default volume,
-  6 dB under a spin's effects; it was 3 dB over them and the owner found it too loud), ducks −8 dB
-  under each spin, stops when muted. Source in
-  `assets-src/audio/` (not in git); treatment in ASSET_LICENSES.md.
+  AudioContext clock from the same timeline). No recorded music: the opening theme («Baby Bear»,
+  CC BY 4.0) was removed at the owner's request (2026-12-18); the synthesised effects are the only
+  sound.
 - `src/stores` — zustand: `settingsStore` (persisted), `spinStore` (spin controller),
   `libraryStore` (history/favorites/stats), `uiStore` (panels/toasts), `seriesStore` (persisted).
 - `src/features/series` + `components/series/SeriesBar.tsx` — best-of-3 **All-Star series**
@@ -166,6 +161,20 @@ Playwright uses the installed Google Chrome (`channel: 'chrome'`); run `npm run 
   asset's source and rights notice in `ASSET_LICENSES.md`, as for the artwork. Tune in `/laboratorio/`;
   re-measure with the A/B in `docs/reports/character-rig-report.md` before adding cost. Reference
   analysis: `docs/research/drunken-goddess-motion.md` (principles only, no assets of that game).
+- **Christmas** (2026-12-18, owner's requests after an audit of US/China/Japan/Europe sites and
+  open-source code, `docs/research/xmas-integration-audit.md`; `docs/design/XMAS-TREE.md`): Dec 1 –
+  Jan 6 (`?xmas=1|0`). The whole scene dresses for winter, all original designs: evening light +
+  snowy floor under the 3D decor (`XmasGround`), snow on the podium rim (3D, `scene.ts`), a garland
+  behind the word (`XmasGarland`), a snowman, a cartoon reindeer and small firs on the floor
+  (`XmasProps`, animated in JS by `propsMotion.ts`: breathing, blinking, waving, wind, looking at the
+  pointer, hops on a tap, cheering on GENERAR), the interactive cartoon blizzard (`features/hero/
+  blizzard.ts` pure model + `components/hero/blizzard.ts` two canvases, lazy chunk, one rAF shared
+  with the props, paused off-screen, still frame with reduced motion). Ground and garland:
+  `XmasScene.tsx`. **No featured tree**: the owner rejected every version (toon flat tree, the
+  Printables lattice, a glossy fir with gold medallions in the corner) and had the last one, a small
+  snowy fir by the podium, removed the same day; also rejected, snow on the giant word (it read as
+  relief). Don't bring either back without the owner asking. Look up the
+  slide's main frame with `:scope > .stage-frame` (the ground layer has its own frame box).
 - `src/components/hero/HeroStage.tsx` — the landing's first screen: full-screen pastel "mode
   stage" (one flat colour per mode, giant white word behind a real Pokémon, data-chosen cast from
   `features/hero/cast.ts`), measured 970 ms panel wipe + parallax (`features/hero/stage.ts`),

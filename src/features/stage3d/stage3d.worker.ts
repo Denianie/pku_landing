@@ -23,6 +23,8 @@ export type ToStage3d =
       artBase: string;
       canvasRect: Rect;
       frameRect: Rect;
+      /** Christmas season: snow on the podium's rim. */
+      xmas: boolean;
     }
   | { type: 'fit'; canvasRect: Rect; frameRect: Rect }
   | { type: 'mode'; mode: ModeId; color: string; delay: number | null; character: string | null }
@@ -131,7 +133,7 @@ scope.onmessage = async (e: MessageEvent<ToStage3d>) => {
       canvas = m.canvas;
       figureCanvas = m.figureCanvas;
       let t = performance.now();
-      scene = createStageScene(canvas, figureCanvas);
+      scene = createStageScene(canvas, figureCanvas, { xmas: m.xmas });
       const contextMs = performance.now() - t;
       if (!scene) {
         post({ type: 'failed' });
