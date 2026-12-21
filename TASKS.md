@@ -156,12 +156,12 @@ Actualizado: 21 dic 2026.
       JavaScript con giros de cabeza en 3D; los tres abetos igual. La nieve del suelo, los copos y el podio
       con el mismo acabado, y la escena despejada («uno entra, uno sale»: sin esquinas borrosas ni sólidos
       3D, 90 copos en vez de 240).
-      `docs/design/XMAS-TREE.md`. Pendiente: publicar (requiere autorización).
+      `docs/design/XMAS-TREE.md`. Publicado el 21 dic 2026 (versión `20261221-225349`).
 - [x] **La llegada de la nieve** (19 dic 2026, pedido del propietario): la página abre sin rastro de nieve;
       una avalancha lo cubre todo y se asienta; los cuatro Pokémon de los costados se sacuden, suben
-      formando un arco y reciben un gorro, y se enciende la guirnalda que cuelga de ellos. Un gorro propio
-      para cada una de las 102 cabezas. `docs/design/XMAS-TREE.md`. Pendiente: publicar (requiere
-      autorización), verla en un teléfono real y en Safari.
+      formando un arco y se enciende la guirnalda que cuelga de ellos (los gorros que recibían se
+      retiraron antes de publicar). `docs/design/XMAS-TREE.md`. Publicado el 21 dic 2026 (versión `20261221-225349`). Pendiente: verla en un
+      teléfono real y en Safari.
 - [x] **Auditoría integral** (21 dic 2026): `docs/reports/audit-2026-12-21.md`. El escenario descansa
       tras 45 s sin el visitante (hilo principal en reposo 0,21–0,34 → 0,01 s/s). Además:
       - CLS de `/draft/` y `/equipos/` 0,18–0,79 → 0;
@@ -172,19 +172,20 @@ Actualizado: 21 dic 2026.
       - iconos de 200 px en las listas;
       - precarga del service worker 689 → 343 KB.
 
-      Pendiente: publicar (requiere autorización).
+      Publicado el 21 dic 2026 (versión `20261221-225349`).
 - [x] **La máquina en invierno** (21 dic 2026, el propietario eligió 3 de 6 prototipos: 1 + 2 + 4):
       la nieve del escenario sigue hasta la máquina, con nevada ligera y banco de nieve (las luces VS y
-      el gorro del Pokémon central se retiraron el mismo día). `docs/design/XMAS-TREE.md`. Pendiente:
-      publicar (requiere autorización); verlo en un teléfono real.
+      el gorro del Pokémon central se retiraron el mismo día). `docs/design/XMAS-TREE.md`.
+      Publicado el 21 dic 2026 (versión `20261221-225349`). Pendiente: verlo en un teléfono real.
 - [x] **Gorros navideños y luces de la línea VS retirados** (21 dic 2026, a pedido del propietario,
       tras rehacer los 102 gorros con su referencia y revisarlos todos): fuera del escenario, la llegada
       de la nieve, el salto y la máquina, con sus sonidos y su generador. La copia local está en
-      `assets-src/retirado-2026-12-21/` (fuera de git). Pendiente: publicar (requiere autorización).
+      `assets-src/retirado-2026-12-21/` (fuera de git). Publicado el 21 dic 2026 (versión `20261221-225349`).
 - [x] **Base del muñeco de nieve unida al suelo** (21 dic 2026, pedido del propietario): sin las puntas
       de nieve barrida; la bola se hunde en un montículo bajo sin sombra propia y su borde y su contorno
-      se desvanecen en la nieve del suelo. `docs/design/XMAS-TREE.md`. Pendiente: publicar (requiere
-      autorización).
+      se desvanecen en la nieve del suelo. `docs/design/XMAS-TREE.md`. Publicado el 21 dic 2026 (versión `20261221-225349`): en vivo,
+      escenario, salto y máquina en escritorio y teléfono, sin gorros ni luces VS y sin errores de
+      consola.
 - [ ] Decisiones de la auditoría (tabla «No aplicado» del informe):
   - `SITE_URL` o dominio, para `canonical`, `sitemap` y `og:image` absoluta;
   - 404 reales en nginx;
