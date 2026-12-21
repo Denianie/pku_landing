@@ -122,9 +122,14 @@ if (existsSync(swPath)) {
       .filter(
         (f) =>
           /\.(js|css|woff2)$/.test(f) &&
-          !/(cyrillic|greek|vietnamese)/.test(f) &&
-          // Heavy optional tools (draft, teams) are cached when used, not downloaded up front.
-          !/^(DraftLab|TeamsLab|useDraftT|finder\.worker)-/.test(f),
+          // (latin-ext is only fetched for characters Spanish and English never use)
+          !/(cyrillic|greek|vietnamese|latin-ext)/.test(f) &&
+          // Heavy optional tools (draft, teams, their English texts), the desktop-only 3D worker
+          // and the unlinked lab are cached when used, not downloaded up front (they were half of
+          // the ~690 KB gzip precache, 2026-12-21).
+          !/^(DraftLab|TeamsLab|useDraftT|finder\.worker|draft\.en|stage3d\.worker|laboratorio)-/.test(
+            f,
+          ),
       )
       .map((f) => `/assets/${f}`),
   ];

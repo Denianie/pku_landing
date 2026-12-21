@@ -132,7 +132,6 @@ export function Header({
           type="button"
           className="icon-btn"
           onClick={toggleSound}
-          aria-pressed={soundEnabled}
           aria-label={soundEnabled ? t.header.soundOn : t.header.soundOff}
           title={soundEnabled ? t.header.soundOn : t.header.soundOff}
         >

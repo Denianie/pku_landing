@@ -73,7 +73,7 @@ export function Advice({
 
       {advice.kind === 'bans' && (
         <div>
-          <h3 className="draft-h3">{t.draft.rec.banTitle}</h3>
+          <h2 className="draft-h3">{t.draft.rec.banTitle}</h2>
           <p className="draft-note">{t.draft.rec.banHint}</p>
           <ul className="draft-mini-list">
             {advice.bans.map((b) => (
@@ -93,7 +93,7 @@ export function Advice({
 
       {advice.kind === 'enemy' && (
         <div>
-          <h3 className="draft-h3">{t.draft.rec.enemyTurn}</h3>
+          <h2 className="draft-h3">{t.draft.rec.enemyTurn}</h2>
           <p className="draft-note">{t.draft.rec.enemyTurnHint}</p>
           <div className="draft-cards">
             {advice.likely.map((s) => (
@@ -305,17 +305,21 @@ function MiniPick({
   const locale = useLocale();
   const p = data.pokemon[id];
   const name = nameOf(id, locale);
+  // The button's name is its visible text plus the verb around the name for screen readers
+  // ("Banear Umbreon, …"): an aria-label without the stats hid them and failed label-in-name.
+  const [before = '', after = ''] = (
+    action === 'ban' ? t.draft.rec.banIt : t.draft.rec.pickIt
+  ).split('{name}');
   return (
     <li>
-      <button
-        type="button"
-        className="draft-mini"
-        onClick={onClick}
-        aria-label={format(action === 'ban' ? t.draft.rec.banIt : t.draft.rec.pickIt, { name })}
-      >
+      <button type="button" className="draft-mini" onClick={onClick}>
         <PokemonArtwork pokemon={catalog.get(id)} size={40} />
         <span className="min-w-0 text-left">
-          <span className="block truncate text-sm font-semibold">{name}</span>
+          <span className="block truncate text-sm font-semibold">
+            {before && <span className="sr-only">{before}</span>}
+            {name}
+            {after && <span className="sr-only">{after}</span>}
+          </span>
           <span className="block text-xs text-ink-3">
             {p && p.pickRate !== null
               ? format(t.draft.rec.stats, {
@@ -355,10 +359,10 @@ function Reading({
   const times = (x: number) => (Math.round(x * 10) / 10).toLocaleString(locale);
   return (
     <div className="draft-reading">
-      <h3 className="draft-h3">
+      <h2 className="draft-h3">
         <Eye size={16} aria-hidden="true" />
         {r.title}: {nameOf(id, locale)}
-      </h3>
+      </h2>
       {d.picks.enemy.length > 1 && (
         <div className="flex flex-wrap gap-1.5" role="group" aria-label={r.pick}>
           {d.picks.enemy.map((e) => (

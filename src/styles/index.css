@@ -19,7 +19,7 @@
   --color-cta-hover: #6d28d9;
   --color-ink: #f8fafc;
   --color-ink-2: #94a3b8;
-  --color-ink-3: #8593aa;
+  --color-ink-3: #8a98ae; /* 4.7:1 on the lightest dark surface #232d3f (was #8593aa, 4.45:1) */
   --color-success: #22c55e;
   --color-warning: #f59e0b;
   --color-error: #ef4444;

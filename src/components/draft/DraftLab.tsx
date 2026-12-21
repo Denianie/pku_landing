@@ -460,10 +460,10 @@ function TeamColumn({
       data-turn={turnSide === side || undefined}
       aria-label={t.draft.sides[side]}
     >
-      <h3 className="draft-team-title">
+      <h2 className="draft-team-title">
         {t.draft.sides[side]}
         {d.first === side && <span className="draft-fp">FP</span>}
-      </h3>
+      </h2>
       <p className="draft-label">{t.draft.bans}</p>
       <ul className="draft-bans" data-active={banActive || undefined}>
         {Array.from({ length: BANS }, (_, i) => {

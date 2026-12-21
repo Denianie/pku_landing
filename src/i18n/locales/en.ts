@@ -4,7 +4,7 @@ const en: Messages = {
   meta: {
     title: 'UNITE Spin — Random Team Generator for Pokémon UNITE',
     description:
-      'Generate two 5-Pokémon teams for your Pokémon UNITE custom matches with a 10-reel slot machine. Balanced, chaos, meta modes and more. Unofficial fan tool.',
+      'Generate two 5-Pokémon teams for your Pokémon UNITE custom matches with a 10-reel slot machine. Three modes: balanced, total chaos and meta. Unofficial fan tool.',
   },
   header: {
     brandLabel: 'UNITE Spin, home',

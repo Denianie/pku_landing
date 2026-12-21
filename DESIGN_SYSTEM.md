@@ -49,7 +49,7 @@ minimal: one dominant ink CTA, quiet secondary actions. Design record: `docs/des
 | `line`                    | #263247                     | borders           |
 | `primary`                 | #8B5CF6                     | accents, focus    |
 | `cta` / hover             | #7C3AED / #6D28D9           | primary button    |
-| `ink` / `ink-2` / `ink-3` | #F8FAFC / #94A3B8 / #8593AA | text              |
+| `ink` / `ink-2` / `ink-3` | #F8FAFC / #94A3B8 / #8A98AE | text              |
 | success / warning / error | #22C55E / #F59E0B / #EF4444 | states            |
 
 Team scopes (`[data-team]` → `--team`, `--team-hi`, `--team-bg`, `--team-card`, `--team-line`, `--team-glow`):
@@ -61,7 +61,8 @@ Role colors (always paired with an icon + text label, never color alone): Attack
 Contrast (WCAG 2.x, computed with the relative-luminance formula; worst surface in brackets):
 ink 18.3:1 (13.7), ink-2 7.5:1 (5.6), **ink-3 6.2:1 (4.6)**, purple-hi 10.4:1, orange-hi 13.3:1, role
 colors ≥ 5.2:1 on every card surface, white on CTA #7C3AED 5.7:1. ink-3 was originally the brief's
-#64748B (4.0:1 on bg, 3.0:1 on the orange card — fails AA for small text) and was lightened to #8593AA.
+#64748B (4.0:1 on bg, 3.0:1 on the orange card — fails AA for small text) and was lightened to #8593AA,
+then to #8A98AE (2026-12-21 audit: #8593AA gave 4.45:1 on the lighter dark surface #232D3F of /equipos/).
 
 ## Typography
 

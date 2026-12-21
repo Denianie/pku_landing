@@ -1,7 +1,8 @@
 # Navidad en el escenario (18 dic 2026)
 
 > **El árbol junto al podio se retiró el 18 dic 2026 a pedido del propietario** (modelo 3D, imágenes 2D
-> y `npm run build:xmas`). Lo vigente es «Versión actual»; lo demás es historial.
+> y `npm run build:xmas`). Lo vigente son «La llegada de la nieve», «Figuras en el estilo de los artworks» y
+> «Uno entra, uno sale»; lo demás es historial.
 
 Pedido del propietario: un árbol con presencia, impacto navideño y temática de Pokémon UNITE en el
 escenario de modos. Referencia mirada: wishfultree.com (árbol 3D donde se cuelgan deseos; su parte
@@ -45,7 +46,138 @@ del proyecto, pesa unos KB y cada pieza se anima (centelleo, ola de luz, destell
 balanceo de los medallones). Un generador de IA sigue siendo posible con un servicio y presupuesto que
 el propietario elija.
 
-## Versión actual: toda la escena en invierno (18 dic 2026)
+## La máquina en invierno (21 dic 2026)
+
+El propietario notó que, al saltar el Pokémon central a la máquina, la página bajaba a un fondo liso, sin
+nada del invierno de arriba. Vio seis prototipos sobre la página real y eligió tres: **1 + 2 + 4**.
+
+Una restricción manda: GENERAR deja la máquina pegada al borde superior de la pantalla, así que durante el
+giro solo se ve lo que está en los lados, la base, el fondo, el propio mueble o el Pokémon. Por eso se
+descartó una guirnalda sobre el mueble (tapaba la cabecera del equipo morado).
+
+| Propuesta                   | Qué hace                                                                                                                                                                                                                                                                                                                                                                                                    | Coste                                                                  |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| 1 · La nieve sigue          | La nieve plana del suelo del escenario continúa bajo él y se funde con el color. Por detrás de la máquina cae una nevada ligera: dos baldosas dibujadas una vez con los copos esculpidos (`trailFlakes.ts`) que CSS desliza. La máquina se apoya en un banco de nieve, la misma tira del suelo (`ground.webp`), con la cresta medida para no tapar el texto (20 px libres en teléfono, 35 px desde 640 px). | Solo `transform`; descansa con el escenario; se para fuera de pantalla |
+| 2 · Luces en la línea VS    | Las bombillas de la guirnalda, moradas y ámbar, en el cordón donde estaba la línea. Se encienden desde el centro hacia fuera cuando el Pokémon golpea su fila; al revelar el resultado parpadean juntas y quedan encendidas. Antes del primer giro, apagadas.                                                                                                                                               | Nada en bucle: solo cambian con los eventos del giro                   |
+| 4 · El Pokémon con su gorro | El Pokémon central lleva su gorro ajustado (cae justo después de que se sacuda la nieve, con una nota más grave que los otros cuatro), lo lleva en el salto y el anfitrión lo conserva en la máquina. Está anclado a la cabeza deformada por el rig (`MeshActor.pin`, `capPin.ts`): respira, mira y golpea con él.                                                                                          | Un cálculo bilineal por cuadro mientras el rig dibuja                  |
+
+- Todo es decorativo (`aria-hidden`), no aparece antes de que llegue la nieve ni fuera de temporada
+  (`season.ts`), y con movimiento reducido queda quieto.
+- La envoltura de la página se aísla (`isolation`) para que estas capas queden debajo del contenido. El
+  mueble era un 92 % opaco: ahora pinta el color de la página debajo de su degradado, con el mismo
+  aspecto, para que la nieve no se transparente.
+- **Retiradas el mismo día (21 dic 2026)**: el propietario pidió quitar las luces de la línea VS (2) y los
+  gorros (4). Queda la propuesta 1. Copia local, fuera de git: `assets-src/retirado-2026-12-21/`.
+
+## La llegada de la nieve (19 dic 2026)
+
+Pedido del propietario: al entrar, los Pokémon en su sitio normal y sin rastro de nieve; luego llega la
+nieve, los cubre, y los cuatro de los costados suben formando un arco y se sacuden (los gorros que se
+ponían se retiraron el 21 dic 2026).
+
+| Momento (s) | Qué pasa                                                                                       |
+| ----------- | ---------------------------------------------------------------------------------------------- |
+| antes       | La página de siempre, quieta un instante (0,9 s con todo cargado y el decorado 3D en su sitio) |
+| 0,0         | Cae la luz, primeros copos, todos se inclinan con el viento y tiembla el suelo                 |
+| 0,95 – 1,6  | La avalancha entra por la izquierda y lo tapa todo; detrás, la escena cambia a invierno        |
+| 1,9 – 2,9   | La nieve se asienta de arriba abajo y descubre a todos bajo un buen gorro de nieve             |
+| 3,05        | Tras un silencio, se sacude el Pokémon central                                                 |
+| 3,4 – 5,9   | Uno tras otro: sacudida, impulso y salto al arco                                               |
+| 5,9 – 7,1   | Se enciende la guirnalda, que cuelga de los cuatro, y celebran el muñeco y el reno             |
+
+- **Nunca estorba**: menú y botones quedan por encima; GENERAR o cambiar de modo saltan al final. No se
+  repite al volver desde Equipos o Draft, ni con movimiento reducido (ahí el invierno ya está puesto).
+- **El cambio se hace detrás del blanco**: lo que trae el invierno ya está en la página, oculto
+  (`data-winter="before"`). El quinto flotante, las esquinas y los sólidos 3D se van ahí.
+- **Nieve sobre cada Pokémon** (`snowCap.ts`): se busca en su silueta qué bordes miran hacia arriba y se
+  posa un manto con la luz de las figuras. Sirve para cualquiera de los 102; se desprende en motas.
+- **Avalancha**: masas esculpidas (`puffs.webp`, 8 KB) que ruedan por el frente, en dos planos.
+- **Sonidos** propios sintetizados: retumbo, golpe sordo al asentarse, sacudidas, saltos y el arpegio
+  de las luces. Solo suenan si el visitante ya ha interactuado (norma del navegador).
+- **Coste** (19 dic, portátil con batería): 4 ms de media de JavaScript por cuadro y 6,4 ms en el
+  percentil 95; 44–46 cuadros por segundo, lo mismo que la página en reposo en ese momento (45) y cerca
+  de una página en blanco (51).
+
+### Los gorros (retirados el 21 dic 2026)
+
+Hubo un gorro esculpido para cada una de las 102 cabezas (`hat-fits.ts`), primero posado encima y luego,
+con la referencia del propietario, hundido en la cabeza con un borde grueso de piel. Una revisión
+completa corrigió 33 de 102 (sobre todo gorros que tapaban los ojos), y ese mismo día el propietario
+pidió retirarlos: ya no hay gorros en el escenario, en la llegada de la nieve, en el salto ni en la
+máquina, ni sus sonidos. El escultor, las medidas, las imágenes, las hojas de revisión y el informe se
+guardan solo en local, fuera de git, en `assets-src/retirado-2026-12-21/` (su README dice cómo estaban
+conectados). No volver a ponerlos sin que el propietario lo pida.
+
+## Figuras en el estilo de los artworks y nieve del podio (19 dic 2026)
+
+El propietario no quería un muñeco y un reno «hechos de círculos y rectángulos sólidos», ni esa nieve
+en la base del Pokémon central. Una primera versión esculpida con texturas realistas (nieve con grano,
+pelo hilado, punto de lana) tampoco: «el arte debe ser igual a los artwork de los pokemones». Se
+compararon lado a lado con los artworks que usa la web (Blissey, Cinderace, Greedent, Espeon,
+Snorlax, Mew, Eldegoss, Ninetales) y estas son las reglas que siguen las figuras:
+
+| Rasgo de los artworks                                                          | Cómo se aplica                                                                                              |
+| ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Superficies lisas, sin grano; el pelaje son mechones grandes con punta         | `tuft` en `sdf.ts`: gorguera, cola, botas y puntas de nieve barridas por el viento                          |
+| Contorno fino de color alrededor de toda la silueta: ocre arriba, marrón abajo | Lo prepara la página una vez por tamaño (`propsSheet.ts`); se pintan todos los contornos y luego las piezas |
+| Luz de borde crema, ancha, por dentro del contorno                             | Término `rim` de `render.ts`, más fuerte arriba a la derecha                                                |
+| Degradados amplios hacia una sombra fría y saturada, no gris                   | `SHADE`, `LIGHT` y `BOUNCE` de `render.ts`                                                                  |
+| Cortes nítidos entre colores                                                   | Las formas se funden, los colores no (`blend` en `sdf.ts`)                                                  |
+| Ojos y boca dibujados, planos, con un brillo grande                            | `buttonEye`, `animalEye`, `smile` en `materials.ts`                                                         |
+| Pose con intención                                                             | El muñeco, un brazo arriba y otro abierto; el reno, una pata levantada, listo para trotar                   |
+
+- **Diseños propios**: muñeco con gorro largo caído a un lado, bufanda y mitones en los colores de los
+  dos equipos (su base, 21 dic 2026: el propietario pidió que se viera unida a la nieve del suelo; las
+  puntas de nieve barrida, con su contorno, parecían una pieza aparte. Ahora la bola se hunde en un
+  montículo bajo y redondo que no proyecta sombra, y en la página el contorno se desvanece en los
+  últimos 30 px y la figura en su pie, `sinks` en `propsSheet.ts`); reno joven con manta morada de ribete naranja, cascabel dorado, astas que aclaran a
+  dorado y nariz oscura; tres abetos con cinco pisos de ramas y su nieve.
+- **Esculpidos en TypeScript** (`scripts/xmas-sculpt`): volúmenes que se funden entre sí (funciones de
+  distancia). `npm run build:xmas-props` dibuja un atlas por figura (`public/xmas`) con los giros de
+  cabeza en 3D real (21), los ojos cerrados de cada giro, la bajada del reno a olfatear (14) y las
+  piezas que se mueven solas (brazos, bufanda, pompón, orejas, cola, sombra).
+- **Animación en JavaScript**: `features/hero/propsPose.ts` (puro, con pruebas) decide la pose:
+  miran alrededor, al Pokémon central, al visitante y al puntero; parpadean al girar; el muñeco saluda
+  y levanta los dos brazos con GENERAR; el reno olfatea, mueve orejas y cola y echa vaho; un toque los
+  hace saltar con los ojos cerrados. `propsCanvas.ts` la dibuja en un lienzo por figura: la bufanda y
+  los abetos se doblan por franjas con el viento de la ventisca. La mirada siempre reposa en un giro
+  con imagen propia (entre dos, la cara saldría doble).
+- **La nieve lleva el mismo acabado** (pedido del propietario: «la nieve también debe tener el mismo
+  arte que los Pokémon»):
+  - **Suelo** (`scripts/xmas-sculpt/ground.ts` → `public/xmas/ground.webp`): una tira de dunas redondas
+    que se repite a los lados, con contorno ocre, luz crema en la cresta y sombra periwinkle en los
+    huecos; debajo, nieve lisa. Se probó esculpirlo en 3D (quedaba plano y lavado) y con crestas que se
+    enroscan (parecían olas).
+  - **Copos** (`flakes.ts` → `snow.webp`): motas y cristales de seis brazos con volumen y contorno frío
+    (en ocre, a ese tamaño parecían palomitas). Los lejanos son puntos. No pasan por detrás del menú.
+  - **Podio** (`features/stage3d/snow-rim.ts`): un manto continuo con la misma fórmula de luz que las
+    figuras y el contorno por fuera, que se funde delante, donde está el texto del modo.
+  - **Guirnalda**: 20 bombillas dibujadas con contorno y brillo (antes 45 círculos).
+
+### Uno entra, uno sale
+
+El propietario preguntó si era buena práctica una escena tan saturada. No lo es, y lo estaba: la
+auditoría ya decía que se viste lo que existe, no que se apile encima. Desde el 19 dic, en temporada:
+
+| Elemento                      | Antes     | Ahora   | Motivo                                                     |
+| ----------------------------- | --------- | ------- | ---------------------------------------------------------- |
+| Pokémon flotantes             | 5         | 4       | En arco sobre el central; el reno y el muñeco, en el suelo |
+| Pokémon borrosos en esquinas  | 2         | 0       | Tapaban un abeto y la guirnalda                            |
+| Sólidos 3D sueltos            | 8         | 0       | La nieve ya es el decorado                                 |
+| Bombillas                     | 45        | 20      | Cuelgan de los cuatro del arco                             |
+| Copos (escritorio / teléfono) | 240 / 110 | 90 / 46 | Los de delante no deben tapar a los Pokémon                |
+
+Fuera de temporada vuelve el reparto completo. Regla para lo que venga: si algo entra en la escena,
+algo del mismo peso sale (`ARCH` en `features/hero/xmas.ts`). Los flotantes pasaron de 2 a 4 ese mismo
+día, a pedido del propietario, ordenados en arco y con menos bombillas.
+
+- **Coste**: 60 cuadros por segundo en escritorio con toda la escena, medido. Calcular el contorno en
+  cada cuadro con lienzos intermedios lo bajaba a 45–54: no volver a hacerlo así.
+- En el teléfono sigue el muñeco; con movimiento reducido, las figuras quedan quietas.
+- Copias locales, fuera de git, de lo descartado: `assets-src/xmas/` (abeto del podio, figuras con
+  textura).
+
+## Versión del 18 dic 2026: toda la escena en invierno
 
 El propietario dijo que el árbol con nieve en las letras «no es el resultado que esperaba»; lo que
 faltaba era **ambiente en toda la escena**. Tras ampliar la auditoría con Europa, aprobó la maqueta y
@@ -66,8 +198,7 @@ varios objetos navideños bien animados en JavaScript. Todo es diseño propio:
   botones). Interactiva: el puntero arrastra la nieve, un toque la sopla hacia fuera y GENERAR levanta
   una ventisca corta. Se pausa fuera de pantalla o con la pestaña oculta; con movimiento reducido,
   un fotograma quieto. Va en su propio fragmento y solo se carga en temporada.
-- **Objetos en el suelo** (`XmasProps`, animados por `propsMotion.ts` en el mismo bucle y con el mismo
-  viento): un **muñeco de nieve** (gorro naranja y bufanda morada, los colores de los equipos) que
+- **Objetos en el suelo** (dibujados entonces con formas planas; ver la sección anterior): un **muñeco de nieve** (gorro naranja y bufanda morada, los colores de los equipos) que
   respira, parpadea, saluda con su rama, sigue al puntero con la mirada y la cabeza, y su bufanda y
   pompón se mueven con el viento; un **reno** de caricatura (nariz oscura, cascabel dorado) que baja
   la cabeza a olfatear la nieve, mueve la oreja y la cola y mira al puntero; tres **abetos** pequeños

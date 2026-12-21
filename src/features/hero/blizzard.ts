@@ -7,7 +7,8 @@
  * Realism where it reads: three depths (far flakes small, slow and soft; near ones big and fast),
  * wind that builds into gusts and carries the snow sideways, inertia (a push lasts a moment and
  * relaxes back), sway and tumbling, flakes that settle on the snowy floor and fade. Cartoon in the
- * look: round flakes and a few rounded six-armed crystals (the driver's sprites).
+ * look: tufts of snow and a few plump six-armed crystals, sculpted like the figures (the driver's
+ * sprites). Few of them in front: they must not cover the Pokémon.
  *
  * Interactive: the pointer brushes the snow along with it, a tap throws a puff of it outwards, and
  * GENERAR stirs up a short blizzard (`swirl`).
@@ -26,15 +27,17 @@ export interface Flake {
   size: number;
   angle: number;
   spin: number;
-  /** A rounded six-armed crystal (else a round flake). */
+  /** A plump six-armed crystal (else a tuft of snow). */
   crystal: boolean;
   phase: number;
   /** 1 falling … 0 settled into the floor (it fades, then falls again from the top). */
   alpha: number;
+  /** Landed while the snow was stopping: out of the air until it snows again. */
+  parked?: boolean;
 }
 
 /** Flakes nearer than this are drawn in front of the Pokémon; the rest behind the giant word. */
-export const FRONT_DEPTH = 0.55;
+export const FRONT_DEPTH = 0.7;
 
 /** A small seeded random generator (the same snowfall on every load). */
 export function seeded(seed: number): () => number {
@@ -54,10 +57,10 @@ export function makeFlakes(count: number, w: number, h: number, seed = 20261218)
       vx: 0,
       vy: 0,
       depth,
-      size: 1.3 + Math.pow(depth, 1.5) * 7.5,
+      size: 1.4 + Math.pow(depth, 1.5) * 8,
       angle: rnd() * Math.PI * 2,
       spin: (rnd() - 0.5) * 2.4,
-      crystal: depth > 0.72 && rnd() < 0.22,
+      crystal: depth > 0.6 && rnd() < 0.3,
       phase: rnd() * Math.PI * 2,
       alpha: 1,
     };
@@ -101,6 +104,13 @@ export interface Weather {
   t: number;
   swirlAt: number;
   brush: Brush | null;
+  /** Extra wind (px/s): the arrival of the winter. */
+  gale?: number;
+  /**
+   * It stops snowing (the visitor has been away a while): flakes that land stay down, so the air
+   * clears the way a real snowfall ends. When it is false again, they fall from the top once more.
+   */
+  stopping?: boolean;
 }
 
 const smoothFalloff = (d: number, r: number) => {
@@ -110,10 +120,17 @@ const smoothFalloff = (d: number, r: number) => {
 
 /** Advances every flake by dt seconds. */
 export function step(flakes: Flake[], dt: number, weather: Weather, rnd: () => number): void {
-  const wind = windAt(weather.t, weather.swirlAt);
+  const wind = windAt(weather.t, weather.swirlAt) + (weather.gale ?? 0);
   const lift = swirlLift(weather.t, weather.swirlAt);
   const b = weather.brush;
   for (const f of flakes) {
+    if (f.parked) {
+      if (weather.stopping) continue;
+      // it snows again: back in from above the top, a few at a time (they enter as they fall)
+      f.parked = false;
+      respawn(f, weather, rnd);
+      f.y -= rnd() * weather.h * 0.4; // (above -h/2, where a burst's flakes drop back in)
+    }
     // near flakes move faster across the screen (parallax) and fall faster
     const s = 0.35 + 0.65 * f.depth;
     const sway = Math.sin(weather.t * (0.7 + f.depth) + f.phase) * (10 + 16 * f.depth);
@@ -140,15 +157,28 @@ export function step(flakes: Flake[], dt: number, weather: Weather, rnd: () => n
       f.alpha -= dt * 2.2;
       f.vx *= 0.8;
       f.vy *= 0.6;
-      if (f.alpha <= 0) respawn(f, weather, rnd);
+      if (f.alpha <= 0) settle(f, weather, rnd);
     } else if (f.y > weather.h + f.size * 2) {
-      respawn(f, weather, rnd);
+      settle(f, weather, rnd);
     }
     const margin = 30;
     if (f.x > weather.w + margin) f.x -= weather.w + 2 * margin;
     else if (f.x < -margin) f.x += weather.w + 2 * margin;
     if (f.y < -weather.h * 0.5) f.y = -f.size * 2; // lifted too high by a burst: drop back in
   }
+}
+
+/** True once every flake is down: nothing left to draw until it snows again. */
+export function cleared(flakes: Flake[]): boolean {
+  return flakes.every((f) => f.parked);
+}
+
+function settle(f: Flake, weather: Weather, rnd: () => number) {
+  if (!weather.stopping) return respawn(f, weather, rnd);
+  f.parked = true;
+  f.alpha = 0;
+  f.vx = 0;
+  f.vy = 0;
 }
 
 function respawn(f: Flake, weather: Weather, rnd: () => number) {

@@ -1,11 +1,13 @@
 /**
  * The Christmas blizzard (features/hero/blizzard.ts, 2026-12-18): depth, wind and gusts, the
- * pointer's brush, a tap's puff, settling on the floor, GENERAR's swirl.
+ * pointer's brush, a tap's puff, settling on the floor, GENERAR's swirl, and the snowfall that stops
+ * while the visitor is away (2026-12-21) and starts again when they are back.
  */
 import { describe, expect, it } from 'vitest';
 import {
   FRONT_DEPTH,
   burst,
+  cleared,
   makeFlakes,
   seeded,
   step,
@@ -29,8 +31,8 @@ describe('flakes', () => {
     expect(near.length).toBeLessThan(a.length / 2);
     for (const f of a) {
       expect(f.size).toBeGreaterThan(1);
-      expect(f.size).toBeLessThanOrEqual(8.8);
-      if (f.crystal) expect(f.depth).toBeGreaterThan(0.72);
+      expect(f.size).toBeLessThanOrEqual(9.4);
+      if (f.crystal) expect(f.depth).toBeGreaterThan(0.6);
     }
     const far = a.filter((f) => f.depth < 0.2);
     const avg = (list: typeof a) => list.reduce((s, f) => s + f.size, 0) / list.length;
@@ -114,5 +116,39 @@ describe('floor', () => {
       expect(f.alpha).toBeGreaterThan(0);
       expect(f.y).toBeLessThan(100);
     }
+  });
+});
+
+describe('rest', () => {
+  it('when it stops snowing, landed flakes stay down until the air is clear', () => {
+    const flakes = makeFlakes(90, W, H, 5);
+    const rnd = seeded(9);
+    let t = 0;
+    const stopping = (): Weather => ({ ...calm(t), stopping: true });
+    // the slowest, farthest flakes take about 35 s to cross the stage
+    for (let i = 0; i < 60 * 60 && !cleared(flakes); i++, t += 1 / 60)
+      step(flakes, 1 / 60, stopping(), rnd);
+    expect(cleared(flakes)).toBe(true);
+    for (const f of flakes) expect(f.alpha).toBe(0);
+    // a while later nothing has come back
+    for (let i = 0; i < 120; i++, t += 1 / 60) step(flakes, 1 / 60, stopping(), rnd);
+    expect(cleared(flakes)).toBe(true);
+  });
+
+  it('snows again from the top, a few at a time, when the visitor is back', () => {
+    const flakes = makeFlakes(90, W, H, 5);
+    for (const f of flakes) {
+      f.parked = true;
+      f.alpha = 0;
+    }
+    const rnd = seeded(4);
+    step(flakes, 1 / 60, calm(0), rnd);
+    expect(flakes.some((f) => f.parked)).toBe(false);
+    for (const f of flakes) {
+      expect(f.alpha).toBe(1);
+      expect(f.y).toBeLessThan(0); // above the stage: they fall in, none pops up mid-air
+    }
+    const heights = flakes.map((f) => f.y);
+    expect(Math.max(...heights) - Math.min(...heights)).toBeGreaterThan(H * 0.3); // staggered
   });
 });

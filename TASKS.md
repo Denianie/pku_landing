@@ -1,6 +1,6 @@
 # Tareas
 
-Actualizado: 18 dic 2026.
+Actualizado: 21 dic 2026.
 
 ## Completadas
 
@@ -149,6 +149,53 @@ Actualizado: 18 dic 2026.
       (retirado el mismo día a pedido del propietario).
       `docs/design/XMAS-TREE.md`. Publicado el 18 dic 2026 (versión `20261218-230401`): en vivo, la
       escena completa en escritorio y teléfono y un giro, sin errores de consola.
+- [x] **Muñeco, reno y nieve del podio en el estilo de los artworks** (19 dic 2026, pedidos del
+      propietario: «no me agrada que esté hecho de círculos y rectángulos sólidos»; «debe ser igual a
+      los artwork de los pokemones»): figuras propias con superficies lisas, contorno dorado, luz de
+      borde, mechones y ojos dibujados (`scripts/xmas-sculpt`, `npm run build:xmas-props`), animadas en
+      JavaScript con giros de cabeza en 3D; los tres abetos igual. La nieve del suelo, los copos y el podio
+      con el mismo acabado, y la escena despejada («uno entra, uno sale»: sin esquinas borrosas ni sólidos
+      3D, 90 copos en vez de 240).
+      `docs/design/XMAS-TREE.md`. Pendiente: publicar (requiere autorización).
+- [x] **La llegada de la nieve** (19 dic 2026, pedido del propietario): la página abre sin rastro de nieve;
+      una avalancha lo cubre todo y se asienta; los cuatro Pokémon de los costados se sacuden, suben
+      formando un arco y reciben un gorro, y se enciende la guirnalda que cuelga de ellos. Un gorro propio
+      para cada una de las 102 cabezas. `docs/design/XMAS-TREE.md`. Pendiente: publicar (requiere
+      autorización), verla en un teléfono real y en Safari.
+- [x] **Auditoría integral** (21 dic 2026): `docs/reports/audit-2026-12-21.md`. El escenario descansa
+      tras 45 s sin el visitante (hilo principal en reposo 0,21–0,34 → 0,01 s/s). Además:
+      - CLS de `/draft/` y `/equipos/` 0,18–0,79 → 0;
+      - accesibilidad 95/98 → 100 en las tres páginas: contraste, encabezados, nombres accesibles,
+        estados de favorito y serie, pantalla y aviso de error, Enter en `<summary>`, botón de sonido,
+        doble anuncio y movimiento reducido antes de hidratar;
+      - metadatos y manifiesto en español;
+      - iconos de 200 px en las listas;
+      - precarga del service worker 689 → 343 KB.
+
+      Pendiente: publicar (requiere autorización).
+- [x] **La máquina en invierno** (21 dic 2026, el propietario eligió 3 de 6 prototipos: 1 + 2 + 4):
+      la nieve del escenario sigue hasta la máquina, con nevada ligera y banco de nieve (las luces VS y
+      el gorro del Pokémon central se retiraron el mismo día). `docs/design/XMAS-TREE.md`. Pendiente:
+      publicar (requiere autorización); verlo en un teléfono real.
+- [x] **Gorros navideños y luces de la línea VS retirados** (21 dic 2026, a pedido del propietario,
+      tras rehacer los 102 gorros con su referencia y revisarlos todos): fuera del escenario, la llegada
+      de la nieve, el salto y la máquina, con sus sonidos y su generador. La copia local está en
+      `assets-src/retirado-2026-12-21/` (fuera de git). Pendiente: publicar (requiere autorización).
+- [x] **Base del muñeco de nieve unida al suelo** (21 dic 2026, pedido del propietario): sin las puntas
+      de nieve barrida; la bola se hunde en un montículo bajo sin sombra propia y su borde y su contorno
+      se desvanecen en la nieve del suelo. `docs/design/XMAS-TREE.md`. Pendiente: publicar (requiere
+      autorización).
+- [ ] Decisiones de la auditoría (tabla «No aplicado» del informe):
+  - `SITE_URL` o dominio, para `canonical`, `sitemap` y `og:image` absoluta;
+  - 404 reales en nginx;
+  - conservar `/assets` de la versión anterior al desplegar;
+  - la llegada de la nieve en cada recarga (¿una vez por sesión o por día?);
+  - flechas y contador que repiten las pestañas;
+  - texto de 8–11 px en los carretes;
+  - refactor de tokens del sistema de diseño;
+  - CSS de `/draft/` fuera de la portada;
+  - tarea larga de la llegada (TBT/INP);
+  - coste del escenario despierto (~0,2 s/s con nieve).
 - [ ] Pulido de la figura completa: transición bajo el pico, puntas de los mechones, línea clara en
       el brazo izquierdo. Opcional: `application/octet-stream` en `gzip_types` de nginx (312 KB sin
       comprimir; cambiarlo requiere autorización).

@@ -7,6 +7,7 @@ import {
   useState,
   type CSSProperties,
 } from 'react';
+import { flushSync } from 'react-dom';
 import { ArrowLeft, ArrowRight, Shuffle } from 'lucide-react';
 import { useSettings } from '@/stores/settingsStore';
 import { useSpin } from '@/stores/spinStore';
@@ -44,10 +45,13 @@ import { castOf } from '@/features/hero/castCache';
 import { rigAllowed } from '@/features/character-rig/flags';
 import { firstWindupAt } from '@/features/animation-engine/timeline';
 import { isJumping, jumpToMachine } from './stageJump';
-import { christmasOn } from '@/features/hero/xmas';
+import { archOf, archSpot, christmasOn, XMAS_FLOATERS } from '@/features/hero/xmas';
+import { freshVisit } from '@/features/hero/winterArrival';
 import type { Blizzard } from './blizzard';
+import type { Arrival } from './winterArrival';
 import { XmasProps } from './XmasProps';
 import { XmasGarland, XmasGround } from './XmasScene';
+import { onVisitorRest } from './visitor';
 import { scene3dAllowed } from '@/features/stage3d/flags';
 import type { Stage3d } from './stage3d';
 import { lowPower } from '@/components/roulette/reelEffects';
@@ -78,9 +82,29 @@ function preloadArt(id: string, w: number): Promise<void> {
   img.srcset = srcSet(id);
   return img.decode().catch(() => undefined);
 }
-function preloadCast(cast: StageCast) {
+/**
+ * The winter on the stage: none out of season; `before`, the season's page as it opens, with no trace
+ * of snow and what the snow will bring hidden; `in`, once it has arrived (winterArrival.ts).
+ */
+type Winter = 'none' | 'before' | 'in';
+/** The floating Pokémon on stage: all of them, or the four of the winter's arch. */
+const slotsOf = (winter: Winter) => (winter === 'in' ? XMAS_FLOATERS : FLOATERS.map((_, i) => i));
+/** `?arrival=0` / `1`: never / always play the winter's arrival (tests, previews). */
+function arrivalWanted(): boolean {
+  const q = new URLSearchParams(window.location.search).get('arrival');
+  if (isReducedMotion() || q === '0') return false;
+  if (q === '1') return true;
+  const nav = performance.getEntriesByType?.('navigation')[0] as
+    PerformanceNavigationTiming | undefined;
+  return freshVisit(nav?.type, document.referrer, window.location.origin);
+}
+function preloadCast(cast: StageCast, winter: Winter) {
   void preloadArt(cast.center, spotFor(CENTER, cast.center).w);
-  cast.floaters.forEach((id, i) => void preloadArt(id, spotFor(FLOATERS[i]!, id).w));
+  for (const i of slotsOf(winter)) {
+    const id = cast.floaters[i]!;
+    void preloadArt(id, spotFor(FLOATERS[i]!, id).w);
+  }
+  if (winter === 'in') return; // no corner pieces
   cast.corners.forEach((id) => {
     if (typeof Image !== 'undefined') new Image().src = `${ART_BASE}${id}-spin.webp`;
   });
@@ -121,24 +145,31 @@ function Piece({
   index,
   kind,
   pop,
+  narrow,
+  slot,
 }: {
   id: string;
   spot: PieceSpot;
   index: number;
   kind: 'center' | 'fruit' | 'corner';
   pop?: 'out' | 'in';
+  /** Its place on portrait phones, when it has one of its own (the winter's arch). */
+  narrow?: PieceSpot;
+  slot?: number;
 }) {
   const box = spotFor(spot, id);
+  const small = narrow && spotFor(narrow, id);
   const bob = bobTiming(index);
-  const style = {
+  const style: Record<`--${string}`, string | number> = {
     '--arrive': `${index * 70}ms`,
-    '--x': box.x,
-    '--y': box.y,
-    '--w': box.w,
     '--rot': `${box.rot}deg`,
     '--dur': `${bob.duration.toFixed(2)}s`,
     '--delay': `${bob.delay.toFixed(2)}s`,
-  } as CSSProperties;
+  };
+  // (an arch piece takes --x, --y and --w from one pair of places or the other: stage.css)
+  const [x, y, w] = small ? (['--wx', '--wy', '--ww'] as const) : (['--x', '--y', '--w'] as const);
+  Object.assign(style, { [x]: box.x, [y]: box.y, [w]: box.w });
+  if (small) Object.assign(style, { '--nx': small.x, '--ny': small.y, '--nw': small.w });
   const boop = (e: React.PointerEvent<HTMLDivElement>) => {
     if (kind === 'corner' || isReducedMotion()) return;
     const el = e.currentTarget;
@@ -149,7 +180,16 @@ function Piece({
     window.setTimeout(() => delete el.dataset.boop, 650);
   };
   return (
-    <div className="stage-piece" data-kind={kind} data-pop={pop} style={style} onPointerDown={boop}>
+    <div
+      className="stage-piece"
+      data-kind={kind}
+      data-pop={pop}
+      data-id={id}
+      data-slot={slot}
+      data-arch={small ? '' : undefined}
+      style={style as CSSProperties}
+      onPointerDown={boop}
+    >
       <div className="stage-bob">
         {kind === 'corner' ? (
           <img
@@ -185,7 +225,7 @@ function Slide({
   full,
   pop,
   register,
-  xmas,
+  winter,
 }: {
   modeId: ModeId;
   word: string;
@@ -196,8 +236,9 @@ function Slide({
   pop: { slot: number; phase: 'out' | 'in' } | null;
   register: (id: ModeId, el: HTMLDivElement | null) => void;
   /** Christmas season: the winter scene (XmasScene.tsx, XmasProps.tsx). */
-  xmas: boolean;
+  winter: Winter;
 }) {
+  const xmas = winter !== 'none';
   const cast = castOf(modeId);
   const ratio = estimateInkRatio(word);
   const layer = (name: StageLayer) =>
@@ -235,7 +276,7 @@ function Slide({
           </span>
         </div>
         <div className="stage-layer" data-layer="shadow" style={layer('shadow')}>
-          {SHADOWS.map(([cx, cy, w, h], i) => (
+          {(winter === 'in' ? SHADOWS.slice(0, 1) : SHADOWS).map(([cx, cy, w, h], i) => (
             <span
               key={i}
               className="stage-shadow"
@@ -246,7 +287,7 @@ function Slide({
         {/* Christmas: the snowman, the reindeer and the firs on the snowy floor (XmasProps.tsx) */}
         {xmas && (
           <div className="stage-layer" data-layer="props" style={layer('shadow')}>
-            <XmasProps modeId={modeId} />
+            <XmasProps />
           </div>
         )}
         {/* 3D figures (stage3d.ts): an imperative canvas lands here, above the word */}
@@ -256,19 +297,26 @@ function Slide({
         </div>
         <div className="stage-layer" data-layer="fruit" style={layer('fruit')}>
           {full &&
-            FLOATERS.map((spot, i) => (
-              <Piece
-                key={i}
-                id={floaters[i] ?? cast.floaters[i]!}
-                spot={spot}
-                index={i + 1}
-                kind="fruit"
-                pop={pop?.slot === i ? pop.phase : undefined}
-              />
-            ))}
+            slotsOf(winter).map((i) => {
+              const arch = xmas ? archOf(i) : undefined;
+              const up = winter === 'in' && arch;
+              return (
+                <Piece
+                  key={i}
+                  id={floaters[i] ?? cast.floaters[i]!}
+                  spot={up ? archSpot(up, false) : FLOATERS[i]!}
+                  narrow={up ? archSpot(up, true) : undefined}
+                  index={i + 1}
+                  kind="fruit"
+                  slot={i}
+                  pop={pop?.slot === i ? pop.phase : undefined}
+                />
+              );
+            })}
         </div>
         <div className="stage-layer" data-layer="corner" style={layer('corner')}>
           {full &&
+            winter !== 'in' &&
             CORNERS.map((spot, i) => (
               <Piece key={i} id={cast.corners[i]!} spot={spot} index={i + 6} kind="corner" />
             ))}
@@ -305,8 +353,14 @@ export function HeroStage() {
   const [pulse, setPulse] = useState(false);
   /* Christmas season (features/hero/xmas.ts): client-only, after hydration (the prerender is not
      dated). */
-  const [xmas, setXmas] = useState(false);
-  useEffect(() => setXmas(christmasOn(window.location.search, new Date())), []);
+  const [winter, setWinter] = useState<Winter>('none');
+  const xmas = winter !== 'none';
+  const winterRef = useRef(winter);
+  winterRef.current = winter;
+  useEffect(() => {
+    if (!christmasOn(window.location.search, new Date())) return;
+    setWinter(arrivalWanted() ? 'before' : 'in');
+  }, []);
   /** Floaters + corners join after load (or on the first interaction): LCP stays one image. */
   const [full, setFull] = useState(false);
   /** The visitor has interacted: only then warm the other modes' artwork. */
@@ -317,6 +371,8 @@ export function HeroStage() {
   const interacted = useRef(false);
   const pendingDir = useRef<1 | -1 | null>(null);
   const inView = useRef(true);
+  /** The visitor has been away a while (visitor.ts): the ambient motion rests. */
+  const resting = useRef(false);
   const live = useRef({ busy, state, reduced });
   live.current = { busy, state, reduced };
 
@@ -430,6 +486,8 @@ export function HeroStage() {
   const choose = useCallback(
     (id: ModeId, dir: 1 | -1) => {
       if (live.current.busy || isJumping() || live.current.state.leaving || id === modeId) return;
+      // the winter was arriving: it is here (if not yet, it waits for the new slide)
+      if (arrival.current?.started) arrival.current.finish();
       interacted.current = true;
       pendingDir.current = dir;
       selectMode(id, dir > 0 ? 'swipe' : 'swipe-back');
@@ -511,6 +569,23 @@ export function HeroStage() {
     return () => io.disconnect();
   }, []);
 
+  /* nobody around for a while: the floaters stop bobbing and swapping, the lights hold (stage.css
+     [data-rest]); the snow and the figures rest on their own (blizzard.ts). Any sign wakes it all. */
+  useEffect(() => {
+    const el = stageRef.current;
+    if (reduced || !el) return;
+    const off = onVisitorRest((r) => {
+      resting.current = r;
+      if (r) el.setAttribute('data-rest', '');
+      else el.removeAttribute('data-rest');
+    });
+    return () => {
+      off();
+      resting.current = false;
+      el.removeAttribute('data-rest');
+    };
+  }, [reduced]);
+
   /* pointer parallax (fine pointers only) */
   useEffect(() => {
     const el = stageRef.current;
@@ -557,6 +632,9 @@ export function HeroStage() {
   /* 3D decor (stage3d.ts, features/stage3d): capable devices only, once the page is idle and never
      while a spin runs (parsing three.js and compiling shaders would cost the spin frames). */
   const scene3d = useRef<Stage3d | null>(null);
+  /** When the decor was up, and whether the snow has reached it (Christmas). */
+  const scene3dAt = useRef(0);
+  const snowed = useRef(false);
   useEffect(() => {
     const trail = (step: string) => {
       const w = window as unknown as { __STAGE3D_BOOT__?: string[] };
@@ -607,10 +685,17 @@ export function HeroStage() {
             return slide ? { slide, mode } : null;
           },
           () => cancelled,
-          christmasOn(window.location.search, new Date()),
+          {
+            xmas: christmasOn(window.location.search, new Date()),
+            snowed: winterRef.current === 'in' || snowed.current,
+          },
         );
         if (cancelled) handle?.stop();
-        else scene3d.current = handle;
+        else {
+          scene3d.current = handle;
+          scene3dAt.current = performance.now();
+          if (winterRef.current === 'in' || snowed.current) handle?.snow(true);
+        }
       });
     }
     const onLoad = () => schedule(1200);
@@ -628,7 +713,7 @@ export function HeroStage() {
     };
   }, [reduced]);
 
-  /* Christmas: the blizzard and the winter props' animation (blizzard.ts, propsMotion.ts), loaded
+  /* Christmas: the blizzard and the winter props' animation (blizzard.ts, propsCanvas.ts), loaded
      on its own chunk in the season only; it follows the current slide and its colour */
   const blizzard = useRef<Blizzard | null>(null);
   const shownRef = useRef(state.shown);
@@ -643,6 +728,7 @@ export function HeroStage() {
         reduced,
         lowPower,
         color: stageColor(shownRef.current),
+        presence: winterRef.current === 'before' ? 0 : 1,
       });
     });
     return () => {
@@ -657,6 +743,59 @@ export function HeroStage() {
     blizzard.current.mount(slide);
     blizzard.current.setColor(stageColor(state.shown));
   }, [state.shown, state.leaving]);
+
+  /* Christmas: the winter arrives a moment after the page opens (winterArrival.ts). Never in the
+     way: GENERAR and a mode change jump to its end. */
+  const arrival = useRef<Arrival | null>(null);
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (winter !== 'before' || !stage) return;
+    if (reduced) {
+      blizzard.current?.weather(1, 0);
+      setWinter('in');
+      return;
+    }
+    if (!full) return;
+    const since = performance.now();
+    let cancelled = false;
+    void import('./winterArrival').then(({ startArrival }) => {
+      if (cancelled) return;
+      arrival.current = startArrival(stage, {
+        slide: () => slideEls.current.get(live.current.state.shown) ?? null,
+        blizzard: () => blizzard.current,
+        calm: () => {
+          const now = performance.now();
+          const slide = slideEls.current.get(live.current.state.shown);
+          // the 3D decor has landed, or is not coming (or takes too long: it will arrive snowed)
+          const decor =
+            !scene3dAllowed(lowPower) ||
+            stage.dataset.scene === 'off' ||
+            (!!scene3d.current && now - scene3dAt.current > 1500) ||
+            now - since > 6500;
+          return (
+            decor &&
+            !live.current.busy &&
+            !live.current.state.leaving &&
+            !isJumping() &&
+            slide?.dataset.away === undefined &&
+            useUi.getState().panel === null
+          );
+        },
+        narrow: () => window.matchMedia('(max-width: 820px), (orientation: portrait)').matches,
+        lowPower,
+        onCover: () => {
+          snowed.current = true;
+          scene3d.current?.snow(true);
+        },
+        onDone: () => flushSync(() => setWinter('in')),
+      });
+    });
+    return () => {
+      cancelled = true;
+      arrival.current?.stop();
+      arrival.current = null;
+    };
+  }, [winter, full, reduced]);
 
   /* a mode change without a wipe (saved settings, reduced paths): the decor follows the slide */
   useEffect(() => {
@@ -702,16 +841,17 @@ export function HeroStage() {
   /* idle shuffle: one floating Pokémon at a time is swapped for another from the same pool —
      the randomness the tool is about. Calm cadence, only while visible and idle. */
   useEffect(() => {
-    if (reduced || !full) return;
+    if (reduced || !full || winter === 'before') return;
     let alive = true;
     const timers: number[] = [];
     const tick = () => {
       const { busy: b, state: s } = live.current;
-      if (document.hidden || b || s.leaving || !inView.current) return;
+      if (document.hidden || b || s.leaving || !inView.current || resting.current) return;
       const mode = s.shown;
       const cast = castOf(mode);
       const current = overridesRef.current[mode] ?? cast.floaters;
-      const slot = Math.floor(Math.random() * FLOATERS.length);
+      const slots = slotsOf(winter);
+      const slot = slots[Math.floor(Math.random() * slots.length)]!;
       const onStage = new Set([cast.center, ...current, ...cast.corners]);
       const options = (cast.pools[slot] ?? []).filter((x) => !onStage.has(x));
       const next = options[Math.floor(Math.random() * options.length)];
@@ -737,7 +877,7 @@ export function HeroStage() {
       window.clearInterval(id);
       timers.forEach((x) => window.clearTimeout(x));
     };
-  }, [reduced, full]);
+  }, [reduced, full, winter]);
 
   /* fit each giant word to its real ink width once the display font is ready */
   useEffect(() => {
@@ -769,7 +909,7 @@ export function HeroStage() {
   /* warm the other slides' artwork once the visitor engages (never competes with the load) */
   useEffect(() => {
     if (!engaged) return;
-    const run = () => slides.forEach((id) => preloadCast(castOf(id)));
+    const run = () => slides.forEach((id) => preloadCast(castOf(id), winter));
     const w: Window = window;
     if (typeof w.requestIdleCallback === 'function') {
       const id = w.requestIdleCallback(run, { timeout: 4000 });
@@ -777,7 +917,7 @@ export function HeroStage() {
     }
     const id = window.setTimeout(run, 2500);
     return () => window.clearTimeout(id);
-  }, [slides, engaged]);
+  }, [slides, engaged, winter]);
 
   useEffect(() => {
     if (!pulse) return;
@@ -787,6 +927,7 @@ export function HeroStage() {
 
   const generate = () => {
     if (busy || isJumping()) return;
+    if (arrival.current?.started) arrival.current.finish();
     setPulse(true);
     // Christmas: the blizzard whips up, the props cheer and a wave of light runs along the garland
     blizzard.current?.swirl();
@@ -838,6 +979,7 @@ export function HeroStage() {
       className="stage"
       data-intro=""
       data-xmas={xmas || undefined}
+      data-winter={xmas ? winter : undefined}
       aria-labelledby="hero-title"
     >
       <div className="stage-slides" aria-hidden="true">
@@ -851,7 +993,7 @@ export function HeroStage() {
             full={full}
             pop={pop?.mode === id ? pop : null}
             register={register}
-            xmas={xmas}
+            winter={winter}
           />
         ))}
       </div>
@@ -882,7 +1024,8 @@ export function HeroStage() {
           <span className="stage-title-2">{t.hero.line2}</span>
         </h1>
         <div className="stage-center" data-rise="" style={{ '--rise': 200 } as CSSProperties}>
-          <p className="stage-desc" aria-live="polite">
+          {/* (announced by the mode bar's live region, ModeBar.tsx: once, not twice) */}
+          <p className="stage-desc">
             {current.available
               ? t.modes.items[state.shown].short
               : t.modes.reasons[current.reason ?? 'insufficient-pool']}

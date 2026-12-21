@@ -1001,6 +1001,12 @@
 [data-motion='reduce'] .team-meter-value b {
   animation: none;
 }
+/* (before the app has started, the OS setting alone decides, as on the stage) */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) .reel-cap-q {
+    animation: none;
+  }
+}
 [data-motion='reduce'] .team-meter-bar > span {
   transition: none;
 }

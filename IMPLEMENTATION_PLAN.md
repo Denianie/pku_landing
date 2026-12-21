@@ -25,7 +25,7 @@
 8. **Precalentamiento.** El primer giro sufría tirones de 100–330 ms por compilación de shaders/primer rasterizado en GPU (medido con trazas). Se replica la animación en un clon casi transparente en reposo (solo escritorio; 1 % hasta el 27 nov 2026, 0,4 % desde el fondo pastel, donde el 1 % dejaba un rastro visible). Resultado: primer giro a 60 fps.
 9. **CTA anclado.** En viewports reales (≈790 px en un portátil 1440×900) el CTA del wireframe queda bajo el pliegue; un CTA anclado aparece solo mientras el botón principal no está visible y desplaza a la máquina completa al pulsarlo. Las tarjetas se dimensionan para que máquina + CTA quepan juntos.
 10. **Prerender + hidratación** (no reemplazo) para LCP de texto inmediato y evitar un segundo cálculo de estilos en móviles.
-11. **Contraste**: `ink-3` del brief (#64748B, 4,0:1) no cumple AA en texto pequeño → #8593AA (≥ 4,6:1 en todas las superficies).
+11. **Contraste**: `ink-3` del brief (#64748B, 4,0:1) no cumple AA en texto pequeño → #8593AA (≥ 4,6:1 en todas las superficies) → #8A98AE (21 dic 2026: #8593AA daba 4,45:1 en #232D3F).
 12. **Service worker propio** en lugar de vite-plugin-pwa: ~60 líneas, caché versionada por build, sin solicitudes de instalación.
 
 ## Decisión 2026-11-26 — equilibrio por roles funcionales
@@ -42,6 +42,72 @@
   estrellas de carril de Game8 (Urshifu 4/5 en carril inferior: no detecta el conflicto).
 - **Datos diarios**: `npm run update:daily` + workflow; activar la programación requiere
   autorización del propietario (publica si hay un host conectado).
+
+## Decisión 2026-12-21 — la máquina también en invierno
+
+- **Petición**: al saltar el Pokémon a la máquina, el fondo de abajo seguía liso; que siga el ambiente de
+  arriba. Se prepararon seis prototipos sobre la página real (escritorio y teléfono) y el propietario
+  eligió 1 + 2 + 4.
+- **Decisión**:
+  - La nieve continúa bajo el escenario, con una nevada ligera de baldosas deslizadas por CSS.
+  - La máquina se apoya en un banco de nieve.
+  - Luces en la línea VS movidas por los eventos del giro (retiradas el mismo día, ver abajo).
+  - El gorro del Pokémon central viaja del escenario a la máquina, anclado al rig (retirado el mismo
+    día, ver abajo).
+- **Descartado**:
+  - Una guirnalda sobre el mueble: no se ve durante el giro y tapaba la cabecera.
+  - Los cuatro del arco mirando desde los lados: vuelve a saturar.
+  - La palabra gigante detrás: pesa mucho.
+  - Vasos nevados: mucho trabajo de escultura.
+- **Garantías**:
+  - Nada se mueve en bucle salvo la nevada, que descansa con el escenario y se para fuera de pantalla.
+  - El banco de nieve está medido para no tapar texto ni el botón (prueba e2e).
+  - Fuera de temporada no se renderiza nada.
+
+## Decisión 2026-12-21 — sin gorros navideños ni luces en la línea VS
+
+- **Petición del propietario**: «retira los gorros de navidad» y «también retira las luces en línea de
+  VS», después de rehacer los 102 gorros según su referencia y de una revisión completa.
+- **Decisión**: fuera de la página todo lo que los mostraba (escenario, arco, llegada de la nieve, salto,
+  anfitrión de la máquina), sus sonidos (`hat-*`), sus estilos, el anclaje al rig (`MeshActor.pin`,
+  `capPin.ts`) y su generación (`hat.ts`, `hat-fits.ts`, `review:xmas-hats`). La llegada de la nieve
+  conserva su duración: el arco se asienta y la guirnalda se enciende como antes.
+- **Reversible**: copia local fuera de git en `assets-src/retirado-2026-12-21/`, con un README de cómo
+  estaba conectado. No volver a ponerlos sin que el propietario lo pida.
+
+## Decisión 2026-12-21 — auditoría integral: el escenario descansa
+
+- **Petición**: auditar diseño, movimiento, accesibilidad, rendimiento, SEO y seguridad, y aplicar
+  solo las mejoras justificadas, sin cambiar la identidad (`docs/reports/audit-2026-12-21.md`).
+- **Hallazgo principal**: en reposo la composición está equilibrada. El exceso era de movimiento.
+  - Unos 35 objetos se movían sin fin, sin nadie mirando.
+  - Costaba 0,21–0,34 s de hilo principal por segundo.
+  - Incumplía WCAG 2.2.2: no había forma de pararlo sin entrar en Ajustes.
+- **Decisión**: tras 45 s sin señales del visitante (puntero, toque, tecla, rueda, scroll) el
+  escenario descansa. Cualquier gesto lo devuelve todo (`components/hero/visitor.ts`).
+  - Se para el barajado.
+  - La flotación, las puntas de los gorros y las luces se quedan donde están.
+  - Deja de nevar: los copos que caen se posan y no vuelven a salir.
+  - Las figuras se quedan quietas.
+  - Resultado: 10 ms/s en reposo.
+  - Las puntas de gorro y las luces también se pausan fuera de pantalla.
+- **Descartado**:
+  - Quitar elementos de la escena: el propietario ya la despejó («uno entra, uno sale»).
+  - Nieve a media velocidad tras 14 s: el ahorro quedó dentro del ruido de medida.
+  - Quitar los `modulepreload` de dependencias: el A/B alterno no mostró mejora (medianas 3,96 s
+    con ellos y 3,71 s sin ellos, rangos solapados; FCP simulado 140 ms peor).
+- **También**:
+  - CLS de las subpáginas a 0.
+  - Movimiento reducido antes de hidratar.
+  - Contraste de `ink-3` (#8A98AE).
+  - Encabezados, nombres accesibles y estados visibles en pastel.
+  - Teclado en `<summary>`.
+  - Metadatos al día.
+  - Iconos de 200 px en las listas.
+  - Precarga del service worker a la mitad.
+- **Pendiente del propietario**: la tabla «No aplicado» del informe. Incluye la dirección pública
+  (`SITE_URL`), HTTPS, 404 reales, la llegada de la nieve en cada recarga y las flechas que repiten
+  las pestañas.
 
 ## Decisión 2026-12-18 — sin música de apertura
 
@@ -64,6 +130,21 @@
   oficial ni el resultado del giro. La nieve sobre las letras se retira (se leía como relieve).
 - **Coste**: la ventisca y la animación de los objetos van en un fragmento que solo se carga en
   temporada, en un único bucle que se pausa fuera de pantalla; medido a 60 fps en escritorio.
+- **Figuras esculpidas (19 dic)**: el propietario rechazó el muñeco, el reno y la nieve del podio por
+  estar hechos de círculos y rectángulos. Se esculpen en TypeScript (funciones de distancia) y se
+  dibujan al compilar, no en el navegador: así se ven igual en el teléfono, sin WebGL ni coste de
+  cálculo, y cada giro de cabeza es 3D real. El acabado copia las reglas de los artworks oficiales
+  (contorno, luz de borde, superficies lisas), no su diseño; una versión con texturas realistas se
+  descartó porque desentonaba al lado. Descartado también: modelos de terceros (licencia y estilo
+  ajeno) y generadores de IA (coste).
+- **Escena despejada (19 dic)**: el propietario la sintió saturada. En temporada, el reno y el muñeco
+  sustituyen a los flotantes de abajo y descansan las esquinas y los sólidos 3D; la mitad de bombillas y
+  un tercio de los copos. Regla: uno entra, uno sale.
+- **Llegada de la nieve (19 dic)**: el invierno no está puesto al abrir, llega. El cambio de escena se
+  hace mientras la nieve lo tapa todo: ni fundidos ni piezas que aparecen de golpe, y el primer pintado
+  es igual que el HTML prerenderizado. La línea de tiempo es pura y con pruebas; el último cuadro y la
+  disposición de la página coinciden (a menos de 1 px). Se descartó un único gorro colocado sobre cada dibujo
+  (parecía pegado): cada cabeza tiene el suyo, dibujado al compilar.
 - **Árbol retirado (mismo día)**: el propietario pidió quitar el abeto junto al podio. Fuera el modelo
   3D, las imágenes `public/xmas/`, `npm run build:xmas` y su pasada en el lienzo de las figuras. No
   volver a poner un árbol protagonista sin que lo pida.

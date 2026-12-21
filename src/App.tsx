@@ -17,6 +17,8 @@ import { useAppEffects } from '@/hooks/useAppEffects';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useT } from '@/hooks/useT';
 import { Panels, usePanelsReady } from '@/hooks/usePanelsReady';
+import { useChristmas } from '@/components/hero/season';
+import { XmasBank, XmasTrail } from '@/components/hero/XmasMachine';
 
 /**
  * The generator: the mode stage and the machine, nothing else, so it is usable the moment the page
@@ -27,6 +29,7 @@ export function App() {
   const streamer = useSettings((s) => s.streamer);
   const reduced = useReducedMotion();
   const panelsReady = usePanelsReady();
+  const xmas = useChristmas();
   useAppEffects();
 
   useEffect(() => {
@@ -37,15 +40,18 @@ export function App() {
   return (
     <>
       <RoleSprite />
+      {/* (not "Generar equipos": a link that only moves the focus must not read like the action) */}
       <a href="#machine" className="skip-link">
-        {t.cta.generate}
+        {t.header.skip}
       </a>
       <div className="surface-light">
         {streamer ? <Header /> : <HeroStage />}
         <main
           id="main"
-          className={`mx-auto w-full max-w-[1100px] px-3 min-[360px]:px-4 sm:px-6 ${streamer ? '' : 'pt-10 sm:pt-14'}`}
+          className={`relative mx-auto w-full max-w-[1100px] px-3 min-[360px]:px-4 sm:px-6 ${streamer ? '' : 'pt-10 sm:pt-14'}`}
         >
+          {/* Christmas: the stage's snow goes on down the page (XmasMachine.tsx) */}
+          {xmas && !streamer && <XmasTrail />}
           {streamer ? (
             <div className="mt-4">
               <GameModeSelector />
@@ -63,6 +69,7 @@ export function App() {
           >
             <SeriesBar />
             <RouletteMachine />
+            {xmas && !streamer && <XmasBank />}
             <div className="mt-6 flex flex-col items-center gap-3 pb-1 sm:mt-7">
               <GenerateButton />
               {!streamer && <ResultActions />}

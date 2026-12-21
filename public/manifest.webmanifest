@@ -1,12 +1,12 @@
 {
-  "name": "UNITE Spin — Pokémon UNITE team generator",
+  "name": "UNITE Spin — Generador de equipos para Pokémon UNITE",
   "short_name": "UNITE Spin",
-  "description": "Unofficial 5v5 random team generator for Pokémon UNITE custom matches.",
+  "description": "Generador de equipos 5v5 al azar para partidas personalizadas de Pokémon UNITE (no oficial).",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0B0F19",
-  "theme_color": "#0B0F19",
+  "background_color": "#C2B0DC",
+  "theme_color": "#C2B0DC",
   "lang": "es",
   "categories": ["games", "utilities"],
   "icons": [

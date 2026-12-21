@@ -1,7 +1,6 @@
 /** Christmas on the stage (features/hero/xmas.ts, 2026-12-18): season, colours and props. */
 import { describe, expect, it } from 'vitest';
-import { PROPS, christmasOn, firColors, isChristmasSeason, mixColor } from '@/features/hero/xmas';
-import { STAGE_COLORS } from '@/features/hero/stage';
+import { PROPS, christmasOn, isChristmasSeason, mixColor } from '@/features/hero/xmas';
 
 describe('Christmas season', () => {
   it('runs from 1 December to 6 January', () => {
@@ -21,23 +20,10 @@ describe('Christmas season', () => {
   });
 });
 
-describe('colours from the mode', () => {
-  const lum = (hex: string) => {
-    const n = parseInt(hex.slice(1), 16);
-    return 0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255);
-  };
+describe('colours', () => {
   it('mixes colours', () => {
     expect(mixColor('#000000', '#ffffff', 0.5)).toBe('#808080');
     expect(mixColor('#123456', '#abcdef', 0)).toBe('#123456');
-  });
-  it('for every stage colour: the small firs are green and their tiers lit towards the hem', () => {
-    for (const slide of Object.values(STAGE_COLORS)) {
-      const c = firColors(slide);
-      expect(lum(c.hem)).toBeGreaterThan(lum(c.mid));
-      const n = parseInt(c.mid.slice(1), 16);
-      expect((n >> 8) & 255).toBeGreaterThan((n >> 16) & 255);
-      expect((n >> 8) & 255).toBeGreaterThan(n & 255);
-    }
   });
 });
 

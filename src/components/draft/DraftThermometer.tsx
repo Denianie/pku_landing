@@ -24,9 +24,9 @@ export function Thermometer({ draft, data }: { draft: DraftState; data: DraftDat
   };
   return (
     <section className="draft-thermo" aria-labelledby="draft-thermo-title">
-      <h3 id="draft-thermo-title" className="draft-h3">
+      <h2 id="draft-thermo-title" className="draft-h3">
         {th.title}
-      </h3>
+      </h2>
       <p className="draft-note">{th.hint}</p>
       <dl className="draft-axes">
         {AXES.map((axis) => {

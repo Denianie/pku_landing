@@ -48,6 +48,7 @@ export function ErrorBanner() {
   return (
     <div
       className="mx-auto mt-3 flex w-full max-w-[960px] items-start gap-3 rounded-[12px] border border-warning/40 bg-[#221a0c] px-4 py-3 text-[13px] text-[#fde68a]"
+      data-surface="dark"
       role="alert"
     >
       <AlertTriangle size={18} className="mt-0.5 flex-none" aria-hidden="true" />

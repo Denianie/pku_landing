@@ -23,8 +23,9 @@ export type ToStage3d =
       artBase: string;
       canvasRect: Rect;
       frameRect: Rect;
-      /** Christmas season: snow on the podium's rim. */
+      /** Christmas season: snow on the podium's rim, once the winter is here (`snowed`). */
       xmas: boolean;
+      snowed: boolean;
     }
   | { type: 'fit'; canvasRect: Rect; frameRect: Rect }
   | { type: 'mode'; mode: ModeId; color: string; delay: number | null; character: string | null }
@@ -32,6 +33,8 @@ export type ToStage3d =
   | { type: 'run' }
   | { type: 'stop' }
   | { type: 'bounce' }
+  /** Christmas: the snow has arrived. */
+  | { type: 'snow'; on: boolean }
   /** The visitor turns a full figure by dragging it: take hold, drag by dx CSS px, let go. */
   | { type: 'spin'; phase: 'start' | 'move' | 'end'; dx: number }
   | { type: 'snapshot'; id: number }
@@ -133,7 +136,10 @@ scope.onmessage = async (e: MessageEvent<ToStage3d>) => {
       canvas = m.canvas;
       figureCanvas = m.figureCanvas;
       let t = performance.now();
-      scene = createStageScene(canvas, figureCanvas, { xmas: m.xmas });
+      scene = createStageScene(canvas, figureCanvas, {
+        xmas: m.xmas,
+        snowed: m.snowed,
+      });
       const contextMs = performance.now() - t;
       if (!scene) {
         post({ type: 'failed' });
@@ -184,6 +190,10 @@ scope.onmessage = async (e: MessageEvent<ToStage3d>) => {
       break;
     case 'bounce':
       scene?.bounce();
+      break;
+    case 'snow':
+      scene?.setSnow(m.on);
+      if (!running) scene?.drawNow();
       break;
     case 'spin':
       if (!scene) break;

@@ -32,7 +32,7 @@ export function BuzzwoleGuide() {
       <header className="flex items-center gap-3">
         <PokemonArtwork pokemon={catalog.get('buzzwole')} size={72} />
         <div>
-          <h3 className="draft-title !text-2xl">{g.title}</h3>
+          <h2 className="draft-title !text-2xl">{g.title}</h2>
           <p className="text-sm text-ink-2">{g.intro}</p>
         </div>
       </header>

@@ -35,7 +35,13 @@ export function useAppEffects() {
       const typing =
         target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
       if (typing) return;
-      const onControl = target && target !== document.body && /^(BUTTON|A)$/.test(target.tagName);
+      // (Enter on a <summary>, a tab or any focusable widget is that widget's, not a spin)
+      const onControl =
+        !!target &&
+        target !== document.body &&
+        !!target.closest(
+          'button, a[href], summary, iframe, [role="button"], [role="tab"], [role="link"], [role="switch"], [role="checkbox"], [role="radio"], [role="menuitem"], [tabindex]:not([tabindex="-1"])',
+        );
       if (e.key === 'Escape') {
         useSpin.getState().skip();
         return;

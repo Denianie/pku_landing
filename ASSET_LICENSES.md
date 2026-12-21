@@ -101,7 +101,8 @@ El propietario quería poder girar a Psyduck y ver su espalda. La figura complet
 | Marca UNITE Spin (`favicon.svg`, iconos PWA, `og-image.png`) | Original (`scripts/generate-brand-assets.ts`)         | Del proyecto              |
 | Glifos de rol (`ROLE_ICON_PATHS`)                            | Originales                                            | Del proyecto              |
 | Efectos de sonido                                            | Sintetizados en tiempo real (Web Audio), sin muestras | Del proyecto              |
-| Escena de invierno (suelo, guirnalda, ventisca, muñeco, reno, abetos) | Originales (`components/hero/XmasScene.tsx`, `XmasProps.tsx`, `blizzard.ts`) | Del proyecto |
+| Escena de invierno (suelo, guirnalda, ventisca, nieve del podio) | Originales (`components/hero/XmasScene.tsx`, `blizzard.ts`, `features/stage3d/snow-rim.ts`) | Del proyecto |
+| Muñeco de nieve, reno, abetos, nieve y gorros (`public/xmas/**`) | Originales, esculpidos en código (`scripts/xmas-sculpt`, `npm run build:xmas-props`); los gorros no llevan píxeles de los artworks: solo su silueta sirve para recortarlos y darles sombra | Del proyecto |
 | Space Grotesk Variable, Inter Variable                       | Fontsource 5.3.0, autohospedadas                      | SIL Open Font License 1.1 |
 | Iconos de interfaz                                           | Lucide (lucide-react 1.72.0)                          | ISC                       |
 | Datos                                                        | Ver DATA_SOURCES.md                                   | —                         |

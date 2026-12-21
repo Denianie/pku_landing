@@ -59,7 +59,7 @@ export function TeamPlanView({
   const [watch, setWatch] = useState<{ who: string; n: number }>({ who: '', n: 0 });
   return (
     <div className="coach-plan">
-      <h4 className="draft-h3">{c.result.plan}</h4>
+      <h2 className="draft-h3">{c.result.plan}</h2>
       <ol className="coach-steps">
         {plan.steps.map((s, i) => (
           <li key={s.mission}>
@@ -135,7 +135,7 @@ export function TeamPlanView({
 
       <div className="coach-book" role="tabpanel">
         <div className="flex flex-wrap items-center gap-2">
-          <h4 className="draft-h3">{format(c.result.playbook, { name: nameOf(open, locale) })}</h4>
+          <h2 className="draft-h3">{format(c.result.playbook, { name: nameOf(open, locale) })}</h2>
           <span className="coach-chip">{c.missions[pb.mission]}</span>
           <span className="coach-chip">{c.lanes[pb.lane]}</span>
         </div>

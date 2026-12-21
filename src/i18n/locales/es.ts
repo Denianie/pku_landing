@@ -2,7 +2,7 @@ const es = {
   meta: {
     title: 'UNITE Spin — Generador de equipos aleatorios para Pokémon UNITE',
     description:
-      'Genera dos equipos de 5 Pokémon para tus partidas personalizadas de Pokémon UNITE con una máquina de 10 carretes. Modos equilibrado, caos, meta y más. Herramienta no oficial.',
+      'Genera dos equipos de 5 Pokémon para tus partidas personalizadas de Pokémon UNITE con una máquina de 10 carretes. Tres modos: equilibrado, caos total y meta. Herramienta no oficial.',
   },
   header: {
     brandLabel: 'UNITE Spin, inicio',

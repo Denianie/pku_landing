@@ -24,7 +24,11 @@ export type UiSound =
   | 'swipe-back'
   | 'pop'
   | 'hop'
-  | 'land';
+  | 'land'
+  | 'avalanche'
+  | 'snow-land'
+  | 'shake'
+  | 'lights';
 
 const PENTA = [293.66, 329.63, 369.99, 440.0, 493.88]; // D4 E4 F#4 A4 B4
 
@@ -112,7 +116,9 @@ function noiseBurst(
   const g = gainEnv(vc, when, opts.attack ?? 0.003, opts.peak, opts.decay);
   src.connect(f).connect(g);
   const offset = (when * 7.31) % 0.8; // vary the noise segment
-  src.start(when, offset, (opts.attack ?? 0.003) + opts.decay + 0.05);
+  const length = (opts.attack ?? 0.003) + opts.decay + 0.05;
+  src.loop = length > 0.95; // longer than the second of noise there is
+  src.start(when, offset, length);
   vc.track(src);
 }
 
@@ -422,6 +428,56 @@ export const voices = {
         tone(vc, when, 120, { peak: 0.12, attack: 0.004, decay: 0.14, glideTo: 58, glide: 0.1 });
         noiseBurst(vc, when, { filter: 'lowpass', freq: 900, peak: 0.05, decay: 0.07 });
         tone(vc, when + 0.015, note(8), { type: 'triangle', peak: 0.02, decay: 0.12 });
+        break;
+      /* the winter arrives (features/hero/winterArrival.ts) */
+      case 'avalanche':
+        // a rumble that grows and the rush of snow passing over
+        noiseBurst(vc, when, {
+          filter: 'lowpass',
+          freq: 70,
+          freqTo: 340,
+          q: 0.7,
+          attack: 1,
+          peak: 0.2,
+          decay: 0.8,
+        });
+        noiseBurst(vc, when + 0.75, {
+          filter: 'bandpass',
+          freq: 400,
+          freqTo: 2400,
+          q: 0.7,
+          attack: 0.5,
+          peak: 0.09,
+          decay: 0.9,
+        });
+        break;
+      case 'snow-land':
+        // the weight of it: round and muffled
+        tone(vc, when, 92, { peak: 0.16, attack: 0.006, decay: 0.28, glideTo: 44, glide: 0.2 });
+        noiseBurst(vc, when, { filter: 'lowpass', freq: 520, peak: 0.1, decay: 0.22 });
+        break;
+      case 'shake':
+        // snow flying off in all directions
+        for (let i = 0; i < 6; i++)
+          noiseBurst(vc, when + i * 0.06, {
+            filter: 'bandpass',
+            freq: i % 2 ? 2600 : 1900,
+            q: 1.6,
+            attack: 0.008,
+            peak: 0.03 * (1 - i * 0.1),
+            decay: 0.045,
+          });
+        break;
+      case 'lights':
+        // the garland lights up from one end to the other
+        [5, 7, 8, 10, 12].forEach((n, i) =>
+          tone(vc, when + i * 0.085, note(n), {
+            type: 'sine',
+            peak: 0.03,
+            attack: 0.004,
+            decay: 0.45,
+          }),
+        );
         break;
     }
   },

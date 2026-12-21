@@ -113,12 +113,9 @@ function ClipPlayer({ clip, id }: { clip: Clip; id: string }) {
         <Playing clip={clip} title={`${name} · ${match}`} />
       ) : (
         <>
-          <button
-            type="button"
-            className="clip-poster"
-            onClick={() => open(id)}
-            aria-label={format(c.playLabel, { name, what: clip.see[lang] })}
-          >
+          <button type="button" className="clip-poster" onClick={() => open(id)}>
+            {/* (the name is what it plays, then the visible event, place and length: label-in-name) */}
+            <span className="sr-only">{format(c.playLabel, { name, what: clip.see[lang] })} </span>
             <span className="clip-poster-art" aria-hidden="true">
               <PokemonArtwork pokemon={catalog.get(clip.pokemon)} size={132} />
             </span>

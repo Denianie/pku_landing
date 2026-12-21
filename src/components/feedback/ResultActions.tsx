@@ -46,7 +46,8 @@ export function ResultActions() {
         onClick={() => open('favorites')}
         aria-haspopup="dialog"
       >
-        <Star size={17} aria-hidden="true" className={isFav ? 'fill-warning text-warning' : ''} />
+        {/* (filled in ink when it is a favourite: the amber star was 1.1–1.6:1 on the pastel page) */}
+        <Star size={17} aria-hidden="true" className={isFav ? 'fill-current' : ''} />
         {t.actions.favorites}
       </button>
       <button
@@ -59,7 +60,7 @@ export function ResultActions() {
           if (!series) document.getElementById('series')?.scrollIntoView({ block: 'nearest' });
         }}
       >
-        <Trophy size={17} aria-hidden="true" className={series ? 'text-warning' : ''} />
+        <Trophy size={17} aria-hidden="true" className={series ? 'fill-current' : ''} />
         {t.series.toggle}
       </button>
     </div>

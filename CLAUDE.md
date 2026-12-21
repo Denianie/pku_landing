@@ -61,6 +61,7 @@ npm run optimize:assets
 npm run update:daily   # Liquipedia + unite-db + UNITE API → history → model → draft → clips → validate → tests
 npm run build:draft    # draft priors/synergies/kits → src/data/draft-data.json + draft-model-report.md
 npm run build:counters # kit counters between Pokémon → src/data/counters.json (after build:draft)
+npm run build:xmas-props # Christmas snowman/reindeer/fir/snow: sculpts and renders public/xmas + src/data/xmas-props.json (~25 min; --draft, --only <what>)
 npm run build:flex     # rig flexible zones from each artwork's silhouette → src/data/rig-flex.json
 npm run build:clips    # tournament clips → src/data/clips.json + clips-report.md (checks every embed)
 npm run check:clips -- --origin http://<name>:8080   # plays them from the published address (--all)
@@ -164,13 +165,47 @@ Playwright uses the installed Google Chrome (`channel: 'chrome'`); run `npm run 
 - **Christmas** (2026-12-18, owner's requests after an audit of US/China/Japan/Europe sites and
   open-source code, `docs/research/xmas-integration-audit.md`; `docs/design/XMAS-TREE.md`): Dec 1 –
   Jan 6 (`?xmas=1|0`). The whole scene dresses for winter, all original designs: evening light +
-  snowy floor under the 3D decor (`XmasGround`), snow on the podium rim (3D, `scene.ts`), a garland
-  behind the word (`XmasGarland`), a snowman, a cartoon reindeer and small firs on the floor
-  (`XmasProps`, animated in JS by `propsMotion.ts`: breathing, blinking, waving, wind, looking at the
-  pointer, hops on a tap, cheering on GENERAR), the interactive cartoon blizzard (`features/hero/
+  snowy floor under the 3D decor (`XmasGround`), snow on the podium rim (one
+  modelled 3D mantle, `stage3d/snow-rim.ts`), a garland behind the word (`XmasGarland`), a snowman (its
+  base sinks into the floor's snow: a low drift with no shadow of its own, edge and outline fading
+  out, `sinks` in `propsSheet.ts`; owner, 2026-12-21), a reindeer and small firs on the floor in the
+  **finish of the official
+  UNITE artwork** (2026-12-19, owner: «igual a los artwork de los pokemones»; they rejected flat
+  circles and rectangles, and then realistic textures): smooth surfaces with no grain, fur and snow as
+  big pointed tufts, crisp colour areas, cool saturated shade, a wide cream rim light, drawn eyes and a
+  thin ochre-to-brown outline around the whole figure. Compare any new figure side by side with the
+  artworks in `public/pokemon`. Sculpted as signed distance functions in `scripts/xmas-sculpt`,
+  rendered by `npm run build:xmas-props` into one atlas each with true 3D head turns, blinks and the
+  reindeer's sniff; `XmasProps` places a canvas per prop,
+  `features/hero/propsPose.ts` (pure, tested) decides the motion (looking around and at the pointer,
+  waving, wind on the scarf, hops on a tap, cheering on GENERAR) and `propsCanvas.ts` draws it (outlines prepared once per
+  size in `propsSheet.ts`; computing them per frame cost 60 → 45 fps) —, the
+  interactive cartoon blizzard (`features/hero/
   blizzard.ts` pure model + `components/hero/blizzard.ts` two canvases, lazy chunk, one rAF shared
   with the props, paused off-screen, still frame with reduced motion). Ground and garland:
-  `XmasScene.tsx`. **No featured tree**: the owner rejected every version (toon flat tree, the
+  `XmasScene.tsx`. The snow has the figures'
+  finish too: floor strip (`ground.webp`), sculpted flakes (`snow.webp`), podium mantle. **The winter
+  arrives** (2026-12-19, owner's request): the page opens as always, without a trace of snow
+  (`data-winter="before"`: what the winter brings is in the DOM, hidden); once calm, an avalanche covers
+  the stage, settles, everyone is under snow, and the four Pokémon of the sides shake it off, leap into an
+  **arch** over the subject; the garland hung from them lights up (~7 s).
+  `features/hero/winterArrival.ts` (pure timeline, tested), `components/hero/winterArrival.ts` (canvas +
+  pieces), `snowCap.ts` (snow found on each silhouette). GENERAR or a mode change jump to its end;
+  reduced motion, `?arrival=0` or coming back from another page open with the winter there
+  (`?arrival=1` forces it; `?debug` → `__ARRIVAL__.seek(t)`). **No Christmas caps** (owner,
+  2026-12-21): a cap sculpted for each of the 102 heads, worn on the stage, in the jump and by the host,
+  was removed after a full review; the sources are kept locally, out of git, in
+  `assets-src/retirado-2026-12-21/` (README there). Don't bring caps back without the owner asking.
+  **The machine in winter**
+  (2026-12-21, owner's pick of six prototypes: 1 + 2 + 4): the stage's snow goes on down the page
+  and a light snowfall (two tiles of the sculpted flakes, `trailFlakes.ts`, slid by CSS) drifts
+  behind the machine, which stands on a snow bank sized to its bottom margin (`XmasMachine.tsx`;
+  `.surface-light` is isolated so these sit under the content at z-index -1). The Christmas lights
+  on the VS line were removed by the owner the same day (in the local archive too); don't bring them
+  back without the owner asking. Out of season none of it renders (`season.ts`, hydration-safe). **One in, one
+  out** (2026-12-19, the owner found the scene saturated): in season the stage shows its subject and the
+  4 Pokémon of the arch (`ARCH`), no corner pieces, no loose 3D shapes, 20 bulbs, 90 flakes; never
+  add a piece without removing one of the same weight. **No featured tree**: the owner rejected every version (toon flat tree, the
   Printables lattice, a glossy fir with gold medallions in the corner) and had the last one, a small
   snowy fir by the podium, removed the same day; also rejected, snow on the giant word (it read as
   relief). Don't bring either back without the owner asking. Look up the
@@ -179,7 +214,10 @@ Playwright uses the installed Google Chrome (`channel: 'chrome'`); run `npm run 
   stage" (one flat colour per mode, giant white word behind a real Pokémon, data-chosen cast from
   `features/hero/cast.ts`), measured 970 ms panel wipe + parallax (`features/hero/stage.ts`),
   idle shuffle, synced `swipe`/`pop` sounds. Its tabs/arrows/keys/swipes change the real mode; its
-  CTA spins and scrolls to the machine. Styles: `src/styles/stage.css`. Design record:
+  CTA spins and scrolls to the machine. **Rest** (2026-12-21 audit): after 45 s without a sign of the
+  visitor (`components/hero/visitor.ts`) the ambient motion stops (shuffle, bobs, lights,
+  snow, figures; idle main thread 0.2–0.35 s/s → 0.01 s/s) and any gesture brings it back; new
+  ambient motion must rest with it (`.stage[data-rest]`, `onVisitorRest`). Styles: `src/styles/stage.css`. Design record:
   `docs/design/FRAME.md`.
 - `src/features/draft` + `src/components/draft` — tournament draft / counterpick simulator (section
   `#draft`, below the machine). Pure engine (`engine.ts`: pick order 1-2-2-2-2-1, scores, safe /
@@ -220,6 +258,10 @@ Playwright uses the installed Google Chrome (`channel: 'chrome'`); run `npm run 
 
 - Production HTML is prerendered and **hydrated**: the first client render must equal the server
   render (Spanish, default settings). Apply saved state/language in effects only.
+- The page shells ship without `data-motion`, so the OS reduced-motion media rules apply before
+  hydration (2026-12-21). Dropping Vite's dependency `modulepreload`s was tried the same day and
+  showed no gain in an alternating A/B (real 4G throttling: medians 3.96 s with, 3.71 s without,
+  overlapping ranges; simulated FCP 140 ms worse): they stay.
 - Keep `formatDate` free of `Intl` for date-only styles; avoid work at module top level.
 - Re-measure with `npx playwright test tests/e2e/av-sync.spec.ts` and Lighthouse (see docs/reports).
 

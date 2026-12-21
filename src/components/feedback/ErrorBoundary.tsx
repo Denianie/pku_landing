@@ -21,7 +21,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, State> {
     return (
       <div
         role="alert"
-        className="mx-auto flex min-h-[60svh] max-w-md flex-col items-center justify-center gap-4 px-6 text-center"
+        className="surface-light mx-auto flex min-h-[60svh] max-w-md flex-col items-center justify-center gap-4 px-6 text-center"
       >
         <p className="font-display text-xl font-semibold text-ink">
           La aplicación encontró un error inesperado.

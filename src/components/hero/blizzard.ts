@@ -1,6 +1,7 @@
 import {
   FRONT_DEPTH,
   burst,
+  cleared,
   makeFlakes,
   seeded,
   step,
@@ -9,16 +10,19 @@ import {
   type Flake,
   windAt,
 } from '@/features/hero/blizzard';
-import { mixColor } from '@/features/hero/xmas';
-import { animateProps, type PropsAnimator } from './propsMotion';
+import { ATLAS, imageOf } from './propsAtlas';
+import { createPropsView, type PropsView } from './propsCanvas';
+import { makeSheet, type Sheet } from './propsSheet';
+import { onVisitorRest } from './visitor';
 
 /**
  * Draws the Christmas blizzard (model: features/hero/blizzard.ts) on two canvases: one inside the
  * current slide, behind the giant word (far flakes), one over the stage in front of the Pokémon (near
- * flakes), so the snow falls through the scene's layers. Cartoon sprites tinted with the mode's deep
- * tone (a soft rim, so the flakes also read over the white word and the snowy floor). The pointer
+ * flakes), so the snow falls through the scene's layers. The near flakes are sculpted like the figures
+ * (tufts and plump crystals with their outline and shade, public/xmas/snow.webp), the far ones soft
+ * dots with a cool edge that reads over the white word. Few on purpose: the Pokémon come first. The pointer
  * brushes the snow, a tap throws a puff of it, GENERAR stirs up a short blizzard (`swirl`). The same
- * loop animates the slide's winter props (propsMotion.ts: snowman, reindeer, firs) with the same wind.
+ * loop animates the slide's winter props (propsCanvas.ts: snowman, reindeer, firs) with the same wind.
  *
  * Loaded lazily in the Christmas season only (HeroStage). One rAF loop that pauses while the stage
  * is off-screen or the tab hidden; with reduced motion it draws a single still frame and stays
@@ -32,10 +36,13 @@ export interface Blizzard {
   setColor(slide: string): void;
   /** GENERAR: a short blizzard. */
   swirl(): void;
+  /** The winter's arrival (winterArrival.ts): how much of the snow there is, 0–1, and extra wind. */
+  weather(presence: number, gale: number): void;
+  /** The props are happy: a hop, arms up. */
+  cheer(): void;
   stop(): void;
 }
 
-const INK = '#2A1B44';
 /** Where the snowy floor is in the design frame (XmasScene.tsx XmasGround starts at y 700). */
 const FLOOR_Y = 715;
 
@@ -48,15 +55,14 @@ const sprite = (size: number, draw: (g: CanvasRenderingContext2D, c: number) => 
   return c;
 };
 
-/** Cartoon flakes: a soft round one, a blurred far one and a rounded six-armed crystal. */
-function makeSprites(slide: string) {
-  const rim = mixColor(mixColor(slide, INK, 0.45), '#ffffff', 0.35);
+/** The far flakes: a blurred dot and a round one with a cool, shaded edge. */
+function makeSprites() {
   const round = sprite(64, (g, c) => {
-    const grad = g.createRadialGradient(c * 0.85, c * 0.8, 0, c, c, c);
+    const grad = g.createRadialGradient(c * 0.8, c * 0.72, 0, c, c, c);
     grad.addColorStop(0, '#ffffff');
-    grad.addColorStop(0.62, '#ffffff');
-    grad.addColorStop(0.86, rim);
-    grad.addColorStop(1, 'rgba(255,255,255,0)');
+    grad.addColorStop(0.5, '#f1f3fd');
+    grad.addColorStop(0.85, '#b3bce9');
+    grad.addColorStop(1, 'rgba(163,174,224,0)');
     g.fillStyle = grad;
     g.beginPath();
     g.arc(c, c, c, 0, Math.PI * 2);
@@ -70,45 +76,18 @@ function makeSprites(slide: string) {
     g.fillStyle = grad;
     g.fillRect(0, 0, c * 2, c * 2);
   });
-  const crystal = sprite(96, (g, c) => {
-    const arm = (width: number, color: string) => {
-      g.strokeStyle = color;
-      g.lineCap = 'round';
-      g.lineWidth = width;
-      for (let i = 0; i < 6; i++) {
-        const a = (i * Math.PI) / 3;
-        const tip = c * 0.82;
-        const ex = c + Math.cos(a) * tip;
-        const ey = c + Math.sin(a) * tip;
-        g.beginPath();
-        g.moveTo(c, c);
-        g.lineTo(ex, ey);
-        // two rounded branches on each arm
-        for (const at of [0.55, 0.78]) {
-          const bx = c + Math.cos(a) * tip * at;
-          const by = c + Math.sin(a) * tip * at;
-          const len = c * (at > 0.6 ? 0.18 : 0.26);
-          for (const side of [-1, 1]) {
-            g.moveTo(bx, by);
-            g.lineTo(bx + Math.cos(a + side * 0.75) * len, by + Math.sin(a + side * 0.75) * len);
-          }
-        }
-        g.stroke();
-      }
-    };
-    arm(c * 0.24, rim); // the outline
-    arm(c * 0.14, '#ffffff');
-    g.fillStyle = '#ffffff';
-    g.beginPath();
-    g.arc(c, c, c * 0.16, 0, Math.PI * 2);
-    g.fill();
-  });
-  return { round, soft, crystal };
+  return { round, soft };
 }
 
 export function startBlizzard(
   stage: HTMLElement,
-  opts: { reduced: boolean; lowPower: boolean; color: string },
+  opts: {
+    reduced: boolean;
+    lowPower: boolean;
+    color: string;
+    /** 0: no snow yet (the page opens without a trace of it). */
+    presence?: number;
+  },
 ): Blizzard {
   const back = document.createElement('canvas');
   const front = document.createElement('canvas');
@@ -131,9 +110,16 @@ export function startBlizzard(
   let fy = 0;
   let fu = 1;
   let slide: HTMLElement | null = null;
-  let props: PropsAnimator | null = null;
+  let props: PropsView | null = null;
+  let color = opts.color;
+  let presence = opts.presence ?? 1;
+  let gale = 0;
+  /** The visitor has been away a while: it stops snowing and the figures stand still. */
+  let stopping = false;
   const narrowQuery = window.matchMedia('(max-width: 820px), (orientation: portrait)');
-  let sprites = makeSprites(opts.color);
+  const sprites = makeSprites();
+  /** The sculpted flakes, once their image is in; until then every flake is a dot. */
+  let shapes: Sheet | null = null;
   const rnd = seeded(77);
   let flakes: Flake[] = [];
 
@@ -161,7 +147,9 @@ export function startBlizzard(
       fy = fr.top - r.top;
       fu = fr.width / 1440 || 1;
     }
-    if (!flakes.length) flakes = makeFlakes(opts.lowPower ? 110 : 240, w, h);
+    // (the figures are as sharp as the Pokémon next to them; the snow does not need it)
+    props?.resize(fu, Math.min(window.devicePixelRatio || 1, opts.lowPower ? 1.5 : 2));
+    if (!flakes.length) flakes = makeFlakes(opts.lowPower ? 46 : 90, w, h);
   };
 
   const draw = () => {
@@ -169,15 +157,25 @@ export function startBlizzard(
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
     }
+    if (presence <= 0) return; // not a trace of snow yet
     for (const f of flakes) {
+      if (f.alpha <= 0) continue; // landed (or out of the air while it is not snowing)
       const ctx = f.depth >= FRONT_DEPTH ? fctx : bctx;
-      ctx.globalAlpha = Math.max(0, f.alpha) * (0.5 + 0.5 * f.depth);
+      // (they come in under the header: nothing passes behind its links)
+      const clear = Math.min(1, Math.max(0, (f.y - 56) / 60));
+      const solid = f.crystal || f.size > 3.2 ? 1 : 0.5 + 0.5 * f.depth;
+      ctx.globalAlpha = Math.max(0, f.alpha) * solid * clear * presence;
       const d = f.size * 2;
       ctx.save();
       ctx.translate(f.x, f.y);
-      if (f.crystal) {
-        ctx.rotate(f.angle);
-        ctx.drawImage(sprites.crystal, -d * 0.95, -d * 0.95, d * 1.9, d * 1.9);
+      const { crystal, tuft } = ATLAS.snow.sprites;
+      if (shapes && (f.crystal || f.size > 3.2)) {
+        // (the sculptures are about 44 and 34 design px across)
+        const k = f.crystal ? (d * 2) / 44 : (d * 1.3) / 34;
+        const of = f.crystal ? crystal! : tuft!;
+        ctx.rotate(f.crystal ? f.angle : f.angle * 0.35);
+        ctx.scale(k, k);
+        shapes.paint(ctx, 'both', of[f.phase > Math.PI ? 1 : 0]!);
       } else {
         const k = streak(f);
         if (k > 1.02) {
@@ -246,13 +244,20 @@ export function startBlizzard(
   const frame = (now: number) => {
     raf = 0;
     if (!visible || document.hidden) return;
+    // nothing to draw before the winter arrives (weather() wakes the loop when it does)
+    if (presence <= 0) return;
     const dt = prev ? Math.min(0.05, (now - prev) / 1000) : 1 / 60;
     prev = now;
     t += dt;
     if (brush && now > brushUntil) brush = null;
-    step(flakes, dt, { w, h, floor, t, swirlAt, brush }, rnd);
-    props?.update(t, dt, windAt(t, swirlAt), pointerDesign(now));
+    step(flakes, dt, { w, h, floor, t, swirlAt, brush, gale, stopping }, rnd);
     draw();
+    if (stopping && cleared(flakes)) {
+      // it has stopped snowing: the figures stand still and the loop rests until the visitor is back
+      props?.rest(true);
+      return;
+    }
+    props?.update(t, dt, windAt(t, swirlAt) + gale * 0.3, pointerDesign(now));
     raf = requestAnimationFrame(frame);
   };
   const wake = () => {
@@ -269,16 +274,38 @@ export function startBlizzard(
     if (opts.reduced) draw();
   });
   const onVisibility = () => wake();
+  const offRest = opts.reduced
+    ? () => undefined
+    : onVisitorRest((resting) => {
+        stopping = resting;
+        if (resting) return; // the snow already in the air lands; then the loop stops by itself
+        props?.rest(false);
+        wake();
+      });
 
   const mount = (s: HTMLElement) => {
     slide = s;
     const frameEl = s.querySelector(':scope > .stage-frame');
     if (back.parentElement !== s) s.insertBefore(back, frameEl);
-    const root = s.querySelector<SVGSVGElement>('svg.xmas-props');
-    props = root ? animateProps(root, () => narrowQuery.matches) : null;
+    const root = s.querySelector<HTMLElement>('.xmas-props');
+    props = root ? createPropsView(root, () => narrowQuery.matches, color) : null;
+    if (opts.reduced) props?.still();
     measure();
     if (opts.reduced) draw();
   };
+
+  void imageOf('snow')
+    .then((image) => {
+      // (a cool outline: in ochre, things this small look like popcorn)
+      shapes = makeSheet(ATLAS.snow, image, dpr * 0.8, {
+        width: 1.7,
+        tall: 26,
+        melts: false,
+        ink: ['#b3a6d4', '#8287c4'],
+      });
+      if (opts.reduced) draw();
+    })
+    .catch(() => undefined); // dots, then
 
   const current = stage.querySelector<HTMLElement>('.stage-slide[data-role="current"]');
   if (current) mount(current);
@@ -295,17 +322,26 @@ export function startBlizzard(
   return {
     mount,
     setColor: (s) => {
-      sprites = makeSprites(s);
-      if (opts.reduced) draw();
+      color = s;
+      props?.setColor(s);
     },
     swirl: () => {
       swirlAt = t;
       props?.cheer();
       wake();
     },
+    weather: (p, g) => {
+      const gone = presence > 0 && p <= 0;
+      presence = p;
+      gale = g;
+      if (opts.reduced || gone) draw();
+      wake();
+    },
+    cheer: () => props?.cheer(),
     stop: () => {
       if (raf) cancelAnimationFrame(raf);
       raf = 0;
+      offRest();
       io.disconnect();
       ro.disconnect();
       window.removeEventListener('pointermove', onMove);
