@@ -1,5 +1,5 @@
-import { expect, test } from '@playwright/test';
-import { collectConsoleErrors, setSettings, spinAndWait } from './helpers';
+import { expect } from '@playwright/test';
+import { collectConsoleErrors, setSettings, spinAndWait, test } from './helpers';
 
 /** Kit counters in the result (2026-12-18): the balance criterion and each Pokémon's threats. */
 test.describe('Matchups in the result', () => {

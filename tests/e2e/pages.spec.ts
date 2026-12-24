@@ -1,5 +1,5 @@
-import { expect, test } from '@playwright/test';
-import { collectConsoleErrors } from './helpers';
+import { expect } from '@playwright/test';
+import { collectConsoleErrors, test } from './helpers';
 
 /** The site is split in pages: the generator alone at /, competitive teams and the draft apart. */
 test.describe('Pages', () => {

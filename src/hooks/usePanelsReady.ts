@@ -11,7 +11,9 @@ export const Panels = lazy(loadPanels);
  */
 export function usePanelsReady(): boolean {
   const [mounted, setMounted] = useState(false);
-  const wanted = useUi((s) => s.panel !== null || s.cardActions !== null);
+  const wanted = useUi(
+    (s) => (s.panel !== null && s.panel !== 'greeting') || s.cardActions !== null,
+  );
   useEffect(() => {
     if (wanted && !mounted) {
       const id = window.setTimeout(() => setMounted(true), 0);

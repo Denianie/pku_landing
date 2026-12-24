@@ -1,5 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
-import { collectConsoleErrors, cta, setSettings, spinAndWait } from './helpers';
+import { expect, type Page } from '@playwright/test';
+import { collectConsoleErrors, cta, setSettings, spinAndWait, test } from './helpers';
 
 /** Three modes only, and the best-of-3 All-Star series (2026-12-15). */
 const lineup = (page: Page) =>

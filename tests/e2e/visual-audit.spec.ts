@@ -1,6 +1,6 @@
-import { test, expect } from '@playwright/test';
+import { expect } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
-import { setSettings, spinAndWait } from './helpers';
+import { setSettings, spinAndWait, test } from './helpers';
 
 const WIDTHS = [320, 390, 768, 960, 1440];
 const HEIGHT: Record<number, number> = { 320: 640, 390: 844, 768: 1024, 960: 800, 1440: 900 };

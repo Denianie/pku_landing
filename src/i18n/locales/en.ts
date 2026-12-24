@@ -47,6 +47,13 @@ const en: Messages = {
       daily: 'Daily',
     },
   },
+  greeting: {
+    title: 'Merry Christmas!',
+    wish: 'May these *holidays fill* your home with joy, and may there always be someone to *enjoy* another *Pokémon UNITE* match with.',
+    ribbon: 'Together, let’s make this Christmas unforgettable',
+    play: 'Let’s play!',
+    close: 'Close the card',
+  },
   modes: {
     label: 'Mode',
     /** History entries and old links whose mode was removed (2026-12-15). */

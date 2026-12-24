@@ -1,5 +1,5 @@
-import { expect, test } from '@playwright/test';
-import { collectConsoleErrors } from './helpers';
+import { expect } from '@playwright/test';
+import { collectConsoleErrors, test } from './helpers';
 
 test.describe('Competitive teams and coach', () => {
   test('searches every role-valid team in a worker and explains each member', async ({ page }) => {

@@ -1,5 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
-import { collectConsoleErrors } from './helpers';
+import { expect, type Page } from '@playwright/test';
+import { collectConsoleErrors, test } from './helpers';
 
 /** Stand-in for the YouTube player: same postMessage protocol, no network. */
 const PLAYER = `<!doctype html><title>player</title><script>

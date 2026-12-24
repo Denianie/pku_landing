@@ -64,6 +64,16 @@
   - El banco de nieve está medido para no tapar texto ni el botón (prueba e2e).
   - Fuera de temporada no se renderiza nada.
 
+## Decisión 2026-12-24 — tarjeta de Navidad al entrar
+
+- **Pedido del dueño**: un mensaje de Feliz Navidad al ingresar a la página, con la atención que
+  transmiten las tarjetas que compartió. Diseño y reglas: `docs/design/XMAS-TREE.md`.
+- **Una vez por visita** y no en cada recarga: la prioridad de la web sigue siendo pulsar GENERAR.
+- **Diálogo nativo** (`<dialog>`), fuera de `Panels.tsx` para no cargar Motion; ocupa
+  `useUi.panel = 'greeting'`, así los atajos y la llegada de la nieve se detienen mientras está abierto.
+- **Letras propias** en vez de una fuente de pincel: nada que descargar ni licenciar, y el trazo
+  permite escribirlas en pantalla.
+
 ## Decisión 2026-12-21 — sin gorros navideños ni luces en la línea VS
 
 - **Petición del propietario**: «retira los gorros de navidad» y «también retira las luces en línea de

@@ -1,5 +1,5 @@
-import { expect, test } from '@playwright/test';
-import { collectConsoleErrors, setSettings } from './helpers';
+import { expect } from '@playwright/test';
+import { collectConsoleErrors, setSettings, test } from './helpers';
 
 /** The 3D stage decor (features/stage3d, components/hero/stage3d.ts). */
 test.describe('3D stage decor', () => {

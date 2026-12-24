@@ -1,4 +1,18 @@
-import type { Page } from '@playwright/test';
+import { test as base, type Page } from '@playwright/test';
+
+/**
+ * In December the Christmas card greets whoever enters (components/hero/greeting.ts): the tests
+ * open the page as someone it has already greeted. `?card=1` brings it back.
+ */
+export const test = base.extend<{ greeted: void }>({
+  greeted: [
+    async ({ context }, use) => {
+      await context.addInitScript(() => sessionStorage.setItem('unitespin:v1:xmas-card', '1'));
+      await use();
+    },
+    { auto: true },
+  ],
+});
 
 export async function setSettings(page: Page, patch: Record<string, unknown>) {
   await page.addInitScript((p) => {

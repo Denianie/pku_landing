@@ -1,5 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
-import { collectConsoleErrors, setSettings, spinAndWait } from './helpers';
+import { expect, type Page } from '@playwright/test';
+import { collectConsoleErrors, setSettings, spinAndWait, test } from './helpers';
 
 /** The character rig (docs/design/CHARACTER-RIG.md): alive with motion, absent without it. */
 const tileTransforms = (page: Page, selector: string) =>

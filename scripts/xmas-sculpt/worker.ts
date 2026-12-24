@@ -4,13 +4,16 @@ import { snowman, type SnowmanPose } from './snowman.ts';
 import { reindeer, type ReindeerPose } from './reindeer.ts';
 import { fir } from './fir.ts';
 import { flake, puff } from './flakes.ts';
+import { bauble, garland } from './garland.ts';
 
 export type Subject =
   | { prop: 'snowman'; pose: SnowmanPose }
   | { prop: 'reindeer'; pose: ReindeerPose }
   | { prop: 'fir' }
   | { prop: 'flake'; kind: number }
-  | { prop: 'puff'; kind: number };
+  | { prop: 'puff'; kind: number }
+  | { prop: 'garland' }
+  | { prop: 'bauble'; kind: 'purple' | 'orange' };
 export interface Job {
   id: number;
   subject: Subject;
@@ -31,6 +34,10 @@ const build = (s: Subject) => {
       return flake(s.kind);
     case 'puff':
       return puff(s.kind);
+    case 'garland':
+      return garland();
+    case 'bauble':
+      return bauble(s.kind);
   }
 };
 

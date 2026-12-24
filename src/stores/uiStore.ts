@@ -10,6 +10,8 @@ export type PanelId =
   | 'bans'
   | 'balance'
   | 'stats'
+  /** The Christmas card (components/hero/XmasCard.tsx): not one of the dialogs of Panels.tsx. */
+  | 'greeting'
   | null;
 export type InfoTab = 'sources' | 'credits' | 'legal';
 

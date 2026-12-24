@@ -46,6 +46,34 @@ del proyecto, pesa unos KB y cada pieza se anima (centelleo, ola de luz, destell
 balanceo de los medallones). Un generador de IA sigue siendo posible con un servicio y presupuesto que
 el propietario elija.
 
+## La tarjeta de Navidad (24 dic 2026)
+
+Pedido del dueño: «crea un mensaje de Feliz navidad cuando se ingrese a la pagina», con las palabras
+unión, Navidad, Pokémon UNITE, disfrutar, fiestas, llenen e inolvidable, y cinco tarjetas de empresas
+como referencia de lo que le llama la atención.
+
+- **Qué se tomó de las referencias** (principios, ningún recurso): formato vertical, una imagen
+  protagonista arriba, el saludo en letra de pincel como lo más grande, texto corto y centrado, una
+  banda de color para la frase clave, ramas con lazo que rompen el borde y una nieve que se convierte
+  en el papel.
+- **Qué es propio de la web**: la imagen es un equipo de cinco Pokémon juntos: Pikachu,
+  Psyduck, Snorlax (en lugar de Mamoswine, a pedido del propietario), Azumarill y Morpeko (artworks oficiales ya
+  incluidos, sin gorros ni logos); el cielo, la cinta y las dos bolas unen el morado y el naranja de
+  los dos equipos: la unión del mensaje.
+- **Piezas**: ramas, lazo, acebo y bolas esculpidos con el acabado de las demás figuras
+  (`scripts/xmas-sculpt/garland.ts`); letras propias dibujadas trazo a trazo, sin ninguna fuente
+  (`scripts/xmas-lettering.ts`). El propietario pidió el mismo día quitar las puntas que salían donde
+  una letra se une con la siguiente: ahí todo es un solo trazo o un extremo redondo; la punta fina
+  queda solo en la cola de la última letra de cada palabra. Todo sale de `npm run build:xmas-card`.
+- **Cuándo**: al entrar en la portada, en temporada, una vez por visita (sesión de la pestaña):
+  recargar o volver de otra página no la repite. `?card=1` la fuerza y `?card=0` la evita. No sale en
+  modo streamer ni si el visitante ya empezó algo.
+- **La llegada de la nieve espera** a que se cierre, para que se vea.
+- **Cómo se cierra**: «¡A jugar!», la cruz, Esc o un toque fuera.
+- **Movimiento**: el equipo asoma desde la nieve, medio desde cada lado, y un pincel escribe el
+  saludo (~2,2 s); las bolas se balancean y se paran. Los copos descansan con el escenario. Con
+  movimiento reducido está todo puesto desde el principio.
+
 ## La máquina en invierno (21 dic 2026)
 
 El propietario notó que, al saltar el Pokémon central a la máquina, la página bajaba a un fondo liso, sin

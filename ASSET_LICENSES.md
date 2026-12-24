@@ -103,6 +103,7 @@ El propietario quería poder girar a Psyduck y ver su espalda. La figura complet
 | Efectos de sonido                                            | Sintetizados en tiempo real (Web Audio), sin muestras | Del proyecto              |
 | Escena de invierno (suelo, guirnalda, ventisca, nieve del podio) | Originales (`components/hero/XmasScene.tsx`, `blizzard.ts`, `features/stage3d/snow-rim.ts`) | Del proyecto |
 | Muñeco de nieve, reno, abetos, nieve y gorros (`public/xmas/**`) | Originales, esculpidos en código (`scripts/xmas-sculpt`, `npm run build:xmas-props`); los gorros no llevan píxeles de los artworks: solo su silueta sirve para recortarlos y darles sombra | Del proyecto |
+| Tarjeta de Navidad: ramas con lazo, bolas y letras (`public/xmas/card-*.webp`, `src/data/xmas-lettering.json`) | Originales (`scripts/xmas-sculpt/garland.ts`, `scripts/xmas-lettering.ts`, `npm run build:xmas-card`); las letras no usan ninguna fuente. Los Pokémon de la tarjeta son los artworks ya registrados | Del proyecto |
 | Space Grotesk Variable, Inter Variable                       | Fontsource 5.3.0, autohospedadas                      | SIL Open Font License 1.1 |
 | Iconos de interfaz                                           | Lucide (lucide-react 1.72.0)                          | ISC                       |
 | Datos                                                        | Ver DATA_SOURCES.md                                   | —                         |

@@ -1,5 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
-import { collectConsoleErrors } from './helpers';
+import { expect, type Page } from '@playwright/test';
+import { collectConsoleErrors, test } from './helpers';
 
 /** Choose a Pokémon in the simulator's grid by searching its name. */
 async function choose(page: Page, name: string) {

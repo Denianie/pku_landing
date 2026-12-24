@@ -19,6 +19,7 @@ import { useT } from '@/hooks/useT';
 import { Panels, usePanelsReady } from '@/hooks/usePanelsReady';
 import { useChristmas } from '@/components/hero/season';
 import { XmasBank, XmasTrail } from '@/components/hero/XmasMachine';
+import { XmasGreeting } from '@/components/hero/XmasGreeting';
 
 /**
  * The generator: the mode stage and the machine, nothing else, so it is usable the moment the page
@@ -83,6 +84,8 @@ export function App() {
           <Panels />
         </Suspense>
       )}
+      {/* Christmas: the card that greets whoever enters (greeting.ts) */}
+      {xmas && !streamer && <XmasGreeting />}
       <DockedCta />
       <Toaster />
     </>

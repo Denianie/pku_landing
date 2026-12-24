@@ -47,6 +47,7 @@ import { firstWindupAt } from '@/features/animation-engine/timeline';
 import { isJumping, jumpToMachine } from './stageJump';
 import { archOf, archSpot, christmasOn, XMAS_FLOATERS } from '@/features/hero/xmas';
 import { freshVisit } from '@/features/hero/winterArrival';
+import { greetingPending } from './greeting';
 import type { Blizzard } from './blizzard';
 import type { Arrival } from './winterArrival';
 import { XmasProps } from './XmasProps';
@@ -778,6 +779,8 @@ export function HeroStage() {
             !live.current.state.leaving &&
             !isJumping() &&
             slide?.dataset.away === undefined &&
+            // (the Christmas card first: the snow comes once it is closed)
+            !greetingPending() &&
             useUi.getState().panel === null
           );
         },

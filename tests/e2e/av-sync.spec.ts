@@ -7,9 +7,9 @@
  * Limits: this measures the engine's scheduling coherence on this machine/browser. It cannot
  * observe the real speaker/display latency of a user's device.
  */
-import { test, expect } from '@playwright/test';
+import { expect } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { setSettings } from './helpers';
+import { setSettings, test } from './helpers';
 
 interface Visual {
   type: string;

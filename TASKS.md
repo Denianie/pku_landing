@@ -1,6 +1,6 @@
 # Tareas
 
-Actualizado: 21 dic 2026.
+Actualizado: 24 dic 2026.
 
 ## Completadas
 
@@ -186,6 +186,10 @@ Actualizado: 21 dic 2026.
       se desvanecen en la nieve del suelo. `docs/design/XMAS-TREE.md`. Publicado el 21 dic 2026 (versión `20261221-225349`): en vivo,
       escenario, salto y máquina en escritorio y teléfono, sin gorros ni luces VS y sin errores de
       consola.
+- [x] **Tarjeta de Navidad al entrar** (24 dic 2026, pedido del propietario): «¡Feliz Navidad!» con un
+      equipo de cinco Pokémon, letras de pincel propias, ramas con lazo y el mensaje de unión. Sale una vez
+      por visita en temporada y la nieve llega al cerrarla. `docs/design/XMAS-TREE.md`. Pendiente:
+      publicar; verla en un teléfono real y en Safari.
 - [ ] Decisiones de la auditoría (tabla «No aplicado» del informe):
   - `SITE_URL` o dominio, para `canonical`, `sitemap` y `og:image` absoluta;
   - 404 reales en nginx;

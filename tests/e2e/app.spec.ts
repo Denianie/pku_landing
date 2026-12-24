@@ -1,5 +1,5 @@
-import { expect, test } from '@playwright/test';
-import { collectConsoleErrors, cta, setSettings, spinAndWait } from './helpers';
+import { expect } from '@playwright/test';
+import { collectConsoleErrors, cta, setSettings, spinAndWait, test } from './helpers';
 
 test.describe('Core flow', () => {
   test('prerendered landing is meaningful before JS, and the tool is visible in the first viewport', async ({

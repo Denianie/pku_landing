@@ -62,6 +62,7 @@ npm run update:daily   # Liquipedia + unite-db + UNITE API → history → model
 npm run build:draft    # draft priors/synergies/kits → src/data/draft-data.json + draft-model-report.md
 npm run build:counters # kit counters between Pokémon → src/data/counters.json (after build:draft)
 npm run build:xmas-props # Christmas snowman/reindeer/fir/snow: sculpts and renders public/xmas + src/data/xmas-props.json (~25 min; --draft, --only <what>)
+npm run build:xmas-card  # Christmas card: garland, baubles, lettering → public/xmas/card-*, src/data/xmas-lettering.json (~3 min; --draft, --only <what>)
 npm run build:flex     # rig flexible zones from each artwork's silhouette → src/data/rig-flex.json
 npm run build:clips    # tournament clips → src/data/clips.json + clips-report.md (checks every embed)
 npm run check:clips -- --origin http://<name>:8080   # plays them from the published address (--all)
@@ -202,7 +203,12 @@ Playwright uses the installed Google Chrome (`channel: 'chrome'`); run `npm run 
   behind the machine, which stands on a snow bank sized to its bottom margin (`XmasMachine.tsx`;
   `.surface-light` is isolated so these sit under the content at z-index -1). The Christmas lights
   on the VS line were removed by the owner the same day (in the local archive too); don't bring them
-  back without the owner asking. Out of season none of it renders (`season.ts`, hydration-safe). **One in, one
+  back without the owner asking. Out of season none of it renders (`season.ts`, hydration-safe). **Christmas card** (2026-12-24, owner's request: a
+  «Feliz Navidad» message on entering): `XmasGreeting.tsx` (gate) → `XmasCard.tsx`, a native modal
+  `<dialog>` in a chunk of its own, once per visit (`greeting.ts`, sessionStorage; `?card=1|0`), UI state
+  `panel: 'greeting'`; the winter's arrival waits until it closes. Pieces and hand-drawn lettering from
+  `npm run build:xmas-card`. Browser tests import `test` from `tests/e2e/helpers.ts`, which opens pages
+  as already greeted. **One in, one
   out** (2026-12-19, the owner found the scene saturated): in season the stage shows its subject and the
   4 Pokémon of the arch (`ARCH`), no corner pieces, no loose 3D shapes, 20 bulbs, 90 flakes; never
   add a piece without removing one of the same weight. **No featured tree**: the owner rejected every version (toon flat tree, the

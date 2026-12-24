@@ -1,5 +1,5 @@
-import { expect, test, type Locator, type Page } from '@playwright/test';
-import { collectConsoleErrors, setSettings } from './helpers';
+import { expect, type Locator, type Page } from '@playwright/test';
+import { collectConsoleErrors, setSettings, test } from './helpers';
 
 /** What a prop's canvas shows: how much of it is inked and its highest inked row (0–1). */
 const look = (prop: Locator) =>
@@ -121,7 +121,7 @@ test.describe('Christmas', () => {
       isMobile: true,
       hasTouch: true,
     });
-    await page.goto('/?xmas=1&arrival=0');
+    await page.goto('/?xmas=1&arrival=0&card=0');
     const slide = page.locator('.stage-slide[data-role="current"]');
     const snowman = slide.locator('[data-prop="snowman"]');
     await expect(snowman).toBeVisible();
@@ -338,5 +338,90 @@ test.describe('Christmas', () => {
       await expect(page.locator('.stage-hat, .vs-lights, .vs-bulb')).toHaveCount(0);
       expect(errors).toEqual([]);
     });
+  });
+});
+
+/** The card that greets whoever enters (owner, 2026-12-24; components/hero/XmasCard.tsx). */
+test.describe('Christmas card', () => {
+  const card = (page: Page) => page.getByRole('dialog', { name: /Feliz Navidad|Merry Christmas/ });
+
+  test('greets on entering, once per visit; the winter waits for it', async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const page = await context.newPage();
+    const errors = collectConsoleErrors(page);
+    await page.goto('/?xmas=1&3d=0');
+    await expect(card(page)).toBeVisible({ timeout: 10_000 });
+    await expect(card(page)).toContainText('Que la unión haga esta Navidad inolvidable');
+    await page.waitForTimeout(3000);
+    await expect(page.locator('.stage')).toHaveAttribute('data-winter', 'before');
+    await expect(page.locator('.xmas-avalanche')).toHaveCount(0);
+    await card(page).getByRole('button', { name: '¡A jugar!' }).click();
+    await expect(card(page)).toHaveCount(0);
+    await expect(page.locator('.stage')).toHaveAttribute('data-winter', 'in', { timeout: 25_000 });
+    // reloading, or coming back from another page, is the same visit
+    await page.reload();
+    await page.waitForTimeout(2500);
+    await expect(card(page)).toHaveCount(0);
+    // entering again is not
+    const again = await context.newPage();
+    await again.goto('/?xmas=1&3d=0');
+    await expect(card(again)).toBeVisible({ timeout: 10_000 });
+    expect(errors).toEqual([]);
+    await context.close();
+  });
+
+  test('keyboard: the page behind is out of reach, and Esc closes it', async ({ page }) => {
+    await page.goto('/?xmas=1&card=1&arrival=0&3d=0');
+    await expect(card(page)).toBeVisible({ timeout: 10_000 });
+    await expect(card(page)).toBeFocused();
+    await page.keyboard.press('Space'); // (the page's shortcut for GENERAR)
+    await page.keyboard.press('PageDown');
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+    await expect(page.locator('#cta-main')).toHaveAttribute('data-busy', 'false');
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('button', { name: '¡A jugar!' })).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('button', { name: 'Cerrar la tarjeta' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(card(page)).toHaveCount(0);
+    // and the page answers again
+    await page.keyboard.press('Space');
+    await expect(page.locator('#cta-main')).toHaveAttribute('data-busy', 'true');
+  });
+
+  test('fits every screen, and a tap outside closes it', async ({ page }) => {
+    for (const [width, height] of [
+      [320, 568],
+      [390, 844],
+      [812, 375],
+      [1366, 650],
+    ] as const) {
+      await page.setViewportSize({ width, height });
+      await page.goto('/?xmas=1&card=1&arrival=0&3d=0');
+      await expect(card(page)).toBeVisible({ timeout: 10_000 });
+      await page.waitForTimeout(900); // landed
+      const play = (await page.getByRole('button', { name: '¡A jugar!' }).boundingBox())!;
+      expect(play.y + play.height, `${width}×${height}`).toBeLessThanOrEqual(height);
+      expect(play.height).toBeGreaterThanOrEqual(44);
+      expect(await card(page).evaluate((d) => d.scrollWidth - d.clientWidth)).toBeLessThanOrEqual(8);
+      await page.mouse.click(4, height - 4);
+      await expect(card(page)).toHaveCount(0);
+    }
+  });
+
+  test('out of season there is none', async ({ page }) => {
+    await page.goto('/?xmas=0&card=1&3d=0');
+    await page.waitForTimeout(1500);
+    await expect(page.locator('.xcard')).toHaveCount(0);
+  });
+
+  test('with reduced motion it is simply there', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/?xmas=1&card=1&3d=0');
+    await expect(card(page)).toBeVisible({ timeout: 10_000 });
+    const moving = await card(page).evaluate(
+      (d) => d.getAnimations({ subtree: true }).filter((a) => a.playState === 'running').length,
+    );
+    expect(moving).toBe(0);
   });
 });
