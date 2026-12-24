@@ -188,8 +188,9 @@ Actualizado: 24 dic 2026.
       consola.
 - [x] **Tarjeta de Navidad al entrar** (24 dic 2026, pedido del propietario): «¡Feliz Navidad!» con un
       equipo de cinco Pokémon, letras de pincel propias, ramas con lazo y el mensaje de unión. Sale una vez
-      por visita en temporada y la nieve llega al cerrarla. `docs/design/XMAS-TREE.md`. Pendiente:
-      publicar; verla en un teléfono real y en Safari.
+      por visita en temporada y la nieve llega al cerrarla. `docs/design/XMAS-TREE.md`. Publicado el
+      24 dic 2026 (versión `20261224-185408`): en vivo, tarjeta, cierre, llegada de la nieve y giro en
+      escritorio y teléfono, sin errores de consola. Pendiente: verla en un teléfono real y en Safari.
 - [ ] Decisiones de la auditoría (tabla «No aplicado» del informe):
   - `SITE_URL` o dominio, para `canonical`, `sitemap` y `og:image` absoluta;
   - 404 reales en nginx;
