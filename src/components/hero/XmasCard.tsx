@@ -198,7 +198,7 @@ export function XmasCard() {
             </div>
             <svg className="xcard-drift" viewBox="0 0 440 130" preserveAspectRatio="none">
               <path
-                d="M0 46C38 22 84 20 128 38s84 26 128 10 76-32 118-26 50 18 66 26v82H0Z"
+                d="M0 46C38 22 84 20 128 38s84 26 128 10 76-32 118-26 50 18 66 26v32H0Z"
                 fill="#cfd0ee"
               />
               <path
