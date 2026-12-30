@@ -1,0 +1,443 @@
+/* The New Year card (components/hero/NewYearCard.tsx, 2026-12-30). Everything on it is measured in
+   --u, 1/440 of its width, so it scales as one picture; only the reading text has a floor in px. */
+.ncard {
+  --ink: #f3ecff;
+  --night: #24125a;
+  --u: calc(min(100vw - 28px, 440px, (100svh - 76px) * 0.585) / 440);
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  background: none;
+  color: var(--ink);
+  outline: none;
+}
+.ncard[open] {
+  display: grid;
+  place-items: center;
+}
+.ncard::backdrop {
+  background: radial-gradient(120% 90% at 50% 40%, rgb(52 24 112 / 0.74), rgb(14 7 38 / 0.9));
+}
+.ncard-body {
+  position: relative;
+  width: calc(var(--u) * 440);
+  margin: calc(var(--u) * 68 + 8px) 0 18px;
+}
+.ncard-paper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* (a golden frame all round it, outside the 440 units) */
+  margin: 0 calc(var(--u) * -5);
+  border: calc(var(--u) * 5) solid transparent;
+  border-radius: calc(var(--u) * 36);
+  background:
+    linear-gradient(var(--night) 55%, #170a40) padding-box,
+    linear-gradient(140deg, #fff0ad, #f2a01d 34%, #ffdf7a 58%, #d97c10) border-box;
+  box-shadow:
+    0 30px 80px -20px rgb(6 2 24 / 0.9),
+    0 0 90px -10px rgb(140 90 255 / 0.45);
+}
+
+/* the picture: both teams' colours meet in one evening sky */
+.ncard-scene {
+  position: relative;
+  align-self: stretch;
+  height: calc(var(--u) * 306);
+  margin-bottom: calc(var(--u) * -40);
+}
+.ncard-sky {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--u) * 28) calc(var(--u) * 28) 0 0;
+  overflow: hidden;
+  background:
+    radial-gradient(62% 44% at 50% 84%, rgb(255 214 130 / 0.85), rgb(255 170 80 / 0) 100%),
+    linear-gradient(#150a3a 0%, #2f1874 34%, #6a37b8 64%, #d9628e 90%, #ff9f5a 100%);
+}
+.ncard-fireworks,
+.ncard-strings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* (from the balloons, at the top, whatever the picture's height) */
+.ncard-strings {
+  height: calc(var(--u) * 306);
+  overflow: visible;
+}
+.ncard-strings path {
+  fill: none;
+  stroke: #ffe9b0;
+  stroke-width: 1.4;
+}
+.ncard-cast img {
+  position: absolute;
+  left: calc(var(--u) * (var(--x) - var(--w) / 2));
+  bottom: calc(var(--u) * (306 - var(--foot)));
+  width: calc(var(--u) * var(--w));
+  height: auto;
+  rotate: calc(var(--turn) * 1deg);
+  filter: drop-shadow(0 calc(var(--u) * 3) calc(var(--u) * 5) rgb(60 14 60 / 0.35));
+}
+.ncard-hill {
+  position: absolute;
+  inset: auto 0 -2px;
+  width: 100%;
+  height: calc(var(--u) * 72);
+}
+.ncard-ridge {
+  fill: none;
+  stroke: #ffc93a;
+  stroke-width: 3;
+}
+
+/* the words */
+.ncard-title {
+  position: relative;
+  width: calc(var(--u) * 392);
+  margin: calc(var(--u) * -14) 0 0;
+  rotate: -4deg;
+}
+.ncard-letters {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.ncard-shade {
+  fill: #0e0630;
+  stroke: #0e0630;
+  stroke-width: 42;
+  stroke-linejoin: round;
+  transform: translate(0, 13px);
+}
+.ncard-edge {
+  fill: #5426b8;
+  stroke: #5426b8;
+  stroke-width: 42;
+  stroke-linejoin: round;
+}
+/* (wide enough to uncover the white edge and the shade along with the letter) */
+.ncard-brush {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 84;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ncard-pen {
+  stroke-dasharray: 1 1;
+}
+.ncard-text {
+  display: contents;
+  text-align: center;
+}
+.ncard-wish {
+  width: calc(var(--u) * 366);
+  margin: calc(var(--u) * 11) 0 0;
+  font-size: max(15px, var(--u) * 17);
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+.ncard-wish strong {
+  font-weight: 700;
+  color: #ffd457;
+}
+/* a ribbon round the card, from one team's colour to the other's */
+.ncard-ribbon {
+  position: relative;
+  align-self: stretch;
+  margin: calc(var(--u) * 18) calc(var(--u) * -19) 0;
+  text-align: center;
+}
+.ncard-ribbon span {
+  position: relative;
+  display: block;
+  padding: calc(var(--u) * 12) calc(var(--u) * 16);
+  border-radius: calc(var(--u) * 5);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: max(15px, var(--u) * 18);
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: balance;
+  background: linear-gradient(90deg in oklch, #6d28d9, #b3246f 52%, #c2410c);
+  box-shadow: 0 calc(var(--u) * 6) calc(var(--u) * 14) calc(var(--u) * -6) rgb(60 14 60 / 0.55);
+}
+.ncard-ribbon::before,
+.ncard-ribbon::after {
+  content: '';
+  position: absolute;
+  top: calc(100% - var(--u) * 3);
+  width: calc(var(--u) * 12);
+  height: calc(var(--u) * 11);
+}
+.ncard-ribbon::before {
+  left: 0;
+  background: #5522ac;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+.ncard-ribbon::after {
+  right: 0;
+  background: #7d2706;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+.ncard-play {
+  min-height: 48px;
+  margin: calc(var(--u) * 20) 0 calc(var(--u) * 22);
+  padding: 0 calc(var(--u) * 40);
+  border-radius: 999px;
+  color: #2a1450;
+  font-family: var(--font-display);
+  font-size: max(16px, var(--u) * 18);
+  font-weight: 700;
+  background: linear-gradient(#ffe07a, #ffb91f);
+  box-shadow:
+    0 calc(var(--u) * 4) 0 #b8690a,
+    0 calc(var(--u) * 14) calc(var(--u) * 22) calc(var(--u) * -8) rgb(255 170 40 / 0.5);
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    filter var(--dur-hover) var(--ease-out);
+}
+.ncard-play:hover {
+  filter: brightness(1.08);
+}
+.ncard-play:active {
+  transform: translateY(calc(var(--u) * 3));
+}
+.ncard-play:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 5px;
+  border-radius: 999px;
+}
+
+/* the year, in golden balloons over the card's top edge */
+.ncard-year {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+.ncard-year img {
+  position: absolute;
+  left: calc(var(--u) * (var(--x) - 42));
+  top: calc(var(--u) * var(--y));
+  width: calc(var(--u) * 84);
+  max-width: none;
+  height: auto;
+  rotate: calc(var(--turn) * 1deg);
+  transform-origin: 50% 94%;
+  filter: drop-shadow(0 calc(var(--u) * 6) calc(var(--u) * 7) rgb(10 4 40 / 0.5));
+}
+.ncard-close {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  color: #fff;
+  background: rgb(30 14 72 / 0.72);
+  border: 1px solid rgb(255 255 255 / 0.35);
+}
+.ncard-close:hover {
+  background: rgb(76 40 160 / 0.9);
+}
+.ncard-close:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+/* ── the entrance ── */
+.ncard::backdrop {
+  animation: ncard-fade 0.3s ease both;
+}
+.ncard-body {
+  animation: ncard-in 0.62s var(--ease-spring) both;
+}
+.ncard-cast img {
+  animation: ncard-join 0.6s var(--ease-spring) calc(0.34s + var(--i) * 0.09s) both;
+}
+.ncard-pen {
+  animation: ncard-write calc(var(--len) * 1.25s + 0.05s) linear calc(0.85s + var(--at) * 1.25s)
+    both;
+}
+/* each balloon swells, tugs at its string and settles */
+.ncard-year img {
+  animation: ncard-swell 1.5s ease-out calc(0.42s + var(--i) * 0.14s) both;
+}
+.ncard-strings {
+  animation: ncard-fade 0.5s ease 0.9s both;
+}
+@keyframes ncard-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ncard-in {
+  from {
+    opacity: 0;
+    transform: translateY(46px) rotate(-2.5deg) scale(0.94);
+  }
+}
+/* each from its side, up from behind the hill */
+@keyframes ncard-join {
+  from {
+    transform: translate(calc(var(--from) * 70%), 95%) rotate(calc(var(--from) * -14deg));
+  }
+}
+@keyframes ncard-write {
+  from {
+    stroke-dashoffset: 1.001;
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+@keyframes ncard-swell {
+  0% {
+    opacity: 0;
+    transform: scale(0.1);
+  }
+  8% {
+    opacity: 1;
+  }
+  30% {
+    transform: scale(1.12) translateY(-6%);
+  }
+  46% {
+    transform: scale(0.97) translateY(1%) rotate(3deg);
+  }
+  64% {
+    transform: scale(1.015) rotate(-2deg);
+  }
+  82% {
+    transform: rotate(1deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+.ncard[data-leaving] .ncard-body {
+  animation: ncard-out 0.24s ease-in both;
+}
+.ncard[data-leaving]::backdrop {
+  animation: ncard-fade 0.24s ease reverse both;
+}
+.ncard[data-leaving] .ncard-close {
+  opacity: 0;
+}
+@keyframes ncard-out {
+  to {
+    opacity: 0;
+    transform: translateY(-34px) scale(0.97);
+  }
+}
+.ncard[data-still],
+.ncard[data-still] *,
+.ncard[data-still]::backdrop {
+  animation: none !important;
+}
+
+/* small phones: a shorter picture, so the year and the button are both on screen */
+@media (max-height: 620px) and (orientation: portrait) {
+  .ncard-body {
+    margin: calc(var(--u) * 66 + 4px) 0 8px;
+  }
+  .ncard-scene {
+    height: calc(var(--u) * 276);
+  }
+  .ncard-wish {
+    font-size: 14px;
+    line-height: 1.42;
+  }
+  .ncard-ribbon {
+    margin-top: calc(var(--u) * 13);
+  }
+  .ncard-play {
+    min-height: 46px;
+    margin: calc(var(--u) * 15) 0 calc(var(--u) * 16);
+  }
+}
+
+/* phones lying down: the picture on the left, the words on the right */
+@media (max-height: 540px) and (orientation: landscape) {
+  .ncard {
+    --u: calc(min((100vw - 90px) / 2, 440px, (100svh - 46px) * 0.74) / 440);
+  }
+  .ncard-body {
+    width: calc(var(--u) * 880);
+    margin: calc(var(--u) * 66 + 4px) 0 14px;
+  }
+  .ncard-paper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr auto auto auto auto 1fr;
+    justify-items: center;
+    column-gap: calc(var(--u) * 14);
+    padding-right: calc(var(--u) * 14);
+  }
+  .ncard-scene {
+    grid-row: 1 / -1;
+    justify-self: stretch;
+    height: auto;
+    min-height: calc(var(--u) * 330);
+    margin-bottom: 0;
+  }
+  .ncard-sky {
+    border-radius: calc(var(--u) * 28) 0 0 calc(var(--u) * 28);
+  }
+  .ncard-hill {
+    bottom: 0;
+    border-bottom-left-radius: calc(var(--u) * 28);
+  }
+  .ncard-title,
+  .ncard-wish,
+  .ncard-ribbon,
+  .ncard-play {
+    grid-column: 2;
+  }
+  .ncard-title {
+    grid-row: 2;
+    width: calc(var(--u) * 296);
+    margin-top: calc(var(--u) * 12);
+  }
+  .ncard-wish {
+    grid-row: 3;
+    width: 100%;
+  }
+  .ncard-ribbon {
+    grid-row: 4;
+    justify-self: stretch;
+    margin: calc(var(--u) * 12) calc(var(--u) * -33) 0 0;
+  }
+  .ncard-ribbon::before {
+    display: none;
+  }
+  .ncard-play {
+    grid-row: 5;
+    min-height: 44px;
+    margin: calc(var(--u) * 12) 0 calc(var(--u) * 16);
+  }
+}

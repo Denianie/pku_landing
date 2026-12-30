@@ -48,9 +48,9 @@ const en: Messages = {
     },
   },
   greeting: {
-    title: 'Merry Christmas!',
-    wish: 'May these *holidays fill* your home with joy, and may there always be someone to *enjoy* another *Pokémon UNITE* match with.',
-    ribbon: 'Together, let’s make this Christmas unforgettable',
+    title: 'Happy New Year!',
+    wish: 'Thank you for every match this year. May *2027* bring you *health*, *joy* and plenty of *wins* with your *Pokémon UNITE* team.',
+    ribbon: 'New year, same team: always united!',
     play: 'Let’s play!',
     close: 'Close the card',
   },

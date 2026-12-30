@@ -25,10 +25,15 @@ export type UiSound =
   | 'pop'
   | 'hop'
   | 'land'
-  | 'avalanche'
-  | 'snow-land'
-  | 'shake'
-  | 'lights';
+  | 'dusk'
+  | 'count'
+  | 'midnight'
+  | 'inflate'
+  | 'lights'
+  | 'firework'
+  | 'popper'
+  | 'ring'
+  | 'fizz';
 
 const PENTA = [293.66, 329.63, 369.99, 440.0, 493.88]; // D4 E4 F#4 A4 B4
 
@@ -120,6 +125,20 @@ function noiseBurst(
   src.loop = length > 0.95; // longer than the second of noise there is
   src.start(when, offset, length);
   vc.track(src);
+}
+
+/** A firework bursting far away: a soft low thud and its crackle. */
+function boom(vc: VoiceContext, when: number, k: number) {
+  tone(vc, when, 88, { peak: 0.16 * k, attack: 0.004, decay: 0.34, glideTo: 40, glide: 0.24 });
+  noiseBurst(vc, when, { filter: 'lowpass', freq: 1100, freqTo: 180, peak: 0.13 * k, decay: 0.3 });
+  for (let i = 0; i < 7; i++)
+    noiseBurst(vc, when + 0.16 + i * 0.055 + (i % 3) * 0.018, {
+      filter: 'bandpass',
+      freq: 2600 + (i % 4) * 700,
+      q: 5,
+      peak: 0.026 * k * (1 - i / 9),
+      decay: 0.028,
+    });
 }
 
 export const voices = {
@@ -429,47 +448,123 @@ export const voices = {
         noiseBurst(vc, when, { filter: 'lowpass', freq: 900, peak: 0.05, decay: 0.07 });
         tone(vc, when + 0.015, note(8), { type: 'triangle', peak: 0.02, decay: 0.12 });
         break;
-      /* the winter arrives (features/hero/winterArrival.ts) */
-      case 'avalanche':
-        // a rumble that grows and the rush of snow passing over
+      /* New Year: the countdown (features/hero/countdown.ts) and the props' taps (party.ts) */
+      case 'dusk':
+        // night falls: a low chord that opens, and the city's first lights
+        [0, 2, 4].forEach((n, i) =>
+          tone(vc, when + i * 0.05, note(n, -1), {
+            type: 'triangle',
+            attack: 0.5,
+            peak: 0.035,
+            decay: 0.9,
+          }),
+        );
+        [9, 11, 14].forEach((n, i) =>
+          tone(vc, when + 0.45 + i * 0.13, note(n), { peak: 0.014, attack: 0.003, decay: 0.35 }),
+        );
+        break;
+      case 'count':
+        // one second of the countdown: a drum and the clock's bell
+        tone(vc, when, 104, { peak: 0.24, attack: 0.003, decay: 0.24, glideTo: 52, glide: 0.16 });
+        noiseBurst(vc, when, { filter: 'lowpass', freq: 1500, freqTo: 260, peak: 0.1, decay: 0.09 });
+        tone(vc, when, note(7), { type: 'triangle', peak: 0.075, attack: 0.002, decay: 0.34 });
+        tone(vc, when, note(7) * 2.76, { peak: 0.018, attack: 0.001, decay: 0.16 });
+        break;
+      case 'midnight': {
+        // the stroke of twelve: the big bell, the fireworks over the city, a bright chord
+        for (const [ratio, peak, decay] of [
+          [0.5, 0.08, 1.9],
+          [1, 0.1, 1.6],
+          [1.19, 0.045, 1.2],
+          [1.5, 0.05, 1.1],
+          [2, 0.04, 0.9],
+          [2.74, 0.02, 0.6],
+        ] as const)
+          tone(vc, when, note(0) * ratio, { peak, attack: 0.003, decay });
+        [0, 0.13, 0.26, 0.39, 0.52].forEach((d, i) => boom(vc, when + d, i ? 0.6 : 1));
+        [5, 7, 9, 10, 12].forEach((n, i) =>
+          tone(vc, when + 0.1 + i * 0.06, note(n), {
+            type: 'triangle',
+            peak: 0.045,
+            attack: 0.004,
+            decay: 0.8,
+          }),
+        );
+        break;
+      }
+      case 'inflate':
+        // a foil balloon swelling: air, and a note that stretches upwards
         noiseBurst(vc, when, {
-          filter: 'lowpass',
-          freq: 70,
-          freqTo: 340,
-          q: 0.7,
-          attack: 1,
-          peak: 0.2,
-          decay: 0.8,
-        });
-        noiseBurst(vc, when + 0.75, {
           filter: 'bandpass',
-          freq: 400,
-          freqTo: 2400,
-          q: 0.7,
-          attack: 0.5,
-          peak: 0.09,
-          decay: 0.9,
+          freq: 900,
+          freqTo: 2800,
+          q: 1.8,
+          attack: 0.16,
+          peak: 0.035,
+          decay: 0.2,
+        });
+        tone(vc, when, 247, {
+          type: 'triangle',
+          attack: 0.05,
+          peak: 0.035,
+          decay: 0.34,
+          glideTo: 494,
+          glide: 0.34,
         });
         break;
-      case 'snow-land':
-        // the weight of it: round and muffled
-        tone(vc, when, 92, { peak: 0.16, attack: 0.006, decay: 0.28, glideTo: 44, glide: 0.2 });
-        noiseBurst(vc, when, { filter: 'lowpass', freq: 520, peak: 0.1, decay: 0.22 });
+      case 'firework':
+        // it whistles up (0.5 s) and bursts
+        tone(vc, when, 620, {
+          attack: 0.05,
+          peak: 0.014,
+          decay: 0.42,
+          glideTo: 1750,
+          glide: 0.46,
+        });
+        boom(vc, when + 0.5, 0.75);
         break;
-      case 'shake':
-        // snow flying off in all directions
-        for (let i = 0; i < 6; i++)
-          noiseBurst(vc, when + i * 0.06, {
+      case 'popper':
+        // the confetti cannon: a round pop and the paper leaving
+        tone(vc, when, 210, { peak: 0.26, attack: 0.002, decay: 0.16, glideTo: 66, glide: 0.1 });
+        noiseBurst(vc, when, { filter: 'lowpass', freq: 2600, freqTo: 300, peak: 0.18, decay: 0.1 });
+        noiseBurst(vc, when + 0.03, {
+          filter: 'highpass',
+          freq: 3800,
+          attack: 0.02,
+          peak: 0.035,
+          decay: 0.5,
+        });
+        break;
+      case 'ring':
+        // the alarm clock's two bells, one after the other, quickly
+        for (let i = 0; i < 12; i++) {
+          const f = i % 2 ? 1244.5 : 1046.5;
+          const fade = 1 - i / 14;
+          tone(vc, when + i * 0.062, f, { type: 'triangle', peak: 0.05 * fade, decay: 0.09 });
+          tone(vc, when + i * 0.062, f * 2.76, { peak: 0.014 * fade, attack: 0.001, decay: 0.05 });
+        }
+        break;
+      case 'fizz':
+        // the volcano: a rush of sparks
+        noiseBurst(vc, when, {
+          filter: 'highpass',
+          freq: 4200,
+          freqTo: 6400,
+          attack: 0.25,
+          peak: 0.04,
+          decay: 1.5,
+        });
+        for (let i = 0; i < 9; i++)
+          noiseBurst(vc, when + 0.2 + i * 0.15 + (i % 3) * 0.03, {
             filter: 'bandpass',
-            freq: i % 2 ? 2600 : 1900,
-            q: 1.6,
-            attack: 0.008,
-            peak: 0.03 * (1 - i * 0.1),
-            decay: 0.045,
+            freq: 3000 + (i % 4) * 900,
+            q: 6,
+            peak: 0.03,
+            decay: 0.03,
           });
         break;
       case 'lights':
-        // the garland lights up from one end to the other
+        // the four balloons are up: 2, 0, 2, 7
         [5, 7, 8, 10, 12].forEach((n, i) =>
           tone(vc, when + i * 0.085, note(n), {
             type: 'sine',

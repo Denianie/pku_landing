@@ -1,5 +1,8 @@
 # Navidad en el escenario (18 dic 2026)
 
+> **Retirada el 30 dic 2026**: la sustituye el Año Nuevo (`NEW-YEAR.md`). Todo lo descrito aquí, código e
+> imágenes, está en el commit `488590b`; este documento queda como historial.
+
 > **El árbol junto al podio se retiró el 18 dic 2026 a pedido del propietario** (modelo 3D, imágenes 2D
 > y `npm run build:xmas`). Lo vigente son «La llegada de la nieve», «Figuras en el estilo de los artworks» y
 > «Uno entra, uno sale»; lo demás es historial.

@@ -1,6 +1,6 @@
 # Tareas
 
-Actualizado: 24 dic 2026.
+Actualizado: 30 dic 2026.
 
 ## Completadas
 
@@ -191,17 +191,24 @@ Actualizado: 24 dic 2026.
       por visita en temporada y la nieve llega al cerrarla. `docs/design/XMAS-TREE.md`. Publicado el
       24 dic 2026 (versión `20261224-185806`): en vivo, tarjeta, cierre, llegada de la nieve y giro en
       escritorio y teléfono, sin errores de consola. Pendiente: verla en un teléfono real y en Safari.
+- [x] **Año Nuevo en lugar de Navidad** (30 dic 2026, pedido del propietario): noche con ciudad en cada
+      modo, cuenta atrás 3-2-1, fuegos artificiales y confeti, los cuatro Pokémon colgados de globos
+      dorados 2-0-2-7, reloj, cañón, volcán y maleta con el acabado de los artworks, la máquina en la
+      plaza con globos de cada equipo y la tarjeta «¡Feliz Año Nuevo!». Retirado todo lo navideño (commit
+      `488590b`). `docs/design/NEW-YEAR.md`. **Sin publicar.** Pendiente: verlo en un teléfono real y en Safari.
+- [ ] **Ajustes no se alcanza desde la cabecera en teléfonos** (hallado el 30 dic 2026, anterior a esta
+      escena): a 360–425 px de ancho el quinto botón queda fuera de la pantalla.
 - [ ] Decisiones de la auditoría (tabla «No aplicado» del informe):
   - `SITE_URL` o dominio, para `canonical`, `sitemap` y `og:image` absoluta;
   - 404 reales en nginx;
   - conservar `/assets` de la versión anterior al desplegar;
-  - la llegada de la nieve en cada recarga (¿una vez por sesión o por día?);
+  - la cuenta atrás en cada recarga, como antes la nieve (¿una vez por sesión o por día?);
   - flechas y contador que repiten las pestañas;
   - texto de 8–11 px en los carretes;
   - refactor de tokens del sistema de diseño;
   - CSS de `/draft/` fuera de la portada;
   - tarea larga de la llegada (TBT/INP);
-  - coste del escenario despierto (~0,2 s/s con nieve).
+  - coste del escenario despierto (~0,2 s/s con la nieve de Navidad).
 - [ ] Pulido de la figura completa: transición bajo el pico, puntas de los mechones, línea clara en
       el brazo izquierdo. Opcional: `application/octet-stream` en `gzip_types` de nginx (312 KB sin
       comprimir; cambiarlo requiere autorización).

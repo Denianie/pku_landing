@@ -61,8 +61,7 @@ npm run optimize:assets
 npm run update:daily   # Liquipedia + unite-db + UNITE API → history → model → draft → clips → validate → tests
 npm run build:draft    # draft priors/synergies/kits → src/data/draft-data.json + draft-model-report.md
 npm run build:counters # kit counters between Pokémon → src/data/counters.json (after build:draft)
-npm run build:xmas-props # Christmas snowman/reindeer/fir/snow: sculpts and renders public/xmas + src/data/xmas-props.json (~25 min; --draft, --only <what>)
-npm run build:xmas-card  # Christmas card: garland, baubles, lettering → public/xmas/card-*, src/data/xmas-lettering.json (~3 min; --draft, --only <what>)
+npm run build:party    # New Year pieces: clock, cannon, balloons, floor, lettering → public/party, src/data/party-props.json, card-lettering.json (~6 min; --draft, --only <what>)
 npm run build:flex     # rig flexible zones from each artwork's silhouette → src/data/rig-flex.json
 npm run build:clips    # tournament clips → src/data/clips.json + clips-report.md (checks every embed)
 npm run check:clips -- --origin http://<name>:8080   # plays them from the published address (--all)
@@ -163,66 +162,45 @@ Playwright uses the installed Google Chrome (`channel: 'chrome'`); run `npm run 
   asset's source and rights notice in `ASSET_LICENSES.md`, as for the artwork. Tune in `/laboratorio/`;
   re-measure with the A/B in `docs/reports/character-rig-report.md` before adding cost. Reference
   analysis: `docs/research/drunken-goddess-motion.md` (principles only, no assets of that game).
-- **Christmas** (2026-12-18, owner's requests after an audit of US/China/Japan/Europe sites and
-  open-source code, `docs/research/xmas-integration-audit.md`; `docs/design/XMAS-TREE.md`): Dec 1 –
-  Jan 6 (`?xmas=1|0`). The whole scene dresses for winter, all original designs: evening light +
-  snowy floor under the 3D decor (`XmasGround`), snow on the podium rim (one
-  modelled 3D mantle, `stage3d/snow-rim.ts`), a garland behind the word (`XmasGarland`), a snowman (its
-  base sinks into the floor's snow: a low drift with no shadow of its own, edge and outline fading
-  out, `sinks` in `propsSheet.ts`; owner, 2026-12-21), a reindeer and small firs on the floor in the
-  **finish of the official
-  UNITE artwork** (2026-12-19, owner: «igual a los artwork de los pokemones»; they rejected flat
-  circles and rectangles, and then realistic textures): smooth surfaces with no grain, fur and snow as
-  big pointed tufts, crisp colour areas, cool saturated shade, a wide cream rim light, drawn eyes and a
-  thin ochre-to-brown outline around the whole figure. Compare any new figure side by side with the
-  artworks in `public/pokemon`. Sculpted as signed distance functions in `scripts/xmas-sculpt`,
-  rendered by `npm run build:xmas-props` into one atlas each with true 3D head turns, blinks and the
-  reindeer's sniff; `XmasProps` places a canvas per prop,
-  `features/hero/propsPose.ts` (pure, tested) decides the motion (looking around and at the pointer,
-  waving, wind on the scarf, hops on a tap, cheering on GENERAR) and `propsCanvas.ts` draws it (outlines prepared once per
-  size in `propsSheet.ts`; computing them per frame cost 60 → 45 fps) —, the
-  interactive cartoon blizzard (`features/hero/
-  blizzard.ts` pure model + `components/hero/blizzard.ts` two canvases, lazy chunk, one rAF shared
-  with the props, paused off-screen, still frame with reduced motion). Ground and garland:
-  `XmasScene.tsx`. The snow has the figures'
-  finish too: floor strip (`ground.webp`), sculpted flakes (`snow.webp`), podium mantle. **The winter
-  arrives** (2026-12-19, owner's request): the page opens as always, without a trace of snow
-  (`data-winter="before"`: what the winter brings is in the DOM, hidden); once calm, an avalanche covers
-  the stage, settles, everyone is under snow, and the four Pokémon of the sides shake it off, leap into an
-  **arch** over the subject; the garland hung from them lights up (~7 s).
-  `features/hero/winterArrival.ts` (pure timeline, tested), `components/hero/winterArrival.ts` (canvas +
-  pieces), `snowCap.ts` (snow found on each silhouette). GENERAR or a mode change jump to its end;
-  reduced motion, `?arrival=0` or coming back from another page open with the winter there
-  (`?arrival=1` forces it; `?debug` → `__ARRIVAL__.seek(t)`). **No Christmas caps** (owner,
-  2026-12-21): a cap sculpted for each of the 102 heads, worn on the stage, in the jump and by the host,
-  was removed after a full review; the sources are kept locally, out of git, in
-  `assets-src/retirado-2026-12-21/` (README there). Don't bring caps back without the owner asking.
-  **The machine in winter**
-  (2026-12-21, owner's pick of six prototypes: 1 + 2 + 4): the stage's snow goes on down the page
-  and a light snowfall (two tiles of the sculpted flakes, `trailFlakes.ts`, slid by CSS) drifts
-  behind the machine, which stands on a snow bank sized to its bottom margin (`XmasMachine.tsx`;
-  `.surface-light` is isolated so these sit under the content at z-index -1). The Christmas lights
-  on the VS line were removed by the owner the same day (in the local archive too); don't bring them
-  back without the owner asking. Out of season none of it renders (`season.ts`, hydration-safe). **Christmas card** (2026-12-24, owner's request: a
-  «Feliz Navidad» message on entering): `XmasGreeting.tsx` (gate) → `XmasCard.tsx`, a native modal
-  `<dialog>` in a chunk of its own, once per visit (`greeting.ts`, sessionStorage; `?card=1|0`), UI state
-  `panel: 'greeting'`; the winter's arrival waits until it closes. Pieces and hand-drawn lettering from
-  `npm run build:xmas-card`. Browser tests import `test` from `tests/e2e/helpers.ts`, which opens pages
-  as already greeted. **One in, one
-  out** (2026-12-19, the owner found the scene saturated): in season the stage shows its subject and the
-  4 Pokémon of the arch (`ARCH`), no corner pieces, no loose 3D shapes, 20 bulbs, 90 flakes; never
-  add a piece without removing one of the same weight. **No featured tree**: the owner rejected every version (toon flat tree, the
-  Printables lattice, a glossy fir with gold medallions in the corner) and had the last one, a small
-  snowy fir by the podium, removed the same day; also rejected, snow on the giant word (it read as
-  relief). Don't bring either back without the owner asking. Look up the
-  slide's main frame with `:scope > .stage-frame` (the ground layer has its own frame box).
+- **New Year** (2026-12-30, owner's request: «cambia el estilo, animaciones, etc. navideño de la página por
+  uno de Año Nuevo»; `docs/design/NEW-YEAR.md`): Dec 26, 2026 – Jan 6, 2027 (`?newyear=1|0`; the balloons
+  read 2027, so it does not come back by itself). It replaced the whole Christmas scene, whose code and
+  images are in commit `488590b` and its record in `docs/design/XMAS-TREE.md`. New Year's Eve in the city,
+  all original designs: each mode's colour becomes a night sky that still ends in it (`NewYearScene.tsx`,
+  `features/hero/newyear.ts` + `city.ts`; the header turns to light ink), fireworks behind the giant word
+  and confetti in front (`features/hero/fireworks.ts`, `confetti.ts` pure models; `components/hero/party.ts`
+  one rAF for everything, `fireworksCanvas.ts`, `scrapCanvas.ts`), an alarm clock, a confetti cannon, a
+  spark volcano and a yellow suitcase on the plaza (`NewYearProps.tsx`, `partyPose.ts` pure motion,
+  `partyCanvas.ts`), and the four Pokémon of the sides in an **arch** (`ARCH`), each hanging from a golden
+  foil digit: 2-0-2-7. Figures are sculpted as signed distance functions in `scripts/sculpt` with the
+  **finish of the official UNITE artwork** (2026-12-19, owner: «igual a los artwork de los pokemones»):
+  smooth surfaces with no grain, crisp colour areas, cool saturated shade, a wide cream rim light, drawn
+  eyes, a thin outline; compare any new figure side by side with `public/pokemon`. **The countdown**: the
+  page opens as always (`data-party="before"`: everything in the DOM, hidden); once calm, night falls,
+  3-2-1, and at midnight the fireworks burst and the balloons lift the four into the arch (~7 s).
+  `features/hero/countdown.ts` (pure timeline, tested), `components/hero/countdown.ts` (player). GENERAR or
+  a mode change jump to its end; reduced motion, `?countdown=0` or coming back from another page open with
+  the party going (`?countdown=1` forces it; `?debug` → `__COUNTDOWN__.seek(t)`). On portrait tablets the
+  arch opens and comes down (`archFit`, the same sums in `stage.css`: change both). **The machine**:
+  paper drifting behind it, the plaza under it and a bunch of balloons per team (`NewYearMachine.tsx`;
+  `.surface-light` is isolated so these sit under the content at z-index -1). **Card**: «¡Feliz Año
+  Nuevo!» on entering (`NewYearGreeting.tsx` gate → `NewYearCard.tsx`, a native modal `<dialog>` in a chunk
+  of its own, once per visit, `greeting.ts`, sessionStorage; `?card=1|0`), UI state `panel: 'greeting'`;
+  the countdown waits until it closes; hand-drawn lettering in `scripts/lettering.ts` (owner: no points
+  in the middle of a word, only on its last letter). Browser tests import `test` from
+  `tests/e2e/helpers.ts`, which opens pages as already greeted. Out of season none of it renders
+  (`season.ts`, hydration-safe). **One in, one out** (2026-12-19, the owner found the scene saturated): in
+  season no corner pieces, no fifth floater, no loose 3D shapes; never add a piece without removing one
+  of the same weight. **Don't bring back without the owner asking**: Christmas caps on the Pokémon,
+  lights on the VS line, a featured tree, anything on the giant word. Look up the slide's main frame with
+  `:scope > .stage-frame` (the ground layer has its own frame box).
 - `src/components/hero/HeroStage.tsx` — the landing's first screen: full-screen pastel "mode
   stage" (one flat colour per mode, giant white word behind a real Pokémon, data-chosen cast from
   `features/hero/cast.ts`), measured 970 ms panel wipe + parallax (`features/hero/stage.ts`),
   idle shuffle, synced `swipe`/`pop` sounds. Its tabs/arrows/keys/swipes change the real mode; its
   CTA spins and scrolls to the machine. **Rest** (2026-12-21 audit): after 45 s without a sign of the
-  visitor (`components/hero/visitor.ts`) the ambient motion stops (shuffle, bobs, lights,
-  snow, figures; idle main thread 0.2–0.35 s/s → 0.01 s/s) and any gesture brings it back; new
+  visitor (`components/hero/visitor.ts`) the ambient motion stops (shuffle, bobs,
+  city, fireworks, figures; idle main thread 0.2–0.35 s/s → 0.01 s/s) and any gesture brings it back; new
   ambient motion must rest with it (`.stage[data-rest]`, `onVisitorRest`). Styles: `src/styles/stage.css`. Design record:
   `docs/design/FRAME.md`.
 - `src/features/draft` + `src/components/draft` — tournament draft / counterpick simulator (section

@@ -1,4 +1,4 @@
-import type { PropAtlas, SpriteRect } from '@/features/hero/xmasSprites';
+import type { PropAtlas, SpriteRect } from '@/features/hero/sprites';
 
 /**
  * A prop's sprites prepared once for the size they are shown at: scaled down, and each with the thin
@@ -17,15 +17,8 @@ export interface OutlineStyle {
   /** Its width, and the figure's height for its colours (design px). */
   width: number;
   tall: number;
-  /** Fades out at the foot: snow and trunks melt into the snowy floor; hooves stand on it. */
+  /** Fades out at the foot, where a figure melts into the floor; feet and wheels stand on it. */
   melts: boolean;
-  /**
-   * Design px above its foot where the figure is snow lying on the floor's snow (the snowman's base,
-   * owner 2026-12-21: «que se vea que se junta con la nieve en el suelo»): the outline fades out over
-   * the 20 px above it and is gone below, and the figure itself fades out from 9 px above its foot to
-   * 10 px under it, so the base reads as one with the snowy floor.
-   */
-  sinks?: number;
   /** Its colours at the top and at the foot; the artwork's ochre and brown by default. */
   ink?: readonly [top: string, foot: string];
 }
@@ -113,20 +106,6 @@ export function makeSheet(
     const at = [c[0] + pad, c[1] + pad, r[6] * res, r[7] * res] as const;
     a.drawImage(image, r[0], r[1], r[2], r[3], ...at);
     const down = (v: number) => c[1] + (v - c[5]) * res;
-    if (style.sinks) {
-      // its edge on the floor fades into the floor's snow
-      a.save();
-      a.beginPath();
-      a.rect(c[0], c[1], c[2], c[3]);
-      a.clip();
-      const fade = a.createLinearGradient(0, down(-9), 0, down(10));
-      fade.addColorStop(0, '#000');
-      fade.addColorStop(1, '#0000');
-      a.globalCompositeOperation = 'destination-in';
-      a.fillStyle = fade;
-      a.fillRect(c[0], c[1], c[2], c[3]);
-      a.restore();
-    }
     if (!outlined) continue;
     l.save();
     l.beginPath();
@@ -138,19 +117,9 @@ export function makeSheet(
     }
     const ink = l.createLinearGradient(0, down(-style.tall), 0, down(14));
     ink.addColorStop(0.08, inkTop);
-    if (style.sinks) {
-      // (offsets along the gradient, from the top of the figure to 14 px under its foot)
-      const at = (v: number) => Math.min(1, Math.max(0, (v + style.tall) / (style.tall + 14)));
-      const full = at(-style.sinks - 20);
-      ink.addColorStop(Math.min(0.84, full), inkFoot);
-      ink.addColorStop(full, inkFoot);
-      ink.addColorStop(at(-style.sinks), `${inkFoot}00`);
-      ink.addColorStop(1, `${inkFoot}00`);
-    } else {
-      ink.addColorStop(0.84, inkFoot);
-      ink.addColorStop(0.93, inkFoot);
-      ink.addColorStop(1, style.melts ? `${inkFoot}00` : inkFoot);
-    }
+    ink.addColorStop(0.84, inkFoot);
+    ink.addColorStop(0.93, inkFoot);
+    ink.addColorStop(1, style.melts ? `${inkFoot}00` : inkFoot);
     l.globalCompositeOperation = 'source-in';
     l.fillStyle = ink;
     l.fillRect(c[0], c[1], c[2], c[3]);

@@ -43,6 +43,20 @@
 - **Datos diarios**: `npm run update:daily` + workflow; activar la programación requiere
   autorización del propietario (publica si hay un host conectado).
 
+## Decisión 2026-12-30 — de Navidad a Año Nuevo
+
+- **Petición**: «cambia el estilo, animaciones, etc. navideño de la página por uno de Año Nuevo». Diseño:
+  `docs/design/NEW-YEAR.md`.
+- **Decisión**: Nochevieja en la ciudad. La misma estructura que ya gustó (la página abre como siempre y la
+  fiesta llega; arco de cuatro Pokémon; figuras con el acabado de los artworks; tarjeta al entrar; la
+  máquina ambientada), con piezas nuevas: noche por modo, cuenta atrás, fuegos, confeti y globos 2-0-2-7.
+- **Navidad se sustituye, no se guarda dormida**: UNITE cierra en marzo de 2027 y no habrá otra Navidad con el
+  juego en marcha. Código e imágenes quedan en el commit `488590b`.
+- **Temporada única** (26 dic 2026 – 6 ene 2027): los globos dicen 2027.
+- **Alternativas descartadas**: conservar el fondo pastel (los fuegos no se leen sobre él); la cuenta atrás
+  con la palabra gigante (el Pokémon central la tapa); la hora real en el reloj (las agujas cruzarían los
+  ojos); luces alrededor del podio (quedaban bajo el texto).
+
 ## Decisión 2026-12-21 — la máquina también en invierno
 
 - **Petición**: al saltar el Pokémon a la máquina, el fondo de abajo seguía liso; que siga el ambiente de

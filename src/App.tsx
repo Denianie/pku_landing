@@ -17,9 +17,9 @@ import { useAppEffects } from '@/hooks/useAppEffects';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useT } from '@/hooks/useT';
 import { Panels, usePanelsReady } from '@/hooks/usePanelsReady';
-import { useChristmas } from '@/components/hero/season';
-import { XmasBank, XmasTrail } from '@/components/hero/XmasMachine';
-import { XmasGreeting } from '@/components/hero/XmasGreeting';
+import { useNewYear } from '@/components/hero/season';
+import { NewYearPlaza, NewYearTrail } from '@/components/hero/NewYearMachine';
+import { NewYearGreeting } from '@/components/hero/NewYearGreeting';
 
 /**
  * The generator: the mode stage and the machine, nothing else, so it is usable the moment the page
@@ -30,7 +30,7 @@ export function App() {
   const streamer = useSettings((s) => s.streamer);
   const reduced = useReducedMotion();
   const panelsReady = usePanelsReady();
-  const xmas = useChristmas();
+  const newYear = useNewYear();
   useAppEffects();
 
   useEffect(() => {
@@ -51,8 +51,8 @@ export function App() {
           id="main"
           className={`relative mx-auto w-full max-w-[1100px] px-3 min-[360px]:px-4 sm:px-6 ${streamer ? '' : 'pt-10 sm:pt-14'}`}
         >
-          {/* Christmas: the stage's snow goes on down the page (XmasMachine.tsx) */}
-          {xmas && !streamer && <XmasTrail />}
+          {/* New Year: the stage's confetti goes on down the page (NewYearMachine.tsx) */}
+          {newYear && !streamer && <NewYearTrail />}
           {streamer ? (
             <div className="mt-4">
               <GameModeSelector />
@@ -70,7 +70,7 @@ export function App() {
           >
             <SeriesBar />
             <RouletteMachine />
-            {xmas && !streamer && <XmasBank />}
+            {newYear && !streamer && <NewYearPlaza />}
             <div className="mt-6 flex flex-col items-center gap-3 pb-1 sm:mt-7">
               <GenerateButton />
               {!streamer && <ResultActions />}
@@ -84,8 +84,8 @@ export function App() {
           <Panels />
         </Suspense>
       )}
-      {/* Christmas: the card that greets whoever enters (greeting.ts) */}
-      {xmas && !streamer && <XmasGreeting />}
+      {/* New Year: the card that greets whoever enters (greeting.ts) */}
+      {newYear && !streamer && <NewYearGreeting />}
       <DockedCta />
       <Toaster />
     </>

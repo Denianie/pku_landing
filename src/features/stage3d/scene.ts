@@ -40,7 +40,6 @@ import { MODELS, RELIEFS } from './characters';
 import { loadModel, type Model } from './characters/model';
 import { Puppet } from './characters/puppet';
 import { loadRelief, type Relief } from './characters/relief';
-import { createSnowRim, type SnowRim } from './snow-rim';
 
 /**
  * The 3D decor of the mode stage (layout.ts explains the idea and the coordinates). One WebGL
@@ -77,8 +76,8 @@ export interface StageScene {
   fit(canvas: Rect, frame: Rect): void;
   /** Advances by dt seconds and draws. `mx`, `my`: the stage's pointer parallax (−1…1). */
   render(dt: number, mx: number, my: number): void;
-  /** Christmas: the snow lies on the podium and the loose shapes are gone (or neither yet). */
-  setSnow(on: boolean): void;
+  /** New Year: a golden rim on the podium; the loose shapes shrink away. */
+  dressUp(): void;
   /** A squash-and-recover of the podium and a hop of the figure on it (it was tapped). */
   bounce(strength?: number): void;
   /** Compiles the shaders without blocking (KHR_parallel_shader_compile where available). */
@@ -165,8 +164,8 @@ const makeRenderer = (canvas: AnyCanvas) => {
 export function createStageScene(
   canvas: AnyCanvas,
   figureCanvas: AnyCanvas | null = null,
-  /** `xmas`: Christmas season, snow on the podium's rim; `snowed`: it is already there. */
-  options: { xmas?: boolean; snowed?: boolean } = {},
+  /** New Year: it opens already dressed for the party. */
+  festive = false,
 ): StageScene | null {
   let renderer: WebGLRenderer;
   let figRenderer: WebGLRenderer | null = null;
@@ -219,22 +218,15 @@ export function createStageScene(
   rim.rotation.x = Math.PI / 2;
   rim.position.y = 0.5;
   squashGroup.add(base, top, rim);
-  /* Christmas: snow lying on the podium's rim (it squashes and lands with it) */
-  const snowRim: SnowRim | null = options.xmas ? createSnowRim(TOP_R, sun.position) : null;
-  let snowed = !!snowRim && options.snowed !== false;
-  const showSnow = () => {
-    if (snowRim) snowRim.group.visible = snowed;
-    rim.visible = !snowed; // under the snow
-  };
-  if (snowRim) squashGroup.add(snowRim.group);
-  showSnow();
   const stand = new Group();
   squashGroup.add(stand);
   scene.add(podium);
 
-  // (Christmas: the snow is the decor; the loose shapes rest)
+  // (New Year: one in, one out; the loose shapes rest)
   const decor = new Group();
-  decor.visible = !snowed;
+  decor.visible = !festive;
+  /** Seconds since the night fell, while they shrink away. */
+  let leaving = -1;
   scene.add(decor);
   let placed: Placed[] = [];
 
@@ -359,11 +351,10 @@ export function createStageScene(
     delay: number | null,
     character: string | null = null,
   ): boolean => {
-    snowRim?.setColor(slideColor);
     const p = palette(slideColor);
     top.material = mat(p.podiumTop);
     base.material = mat(p.podiumBase);
-    rim.material = mat(p.rim);
+    rim.material = mat(festive ? '#ffc93a' : p.rim);
     for (const { mesh } of placed) decor.remove(mesh);
     placed = motif(modeId).map((shape, i) => {
       const mesh = new Mesh(geo(shape.kind), mat(tintColor(shape.tint, p)));
@@ -387,11 +378,12 @@ export function createStageScene(
     return true;
   };
 
-  const setSnow = (on: boolean) => {
-    if (!snowRim || on === snowed) return;
-    snowed = on;
-    showSnow();
-    decor.visible = !snowed;
+  const dressUp = () => {
+    if (festive) return;
+    festive = true;
+    rim.material = mat('#ffc93a');
+    squashV += 1.4;
+    leaving = 0;
   };
 
   const scaleOf = (shape: Shape, k: number) => {
@@ -470,8 +462,16 @@ export function createStageScene(
     if (Math.abs(squash) < 1e-4 && Math.abs(squashV) < 1e-3) squash = squashV = 0;
     squashGroup.scale.set(1 + squash * 0.45, 1 - squash, 1 + squash * 0.45);
 
+    if (leaving >= 0) {
+      leaving += dt;
+      if (leaving >= 0.4) {
+        leaving = -1;
+        decor.visible = false;
+      }
+    }
+    const left = leaving < 0 ? 1 : (1 - leaving / 0.4) ** 2;
     for (const { mesh, shape, index } of placed) {
-      const e = entering ? entrance(since, index) : 1;
+      const e = left * (entering ? entrance(since, index) : 1);
       const [sx, sy, sz] = scaleOf(shape, e);
       mesh.scale.set(sx, sy, sz);
       mesh.rotation.x += shape.spin[0] * dt;
@@ -530,7 +530,7 @@ export function createStageScene(
     setMode,
     fit,
     render,
-    setSnow,
+    dressUp,
     bounce,
     drawNow,
     spin,
@@ -556,7 +556,6 @@ export function createStageScene(
       for (const g of geometries.values()) g.dispose();
       for (const m of materials.values()) m.dispose();
       for (const f of figures.values()) for (const piece of f.pieces) piece.dispose();
-      snowRim?.dispose();
       ramp.dispose();
       renderer.dispose();
       renderer.forceContextLoss();

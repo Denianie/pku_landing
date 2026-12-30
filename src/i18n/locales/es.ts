@@ -45,11 +45,11 @@ const es = {
       daily: 'Reto diario',
     } as Partial<Record<string, string>>,
   },
-  /** The Christmas card (*…* is emphasised). */
+  /** The New Year card (*…* is emphasised). */
   greeting: {
-    title: '¡Feliz Navidad!',
-    wish: 'Que estas *fiestas llenen* tu hogar de alegría y que nunca te falte con quién *disfrutar* otra partida de *Pokémon UNITE*.',
-    ribbon: 'Que la unión haga esta Navidad inolvidable',
+    title: '¡Feliz Año Nuevo!',
+    wish: 'Gracias por cada partida de este año. Que el *2027* te traiga *salud*, *alegría* y muchas *victorias* con tu equipo de *Pokémon UNITE*.',
+    ribbon: 'Año nuevo, mismo equipo: ¡siempre unidos!',
     play: '¡A jugar!',
     close: 'Cerrar la tarjeta',
   },

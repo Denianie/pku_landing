@@ -809,13 +809,12 @@
   }
 }
 /* no idle motion while the stage is scrolled away */
-.stage[data-offscreen='true'] .stage-bob,
-.stage[data-offscreen='true']:not([data-cheer], [data-lit]) .xmas-bulb {
+.stage[data-offscreen='true'] :is(.stage-bob, .ny-wheel) {
   animation-play-state: paused;
 }
 /* nor once the visitor has been away a while (components/hero/visitor.ts, 2026-12-21): the
-   floating Pokémon and the garland's lights hold where they are (WCAG 2.2.2) */
-.stage[data-rest] :is(.stage-bob, .xmas-bulb) {
+   floating Pokémon and the city hold where they are (WCAG 2.2.2) */
+.stage[data-rest] :is(.stage-bob, .ny-wheel) {
   animation-play-state: paused;
 }
 
@@ -1033,19 +1032,75 @@ body {
   transition: none;
 }
 
-/* ───────── Christmas on the stage (2026-12-18; features/hero/xmas.ts) ─────────
-   The whole scene dresses for winter (owner: «ambiente en toda la escena»): a winter evening light
-   and snowy floor under the 3D decor (XmasGround), a garland behind the word (XmasGarland), the
-   snowman, the reindeer and the firs on the floor (XmasProps, drawn by propsCanvas.ts), the
-   blizzard on two canvases (blizzard.ts). */
-/* winter evening light from above, in the mode's deep tone (full bleed, under everything) */
-.xmas-dusk {
+/* ───────── New Year on the stage (2026-12-30; features/hero/newyear.ts) ─────────
+   New Year's Eve in the city: a night sky that ends in the mode's own colour, the fireworks' canvas
+   (party.ts), the skyline and the plaza (NewYearScene.tsx), the props on it (NewYearProps.tsx, drawn by
+   partyCanvas.ts), the confetti's canvas over the slides and the golden balloons of the arch.
+   `data-party="before"`: the page as always, all of this in place and hidden; `data-dusk` the night
+   falls (countdown.ts); `data-party="in"` it is midnight. */
+.ny-sky {
+  /* (the horizon, from the top of the slide) */
+  --hz: calc(50% + 254 * var(--u) + var(--fy));
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, var(--dusk-top), var(--dusk-mid) 45%, transparent 70%);
+  background: linear-gradient(
+    var(--s0) 0,
+    var(--s1) calc(var(--hz) * 0.36),
+    var(--s2) calc(var(--hz) * 0.66),
+    var(--s3) calc(var(--hz) * 0.84),
+    var(--s4) calc(var(--hz) * 0.97),
+    var(--slide) calc(var(--hz) + 150 * var(--u))
+  );
 }
-/* the snowy floor: a strip of drifts repeated to both sides of any screen, flat snow under it */
-.xmas-drift {
+.ny-stars {
+  /* (none behind the header's links) */
+  --clear: 64px;
+  position: absolute;
+  inset: 0 0 auto;
+  -webkit-mask-image: linear-gradient(transparent var(--clear), #000 calc(var(--clear) + 40px));
+  mask-image: linear-gradient(transparent var(--clear), #000 calc(var(--clear) + 40px));
+}
+.ny-fireworks,
+.ny-confetti {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.ny-confetti {
+  z-index: 3;
+}
+.ny-city,
+.ny-props {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* the fair's big wheel, on a layer of its own: turning it paints nothing again */
+.ny-fair {
+  position: absolute;
+  left: calc((var(--x) - 66) * var(--u));
+  top: calc((var(--y) - 66) * var(--u));
+  width: calc(132 * var(--u));
+  height: calc(132 * var(--u));
+}
+.ny-wheel {
+  display: block;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  animation: ny-turn 48s linear infinite;
+}
+@keyframes ny-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* the paper on the floor: one strip repeated to both sides of any screen */
+.ny-paper {
   position: absolute;
   left: calc((var(--from) - var(--period)) * var(--u));
   top: calc(var(--top) * var(--u));
@@ -1053,24 +1108,9 @@ body {
   height: calc(var(--tall) * var(--u));
   background: var(--strip) 0 0 / calc(var(--period) * var(--u)) 100% repeat-x;
 }
-.xmas-drift::after {
-  content: '';
-  position: absolute;
-  inset: calc(100% - 1px) 0 auto;
-  height: calc(1000 * var(--u));
-  background: var(--snow);
-}
-.xmas-garland,
-.xmas-props {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
 /* each prop's canvas around its foot (design px); a narrow spot on portrait phones, or none. It
-   appears once its images are in (propsCanvas.ts) */
-.xmas-prop {
+   appears once its images are in (partyCanvas.ts) */
+.ny-prop {
   --x: var(--px);
   --y: var(--py);
   --k: var(--pk);
@@ -1079,172 +1119,208 @@ body {
   top: calc((var(--y) + var(--by) * var(--k)) * var(--u));
   width: calc(var(--bw) * var(--k) * var(--u));
   height: calc(var(--bh) * var(--k) * var(--u));
+  /* (its foot) */
+  transform-origin: calc(var(--bx) * var(--k) * var(--u) * -1)
+    calc(var(--by) * var(--k) * var(--u) * -1);
   opacity: 0;
   transition: opacity 0.35s ease;
 }
-.xmas-prop[data-ready] {
+.ny-prop[data-ready] {
   opacity: 1;
 }
-@media (max-width: 820px), (orientation: portrait) {
-  .xmas-prop {
-    --x: var(--nx);
-    --y: var(--ny);
-    --k: var(--nk);
-  }
-  .xmas-prop[data-wide-only] {
-    display: none;
-  }
-}
-/* the winter's arch: four floating Pokémon with a place of their own on portrait phones */
+/* the New Year's arch: four floating Pokémon with a place of their own on portrait phones */
 .stage-piece[data-arch] {
   --x: var(--wx);
   --y: var(--wy);
   --w: var(--ww);
 }
+/* the balloon each hangs from, inside its piece, over its head; its string behind it */
+.ny-balloon {
+  /* (the piece's own spot, whatever the size of the Pokémon in it: same foot, same middle) */
+  --side: calc((1 - 1 / var(--grown)) * 50%);
+  position: absolute;
+  inset: calc(var(--side) * 2) var(--side) 0;
+  transform-origin: 50% 12%;
+  pointer-events: none;
+}
+.ny-balloon svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.stage-piece .ny-balloon img {
+  position: absolute;
+  left: calc((1 - var(--bw)) * 50%);
+  top: calc(var(--bt) * 100%);
+  width: calc(var(--bw) * 100%);
+  height: calc(var(--bh) * 100%);
+  scale: 1;
+  transition: none;
+}
+.stage-bob > img {
+  position: relative;
+}
+/* the idle shuffle brings another Pokémon; the balloon stays */
+.stage-piece[data-arch][data-pop] {
+  animation: none;
+}
+.stage-piece[data-arch][data-pop='out'] .stage-bob > img {
+  animation: piece-out 240ms cubic-bezier(0.5, 0, 0.9, 0.5) forwards;
+}
+.stage-piece[data-arch][data-pop='in'] .stage-bob > img {
+  animation: piece-in 620ms cubic-bezier(0.34, 1.45, 0.64, 1) both;
+}
 @media (max-width: 820px), (orientation: portrait) {
+  /* (newyear.ts archFit: it opens to the sides and comes down until its balloons clear the tabs) */
   .stage-piece[data-arch] {
-    --x: var(--nx);
     --y: var(--ny);
     --w: var(--nw);
+    --spread: min(calc(100cqw / 600), calc(1.5 * var(--u)));
+    --drop: max(0px, calc(116px + 34px - 50cqh + (450 - 24.44) * var(--u)));
+    left: calc(
+      720 * var(--u) + (var(--nc) - 720) * var(--spread) - var(--w) / 2 * var(--u) +
+        var(--push, 0) * min(48 * var(--u), 0.45 * var(--drop))
+    );
+    top: calc(var(--y) * var(--u) + var(--drop));
+  }
+  .stage-piece[data-arch][data-slot='0'] {
+    --push: -1;
+  }
+  .stage-piece[data-arch][data-slot='1'] {
+    --push: 1;
+  }
+  .ny-prop {
+    --x: var(--nx);
+    --y: var(--ny);
+    --k: var(--nk);
+  }
+  .ny-prop[data-wide-only] {
+    display: none;
+  }
+  .ny-stars {
+    --clear: 112px;
   }
 }
-/* the winter arrives (winterArrival.ts). `before`: the page as always, not a trace of snow; what the
-   winter brings is in place, hidden. `data-gust` the light falls, `data-snowed` everything was white
-   and the scene behind it is the winter's, `data-lit` the garland lights up */
-.stage[data-winter='before'] .xmas-dusk {
+
+/* the header is over the night: light ink (≥ 4.5:1 on every mode's sky) */
+.stage[data-party='in'] .stage-header,
+.stage[data-dusk] .stage-header {
+  --ink: #fff;
+  --color-ink: #fff;
+  --color-ink-2: #e4dcf7;
+  --color-ink-3: #cfc4ea;
+  --color-line: rgb(255 255 255 / 0.28);
+  --color-surface: rgb(255 255 255 / 0.14);
+  --focus: #fff;
+  color: #fff;
+}
+.stage[data-party='in'] .stage-header .brand-accent,
+.stage[data-dusk] .stage-header .brand-accent {
+  color: #d3bdff;
+}
+.stage[data-party='in'] .stage-header :is(.ghost-btn, .icon-btn):hover,
+.stage[data-dusk] .stage-header :is(.ghost-btn, .icon-btn):hover {
+  background: rgb(255 255 255 / 0.16);
+  border-color: rgb(255 255 255 / 0.24);
+}
+.stage-header :is(a, button, span) {
+  transition-property: color, background-color, border-color, opacity;
+  transition-duration: 0.35s;
+}
+
+/* before the night: everything in place, out of sight */
+.stage[data-party='before'] :is(.ny-sky, .ny-floor, .ny-paper, .ny-skyline) {
   opacity: 0;
 }
-.stage[data-winter='before'][data-gust] .xmas-dusk {
-  opacity: 1;
-  transition: opacity 1.2s ease-in;
+.stage[data-party='before'] .ny-skyline {
+  transform: translateY(70px);
 }
-.stage[data-winter='before']:not([data-snowed]) :is(.xmas-drift, .xmas-props),
-.stage[data-winter='before']:not([data-lit]) .xmas-garland,
-.stage[data-snowed] :is(.stage-piece[data-kind='corner'], .stage-piece[data-slot='4']),
-.stage[data-snowed] .stage-shadow:not(:first-child) {
+.stage[data-party='before']:not([data-dusk]) .ny-props,
+.stage[data-party='before']:not([data-dusk]) .ny-balloon {
   visibility: hidden;
 }
-.xmas-avalanche {
+/* it falls: the sky from above, then the city and its floor, then the props pop up */
+.stage[data-party='before'][data-dusk] :is(.ny-sky, .ny-floor, .ny-paper) {
+  opacity: 1;
+  transition: opacity 1s ease-in-out;
+}
+.stage[data-party='before'][data-dusk] :is(.ny-floor, .ny-paper) {
+  transition-delay: 0.2s;
+}
+.stage[data-party='before'][data-dusk] .ny-skyline {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.7s ease 0.3s,
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+}
+.stage[data-party='before'][data-dusk] .ny-windows {
+  animation: ny-on 0.4s ease calc(0.8s + var(--set, 0) * 0.22s) backwards;
+}
+.ny-windows[data-set='1'] {
+  --set: 1;
+}
+.ny-windows[data-set='2'] {
+  --set: 2;
+}
+.stage[data-party='before'][data-dusk] .ny-prop {
+  animation: ny-popup 0.55s cubic-bezier(0.34, 1.5, 0.64, 1) calc(0.55s + var(--i) * 0.09s) backwards;
+}
+.stage[data-dusk] :is(.stage-piece[data-kind='corner'], .stage-piece[data-slot='4']) {
+  animation: piece-out 0.34s cubic-bezier(0.5, 0, 0.9, 0.5) forwards;
+}
+.stage[data-dusk] .stage-shadow:not(:first-child) {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+@keyframes ny-on {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ny-popup {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+/* the countdown's digits (countdown.ts), over the slides and under the controls */
+.ny-count {
   position: absolute;
   inset: 0;
   z-index: 4;
-  width: 100%;
-  height: 100%;
   pointer-events: none;
 }
-/* the snow on a Pokémon (snowCap.ts): its artwork's box and `--spill` of it more on every side */
-.snow-cap {
+.ny-count img {
+  --tall: min(56cqh, 74cqw);
   position: absolute;
-  left: calc(var(--spill) * -100%);
-  top: calc(var(--spill) * -100%);
-  width: calc((1 + 2 * var(--spill)) * 100%);
-  height: calc((1 + 2 * var(--spill)) * 100%);
-  pointer-events: none;
+  left: 50%;
+  top: 45%;
+  height: var(--tall);
+  width: auto;
+  aspect-ratio: 460 / 600;
+  margin: calc(var(--tall) / -2) 0 0 calc(var(--tall) * -0.3833);
+  filter: drop-shadow(0 18px 40px rgb(20 6 60 / 0.55));
+  will-change: transform, opacity;
 }
-/* the blizzard: far snow inside the current slide (behind the word), near snow over the stage */
-.xmas-blizzard {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-.xmas-blizzard[data-depth='front'] {
-  z-index: 3;
-}
-@media (max-width: 820px), (orientation: portrait) {
-  .xmas-garland[data-fit='wide'] {
-    display: none;
-  }
-}
-@media (min-width: 821px) and (orientation: landscape) {
-  .xmas-garland[data-fit='narrow'] {
-    display: none;
-  }
-}
-.xmas-bulb {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: xmas-twinkle 1.8s ease-in-out calc(var(--i) * -0.29s) infinite alternate;
-}
-.xmas-bulb:nth-of-type(3n) {
-  animation-duration: 2.4s;
-}
-.xmas-bulb:nth-of-type(4n + 1) {
-  animation-duration: 1.3s;
-}
-/* GENERAR: a wave of light runs along the garland */
-.stage[data-cheer] .xmas-bulb {
-  animation: xmas-wave 0.55s ease-out calc(var(--h) * 0.7s) 1 both;
-}
-/* the winter arrives: the cord runs out to both ends, the lights come on along it */
-.stage[data-lit] .xmas-cord {
-  stroke-dasharray: 1;
-  animation: cord-out 0.34s ease-out calc(var(--h) * 0.6s) both;
-}
-.stage[data-lit] .xmas-bulb {
-  animation: bulb-on 0.5s cubic-bezier(0.34, 1.6, 0.64, 1) calc(0.12s + var(--h) * 0.7s) both;
-}
-@keyframes cord-out {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes bulb-on {
-  from {
-    opacity: 0;
-    transform: scale(0);
-  }
-  45% {
-    opacity: 1;
-    transform: scale(1.9);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-@keyframes xmas-twinkle {
-  from {
-    opacity: 0.45;
-  }
-  to {
-    opacity: 1;
-  }
-}
-@keyframes xmas-wave {
-  0% {
-    opacity: 0.5;
-    transform: scale(1);
-  }
-  40% {
-    opacity: 1;
-    transform: scale(2.1);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-html[data-motion='reduce'] .xmas-garland * {
+html[data-motion='reduce'] .ny-wheel {
   animation: none !important;
 }
 
-/* ───────── The winter below the stage (2026-12-21, owner's pick: XmasMachine.tsx) ─────────
-   The stage's snow goes on down the page, a light snowfall drifts behind the machine and the
-   machine stands on a snow bank. These layers sit under all the content (mode bar, machine, button):
-   the page wrapper is isolated so z-index -1 stays above the body's colour. */
-.surface-light:has(> main .xmas-trail) {
+/* ───────── The party below the stage (NewYearMachine.tsx) ─────────
+   Paper drifts down behind the machine, which stands on the stage's plaza with a bunch of balloons at
+   each side. These layers sit under all the content (mode bar, machine, button): the page wrapper is
+   isolated so z-index -1 stays above the body's colour. */
+.surface-light:has(> main .ny-trail) {
   isolation: isolate;
 }
-/* (the cabinet was 92 % opaque over the colour: same look, but the snow does not show through it) */
-.surface-light:has(> main .xmas-trail) #machine .machine {
+/* (the cabinet was 92 % opaque over the colour: same look, but the paper does not show through it) */
+.surface-light:has(> main .ny-trail) #machine .machine {
   background: linear-gradient(180deg, rgb(19 27 44 / 0.92), rgb(14 20 34 / 0.92)), var(--page);
 }
-.xmas-trail {
+.ny-trail {
   position: absolute;
   top: 0;
   bottom: 0;
@@ -1253,46 +1329,34 @@ html[data-motion='reduce'] .xmas-garland * {
   width: 100vw;
   translate: -50% 0;
   z-index: -1;
-  pointer-events: none;
-}
-/* the stage's flat snow, carried on from its bottom edge and fading into the colour */
-.xmas-trail-snow {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -12px;
-  height: 360px;
-  background: linear-gradient(#f0f2fc, #f0f2fc 22%, rgb(240 242 252 / 0));
-}
-.xmas-trail-flakes {
-  position: absolute;
-  inset: 0;
   overflow: hidden;
+  pointer-events: none;
   -webkit-mask-image: linear-gradient(transparent, #000 90px, #000 calc(100% - 160px), transparent);
   mask-image: linear-gradient(transparent, #000 90px, #000 calc(100% - 160px), transparent);
   opacity: 0;
   transition: opacity 0.8s ease;
 }
-.xmas-trail[data-ready] .xmas-trail-flakes {
+.ny-trail[data-ready] {
   opacity: 1;
 }
-.xmas-trail-flakes i {
+.ny-trail i {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
   will-change: transform;
 }
-/* two tiles (trailFlakes.ts: 300 and 440 px), each slid down by exactly one tile per loop */
-.xmas-trail-flakes i[data-depth='far'] {
+/* two tiles (scrapCanvas.ts: 300 and 440 px), each slid down by exactly one tile per loop */
+.ny-trail i[data-depth='far'] {
   top: -300px;
   background: var(--far) 0 0 / 300px 300px repeat;
-  animation: trail-far 46s linear infinite;
+  opacity: 0.75;
+  animation: trail-far 34s linear infinite;
 }
-.xmas-trail-flakes i[data-depth='near'] {
+.ny-trail i[data-depth='near'] {
   top: -440px;
   background: var(--near) 0 0 / 440px 440px repeat;
-  animation: trail-near 30s linear infinite;
+  animation: trail-near 23s linear infinite;
 }
 @keyframes trail-far {
   to {
@@ -1305,60 +1369,87 @@ html[data-motion='reduce'] .xmas-garland * {
   }
 }
 /* it rests with the stage (visitor.ts) and stops while scrolled away */
-.xmas-trail:is([data-rest], [data-offscreen='true']) .xmas-trail-flakes i {
+.ny-trail:is([data-rest], [data-offscreen='true']) i {
   animation-play-state: paused;
 }
-/* the machine on its snow bank: the stage's drift strip, its crest just over the cabinet's bottom
-   edge (in front of it), the flat snow under the button (behind everything) */
-.xmas-bank {
+/* nor does it pass behind the mode bar's text */
+.surface-light:has(> main .ny-trail) .mode-bar {
+  background: color-mix(in srgb, var(--page), #fff 38%);
+}
+/* the plaza the machine stands on: its curved edge behind the cabinet, paper round its foot */
+.ny-plaza {
   position: relative;
   height: 0;
-  /* sized to the cabinet's bottom margin (measured 2026-12-21: 20 px under the last text on
-     phones, 35 px from 640 px) and to the button below (23 / 27 px): the peaks stay under the
-     text, the snow line above the button */
-  --k: 0.32;
-  --line: 16px;
 }
-@media (min-width: 640px) {
-  .xmas-bank {
-    --k: 0.48;
-    --line: 18px;
-  }
-}
-.xmas-bank-crest,
-.xmas-bank-snow {
+.ny-plaza-floor {
   position: absolute;
+  z-index: -1;
   left: 50%;
+  top: -74px;
   width: 100vw;
+  height: 330px;
   translate: -50% 0;
   pointer-events: none;
+  border-radius: 50% 50% 0 0 / 34px 34px 0 0;
+  background:
+    var(--strip) 50% 26px / 1344px 70px repeat-x,
+    linear-gradient(color-mix(in srgb, var(--page), #fff 42%), var(--page));
+  box-shadow:
+    inset 0 4px 0 #fff6e4,
+    0 -2px 0 color-mix(in srgb, var(--page), #3a1c70 48%);
 }
-.xmas-bank-crest {
-  z-index: 1;
-  bottom: calc(-1 * var(--line));
-  height: calc(100px * var(--k));
-  background: var(--strip) -160px 0 / calc(1920px * var(--k)) calc(144px * var(--k)) repeat-x;
+/* a bunch of balloons in each team's colours, tied to the cabinet's sides */
+.ny-bunch {
+  display: none;
 }
-.xmas-bank-snow {
-  z-index: -1;
-  top: calc(var(--line) - 1px);
-  height: 300px;
-  background: linear-gradient(#f0f2fc, #f0f2fc 28%, rgb(240 242 252 / 0));
+@media (min-width: 1290px) {
+  .ny-bunch {
+    position: absolute;
+    z-index: -1;
+    bottom: 330px;
+    display: block;
+    width: 154px;
+    max-width: none;
+    height: auto;
+    pointer-events: none;
+    animation: ny-sway 6.5s ease-in-out infinite alternate;
+  }
+  /* (their strings end just behind the cabinet's edge) */
+  .ny-bunch[data-team='purple'] {
+    right: calc(100% - 10px);
+    transform-origin: 93% 98%;
+  }
+  .ny-bunch[data-team='orange'] {
+    left: calc(100% - 10px);
+    transform-origin: 7% 98%;
+    animation-delay: -3s;
+  }
 }
-/* nothing of the winter before it has arrived on the stage (winterArrival.ts covers it first) */
-:is(.xmas-trail-snow, .xmas-trail-flakes, .xmas-bank-crest, .xmas-bank-snow) {
+@keyframes ny-sway {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+.ny-trail[data-rest] ~ #machine .ny-bunch {
+  animation-play-state: paused;
+}
+/* nothing of the party before midnight has come on the stage */
+:is(.ny-plaza-floor, .ny-bunch) {
   transition: opacity 0.6s ease;
 }
-.stage[data-winter='before']:not([data-snowed])
+.stage[data-party='before']:not([data-midnight])
   ~ main
-  :is(.xmas-trail-snow, .xmas-trail-flakes, .xmas-bank-crest, .xmas-bank-snow) {
+  :is(.ny-trail, .ny-plaza-floor, .ny-bunch) {
   opacity: 0;
 }
-html[data-motion='reduce'] .xmas-trail-flakes i {
+html[data-motion='reduce'] :is(.ny-trail i, .ny-bunch) {
   animation: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  html:not([data-motion='full']) .xmas-trail-flakes i {
+  html:not([data-motion='full']) :is(.ny-trail i, .ny-bunch) {
     animation: none;
   }
 }

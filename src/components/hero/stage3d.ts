@@ -40,8 +40,8 @@ export interface Stage3d {
   mount(slide: HTMLElement, modeId: ModeId): void;
   /** Mode change with the wipe; the new decor starts entering after `delay` s. */
   wipe(out: HTMLElement, inn: HTMLElement, modeId: ModeId, delay: number): void;
-  /** Christmas: the snow has arrived (or not yet). */
-  snow(on: boolean): void;
+  /** New Year: night has fallen; the podium dresses up and the loose shapes leave. */
+  festive(): void;
   stop(): void;
 }
 
@@ -93,8 +93,8 @@ export async function startStage3d(
   stage: HTMLElement,
   at: () => { slide: HTMLElement; mode: ModeId } | null,
   cancelled: () => boolean,
-  /** Christmas season (features/hero/xmas.ts): snow on the podium's rim, if it has arrived. */
-  { xmas = false, snowed = false }: { xmas?: boolean; snowed?: boolean } = {},
+  /** New Year (features/hero/newyear.ts): it opens already dressed for the party. */
+  festive = false,
 ): Promise<Stage3d | null> {
   if (!supports3d()) {
     stage.dataset.scene = 'off';
@@ -326,9 +326,9 @@ export async function startStage3d(
       // the live canvas stays on the outgoing slide until its still copy arrives
       send({ type: 'snapshot', id: snapId });
     },
-    snow(on) {
+    festive() {
       if (off) return;
-      send({ type: 'snow', on });
+      send({ type: 'festive' });
       wake();
     },
     stop() {
@@ -416,8 +416,7 @@ export async function startStage3d(
       character: figureOf(mode),
       canvasRect: rects.canvas,
       frameRect: rects.frame,
-      xmas,
-      snowed,
+      festive,
     },
     [offscreen, figureOffscreen],
   );

@@ -3,7 +3,7 @@
  * moving forever and cost 0.2–0.35 s of main thread per second, with nobody looking.)
  *
  * Any pointer movement, touch, key, wheel or scroll counts as a sign of the visitor. After
- * `REST_AFTER_MS` without one, the stage's ambient motion comes to rest: the snow stops falling,
+ * `REST_AFTER_MS` without one, the stage's ambient motion comes to rest: the fireworks end,
  * the figures stand still, the floating Pokémon stop bobbing and swapping (WCAG 2.2.2: moving
  * content that runs on its own does not run forever). The first sign brings it all back.
  * The characters' rig keeps its own, shorter clock (character-rig/director.ts, AWAKE = 14 s).
