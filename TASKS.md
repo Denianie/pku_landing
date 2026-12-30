@@ -195,7 +195,9 @@ Actualizado: 30 dic 2026.
       modo, cuenta atrás 3-2-1, fuegos artificiales y confeti, los cuatro Pokémon colgados de globos
       dorados 2-0-2-7, reloj, cañón, volcán y maleta con el acabado de los artworks, la máquina en la
       plaza con globos de cada equipo y la tarjeta «¡Feliz Año Nuevo!». Retirado todo lo navideño (commit
-      `488590b`). `docs/design/NEW-YEAR.md`. **Sin publicar.** Pendiente: verlo en un teléfono real y en Safari.
+      `488590b`). `docs/design/NEW-YEAR.md`. Publicado el 30 dic 2026 (versión
+      `20261230-225104`): en vivo, tarjeta, cuenta atrás, globos 2027 y giro en escritorio y teléfono
+      simulado, sin errores de consola. Pendiente: verlo en un teléfono real y en Safari.
 - [ ] **Ajustes no se alcanza desde la cabecera en teléfonos** (hallado el 30 dic 2026, anterior a esta
       escena): a 360–425 px de ancho el quinto botón queda fuera de la pantalla.
 - [ ] Decisiones de la auditoría (tabla «No aplicado» del informe):
