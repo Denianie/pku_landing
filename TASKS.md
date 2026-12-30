@@ -201,8 +201,9 @@ Actualizado: 30 dic 2026.
 - [x] **La cabecera cabe entera en teléfonos** (30 dic 2026, pedido del propietario): por debajo de unos
       430 px el botón de Ajustes quedaba fuera de la pantalla. Ahora marca y cinco controles comparten la fila
       hasta 320 px (el idioma muestra solo su código; bajo 360 px, solo el símbolo de la marca). A 1024 px
-      los enlaces ya no se montan sobre la pestaña «Meta». Prueba en 13 anchos y las tres páginas. **Sin
-      publicar.**
+      los enlaces ya no se montan sobre la pestaña «Meta». Prueba en 13 anchos y las tres páginas. Publicado
+      el 30 dic 2026 (versión `20261230-230001`): en vivo, Ajustes abre de 320 a 1440 px. Pendiente: verlo
+      en un teléfono real.
 - [ ] Decisiones de la auditoría (tabla «No aplicado» del informe):
   - `SITE_URL` o dominio, para `canonical`, `sitemap` y `og:image` absoluta;
   - 404 reales en nginx;
