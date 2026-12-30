@@ -46,8 +46,9 @@ export function Header({
 
   const onHome = page === 'home';
   const bar = variant === 'bar';
-  // In the slim bar of the other pages the labels fit from 360 px; on the stage they wait for lg.
-  const label = bar ? 'hidden min-[360px]:inline' : 'hidden lg:inline';
+  // In the slim bar of the other pages the labels fit from 360 px; on the stage they wait for room
+  // beside the mode tabs (at 1024 px they ran over the last one).
+  const label = bar ? 'hidden min-[360px]:inline' : 'hidden min-[1100px]:inline';
   const pageLinks = (onHome ? !streamer : true) && (
     <>
       {!onHome && (
@@ -143,7 +144,7 @@ export function Header({
         </button>
         <button
           type="button"
-          className="ghost-btn !px-2.5 font-semibold uppercase tracking-wider"
+          className="lang-btn ghost-btn !px-2.5 font-semibold uppercase tracking-wider"
           onClick={() => set('locale', nextLocale)}
           aria-label={`${locale} — ${t.header.language}: ${LOCALE_LABELS[locale]} → ${LOCALE_LABELS[nextLocale]}`}
           title={t.header.language}

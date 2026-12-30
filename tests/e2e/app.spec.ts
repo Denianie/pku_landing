@@ -196,6 +196,44 @@ test.describe('Core flow', () => {
     await expect(cta(page)).toHaveAttribute('data-busy', 'false', { timeout: 4000 });
   });
 
+  test('every control of the header is on screen, clear of the rest, from 320 to 1440 px', async ({
+    page,
+  }) => {
+    for (const url of ['/', '/equipos/', '/draft/'])
+      for (const width of [320, 344, 360, 375, 390, 412, 430, 450, 768, 821, 1024, 1100, 1440]) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto(url);
+        const at = `${url} ${width}`;
+        const boxes = await page.evaluate(() => {
+          const header = document.querySelector('header')!;
+          const box = (e: Element) => {
+            const r = e.getBoundingClientRect();
+            return { name: e.textContent || e.getAttribute('aria-label'), ...r.toJSON() };
+          };
+          return [...header.querySelectorAll('a, button')].map(box);
+        });
+        expect(boxes.length, at).toBeGreaterThanOrEqual(5);
+        for (const b of boxes) {
+          expect(b.left, `${at} ${b.name}`).toBeGreaterThanOrEqual(0);
+          expect(b.right, `${at} ${b.name}`).toBeLessThanOrEqual(width);
+          expect(b.width, `${at} ${b.name}`).toBeGreaterThanOrEqual(24);
+        }
+        boxes.forEach((a, i) =>
+          boxes.slice(i + 1).forEach((b) => {
+            const over =
+              Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0.5 &&
+              Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0.5;
+            expect(over, `${at}: «${a.name}» over «${b.name}»`).toBe(false);
+          }),
+        );
+      }
+    // and the one that was out of reach opens on a phone
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/');
+    await page.locator('header').getByRole('button', { name: 'Ajustes' }).click();
+    await expect(page.getByRole('dialog', { name: 'Ajustes' })).toBeVisible();
+  });
+
   test('no horizontal scroll from 320 to 1920 px', async ({ page }) => {
     for (const width of [320, 375, 390, 430, 768, 960, 1024, 1280, 1440, 1920]) {
       await page.setViewportSize({ width, height: 900 });

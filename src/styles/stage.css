@@ -754,11 +754,42 @@
     gap: 14px;
   }
 }
-@media (max-width: 389px) {
+/* the header on phones (2026-12-30: its last button, the settings, was off the screen under 430 px): the
+   brand and the five controls share one row down to 320 px, each still 40–44 px wide */
+@media (max-width: 449px) {
+  .stage-header {
+    gap: 4px;
+    padding-right: 6px;
+  }
+  .stage-header nav {
+    flex: none;
+    gap: 0;
+  }
+  /* its code says it; the whole name is in its label */
+  .stage-header .lang-btn {
+    justify-content: center;
+    min-width: 44px;
+  }
+  .stage-header .lang-btn svg {
+    display: none;
+  }
   .stage-header .brand-word {
     font-size: 15px;
     letter-spacing: 0.08em;
   }
+}
+@media (max-width: 374px) {
+  .stage-header .brand-word {
+    font-size: 14px;
+    letter-spacing: 0.03em;
+  }
+}
+@media (max-width: 359px) {
+  .stage-header .brand-word {
+    display: none;
+  }
+}
+@media (max-width: 389px) {
   .stage-cta {
     width: min(100% - 108px, 340px);
     padding: 0 12px;

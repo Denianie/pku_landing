@@ -198,8 +198,11 @@ Actualizado: 30 dic 2026.
       `488590b`). `docs/design/NEW-YEAR.md`. Publicado el 30 dic 2026 (versión
       `20261230-225104`): en vivo, tarjeta, cuenta atrás, globos 2027 y giro en escritorio y teléfono
       simulado, sin errores de consola. Pendiente: verlo en un teléfono real y en Safari.
-- [ ] **Ajustes no se alcanza desde la cabecera en teléfonos** (hallado el 30 dic 2026, anterior a esta
-      escena): a 360–425 px de ancho el quinto botón queda fuera de la pantalla.
+- [x] **La cabecera cabe entera en teléfonos** (30 dic 2026, pedido del propietario): por debajo de unos
+      430 px el botón de Ajustes quedaba fuera de la pantalla. Ahora marca y cinco controles comparten la fila
+      hasta 320 px (el idioma muestra solo su código; bajo 360 px, solo el símbolo de la marca). A 1024 px
+      los enlaces ya no se montan sobre la pestaña «Meta». Prueba en 13 anchos y las tres páginas. **Sin
+      publicar.**
 - [ ] Decisiones de la auditoría (tabla «No aplicado» del informe):
   - `SITE_URL` o dominio, para `canonical`, `sitemap` y `og:image` absoluta;
   - 404 reales en nginx;
